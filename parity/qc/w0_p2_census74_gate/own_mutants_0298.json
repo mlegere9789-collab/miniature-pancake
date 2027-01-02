@@ -1,0 +1,162 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.typex\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"wind\"),",
+  "status": "killed",
+  "round": "word force removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"forcex\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"forcex\"),",
+  "status": "killed",
+  "round": "word force renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word wind removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"windx\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word wind renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word magnetic removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magneticx\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word magnetic renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word lennard_jones removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jonesx\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word lennard_jones renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word texture removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texturex\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word texture renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word curve_guide removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guidex\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word curve_guide renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word boid removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boidx\", \"fluid_flow\"}, \"force\"),",
+  "status": "killed",
+  "round": "word boid renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\"}, \"force\"),",
+  "status": "killed",
+  "round": "word fluid_flow removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flowx\"}, \"force\"),",
+  "status": "killed",
+  "round": "word fluid_flow renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 32,
+  "original": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"force\"),",
+  "mutated": "MkChoice(\"physics.force_field.type\", {\"force\", \"wind\", \"magnetic\", \"lennard_jones\", \"texture\", \"curve_guide\", \"boid\", \"fluid_flow\"}, \"wind\"),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: first valid line wins"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: a later line equal to the default is ignored"
+ }
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 85,
+"original": "ms::MkChoice(\"palette.vision_mode\", {\"standard\", \"protanopia\", \"deuteranopia\", \"tritanopia\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"palette.vision_mode\", {\"standard\", \"protanopia\", \"deuteranopia\", \"tritanopia\"}, \"protanopia\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 85,
+"original": "ms::MkChoice(\"palette.vision_mode\", {\"standard\", \"protanopia\", \"deuteranopia\", \"tritanopia\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"palette.vision_modex\", {\"standard\", \"protanopia\", \"deuteranopia\", \"tritanopia\"}, \"standard\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 85,
+"original": "ms::MkChoice(\"palette.vision_mode\", {\"standard\", \"protanopia\", \"deuteranopia\", \"tritanopia\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"palette.vision_mode\", {\"standardz\", \"protanopia\", \"deuteranopia\", \"tritanopia\"}, \"standard\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 85,
+"original": "ms::MkChoice(\"palette.vision_mode\", {\"standard\", \"protanopia\", \"deuteranopia\", \"tritanopia\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"palette.vision_mode\", {\"standard\", \"protanopia\", \"deuteranopia\"}, \"standard\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 85,
+"original": "ms::MkChoice(\"palette.vision_mode\", {\"standard\", \"protanopia\", \"deuteranopia\", \"tritanopia\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"palette.vision_mode\", {\"standard\", \"protanopia\", \"deuteranopia\", \"tritanopia\", \"zz\"}, \"standard\"),",
+"status": "killed",
+"round": "word added"
+}
+]

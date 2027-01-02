@@ -1,0 +1,459 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "13315193048d881d32096eb17ab4dd7f4a872fad",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 36,
+ "baseline": {
+  "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions": {
+   "seconds": 0.01,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  if (imageWidthPx < 1 || imageHeightPx < 1) return {};",
+   "mutated": "  if (imageWidthPx < 1 || imageHeightPx > 1) return {};",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 0 x 0)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  if (imageWidthPx < 1 || imageHeightPx < 1) return {};",
+   "mutated": "  if (imageWidthPx < 2 || imageHeightPx < 1) return {};",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 1 x 100 with 1, nan gives 1 x 100 (got 0 x 0)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 58,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  const double aspect = static_cast<double>(imageWidthPx) / static_cast<double>(imageHeightPx);",
+   "mutated": "  const double aspect = static_cast<double>(imageWidthPx) * static_cast<double>(imageHeightPx);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 1 x 5e-05)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 59,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  const bool hasW = std::isfinite(width) && width > 0.0, hasH = std::isfinite(height) && height > 0.0;",
+   "mutated": "  const bool hasW = std::isfinite(width) || width > 0.0, hasH = std::isfinite(height) && height > 0.0;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with -1, 0.3 gives 0.6 x 0.3 (got -1 x 0.3)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 59,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  const bool hasW = std::isfinite(width) && width > 0.0, hasH = std::isfinite(height) && height > 0.0;",
+   "mutated": "  const bool hasW = std::isfinite(width) && width > 0.0, hasH = std::isfinite(height) && height >= 0.0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, 0 gives 1 x 0.5 (got 1 x 0)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 60,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  if (hasW && hasH) return {width, height};",
+   "mutated": "  if (hasW || hasH) return {width, height};",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 1 x nan)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 60,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  if (hasW && hasH) return {width, height};",
+   "mutated": "  if (hasW && hasH) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 2, 0.25 gives 2 x 0.25 (got 0 x 0)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 61,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  if (hasW) return {width, width / aspect};",
+   "mutated": "  if (hasW) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 0 x 0)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 62,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  if (hasH) return {height * aspect, height};",
+   "mutated": "  if (!(hasH)) return {height * aspect, height};",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with nan, 0.3 gives 0.6 x 0.3 (got 1 x 0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 61,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  if (hasW) return {width, width / aspect};",
+   "mutated": "  if (hasW) return {width, width * aspect};",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 1 x 2)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 63,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  return {1.0, 1.0 / aspect};",
+   "mutated": "  return {1.0, -1.0 / aspect};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with nan, nan gives 1 x 0.5 (got 1 x -0.5)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 62,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  if (hasH) return {height * aspect, height};",
+   "mutated": "  if (hasH) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with nan, 0.3 gives 0.6 x 0.3 (got 0 x 0)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 63,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "original": "  return {1.0, 1.0 / aspect};",
+   "mutated": "  return {1.0, 1.0 * aspect};",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with nan, nan gives 1 x 0.5 (got 1 x 2)",
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 176.0,
+  "per_mutant_wall": 13.5,
+  "per_mutant_worker_mean": 25.4,
+  "build_mean": 25.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  if (imageWidthPx < 1 || imageHeightPx < 1) return {};",
+   "mutated": "  if (imageWidthPx < 1 || imageHeightPx > 1) return {};",
+   "build_seconds": 27.31,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 0 x 0)",
+   "test_seconds": 0.02,
+   "seconds": 27.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  if (imageWidthPx < 1 || imageHeightPx < 1) return {};",
+   "mutated": "  if (imageWidthPx < 2 || imageHeightPx < 1) return {};",
+   "build_seconds": 29.79,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 1 x 100 with 1, nan gives 1 x 100 (got 0 x 0)",
+   "test_seconds": 0.02,
+   "seconds": 29.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 58,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double aspect = static_cast<double>(imageWidthPx) / static_cast<double>(imageHeightPx);",
+   "mutated": "  const double aspect = static_cast<double>(imageWidthPx) * static_cast<double>(imageHeightPx);",
+   "build_seconds": 30.46,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 1 x 5e-05)",
+   "test_seconds": 0.01,
+   "seconds": 30.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 59,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  const bool hasW = std::isfinite(width) && width > 0.0, hasH = std::isfinite(height) && height > 0.0;",
+   "mutated": "  const bool hasW = std::isfinite(width) || width > 0.0, hasH = std::isfinite(height) && height > 0.0;",
+   "build_seconds": 29.81,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with -1, 0.3 gives 0.6 x 0.3 (got -1 x 0.3)",
+   "test_seconds": 0.02,
+   "seconds": 29.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 59,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  const bool hasW = std::isfinite(width) && width > 0.0, hasH = std::isfinite(height) && height > 0.0;",
+   "mutated": "  const bool hasW = std::isfinite(width) && width > 0.0, hasH = std::isfinite(height) && height >= 0.0;",
+   "build_seconds": 25.1,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, 0 gives 1 x 0.5 (got 1 x 0)",
+   "test_seconds": 0.01,
+   "seconds": 25.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 60,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (hasW && hasH) return {width, height};",
+   "mutated": "  if (hasW || hasH) return {width, height};",
+   "build_seconds": 24.53,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 1 x nan)",
+   "test_seconds": 0.01,
+   "seconds": 24.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 60,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (hasW && hasH) return {width, height};",
+   "mutated": "  if (hasW && hasH) return {};",
+   "build_seconds": 26.24,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 2, 0.25 gives 2 x 0.25 (got 0 x 0)",
+   "test_seconds": 0.01,
+   "seconds": 26.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 61,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (hasW) return {width, width / aspect};",
+   "mutated": "  if (hasW) return {};",
+   "build_seconds": 25.14,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 0 x 0)",
+   "test_seconds": 0.01,
+   "seconds": 25.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 62,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (hasH) return {height * aspect, height};",
+   "mutated": "  if (!(hasH)) return {height * aspect, height};",
+   "build_seconds": 22.27,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with nan, 0.3 gives 0.6 x 0.3 (got 1 x 0.5)",
+   "test_seconds": 0.01,
+   "seconds": 22.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 61,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  if (hasW) return {width, width / aspect};",
+   "mutated": "  if (hasW) return {width, width * aspect};",
+   "build_seconds": 22.49,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 1 x 2)",
+   "test_seconds": 0.01,
+   "seconds": 22.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 63,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  return {1.0, 1.0 / aspect};",
+   "mutated": "  return {1.0, -1.0 / aspect};",
+   "build_seconds": 21.85,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with nan, nan gives 1 x 0.5 (got 1 x -0.5)",
+   "test_seconds": 0.01,
+   "seconds": 21.9
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 62,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (hasH) return {height * aspect, height};",
+   "mutated": "  if (hasH) return {};",
+   "build_seconds": 21.98,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with nan, 0.3 gives 0.6 x 0.3 (got 0 x 0)",
+   "test_seconds": 0.01,
+   "seconds": 22.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 63,
+   "function": "dino8::kernel::outscape::DecalSizeFromImage(int, int, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return {1.0, 1.0 / aspect};",
+   "mutated": "  return {1.0, 1.0 * aspect};",
+   "build_seconds": 22.21,
+   "killed_by": "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: image 200 x 100 with nan, nan gives 1 x 0.5 (got 1 x 2)",
+   "test_seconds": 0.01,
+   "seconds": 22.25
+  }
+ ]
+}

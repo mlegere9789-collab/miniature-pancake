@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 36,
+"original": "ms::MkChoice(\"node.label_mode\", {\"name\", \"icon\", \"name_and_icon\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"node.label_mode\", {\"name\", \"icon\", \"name_and_icon\"}, \"icon\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 36,
+"original": "ms::MkChoice(\"node.label_mode\", {\"name\", \"icon\", \"name_and_icon\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"node.label_modex\", {\"name\", \"icon\", \"name_and_icon\"}, \"name\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 36,
+"original": "ms::MkChoice(\"node.label_mode\", {\"name\", \"icon\", \"name_and_icon\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"node.label_mode\", {\"namez\", \"icon\", \"name_and_icon\"}, \"name\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 36,
+"original": "ms::MkChoice(\"node.label_mode\", {\"name\", \"icon\", \"name_and_icon\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"node.label_mode\", {\"name\", \"icon\"}, \"name\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 36,
+"original": "ms::MkChoice(\"node.label_mode\", {\"name\", \"icon\", \"name_and_icon\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"node.label_mode\", {\"name\", \"icon\", \"name_and_icon\", \"zz\"}, \"name\"),",
+"status": "killed",
+"round": "word added"
+}
+]

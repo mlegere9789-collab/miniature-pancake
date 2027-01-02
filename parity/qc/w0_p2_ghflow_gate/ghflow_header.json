@@ -1,0 +1,1009 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamGrasshopperFlowM0014",
+  "extra::FamGrasshopperFlowM0015",
+  "extra::FamGrasshopperFlowM0019",
+  "extra::FamGrasshopperFlowM0028",
+  "extra::FamGrasshopperFlowM0030",
+  "extra::FamGrasshopperFlowM0031",
+  "extra::FamGrasshopperFlowM0035",
+  "extra::FamGrasshopperFlowM0039",
+  "extra::FamGrasshopperFlowM0082",
+  "extra::FamGrasshopperFlowM0083",
+  "extra::FamGrasshopperFlowM0115",
+  "extra::FamGrasshopperFlowM0116",
+  "extra::FamGrasshopperFlowM0117",
+  "extra::FamGrasshopperFlowM0123",
+  "extra::FamGrasshopperFlowM0124",
+  "extra::FamGrasshopperFlowM0125",
+  "extra::FamGrasshopperFlowM0126",
+  "extra::FamGrasshopperFlowM0127",
+  "extra::FamGrasshopperFlowM0128",
+  "extra::FamGrasshopperFlowM0130",
+  "extra::FamGrasshopperFlowM0131",
+  "extra::FamGrasshopperFlowM0137",
+  "extra::FamGrasshopperFlowS0006",
+  "extra::FamGrasshopperFlowS0008",
+  "extra::FamGrasshopperFlowS0009",
+  "extra::FamGrasshopperFlowS0011",
+  "extra::FamGrasshopperFlowS0013",
+  "extra::FamGrasshopperFlowS0014",
+  "extra::FamGrasshopperFlowV0005"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowGraph.h:59-60,62,70-76,79"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowGraph.h"
+ ],
+ "commit": "4071cb7f97141f83bbc22def466e187e6c086b72",
+ "seed": "91",
+ "executed_line_count": 9,
+ "candidate_mutants": 19,
+ "baseline": {
+  "extra::FamGrasshopperFlowM0014": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0014"
+   ],
+   "ok_hash": "f0d1e61bb5748c9e"
+  },
+  "extra::FamGrasshopperFlowM0015": {
+   "seconds": 0.02,
+   "checks_ok": 84,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0015"
+   ],
+   "ok_hash": "1547557fb1a84bd8"
+  },
+  "extra::FamGrasshopperFlowM0019": {
+   "seconds": 0.02,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0019"
+   ],
+   "ok_hash": "96c8ddb891349ddf"
+  },
+  "extra::FamGrasshopperFlowM0028": {
+   "seconds": 0.03,
+   "checks_ok": 202,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0028"
+   ],
+   "ok_hash": "cb1951333cb3652b"
+  },
+  "extra::FamGrasshopperFlowM0030": {
+   "seconds": 0.02,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0030"
+   ],
+   "ok_hash": "6f26dbb5e8f729ba"
+  },
+  "extra::FamGrasshopperFlowM0031": {
+   "seconds": 0.02,
+   "checks_ok": 94,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0031"
+   ],
+   "ok_hash": "ba930352047b5a82"
+  },
+  "extra::FamGrasshopperFlowM0035": {
+   "seconds": 0.02,
+   "checks_ok": 42,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0035"
+   ],
+   "ok_hash": "3ca817052a2f38f7"
+  },
+  "extra::FamGrasshopperFlowM0039": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0039"
+   ],
+   "ok_hash": "0b5603110076d7e8"
+  },
+  "extra::FamGrasshopperFlowM0082": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0082"
+   ],
+   "ok_hash": "9ab8c8d6ae0ef48a"
+  },
+  "extra::FamGrasshopperFlowM0083": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0083"
+   ],
+   "ok_hash": "97a3fbb48aa7eb5f"
+  },
+  "extra::FamGrasshopperFlowM0115": {
+   "seconds": 0.02,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0115"
+   ],
+   "ok_hash": "cc3045bcadf79c99"
+  },
+  "extra::FamGrasshopperFlowM0116": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0116"
+   ],
+   "ok_hash": "1a6200b365a92df4"
+  },
+  "extra::FamGrasshopperFlowM0117": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0117"
+   ],
+   "ok_hash": "5b51bd278f2e1751"
+  },
+  "extra::FamGrasshopperFlowM0123": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0123"
+   ],
+   "ok_hash": "80fa4ed1bc0b197d"
+  },
+  "extra::FamGrasshopperFlowM0124": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0124"
+   ],
+   "ok_hash": "aa9101e8d518b19a"
+  },
+  "extra::FamGrasshopperFlowM0125": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0125"
+   ],
+   "ok_hash": "21cdfc73332d1cd3"
+  },
+  "extra::FamGrasshopperFlowM0126": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0126"
+   ],
+   "ok_hash": "4cccc5e685b4fff1"
+  },
+  "extra::FamGrasshopperFlowM0127": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0127"
+   ],
+   "ok_hash": "02ee795c9596198a"
+  },
+  "extra::FamGrasshopperFlowM0128": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0128"
+   ],
+   "ok_hash": "ffd4ca8e8043ce8a"
+  },
+  "extra::FamGrasshopperFlowM0130": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0130"
+   ],
+   "ok_hash": "69ef7ef283696ab4"
+  },
+  "extra::FamGrasshopperFlowM0131": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0131"
+   ],
+   "ok_hash": "63b39b49edbe9ce9"
+  },
+  "extra::FamGrasshopperFlowM0137": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0137"
+   ],
+   "ok_hash": "efe3b0cf3b8be9f9"
+  },
+  "extra::FamGrasshopperFlowS0006": {
+   "seconds": 0.03,
+   "checks_ok": 94,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0006"
+   ],
+   "ok_hash": "881f28a6e5963680"
+  },
+  "extra::FamGrasshopperFlowS0008": {
+   "seconds": 0.02,
+   "checks_ok": 92,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0008"
+   ],
+   "ok_hash": "917f5433c3b0eebe"
+  },
+  "extra::FamGrasshopperFlowS0009": {
+   "seconds": 0.02,
+   "checks_ok": 42,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0009"
+   ],
+   "ok_hash": "513ca6cad1e82989"
+  },
+  "extra::FamGrasshopperFlowS0011": {
+   "seconds": 0.02,
+   "checks_ok": 56,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0011"
+   ],
+   "ok_hash": "b32e7f432a342d23"
+  },
+  "extra::FamGrasshopperFlowS0013": {
+   "seconds": 0.02,
+   "checks_ok": 82,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0013"
+   ],
+   "ok_hash": "2a76194fa92d7158"
+  },
+  "extra::FamGrasshopperFlowS0014": {
+   "seconds": 0.02,
+   "checks_ok": 92,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0014"
+   ],
+   "ok_hash": "19a66725e390ec96"
+  },
+  "extra::FamGrasshopperFlowV0005": {
+   "seconds": 0.03,
+   "checks_ok": 89,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowV0005"
+   ],
+   "ok_hash": "c4f85cb8d9de0fb6"
+  }
+ },
+ "mutants_tried": 19,
+ "killed": 14,
+ "survived": 5,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.7368,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 59,
+   "function": "dino8::flow::EvalContext::In(int) const",
+   "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutated": "  const Value& In(int i) const { return i <= static_cast<int>(items.size()) ? items[i] : null_; }",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 60,
+   "function": "dino8::flow::EvalContext::List(int) const",
+   "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "mutated": "  const std::vector<Value>& List(int i) const { return i <= static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 73,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    v = std::clamp(v, static_cast<double>(std::numeric_limits<int>::min()), static_cast<double>(std::numeric_limits<int>::max()));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 2)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 59,
+   "function": "dino8::flow::EvalContext::In(int) const",
+   "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutated": "  const Value& In(int i) const { return i > static_cast<int>(items.size()) ? items[i] : null_; }",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: output 0 item 0 is 0, expected kind n value 3.5",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 60,
+   "function": "dino8::flow::EvalContext::List(int) const",
+   "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "mutated": "  const std::vector<Value>& List(int i) const { return i > static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-SETS-0006 Sort List: keys in any order carry their values: output 0 has 0 items, expected 3",
+   "killed_by": "extra::FamGrasshopperFlowS0006"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 62,
+   "function": "dino8::flow::EvalContext::Num(int, double) const",
+   "original": "  double Num(int i, double fallback = 0) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
+   "mutated": "  double Num(int i, double fallback = 1) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: Absolute with its input wired to nothing counts the input as 0: output 0 item 0 is 1, expected kind n value 0",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 70,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "  int Int(int i, int fallback = 0) const {",
+   "mutated": "  int Int(int i, int fallback = 1) const {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division with A wired to nothing counts A as 0: output 0 item 0 is -1, expected kind i value 0",
+   "killed_by": "extra::FamGrasshopperFlowM0015"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!(!In(i).AsNumber(v) || !std::isfinite(v))) return fallback;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
+   "killed_by": "extra::FamGrasshopperFlowM0015"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) && !std::isfinite(v)) return fallback;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division with B wired to nothing counts B as 0 and is refused: the input is refused with an error",
+   "killed_by": "extra::FamGrasshopperFlowM0015"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
+   "killed_by": "extra::FamGrasshopperFlowM0015"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) || std::isfinite(v)) return fallback;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
+   "killed_by": "extra::FamGrasshopperFlowM0015"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 74,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    return static_cast<int>(std::llround(v));",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
+   "killed_by": "extra::FamGrasshopperFlowM0015"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 76,
+   "function": "dino8::flow::EvalContext::Bool(int, bool) const",
+   "original": "  bool Bool(int i, bool fallback = false) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
+   "mutated": "  bool Bool(int i, bool fallback = true) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And with A wired to nothing and B true: A counts as false: output 0 item 0 is True, expected kind b value 0",
+   "killed_by": "extra::FamGrasshopperFlowM0028"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(1, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {1.414, 0, 1.414}, expected kind v value 0",
+   "killed_by": "extra::FamGrasshopperFlowV0005"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, -1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 0, -2}, expected kind v value 0",
+   "killed_by": "extra::FamGrasshopperFlowV0005"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 0)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): no error is flagged (A zero-length vector has no direction)",
+   "killed_by": "extra::FamGrasshopperFlowV0005"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 1, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 1.414, 1.414}, expected kind v value 0",
+   "killed_by": "extra::FamGrasshopperFlowV0005"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::In(int) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::List(int) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Num(int, double) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Int(int, int) const": {
+   "killed": 6,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Bool(int, bool) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Vec(int, ON_3dVector) const": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 308.8,
+  "per_mutant_wall": 16.25,
+  "per_mutant_worker_mean": 12.63,
+  "build_mean": 29.2,
+  "test_mean": 0.34,
+  "baseline_tests": 0.6,
+  "jobs": 2,
+  "schemata_build_total": 183.6,
+  "end_to_end": 380.9
+ },
+ "jobs": 2,
+ "max": 100000,
+ "paths": {
+  "schemata": 11,
+  "fallback_rebuild": 8,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {
+   "static scope": 8
+  }
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 11,
+  "rejected_in_pool": 8
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 59,
+   "function": "dino8::flow::EvalContext::In(int) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutated": "  const Value& In(int i) const { return i > static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: output 0 item 0 is 0, expected kind n value 3.5",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 59,
+   "function": "dino8::flow::EvalContext::In(int) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutated": "  const Value& In(int i) const { return i <= static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutant_id": 13,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.56,
+   "seconds": 0.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 60,
+   "function": "dino8::flow::EvalContext::List(int) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "mutated": "  const std::vector<Value>& List(int i) const { return i > static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0006",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-SETS-0006 Sort List: keys in any order carry their values: output 0 has 0 items, expected 3",
+   "test_seconds": 0.56,
+   "seconds": 0.56,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 60,
+   "function": "dino8::flow::EvalContext::List(int) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "mutated": "  const std::vector<Value>& List(int i) const { return i <= static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "mutant_id": 12,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.56,
+   "seconds": 0.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 62,
+   "function": "dino8::flow::EvalContext::Num(int, double) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double Num(int i, double fallback = 0) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
+   "mutated": "  double Num(int i, double fallback = 1) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
+   "mutant_id": 5,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 31.12,
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: Absolute with its input wired to nothing counts the input as 0: output 0 item 0 is 1, expected kind n value 0",
+   "test_seconds": 0.03,
+   "seconds": 31.19
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 70,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  int Int(int i, int fallback = 0) const {",
+   "mutated": "  int Int(int i, int fallback = 1) const {",
+   "mutant_id": 9,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 29.3,
+   "killed_by": "extra::FamGrasshopperFlowM0015",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division with A wired to nothing counts A as 0: output 0 item 0 is -1, expected kind i value 0",
+   "test_seconds": 0.04,
+   "seconds": 29.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!(!In(i).AsNumber(v) || !std::isfinite(v))) return fallback;",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0015",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) && !std::isfinite(v)) return fallback;",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0015",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division with B wired to nothing counts B as 0 and is refused: the input is refused with an error",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return {};",
+   "mutant_id": 15,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.6,
+   "seconds": 0.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutant_id": 17,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0015",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
+   "test_seconds": 0.06,
+   "seconds": 0.06,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) || std::isfinite(v)) return fallback;",
+   "mutant_id": 19,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0015",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 73,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    v = std::clamp(v, static_cast<double>(std::numeric_limits<int>::min()), static_cast<double>(std::numeric_limits<int>::max()));",
+   "mutated": "    ;",
+   "mutant_id": 8,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.61,
+   "seconds": 0.61
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 74,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return static_cast<int>(std::llround(v));",
+   "mutated": "    return {};",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0015",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 76,
+   "function": "dino8::flow::EvalContext::Bool(int, bool) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool Bool(int i, bool fallback = false) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
+   "mutated": "  bool Bool(int i, bool fallback = true) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
+   "mutant_id": 4,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 29.88,
+   "killed_by": "extra::FamGrasshopperFlowM0028",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And with A wired to nothing and B true: A counts as false: output 0 item 0 is True, expected kind b value 0",
+   "test_seconds": 0.09,
+   "seconds": 29.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(1, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 1,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 30.32,
+   "killed_by": "extra::FamGrasshopperFlowV0005",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {1.414, 0, 1.414}, expected kind v value 0",
+   "test_seconds": 0.59,
+   "seconds": 30.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, -1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 10,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 28.02,
+   "killed_by": "extra::FamGrasshopperFlowV0005",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 0, -2}, expected kind v value 0",
+   "test_seconds": 0.59,
+   "seconds": 28.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 0)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 14,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 28.15,
+   "killed_by": "extra::FamGrasshopperFlowV0005",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): no error is flagged (A zero-length vector has no direction)",
+   "test_seconds": 0.64,
+   "seconds": 28.8
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 1, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 16,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 28.27,
+   "killed_by": "extra::FamGrasshopperFlowV0005",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 1.414, 1.414}, expected kind v value 0",
+   "test_seconds": 0.66,
+   "seconds": 28.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 2)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 18,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 28.24,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.63,
+   "seconds": 28.88
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 72,
+"original": "MkChoice(\"shader.toon_bsdf.component\", {\"diffuse\", \"glossy\"}, \"diffuse\"),",
+"mutated": "MkChoice(\"shader.toon_bsdf.component\", {\"diffuse\", \"glossy\"}, \"glossy\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 72,
+"original": "MkChoice(\"shader.toon_bsdf.component\", {\"diffuse\", \"glossy\"}, \"diffuse\"),",
+"mutated": "MkChoice(\"shader.toon_bsdf.componentx\", {\"diffuse\", \"glossy\"}, \"diffuse\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 72,
+"original": "MkChoice(\"shader.toon_bsdf.component\", {\"diffuse\", \"glossy\"}, \"diffuse\"),",
+"mutated": "MkChoice(\"shader.toon_bsdf.component\", {\"diffusez\", \"glossy\"}, \"diffuse\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 72,
+"original": "MkChoice(\"shader.toon_bsdf.component\", {\"diffuse\", \"glossy\"}, \"diffuse\"),",
+"mutated": "MkChoice(\"shader.toon_bsdf.component\", {\"diffuse\"}, \"diffuse\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 72,
+"original": "MkChoice(\"shader.toon_bsdf.component\", {\"diffuse\", \"glossy\"}, \"diffuse\"),",
+"mutated": "MkChoice(\"shader.toon_bsdf.component\", {\"diffuse\", \"glossy\", \"extra2\"}, \"diffuse\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

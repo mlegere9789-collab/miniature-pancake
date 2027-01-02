@@ -1,0 +1,1307 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamMeshObjModifierAdd",
+  "extra::FamMeshObjModifierRemove",
+  "extra::FamMeshObjModifierMoveUp",
+  "extra::FamMeshObjModifierMoveDown",
+  "extra::FamMeshObjModifierMoveToIndex",
+  "extra::FamMeshObjModifiersClear",
+  "extra::FamMeshObjModifierSetActive",
+  "extra::FamMeshObjMaterialSlotAdd",
+  "extra::FamMeshObjMaterialSlotRemove",
+  "extra::FamMeshObjMaterialSlotMove",
+  "extra::FamMeshObjMaterialSlotsRemoveAll",
+  "extra::FamMeshObjCurvesCyclicToggle",
+  "extra::FamMeshObjCurvesDelete",
+  "extra::FamMeshObjCurvesDuplicate",
+  "extra::FamMeshObjCurvesSwitchDirection",
+  "extra::FamMeshObjCurvesClearTilt",
+  "extra::FamMeshObjCurvesSeparate",
+  "extra::FamMeshObjCurvesSubdivide",
+  "extra::FamMeshObjCurvesAddCircle",
+  "extra::FamMeshObjCurvesSelectEnds",
+  "extra::FamMeshObjCurvesSelectMore",
+  "extra::FamMeshObjCurvesSelectLess",
+  "extra::FamMeshObjMeshDelete",
+  "extra::FamMeshObjMeshExtrudeVertices",
+  "extra::FamMeshObjMeshSelectMode",
+  "extra::FamMeshObjMeshMarkSeam",
+  "extra::FamMeshObjMeshMarkSharp",
+  "extra::FamMeshObjMeshHide",
+  "extra::FamMeshObjMeshReveal"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/objops_sq29.cpp:11-16,172-198"
+ ],
+ "files": [
+  "dino8-kernel/src/objops_sq29.cpp"
+ ],
+ "commit": "fd91ba54de695abaf85276daf5e2a2286f239ce1",
+ "seed": "21",
+ "executed_line_count": 24,
+ "candidate_mutants": 29,
+ "baseline": {
+  "extra::FamMeshObjModifierAdd": {
+   "seconds": 0.05,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjModifierAdd"
+   ],
+   "ok_hash": "c753e5cf71dedec0"
+  },
+  "extra::FamMeshObjModifierRemove": {
+   "seconds": 0.03,
+   "checks_ok": 81,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjModifierRemove"
+   ],
+   "ok_hash": "893a810b4405e2ac"
+  },
+  "extra::FamMeshObjModifierMoveUp": {
+   "seconds": 0.02,
+   "checks_ok": 83,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjModifierMoveUp"
+   ],
+   "ok_hash": "3fd66ebd9a57cc81"
+  },
+  "extra::FamMeshObjModifierMoveDown": {
+   "seconds": 0.02,
+   "checks_ok": 83,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjModifierMoveDown"
+   ],
+   "ok_hash": "5a65de2a854b96fc"
+  },
+  "extra::FamMeshObjModifierMoveToIndex": {
+   "seconds": 0.02,
+   "checks_ok": 238,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjModifierMoveToIndex"
+   ],
+   "ok_hash": "4e5bbc20bce243a3"
+  },
+  "extra::FamMeshObjModifiersClear": {
+   "seconds": 0.05,
+   "checks_ok": 34,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjModifiersClear"
+   ],
+   "ok_hash": "9b3c7268567fc567"
+  },
+  "extra::FamMeshObjModifierSetActive": {
+   "seconds": 0.06,
+   "checks_ok": 81,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjModifierSetActive"
+   ],
+   "ok_hash": "9982acac6ae6cf5e"
+  },
+  "extra::FamMeshObjMaterialSlotAdd": {
+   "seconds": 0.05,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMaterialSlotAdd"
+   ],
+   "ok_hash": "3616284092e46b5e"
+  },
+  "extra::FamMeshObjMaterialSlotRemove": {
+   "seconds": 0.05,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMaterialSlotRemove"
+   ],
+   "ok_hash": "a086110a3716fb83"
+  },
+  "extra::FamMeshObjMaterialSlotMove": {
+   "seconds": 0.03,
+   "checks_ok": 89,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMaterialSlotMove"
+   ],
+   "ok_hash": "457cc67a29af940d"
+  },
+  "extra::FamMeshObjMaterialSlotsRemoveAll": {
+   "seconds": 0.05,
+   "checks_ok": 25,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMaterialSlotsRemoveAll"
+   ],
+   "ok_hash": "8b7ff6f3c1e2ce3f"
+  },
+  "extra::FamMeshObjCurvesCyclicToggle": {
+   "seconds": 0.02,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesCyclicToggle"
+   ],
+   "ok_hash": "d60c617135ae7942"
+  },
+  "extra::FamMeshObjCurvesDelete": {
+   "seconds": 0.02,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesDelete"
+   ],
+   "ok_hash": "56a7af4787187b4d"
+  },
+  "extra::FamMeshObjCurvesDuplicate": {
+   "seconds": 0.05,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesDuplicate"
+   ],
+   "ok_hash": "f27d543f6933f40b"
+  },
+  "extra::FamMeshObjCurvesSwitchDirection": {
+   "seconds": 0.03,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesSwitchDirection"
+   ],
+   "ok_hash": "8e20f7d34cbd6fc3"
+  },
+  "extra::FamMeshObjCurvesClearTilt": {
+   "seconds": 0.03,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesClearTilt"
+   ],
+   "ok_hash": "755708ec1125dc89"
+  },
+  "extra::FamMeshObjCurvesSeparate": {
+   "seconds": 0.06,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesSeparate"
+   ],
+   "ok_hash": "fa1fd85aa4c4be8f"
+  },
+  "extra::FamMeshObjCurvesSubdivide": {
+   "seconds": 0.02,
+   "checks_ok": 58,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesSubdivide"
+   ],
+   "ok_hash": "b45aa9a8adcc2371"
+  },
+  "extra::FamMeshObjCurvesAddCircle": {
+   "seconds": 0.05,
+   "checks_ok": 21,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesAddCircle"
+   ],
+   "ok_hash": "30499d176335b510"
+  },
+  "extra::FamMeshObjCurvesSelectEnds": {
+   "seconds": 0.04,
+   "checks_ok": 679,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesSelectEnds"
+   ],
+   "ok_hash": "a70fe471b73b134a"
+  },
+  "extra::FamMeshObjCurvesSelectMore": {
+   "seconds": 0.02,
+   "checks_ok": 101,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesSelectMore"
+   ],
+   "ok_hash": "9e24db684fcaf87f"
+  },
+  "extra::FamMeshObjCurvesSelectLess": {
+   "seconds": 0.02,
+   "checks_ok": 101,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjCurvesSelectLess"
+   ],
+   "ok_hash": "7ec3b86b02899713"
+  },
+  "extra::FamMeshObjMeshDelete": {
+   "seconds": 0.03,
+   "checks_ok": 221,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMeshDelete"
+   ],
+   "ok_hash": "61b12da27e80d16b"
+  },
+  "extra::FamMeshObjMeshExtrudeVertices": {
+   "seconds": 0.02,
+   "checks_ok": 56,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMeshExtrudeVertices"
+   ],
+   "ok_hash": "8a9c8fc0d692a70e"
+  },
+  "extra::FamMeshObjMeshSelectMode": {
+   "seconds": 0.03,
+   "checks_ok": 603,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMeshSelectMode"
+   ],
+   "ok_hash": "123abefca65a4e50"
+  },
+  "extra::FamMeshObjMeshMarkSeam": {
+   "seconds": 0.02,
+   "checks_ok": 111,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMeshMarkSeam"
+   ],
+   "ok_hash": "5cc1f3ebc7ffcb21"
+  },
+  "extra::FamMeshObjMeshMarkSharp": {
+   "seconds": 0.02,
+   "checks_ok": 111,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMeshMarkSharp"
+   ],
+   "ok_hash": "614ed116eff035f0"
+  },
+  "extra::FamMeshObjMeshHide": {
+   "seconds": 0.05,
+   "checks_ok": 165,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMeshHide"
+   ],
+   "ok_hash": "cfd60d6080e2bb72"
+  },
+  "extra::FamMeshObjMeshReveal": {
+   "seconds": 0.04,
+   "checks_ok": 165,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamMeshObjMeshReveal"
+   ],
+   "ok_hash": "601b61f4bb2fb04e"
+  }
+ },
+ "mutants_tried": 29,
+ "killed": 29,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 14,
+   "function": "dino8::kernel::(anonymous namespace)::CheckSize(unsigned long, unsigned long, char const*)",
+   "original": "  if (got != want) Refuse(what);",
+   "mutated": "  if (got == want) Refuse(what);",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden none selected none unselected 0] the operation threw: hidden and selected lists differ in size",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 14,
+   "function": "dino8::kernel::(anonymous namespace)::CheckSize(unsigned long, unsigned long, char const*)",
+   "original": "  if (got != want) Refuse(what);",
+   "mutated": "  if (!(got != want)) Refuse(what);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden none selected none unselected 0] the operation threw: hidden and selected lists differ in size",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 173,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "original": "  CheckSize(hidden.size(), selected.size(), \"hidden and selected lists differ in size\");",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [refused: lists differ in length] refused with an invalid-argument error",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 174,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i)",
+   "mutated": "  for (std::size_t i = 1; i < hidden.size(); ++i)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [refused: element both hidden and selected] refused with an invalid-argument error",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 174,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i)",
+   "mutated": "  for (std::size_t i = 0; i <= hidden.size(); ++i)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden none selected none unselected 0] the operation threw: vector<bool>::_M_range_check: __n (which is 0) >= this->size() (which is 0)",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 174,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i)",
+   "mutated": "  for (std::size_t i = 0; i > hidden.size(); ++i)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [refused: element both hidden and selected] refused with an invalid-argument error",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 175,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "original": "    if (hidden.at(i) && selected.at(i)) Refuse(\"an element is both hidden and selected\");",
+   "mutated": "    if (!(hidden.at(i) && selected.at(i))) Refuse(\"an element is both hidden and selected\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] the operation threw: an element is both hidden and selected",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 175,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "original": "    if (hidden.at(i) && selected.at(i)) Refuse(\"an element is both hidden and selected\");",
+   "mutated": "    if (hidden.at(i) || selected.at(i)) Refuse(\"an element is both hidden and selected\");",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 1 unselected 0] the operation threw: an element is both hidden and selected",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 180,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  CheckVisibility(hidden, selected);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [refused: element both hidden and selected] refused with an invalid-argument error",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 182,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 0; i <= hidden.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden none selected none unselected 0] the operation threw: vector<bool>::_M_range_check: __n (which is 0) >= this->size() (which is 0)",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 182,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 1; i < hidden.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 182,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 0; i > hidden.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 183,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    const bool now_hidden = hidden.at(i) || selected.at(i) != unselected;",
+   "mutated": "    const bool now_hidden = hidden.at(i) && selected.at(i) != unselected;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 1] got [0,0,] expected [1,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 183,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    const bool now_hidden = hidden.at(i) || selected.at(i) != unselected;",
+   "mutated": "    const bool now_hidden = hidden.at(i) || selected.at(i) == unselected;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [1,0,] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 184,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.hidden.push_back(now_hidden);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [0,] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 185,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.selected.push_back(selected.at(i) && !now_hidden);",
+   "mutated": "    out.selected.push_back(selected.at(i) || !now_hidden);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [0,1,] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 185,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.selected.push_back(selected.at(i) && !now_hidden);",
+   "mutated": "    out.selected.push_back(selected.at(i) && now_hidden);",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 1 unselected 0] got [1,1,] expected [1,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 185,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.selected.push_back(selected.at(i) && !now_hidden);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [0,] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 187,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshHide"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 191,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  CheckVisibility(hidden, selected);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [refused: element both hidden and selected] refused with an invalid-argument error",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 193,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 0; i > hidden.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 193,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 1; i < hidden.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 193,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 0; i <= hidden.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden none selected none select 0] the operation threw: vector<bool>::_M_range_check: __n (which is 0) >= this->size() (which is 0)",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 194,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.hidden.push_back(false);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [0,] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 194,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.hidden.push_back(false);",
+   "mutated": "    out.hidden.push_back(true);",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [1,0,] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 195,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.selected.push_back(selected.at(i) || (select && hidden.at(i)));",
+   "mutated": "    out.selected.push_back(selected.at(i) || (select || hidden.at(i)));",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 1] got [0,1,] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 195,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.selected.push_back(selected.at(i) || (select && hidden.at(i)));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [0,] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 195,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "    out.selected.push_back(selected.at(i) || (select && hidden.at(i)));",
+   "mutated": "    out.selected.push_back(selected.at(i) && (select && hidden.at(i)));",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 1 select 0] got [0,0,] expected [0,1,]",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 197,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [] expected [0,0,]",
+   "killed_by": "extra::FamMeshObjMeshReveal"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/objops_sq29.cpp :: dino8::kernel::(anonymous namespace)::CheckSize(unsigned long, unsigned long, char const*)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/objops_sq29.cpp :: dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/objops_sq29.cpp :: dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/objops_sq29.cpp :: dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 59.0,
+  "per_mutant_wall": 2.03,
+  "per_mutant_worker_mean": 1.13,
+  "build_mean": null,
+  "test_mean": 1.12,
+  "baseline_tests": 1.0,
+  "jobs": 2,
+  "schemata_build_total": 3.8,
+  "end_to_end": 68.3
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 29,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 29,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 14,
+   "function": "dino8::kernel::(anonymous namespace)::CheckSize(unsigned long, unsigned long, char const*)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (got != want) Refuse(what);",
+   "mutated": "  if (got == want) Refuse(what);",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden none selected none unselected 0] the operation threw: hidden and selected lists differ in size",
+   "test_seconds": 1.16,
+   "seconds": 1.17,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 14,
+   "function": "dino8::kernel::(anonymous namespace)::CheckSize(unsigned long, unsigned long, char const*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (got != want) Refuse(what);",
+   "mutated": "  if (!(got != want)) Refuse(what);",
+   "mutant_id": 18,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden none selected none unselected 0] the operation threw: hidden and selected lists differ in size",
+   "test_seconds": 1.19,
+   "seconds": 1.19,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 173,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  CheckSize(hidden.size(), selected.size(), \"hidden and selected lists differ in size\");",
+   "mutated": "  ;",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [refused: lists differ in length] refused with an invalid-argument error",
+   "test_seconds": 1.11,
+   "seconds": 1.12,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 174,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i)",
+   "mutated": "  for (std::size_t i = 1; i < hidden.size(); ++i)",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [refused: element both hidden and selected] refused with an invalid-argument error",
+   "test_seconds": 1.16,
+   "seconds": 1.17,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 174,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i)",
+   "mutated": "  for (std::size_t i = 0; i <= hidden.size(); ++i)",
+   "mutant_id": 19,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden none selected none unselected 0] the operation threw: vector<bool>::_M_range_check: __n (which is 0) >= this->size() (which is 0)",
+   "test_seconds": 1.04,
+   "seconds": 1.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 174,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i)",
+   "mutated": "  for (std::size_t i = 0; i > hidden.size(); ++i)",
+   "mutant_id": 27,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [refused: element both hidden and selected] refused with an invalid-argument error",
+   "test_seconds": 1.03,
+   "seconds": 1.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 175,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (hidden.at(i) && selected.at(i)) Refuse(\"an element is both hidden and selected\");",
+   "mutated": "    if (!(hidden.at(i) && selected.at(i))) Refuse(\"an element is both hidden and selected\");",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] the operation threw: an element is both hidden and selected",
+   "test_seconds": 1.06,
+   "seconds": 1.07,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 175,
+   "function": "dino8::kernel::(anonymous namespace)::CheckVisibility(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (hidden.at(i) && selected.at(i)) Refuse(\"an element is both hidden and selected\");",
+   "mutated": "    if (hidden.at(i) || selected.at(i)) Refuse(\"an element is both hidden and selected\");",
+   "mutant_id": 22,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 1 unselected 0] the operation threw: an element is both hidden and selected",
+   "test_seconds": 1.01,
+   "seconds": 1.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 180,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  CheckVisibility(hidden, selected);",
+   "mutated": "  ;",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [refused: element both hidden and selected] refused with an invalid-argument error",
+   "test_seconds": 1.0,
+   "seconds": 1.0,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 182,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 0; i <= hidden.size(); ++i) {",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden none selected none unselected 0] the operation threw: vector<bool>::_M_range_check: __n (which is 0) >= this->size() (which is 0)",
+   "test_seconds": 1.09,
+   "seconds": 1.1,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 182,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 1; i < hidden.size(); ++i) {",
+   "mutant_id": 24,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [] expected [0,0,]",
+   "test_seconds": 0.98,
+   "seconds": 0.98,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 182,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 0; i > hidden.size(); ++i) {",
+   "mutant_id": 29,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [] expected [0,0,]",
+   "test_seconds": 1.2,
+   "seconds": 1.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 183,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    const bool now_hidden = hidden.at(i) || selected.at(i) != unselected;",
+   "mutated": "    const bool now_hidden = hidden.at(i) && selected.at(i) != unselected;",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 1] got [0,0,] expected [1,0,]",
+   "test_seconds": 1.07,
+   "seconds": 1.07,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 183,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    const bool now_hidden = hidden.at(i) || selected.at(i) != unselected;",
+   "mutated": "    const bool now_hidden = hidden.at(i) || selected.at(i) == unselected;",
+   "mutant_id": 21,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [1,0,] expected [0,0,]",
+   "test_seconds": 1.22,
+   "seconds": 1.22,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 184,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.hidden.push_back(now_hidden);",
+   "mutated": "    ;",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [0,] expected [0,0,]",
+   "test_seconds": 0.98,
+   "seconds": 0.99,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 185,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    out.selected.push_back(selected.at(i) && !now_hidden);",
+   "mutated": "    out.selected.push_back(selected.at(i) || !now_hidden);",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [0,1,] expected [0,0,]",
+   "test_seconds": 0.94,
+   "seconds": 0.94,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 185,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    out.selected.push_back(selected.at(i) && !now_hidden);",
+   "mutated": "    out.selected.push_back(selected.at(i) && now_hidden);",
+   "mutant_id": 17,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 1 unselected 0] got [1,1,] expected [1,0,]",
+   "test_seconds": 1.24,
+   "seconds": 1.25,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 185,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.selected.push_back(selected.at(i) && !now_hidden);",
+   "mutated": "    ;",
+   "mutant_id": 26,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [0,] expected [0,0,]",
+   "test_seconds": 1.25,
+   "seconds": 1.26,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 187,
+   "function": "dino8::kernel::HideElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshHide",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0063 [hidden 0 selected 0 unselected 0] got [] expected [0,0,]",
+   "test_seconds": 1.23,
+   "seconds": 1.24,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 191,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  CheckVisibility(hidden, selected);",
+   "mutated": "  ;",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [refused: element both hidden and selected] refused with an invalid-argument error",
+   "test_seconds": 1.05,
+   "seconds": 1.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 193,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 0; i > hidden.size(); ++i) {",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [] expected [0,0,]",
+   "test_seconds": 1.24,
+   "seconds": 1.24,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 193,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 1; i < hidden.size(); ++i) {",
+   "mutant_id": 16,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [] expected [0,0,]",
+   "test_seconds": 1.14,
+   "seconds": 1.14,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 193,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (std::size_t i = 0; i < hidden.size(); ++i) {",
+   "mutated": "  for (std::size_t i = 0; i <= hidden.size(); ++i) {",
+   "mutant_id": 25,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden none selected none select 0] the operation threw: vector<bool>::_M_range_check: __n (which is 0) >= this->size() (which is 0)",
+   "test_seconds": 1.09,
+   "seconds": 1.09,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 194,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.hidden.push_back(false);",
+   "mutated": "    ;",
+   "mutant_id": 13,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [0,] expected [0,0,]",
+   "test_seconds": 1.11,
+   "seconds": 1.12,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 194,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    out.hidden.push_back(false);",
+   "mutated": "    out.hidden.push_back(true);",
+   "mutant_id": 23,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [1,0,] expected [0,0,]",
+   "test_seconds": 1.03,
+   "seconds": 1.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 195,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    out.selected.push_back(selected.at(i) || (select && hidden.at(i)));",
+   "mutated": "    out.selected.push_back(selected.at(i) || (select || hidden.at(i)));",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 1] got [0,1,] expected [0,0,]",
+   "test_seconds": 1.11,
+   "seconds": 1.12,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 195,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.selected.push_back(selected.at(i) || (select && hidden.at(i)));",
+   "mutated": "    ;",
+   "mutant_id": 20,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [0,] expected [0,0,]",
+   "test_seconds": 1.21,
+   "seconds": 1.21,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 195,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    out.selected.push_back(selected.at(i) || (select && hidden.at(i)));",
+   "mutated": "    out.selected.push_back(selected.at(i) && (select && hidden.at(i)));",
+   "mutant_id": 28,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 1 select 0] got [0,0,] expected [0,1,]",
+   "test_seconds": 1.28,
+   "seconds": 1.29,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/objops_sq29.cpp",
+   "line": 197,
+   "function": "dino8::kernel::RevealElements(std::vector<bool, std::allocator<bool> > const&, std::vector<bool, std::allocator<bool> > const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamMeshObjMeshReveal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-MESH-0112 [hidden 0 selected 0 select 0] got [] expected [0,0,]",
+   "test_seconds": 1.39,
+   "seconds": 1.39,
+   "confirmed_alone": true
+  }
+ ]
+}

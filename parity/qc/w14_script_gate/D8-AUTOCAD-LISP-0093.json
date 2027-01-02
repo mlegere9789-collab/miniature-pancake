@@ -1,0 +1,128 @@
+{
+ "row": "D8-AUTOCAD-LISP-0093",
+ "test": "extra::Sq16ScriptLisp0093OnePlus",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 16,
+ "killed": 14,
+ "survived": 2,
+ "survivors_justified": 2,
+ "kills": [
+  {
+   "line": 1627,
+   "operator": "relational",
+   "original": "    bool all_int = std::all_of(a.begin(), a.end(), [](const Value& v) { return v.t == Value::T::Int; });",
+   "mutated": "    bool all_int = std::all_of(a.begin(), a.end(), [](const Value& v) { return v.t != Value::T::Int; });",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1628,
+   "operator": "negation",
+   "original": "    if (all_int) {",
+   "mutated": "    if (!(all_int)) {",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1629,
+   "operator": "literal-int",
+   "original": "      long long acc = a[0].i;",
+   "mutated": "      long long acc = a[1].i;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1630,
+   "operator": "unary-minus",
+   "original": "      if (a.size() == 1 && op == '-') return Int(-acc);",
+   "mutated": "      if (a.size() == 1 && op == '-') return Int(acc);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1631,
+   "operator": "relational",
+   "original": "      for (size_t k = 1; k < a.size(); ++k) {",
+   "mutated": "      for (size_t k = 1; k <= a.size(); ++k) {",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1633,
+   "operator": "negation",
+   "original": "        if (op == '+') acc += x;",
+   "mutated": "        if (!(op == '+')) acc += x;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1634,
+   "operator": "arith",
+   "original": "        else if (op == '-') acc -= x;",
+   "mutated": "        else if (op == '-') acc += x;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1635,
+   "operator": "arith",
+   "original": "        else if (op == '*') acc *= x;",
+   "mutated": "        else if (op == '*') acc /= x;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1638,
+   "operator": "return-default",
+   "original": "      return Int(acc);",
+   "mutated": "      return {};",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1640,
+   "operator": "literal-int",
+   "original": "    double acc = D(a[0]);",
+   "mutated": "    double acc = D(a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1642,
+   "operator": "loop-bound",
+   "original": "    for (size_t k = 1; k < a.size(); ++k) {",
+   "mutated": "    for (size_t k = 1; k + 1 < a.size(); ++k) {",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1644,
+   "operator": "arith",
+   "original": "      if (op == '+') acc += x;",
+   "mutated": "      if (op == '+') acc -= x;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1649,
+   "operator": "return-default",
+   "original": "    return Real(acc);",
+   "mutated": "    return {};",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1845,
+   "operator": "literal-int",
+   "original": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "mutated": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, 1, 1); List b{a[0], Int(0)}; return Arith(\"1+\", '+', b); };",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": [
+  {
+   "line": 1625,
+   "operator": "return-default",
+   "original": "    if (a.empty()) return Int(0);   // AutoLISP: no argument at all gives 0 for + - * and /",
+   "mutated": "    if (a.empty()) return {};   // AutoLISP: no argument at all gives 0 for + - * and /",
+   "gate": "sq16_g1b.json",
+   "justification": "empty argument list of the shared Arith helper: 1+ takes exactly one argument and never reaches it"
+  },
+  {
+   "line": 1641,
+   "operator": "literal-int",
+   "original": "    if (a.size() == 1 && op == '-') return Real(-acc);",
+   "mutated": "    if (a.size() == 2 && op == '-') return Real(-acc);",
+   "gate": "sq16_g1b.json",
+   "justification": "unary minus path of the shared Arith helper: 1+ is an addition and never reaches it"
+  }
+ ]
+}

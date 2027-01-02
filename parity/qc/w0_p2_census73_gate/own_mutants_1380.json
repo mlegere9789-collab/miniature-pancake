@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 254,
+"original": "{\"F4\", \"object_snap_3d_toggle\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"object_snap_3d_toggle\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 254,
+"original": "{\"F4\", \"object_snap_3d_toggle\"},",
+"mutated": "{\"F4\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 254,
+"original": "{\"F4\", \"object_snap_3d_toggle\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

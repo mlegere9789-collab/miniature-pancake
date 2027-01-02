@@ -1,0 +1,464 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19ResetDimensionTextPosition"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h"
+ ],
+ "commit": "68b1e31414d797e30c7dde1c5499b24a2d61baa1",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 34,
+ "baseline": {
+  "extra::Sq19ResetDimensionTextPosition": {
+   "seconds": 0.01,
+   "checks_ok": 23,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19ResetDimensionTextPosition"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 137,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  const P2 mid{(g.a.x + g.b.x) / 2, (g.a.y + g.b.y) / 2};",
+   "mutated": "  const P2 mid{(g.a.x - g.b.x) / 2, (g.a.y + g.b.y) / 2};",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 137,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  const P2 mid{(g.a.x + g.b.x) / 2, (g.a.y + g.b.y) / 2};",
+   "mutated": "  const P2 mid{(g.a.x + g.b.x) / -2, (g.a.y + g.b.y) / 2};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  if (!(len > 0)) return mid;",
+   "mutated": "  if (!(len > 1)) return mid;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, a short dimension, length 0.5, offset 2: (0.25,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  if (!(len > 0)) return mid;",
+   "mutated": "  if (!(len < 0)) return mid;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  return {mid.x - g.offset * (g.b.y - g.a.y) / len, mid.y + g.offset * (g.b.x - g.a.x) / len};",
+   "mutated": "  return {mid.x - g.offset * (g.b.y + g.a.y) / len, mid.y + g.offset * (g.b.x - g.a.x) / len};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, away from the origin, offset 2: (0.9,5.2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  return {mid.x - g.offset * (g.b.y - g.a.y) / len, mid.y + g.offset * (g.b.x - g.a.x) / len};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  if (!(Dist(g.a, g.b) > 0)) return r;",
+   "mutated": "  if (!(Dist(g.a, g.b) < 0)) return r;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  if (!(Dist(g.a, g.b) > 0)) return r;",
+   "mutated": "  if (!(Dist(g.a, g.b) > 1)) return r;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, a short dimension, length 0.5, offset 2: (0.25,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  r.ok = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 177,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  r.text = DefaultDimTextPoint(g);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 178,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  r.offset = g.offset;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 179,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "killed_by": "extra::Sq19ResetDimensionTextPosition"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 73.2,
+  "per_mutant_wall": 5.6,
+  "per_mutant_worker_mean": 5.6,
+  "build_mean": 5.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 137,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const P2 mid{(g.a.x + g.b.x) / 2, (g.a.y + g.b.y) / 2};",
+   "mutated": "  const P2 mid{(g.a.x - g.b.x) / 2, (g.a.y + g.b.y) / 2};",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 1.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 137,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "  const P2 mid{(g.a.x + g.b.x) / 2, (g.a.y + g.b.y) / 2};",
+   "mutated": "  const P2 mid{(g.a.x + g.b.x) / -2, (g.a.y + g.b.y) / 2};",
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 1.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (!(len > 0)) return mid;",
+   "mutated": "  if (!(len > 1)) return mid;",
+   "build_seconds": 1.92,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, a short dimension, length 0.5, offset 2: (0.25,2)",
+   "test_seconds": 0.01,
+   "seconds": 1.95
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(len > 0)) return mid;",
+   "mutated": "  if (!(len < 0)) return mid;",
+   "build_seconds": 1.97,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 2.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return {mid.x - g.offset * (g.b.y - g.a.y) / len, mid.y + g.offset * (g.b.x - g.a.x) / len};",
+   "mutated": "  return {mid.x - g.offset * (g.b.y + g.a.y) / len, mid.y + g.offset * (g.b.x - g.a.x) / len};",
+   "build_seconds": 1.86,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, away from the origin, offset 2: (0.9,5.2)",
+   "test_seconds": 0.01,
+   "seconds": 1.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq19::DefaultDimTextPoint(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {mid.x - g.offset * (g.b.y - g.a.y) / len, mid.y + g.offset * (g.b.x - g.a.x) / len};",
+   "mutated": "  return {};",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 1.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(Dist(g.a, g.b) > 0)) return r;",
+   "mutated": "  if (!(Dist(g.a, g.b) < 0)) return r;",
+   "build_seconds": 8.61,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 8.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (!(Dist(g.a, g.b) > 0)) return r;",
+   "mutated": "  if (!(Dist(g.a, g.b) > 1)) return r;",
+   "build_seconds": 8.46,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, a short dimension, length 0.5, offset 2: (0.25,2)",
+   "test_seconds": 0.01,
+   "seconds": 8.49
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.ok = true;",
+   "mutated": "  ;",
+   "build_seconds": 8.33,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 8.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "build_seconds": 9.68,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 9.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 177,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.text = DefaultDimTextPoint(g);",
+   "mutated": "  ;",
+   "build_seconds": 8.7,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 8.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 178,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.offset = g.offset;",
+   "mutated": "  ;",
+   "build_seconds": 8.92,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 8.95
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 179,
+   "function": "dino8::kernel::cad2d::sq19::ResetDimensionText(dino8::kernel::cad2d::sq19::LinearDimGeom const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 8.73,
+   "killed_by": "extra::Sq19ResetDimensionTextPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: reset, horizontal, offset 2: (5,2)",
+   "test_seconds": 0.01,
+   "seconds": 8.78
+  }
+ ]
+}

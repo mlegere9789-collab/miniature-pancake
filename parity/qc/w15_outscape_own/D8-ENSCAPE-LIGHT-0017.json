@@ -1,0 +1,34 @@
+{
+ "row": "D8-ENSCAPE-LIGHT-0017",
+ "tests": [
+  "extra::Sq21OutscapePhotometricLightRotatesItsPatternAboutItsAxis"
+ ],
+ "mutants": [
+  {
+   "name": "l17_sign",
+   "status": "killed",
+   "detail": "FAILED: turned by 30 degrees: the lobe is at h = 120, h = 90 reads 70, h = 60 reads 40, h = 150 reads 70"
+  },
+  {
+   "name": "l17_v",
+   "status": "killed",
+   "detail": "FAILED: turned by 30 degrees: the lobe is at h = 120, h = 90 reads 70, h = 60 reads 40, h = 150 reads 70"
+  },
+  {
+   "name": "l17_ignored",
+   "status": "killed",
+   "detail": "FAILED: turned by 30 degrees: the lobe is at h = 120, h = 90 reads 70, h = 60 reads 40, h = 150 reads 70"
+  },
+  {
+   "name": "l17_half",
+   "status": "killed",
+   "detail": "FAILED: turned by 30 degrees: the lobe is at h = 120, h = 90 reads 70, h = 60 reads 40, h = 150 reads 70"
+  },
+  {
+   "name": "l17_double",
+   "status": "killed",
+   "detail": "FAILED: turned by 30 degrees: the lobe is at h = 120, h = 90 reads 70, h = 60 reads 40, h = 150 reads 70"
+  }
+ ],
+ "justified_equivalent": {}
+}

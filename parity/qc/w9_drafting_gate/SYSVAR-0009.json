@@ -1,0 +1,349 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0009",
+ "tests": [
+  "extra::Sq9DraftingLinetypeScales"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 20,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   20
+  ],
+  "own": [
+   6,
+   6
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 606,
+   "function": "dino8::kernel::cad2d::sv::ViewportDashScale(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double base = s.Num(\"LTSCALE\") * object_scale;",
+   "mutated": "  const double base = s.Num(\"LTSCALE\") / object_scale;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 612,
+   "function": "dino8::kernel::cad2d::sv::ModelTabDashScale(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  return s.Num(\"MSLTSCALE\") != 0 ? base * annotation_scale_factor : base;",
+   "mutated": "  return s.Num(\"MSLTSCALE\") == 0 ? base * annotation_scale_factor : base;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 607,
+   "function": "dino8::kernel::cad2d::sv::ViewportDashScale(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  return s.Num(\"PSLTSCALE\") != 0 ? base / viewport_magnification : base;",
+   "mutated": "  return s.Num(\"PSLTSCALE\") == 0 ? base / viewport_magnification : base;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 611,
+   "function": "dino8::kernel::cad2d::sv::ModelTabDashScale(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double base = s.Num(\"LTSCALE\") * object_scale;",
+   "mutated": "  const double base = s.Num(\"LTSCALE\") / object_scale;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkReal(\"CELTSCALE\", 1).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"CELTSCALE\", 0).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 189,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"LTSCALE\", 1).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"LTSCALE\", 1).MinExcl(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"MSLTSCALE\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"MSLTSCALE\", 2).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 191,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"PSLTSCALE\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PSLTSCALE\", 1).Min(0).Max(2).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 607,
+   "function": "dino8::kernel::cad2d::sv::ViewportDashScale(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  return s.Num(\"PSLTSCALE\") != 0 ? base / viewport_magnification : base;",
+   "mutated": "  return s.Num(\"PSLTSCALE\") != 1 ? base / viewport_magnification : base;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 612,
+   "function": "dino8::kernel::cad2d::sv::ModelTabDashScale(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  return s.Num(\"MSLTSCALE\") != 0 ? base * annotation_scale_factor : base;",
+   "mutated": "  return s.Num(\"MSLTSCALE\") != 1 ? base * annotation_scale_factor : base;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkReal(\"CELTSCALE\", 1).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"CELTSCALE\", -1).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 189,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkReal(\"LTSCALE\", 1).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"LTSCALE\", -1).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"MSLTSCALE\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"MSLTSCALE\", -1).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 191,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"PSLTSCALE\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PSLTSCALE\", 1).Min(0).Max(-1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 607,
+   "function": "dino8::kernel::cad2d::sv::ViewportDashScale(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.Num(\"PSLTSCALE\") != 0 ? base / viewport_magnification : base;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 612,
+   "function": "dino8::kernel::cad2d::sv::ModelTabDashScale(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.Num(\"MSLTSCALE\") != 0 ? base * annotation_scale_factor : base;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 190,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkReal(\"CELTSCALE\", 1).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"CELTSCALE\", 2).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 189,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkReal(\"LTSCALE\", 1).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"LTSCALE\", 0).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"MSLTSCALE\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"MSLTSCALE\", 1).Min(0).Max(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 191,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"PSLTSCALE\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PSLTSCALE\", 2).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingLinetypeScales",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"PSLTSCALE\") != 0 ? base / viewport_magnification : base;",
+   "new": "return s.Num(\"PSLTSCALE\") != 0 ? base * viewport_magnification : base;",
+   "desc": "magnification multiplied",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PSLTSCALE 1: LTSCALE 2 x object 1.5 / magnification 0.02 = 150"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingLinetypeScales",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"MSLTSCALE\") != 0 ? base * annotation_scale_factor : base;",
+   "new": "return s.Num(\"MSLTSCALE\") != 0 ? base / annotation_scale_factor : base;",
+   "desc": "annotation scale divided",
+   "status": "KILLED",
+   "first": [
+    "FAILED: model tab, MSLTSCALE 1: 3 x 25 = 75"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingLinetypeScales",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"LTSCALE\", 1).MinExcl(0).Saved(),",
+   "new": "MkReal(\"LTSCALE\", 1).Min(0).Saved(),",
+   "desc": "LTSCALE may be zero",
+   "status": "KILLED",
+   "first": [
+    "FAILED: LTSCALE: zero and negative scales refused"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingLinetypeScales",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"PSLTSCALE\", 1).Min(0).Max(1).Saved(),",
+   "new": "MkInt(\"PSLTSCALE\", 0).Min(0).Max(1).Saved(),",
+   "desc": "PSLTSCALE default 0",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PSLTSCALE: imperial default 1.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingLinetypeScales",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"CELTSCALE\", 1).MinExcl(0).Saved(),",
+   "new": "MkReal(\"CELTSCALE\", 1).MinExcl(0),",
+   "desc": "CELTSCALE not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: the four linetype scale variables are written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0009",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingLinetypeScales",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "const double base = s.Num(\"LTSCALE\") * object_scale;\n  return s.Num(\"PSLTSCALE\")",
+   "new": "const double base = s.Num(\"LTSCALE\");\n  return s.Num(\"PSLTSCALE\")",
+   "desc": "object scale ignored in viewports",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PSLTSCALE 1: LTSCALE 2 x object 1.5 / magnification 0.02 = 150"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

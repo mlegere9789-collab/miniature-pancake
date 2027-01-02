@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 43,
+"original": "ms::MkChoice(\"markup.duplicates\", {\"skip\", \"include\"}, \"skip\"),",
+"mutated": "ms::MkChoice(\"markup.duplicates\", {\"skip\", \"include\"}, \"include\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 43,
+"original": "ms::MkChoice(\"markup.duplicates\", {\"skip\", \"include\"}, \"skip\"),",
+"mutated": "ms::MkChoice(\"markup.duplicatesx\", {\"skip\", \"include\"}, \"skip\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 43,
+"original": "ms::MkChoice(\"markup.duplicates\", {\"skip\", \"include\"}, \"skip\"),",
+"mutated": "ms::MkChoice(\"markup.duplicates\", {\"skipz\", \"include\"}, \"skip\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 43,
+"original": "ms::MkChoice(\"markup.duplicates\", {\"skip\", \"include\"}, \"skip\"),",
+"mutated": "ms::MkChoice(\"markup.duplicates\", {\"skip\"}, \"skip\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 43,
+"original": "ms::MkChoice(\"markup.duplicates\", {\"skip\", \"include\"}, \"skip\"),",
+"mutated": "ms::MkChoice(\"markup.duplicates\", {\"skip\", \"include\", \"zz\"}, \"skip\"),",
+"status": "killed",
+"round": "word added"
+}
+]

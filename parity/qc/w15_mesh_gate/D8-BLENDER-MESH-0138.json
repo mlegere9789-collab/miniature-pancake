@@ -1,0 +1,408 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/mesh_sq17.cpp"
+ ],
+ "commit": "799a0d5500b51fa050987d23c206869d402eb618",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 27,
+ "baseline": {
+  "extra::Sq17SelectRandomPicksTheExactCountDeterministically": {
+   "seconds": 0.01,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 6,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 92,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  if (!(ratio >= 0.0 && ratio <= 1.0)) throw std::invalid_argument(\"dino8::kernel::SelectRandom: the ratio must be in [0, 1]\");",
+   "mutated": "  if (!(ratio >= 0.0 && ratio >= 1.0)) throw std::invalid_argument(\"dino8::kernel::SelectRandom: the ratio must be in [0, 1]\");",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SelectRandomPicksTheExactCountDeterministically threw an uncaught exception instead of completing (dino8::kernel::SelectRandom: the ratio must be in [0, 1])",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 92,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  if (!(ratio >= 0.0 && ratio <= 1.0)) throw std::invalid_argument(\"dino8::kernel::SelectRandom: the ratio must be in [0, 1]\");",
+   "mutated": "  if (!(ratio >= 0.0 || ratio <= 1.0)) throw std::invalid_argument(\"dino8::kernel::SelectRandom: the ratio must be in [0, 1]\");",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 94,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) + 0.5));",
+   "mutated": "  const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) - 0.5));",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 94,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) + 0.5));",
+   "mutated": "  const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) + -0.5));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 96,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  std::iota(order.begin(), order.end(), size_t{0});",
+   "mutated": "  std::iota(order.begin(), order.end(), size_t{1});",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: n = 2 ratio 0.25: 0.5 picks round up to 1",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 96,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  std::iota(order.begin(), order.end(), size_t{0});",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 98,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  for (size_t i = 0; i < count; ++i) std::swap(order[i], order[i + rng() % (n - i)]);",
+   "mutated": "  for (size_t i = 0; i < count; ++i) std::swap(order[i], order[i - rng() % (n - i)]);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 98,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  for (size_t i = 0; i < count; ++i) std::swap(order[i], order[i + rng() % (n - i)]);",
+   "mutated": "  for (size_t i = 1; i < count; ++i) std::swap(order[i], order[i + rng() % (n - i)]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: 2000 seeds, 5 of 20: every pick count is 5 and each element is picked 403..597 times (got 372..2000)",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 100,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  for (size_t i = 0; i < count; ++i) out[order[i]] = select;",
+   "mutated": "  for (size_t i = 0; i <= count; ++i) out[order[i]] = select;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 100,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  for (size_t i = 0; i < count; ++i) out[order[i]] = select;",
+   "mutated": "  for (size_t i = 0; i + 1 < count; ++i) out[order[i]] = select;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 101,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_sq17.cpp :: dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 17.2,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 1.6,
+  "build_mean": 1.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 92,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  if (!(ratio >= 0.0 && ratio <= 1.0)) throw std::invalid_argument(\"dino8::kernel::SelectRandom: the ratio must be in [0, 1]\");",
+   "mutated": "  if (!(ratio >= 0.0 && ratio >= 1.0)) throw std::invalid_argument(\"dino8::kernel::SelectRandom: the ratio must be in [0, 1]\");",
+   "build_seconds": 1.56,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SelectRandomPicksTheExactCountDeterministically threw an uncaught exception instead of completing (dino8::kernel::SelectRandom: the ratio must be in [0, 1])",
+   "test_seconds": 0.01,
+   "seconds": 1.57
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 92,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (!(ratio >= 0.0 && ratio <= 1.0)) throw std::invalid_argument(\"dino8::kernel::SelectRandom: the ratio must be in [0, 1]\");",
+   "mutated": "  if (!(ratio >= 0.0 || ratio <= 1.0)) throw std::invalid_argument(\"dino8::kernel::SelectRandom: the ratio must be in [0, 1]\");",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8",
+   "test_seconds": 0.02,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 94,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) + 0.5));",
+   "mutated": "  const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) - 0.5));",
+   "build_seconds": 1.45,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "test_seconds": 0.01,
+   "seconds": 1.47
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 94,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "  const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) + 0.5));",
+   "mutated": "  const size_t count = static_cast<size_t>(std::floor(ratio * static_cast<double>(n) + -0.5));",
+   "build_seconds": 1.45,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "test_seconds": 0.01,
+   "seconds": 1.47
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 96,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  std::iota(order.begin(), order.end(), size_t{0});",
+   "mutated": "  std::iota(order.begin(), order.end(), size_t{1});",
+   "build_seconds": 1.14,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: n = 2 ratio 0.25: 0.5 picks round up to 1",
+   "test_seconds": 0.01,
+   "seconds": 1.16
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 96,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::iota(order.begin(), order.end(), size_t{0});",
+   "mutated": "  ;",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "test_seconds": 0.02,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 98,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  for (size_t i = 0; i < count; ++i) std::swap(order[i], order[i + rng() % (n - i)]);",
+   "mutated": "  for (size_t i = 0; i < count; ++i) std::swap(order[i], order[i - rng() % (n - i)]);",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "test_seconds": 0.01,
+   "seconds": 1.56
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 98,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (size_t i = 0; i < count; ++i) std::swap(order[i], order[i + rng() % (n - i)]);",
+   "mutated": "  for (size_t i = 1; i < count; ++i) std::swap(order[i], order[i + rng() % (n - i)]);",
+   "build_seconds": 1.56,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 2000 seeds, 5 of 20: every pick count is 5 and each element is picked 403..597 times (got 372..2000)",
+   "test_seconds": 0.02,
+   "seconds": 1.58
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 100,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (size_t i = 0; i < count; ++i) out[order[i]] = select;",
+   "mutated": "  for (size_t i = 0; i <= count; ++i) out[order[i]] = select;",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "test_seconds": 0.02,
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 100,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t i = 0; i < count; ++i) out[order[i]] = select;",
+   "mutated": "  for (size_t i = 0; i + 1 < count; ++i) out[order[i]] = select;",
+   "build_seconds": 1.59,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "test_seconds": 0.02,
+   "seconds": 1.62
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 101,
+   "function": "dino8::kernel::SelectRandom(std::vector<bool, std::allocator<bool> > const&, double, unsigned int, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.59,
+   "killed_by": "extra::Sq17SelectRandomPicksTheExactCountDeterministically",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: n = 10 ratio 0.25: 2.5 picks round up to 3",
+   "test_seconds": 0.01,
+   "seconds": 1.6
+  }
+ ]
+}

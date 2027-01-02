@@ -1,0 +1,1058 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/mesh_edit.cpp:2101-2142"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "commit": "df1508ff8469a543b7b92ed3d35d61800ebef6a1",
+ "seed": "1",
+ "executed_line_count": 35,
+ "candidate_mutants": 53,
+ "baseline": {
+  "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+   ]
+  }
+ },
+ "mutants_tried": 32,
+ "killed": 27,
+ "survived": 3,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.9,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2128,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "      const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 0.0;",
+   "mutated": "      const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "justification": "a vertex with no faces has count 0: c = 0 and c = 1 both give the factor 1, so the substitute 1.0 changes nothing"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2129,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "      if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;",
+   "mutated": "      if (c > 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "justification": "the bound 1e-6 is a degeneracy tolerance: a mean dot product exactly equal to it cannot occur for the float-stored fixtures, so > and >= agree"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2133,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  for (int v = 0; v < nv; ++v) {",
+   "mutated": "  for (int v = 0; v <= nv; ++v) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "justification": "reads one byte past the vector at v = nv (undefined behaviour that is harmless in practice and unreachable for any valid input); not killable through the API"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2102,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  if (!std::isfinite(distance)) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: distance must be finite\");",
+   "mutated": "  if (std::isfinite(distance)) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: distance must be finite\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals threw an uncaught exception instead of completing (dino8::kernel::ShrinkFattenMesh: distance must be finite)",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2104,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  if (!weights.empty() && static_cast<int>(weights.size()) != nv) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: one weight per vertex or none\");",
+   "mutated": "  if (!weights.empty() || static_cast<int>(weights.size()) != nv) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: one weight per vertex or none\");",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals threw an uncaught exception instead of completing (dino8::kernel::ShrinkFattenMesh: one weight per vertex or none)",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2104,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  if (!weights.empty() && static_cast<int>(weights.size()) != nv) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: one weight per vertex or none\");",
+   "mutated": "  if (!weights.empty() && static_cast<int>(weights.size()) == nv) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: one weight per vertex or none\");",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals threw an uncaught exception instead of completing (dino8::kernel::ShrinkFattenMesh: one weight per vertex or none)",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2106,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    if (!std::isfinite(w)) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: weights must be finite\");",
+   "mutated": "    if (std::isfinite(w)) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: weights must be finite\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals threw an uncaught exception instead of completing (dino8::kernel::ShrinkFattenMesh: weights must be finite)",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2109,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 0, 0));",
+   "mutated": "  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(1, 0, 0));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2109,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 0, 0));",
+   "mutated": "  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 1, 0));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2112,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    for (int v : poly) normals[static_cast<size_t>(v)] += fn;",
+   "mutated": "    for (int v : poly) normals[static_cast<size_t>(v)] -= fn;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2115,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  std::vector<double> factor(static_cast<size_t>(nv), 1.0);",
+   "mutated": "  std::vector<double> factor(static_cast<size_t>(nv), 0.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2115,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  std::vector<double> factor(static_cast<size_t>(nv), 1.0);",
+   "mutated": "  std::vector<double> factor(static_cast<size_t>(nv), -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2116,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  if (even) {",
+   "mutated": "  if (!(even)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2117,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    std::vector<double> sum(static_cast<size_t>(nv), 0.0);",
+   "mutated": "    std::vector<double> sum(static_cast<size_t>(nv), 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2118,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    std::vector<int> count(static_cast<size_t>(nv), 0);",
+   "mutated": "    std::vector<int> count(static_cast<size_t>(nv), 1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2121,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "      if (!fn.Unitize()) continue;",
+   "mutated": "      if (fn.Unitize()) continue;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2121,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "      if (!fn.Unitize()) continue;",
+   "mutated": "      if (!fn.Unitize()) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero-area face first: its vertices do not move and the tetrahedron moves as before (even thickness)",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2123,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "        sum[static_cast<size_t>(v)] += fn * normals[static_cast<size_t>(v)];",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2127,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    for (int v = 0; v < nv; ++v) {",
+   "mutated": "    for (int v = 1; v < nv; ++v) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2127,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    for (int v = 0; v < nv; ++v) {",
+   "mutated": "    for (int v = 0; v + 1 < nv; ++v) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: B, C, D move by d sqrt 61, d 3 sqrt 61 / 4 and d sqrt 61 / 2 along their axes",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2128,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "      const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 0.0;",
+   "mutated": "      const double c = count[static_cast<size_t>(v)] < 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 0.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2129,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "      if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;",
+   "mutated": "      if (c >= 1e-6) factor[static_cast<size_t>(v)] = 0.0 / c;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2133,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  for (int v = 0; v < nv; ++v) {",
+   "mutated": "  for (int v = 1; v < nv; ++v) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2134,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    const double w = weights.empty() ? 1.0 : weights[static_cast<size_t>(v)];",
+   "mutated": "    const double w = weights.empty() ? 0.0 : weights[static_cast<size_t>(v)];",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2134,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    const double w = weights.empty() ? 1.0 : weights[static_cast<size_t>(v)];",
+   "mutated": "    const double w = weights.empty() ? -1.0 : weights[static_cast<size_t>(v)];",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2135,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w * factor[static_cast<size_t>(v)]) * normals[static_cast<size_t>(v)];",
+   "mutated": "    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance / w * factor[static_cast<size_t>(v)]) * normals[static_cast<size_t>(v)];",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: weights 1, 0, -1, 2: A as before, B stays, C goes the other way, D twice as far",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2136,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "    out.raw().m_V[v] = ON_3fPoint(moved);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2138,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  out.raw().m_N.Destroy();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result carries no cached normals",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2139,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  out.raw().m_FN.Destroy();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result carries no cached normals",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2140,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2123,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "        sum[static_cast<size_t>(v)] += fn / normals[static_cast<size_t>(v)];",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:2123:75: error: invalid user-defined conversion from \u2018__gnu_cxx::__alloc_traits<std::allocator<ON_3dVector>, ON_3dVector>::value_type\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2135,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w * factor[static_cast<size_t>(v)]) / normals[static_cast<size_t>(v)];",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:2135:109: error: no match for \u2018operator/\u2019 (operand types are \u2018double\u2019 and \u2018__gnu_cxx::__alloc_traits<std::allocator<ON_3dVector>, ON_3dVector>::value_type\u2019 {aka \u2018ON_3dVector\u2019})"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "literal-float": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)": {
+   "killed": 27,
+   "survived": 3,
+   "compile_failed": 2
+  }
+ },
+ "seconds": {
+  "wall_total": 69.1,
+  "per_mutant_wall": 2.2,
+  "per_mutant_worker_mean": 2.2,
+  "build_mean": 2.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2102,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(distance)) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: distance must be finite\");",
+   "mutated": "  if (std::isfinite(distance)) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: distance must be finite\");",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals threw an uncaught exception instead of completing (dino8::kernel::ShrinkFattenMesh: distance must be finite)",
+   "test_seconds": 0.01,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2104,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (!weights.empty() && static_cast<int>(weights.size()) != nv) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: one weight per vertex or none\");",
+   "mutated": "  if (!weights.empty() || static_cast<int>(weights.size()) != nv) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: one weight per vertex or none\");",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals threw an uncaught exception instead of completing (dino8::kernel::ShrinkFattenMesh: one weight per vertex or none)",
+   "test_seconds": 0.01,
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2104,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (!weights.empty() && static_cast<int>(weights.size()) != nv) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: one weight per vertex or none\");",
+   "mutated": "  if (!weights.empty() && static_cast<int>(weights.size()) == nv) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: one weight per vertex or none\");",
+   "build_seconds": 2.11,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals threw an uncaught exception instead of completing (dino8::kernel::ShrinkFattenMesh: one weight per vertex or none)",
+   "test_seconds": 0.02,
+   "seconds": 2.14
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2106,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!std::isfinite(w)) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: weights must be finite\");",
+   "mutated": "    if (std::isfinite(w)) throw std::invalid_argument(\"dino8::kernel::ShrinkFattenMesh: weights must be finite\");",
+   "build_seconds": 1.69,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals threw an uncaught exception instead of completing (dino8::kernel::ShrinkFattenMesh: weights must be finite)",
+   "test_seconds": 0.02,
+   "seconds": 1.75
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2109,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 0, 0));",
+   "mutated": "  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(1, 0, 0));",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.01,
+   "seconds": 1.92
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2109,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 0, 0));",
+   "mutated": "  std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 1, 0));",
+   "build_seconds": 2.07,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.01,
+   "seconds": 2.1
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2112,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    for (int v : poly) normals[static_cast<size_t>(v)] += fn;",
+   "mutated": "    for (int v : poly) normals[static_cast<size_t>(v)] -= fn;",
+   "build_seconds": 2.32,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.02,
+   "seconds": 2.39
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2115,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  std::vector<double> factor(static_cast<size_t>(nv), 1.0);",
+   "mutated": "  std::vector<double> factor(static_cast<size_t>(nv), 0.0);",
+   "build_seconds": 2.34,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.01,
+   "seconds": 2.37
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2115,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  std::vector<double> factor(static_cast<size_t>(nv), 1.0);",
+   "mutated": "  std::vector<double> factor(static_cast<size_t>(nv), -1.0);",
+   "build_seconds": 2.29,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.01,
+   "seconds": 2.38
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2116,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (even) {",
+   "mutated": "  if (!(even)) {",
+   "build_seconds": 1.98,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.01,
+   "seconds": 2.01
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2117,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "    std::vector<double> sum(static_cast<size_t>(nv), 0.0);",
+   "mutated": "    std::vector<double> sum(static_cast<size_t>(nv), 1.0);",
+   "build_seconds": 1.98,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "test_seconds": 0.01,
+   "seconds": 2.01
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2118,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    std::vector<int> count(static_cast<size_t>(nv), 0);",
+   "mutated": "    std::vector<int> count(static_cast<size_t>(nv), 1);",
+   "build_seconds": 2.33,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "test_seconds": 0.01,
+   "seconds": 2.36
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2121,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!fn.Unitize()) continue;",
+   "mutated": "      if (fn.Unitize()) continue;",
+   "build_seconds": 2.16,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "test_seconds": 0.01,
+   "seconds": 2.18
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2121,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "      if (!fn.Unitize()) continue;",
+   "mutated": "      if (!fn.Unitize()) break;",
+   "build_seconds": 1.76,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero-area face first: its vertices do not move and the tetrahedron moves as before (even thickness)",
+   "test_seconds": 0.01,
+   "seconds": 1.79
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2123,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        sum[static_cast<size_t>(v)] += fn * normals[static_cast<size_t>(v)];",
+   "mutated": "        sum[static_cast<size_t>(v)] += fn / normals[static_cast<size_t>(v)];",
+   "build_seconds": 4.24,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:2123:75: error: invalid user-defined conversion from \u2018__gnu_cxx::__alloc_traits<std::allocator<ON_3dVector>, ON_3dVector>::value_type\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]",
+   "seconds": 4.28
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2123,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        sum[static_cast<size_t>(v)] += fn * normals[static_cast<size_t>(v)];",
+   "mutated": "        ;",
+   "build_seconds": 2.18,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "test_seconds": 0.01,
+   "seconds": 2.2
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2127,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (int v = 0; v < nv; ++v) {",
+   "mutated": "    for (int v = 1; v < nv; ++v) {",
+   "build_seconds": 1.75,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "test_seconds": 0.01,
+   "seconds": 1.8
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2127,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (int v = 0; v < nv; ++v) {",
+   "mutated": "    for (int v = 0; v + 1 < nv; ++v) {",
+   "build_seconds": 2.29,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: B, C, D move by d sqrt 61, d 3 sqrt 61 / 4 and d sqrt 61 / 2 along their axes",
+   "test_seconds": 0.01,
+   "seconds": 2.33
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2128,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 0.0;",
+   "mutated": "      const double c = count[static_cast<size_t>(v)] < 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 0.0;",
+   "build_seconds": 2.09,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "test_seconds": 0.02,
+   "seconds": 2.14
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2128,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "      const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 0.0;",
+   "mutated": "      const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<size_t>(v)] / count[static_cast<size_t>(v)] : 1.0;",
+   "build_seconds": 2.08,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.11
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2129,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "      if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;",
+   "mutated": "      if (c > 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;",
+   "build_seconds": 2.17,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.19
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2129,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "      if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;",
+   "mutated": "      if (c >= 1e-6) factor[static_cast<size_t>(v)] = 0.0 / c;",
+   "build_seconds": 1.97,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: even: A moves d (-9, -12, -18) / 13",
+   "test_seconds": 0.01,
+   "seconds": 2.01
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2133,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (int v = 0; v < nv; ++v) {",
+   "mutated": "  for (int v = 1; v < nv; ++v) {",
+   "build_seconds": 1.86,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.01,
+   "seconds": 1.91
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2133,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (int v = 0; v < nv; ++v) {",
+   "mutated": "  for (int v = 0; v <= nv; ++v) {",
+   "build_seconds": 2.01,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.04
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2134,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "    const double w = weights.empty() ? 1.0 : weights[static_cast<size_t>(v)];",
+   "mutated": "    const double w = weights.empty() ? 0.0 : weights[static_cast<size_t>(v)];",
+   "build_seconds": 2.01,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.01,
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2134,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "    const double w = weights.empty() ? 1.0 : weights[static_cast<size_t>(v)];",
+   "mutated": "    const double w = weights.empty() ? -1.0 : weights[static_cast<size_t>(v)];",
+   "build_seconds": 2.3,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.02,
+   "seconds": 2.34
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2135,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w * factor[static_cast<size_t>(v)]) * normals[static_cast<size_t>(v)];",
+   "mutated": "    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance / w * factor[static_cast<size_t>(v)]) * normals[static_cast<size_t>(v)];",
+   "build_seconds": 1.95,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: weights 1, 0, -1, 2: A as before, B stays, C goes the other way, D twice as far",
+   "test_seconds": 0.01,
+   "seconds": 1.99
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2135,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w * factor[static_cast<size_t>(v)]) * normals[static_cast<size_t>(v)];",
+   "mutated": "    const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w * factor[static_cast<size_t>(v)]) / normals[static_cast<size_t>(v)];",
+   "build_seconds": 3.18,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:2135:109: error: no match for \u2018operator/\u2019 (operand types are \u2018double\u2019 and \u2018__gnu_cxx::__alloc_traits<std::allocator<ON_3dVector>, ON_3dVector>::value_type\u2019 {aka \u2018ON_3dVector\u2019})",
+   "seconds": 3.21
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2136,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.raw().m_V[v] = ON_3fPoint(moved);",
+   "mutated": "    ;",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: A moves along -(3, 4, 6) / sqrt 61",
+   "test_seconds": 0.01,
+   "seconds": 1.9
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2138,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.raw().m_N.Destroy();",
+   "mutated": "  ;",
+   "build_seconds": 2.0,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result carries no cached normals",
+   "test_seconds": 0.01,
+   "seconds": 2.05
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2139,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.raw().m_FN.Destroy();",
+   "mutated": "  ;",
+   "build_seconds": 1.69,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result carries no cached normals",
+   "test_seconds": 0.01,
+   "seconds": 1.72
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2140,
+   "function": "dino8::kernel::ShrinkFattenMesh(dino8::kernel::Mesh const&, double, std::vector<double, std::allocator<double> > const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.6,
+   "killed_by": "extra::Sq13MeshShrinkFattenIrregularMeshUsesTheAreaWeightedNormals",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 1.62
+  }
+ ],
+ "own_mutants": [
+  {
+   "name": "shrink-quad-as-two-triangles",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: a quad counts as one face: all four corners move 0.7 along (-1, -2, 4) / sqrt 21"
+   ],
+   "justification": null
+  },
+  {
+   "name": "shrink-unweighted-face-normals",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: A moves along -(3, 4, 6) / sqrt 61"
+   ],
+   "justification": null
+  },
+  {
+   "name": "shrink-even-uses-sum-not-mean",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: even: A moves d (-9, -12, -18) / 13"
+   ],
+   "justification": null
+  },
+  {
+   "name": "shrink-weights-ignored-when-even",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: weights 1, 0, -1, 2 with even thickness: A as before, B stays, C goes back by d 3 sqrt 61 / 4, D forward by d sqrt 61"
+   ],
+   "justification": null
+  },
+  {
+   "name": "shrink-weight-count-unchecked",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: a non-finite distance or a wrong weight count is refused"
+   ],
+   "justification": null
+  },
+  {
+   "name": "shrink-distance-additive",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: even: A moves d (-9, -12, -18) / 13"
+   ],
+   "justification": null
+  },
+  {
+   "name": "shrink-normal-not-unitized",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: A moves along -(3, 4, 6) / sqrt 61"
+   ],
+   "justification": null
+  }
+ ],
+ "gate_summary": {
+  "valid_mutants": 30,
+  "killed": 27,
+  "survivors": 3,
+  "equivalent_survivors_justified": 3,
+  "raw_kill_rate": 0.9,
+  "adjusted_kill_rate": 1.0
+ }
+}

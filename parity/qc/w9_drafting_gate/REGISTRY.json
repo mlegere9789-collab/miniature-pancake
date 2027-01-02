@@ -1,0 +1,739 @@
+{
+ "row": "REGISTRY",
+ "tests": [
+  "(all sq9_drafting tests: shared registry code)"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 61,
+  "killed_first_pass": 56,
+  "fixed_by_new_assertions": 2,
+  "equivalent": 3,
+  "unresolved": 0,
+  "first_pass_rate": 0.9180327868852459,
+  "final_rate": 1.0,
+  "official": [
+   2,
+   2
+  ],
+  "mini": [
+   59,
+   54
+  ],
+  "own": [
+   0,
+   0
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   248,
+   "return <expr> -> return {}",
+   "returning {} for a pointer is nullptr, the same value as the original"
+  ],
+  [
+   "cad2d_sysvars.h",
+   358,
+   "0 -> 1",
+   "sep is a plain character that is only compared with @ and #; 0 and 1 are both neither"
+  ],
+  [
+   "cad2d_sysvars.h",
+   424,
+   "return <expr> -> return {}",
+   "return {} on this enum class value-initialises to Ok, the value the original returns"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [
+  [
+   "cad2d_sysvars.h",
+   375,
+   "delete statement"
+  ],
+  [
+   "cad2d_sysvars.h",
+   316,
+   "0 -> 1"
+  ]
+ ],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sv::Def::PerVp() const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  Def PerVp() const { Def d = *this; d.per_vp = true; return d; }",
+   "mutated": "  Def PerVp() const { Def d = *this; d.per_vp = false; return d; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 312,
+   "function": "dino8::kernel::cad2d::sv::Store::GetPoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&) const",
+   "row": "REGISTRY",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    y = v.y;",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 291,
+   "function": "dino8::kernel::cad2d::sv::Store::SetInternal(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!d) return Res::Unknown;",
+   "mutated": "    if (d) return Res::Unknown;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 273,
+   "function": "dino8::kernel::cad2d::sv::Store::SetNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double)",
+   "row": "REGISTRY",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (d->readonly) return Res::ReadOnly;",
+   "mutated": "    if (!(d->readonly)) return Res::ReadOnly;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 91,
+   "function": "dino8::kernel::cad2d::sv::ParseReal(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "row": "REGISTRY",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (end == t.c_str() || *end != '\\0' || !std::isfinite(v)) return false;",
+   "mutated": "  if (end == t.c_str() || *end != '\\0' && !std::isfinite(v)) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 47,
+   "function": "dino8::kernel::cad2d::sv::Def::Min(double) const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  Def Min(double v) const { Def d = *this; d.has_min = true; d.mn = v; return d; }",
+   "mutated": "  Def Min(double v) const { Def d = *this; d.has_min = false; d.mn = v; return d; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 400,
+   "function": "dino8::kernel::cad2d::sv::Store::NumberOk(dino8::kernel::cad2d::sv::Def const&, double)",
+   "row": "REGISTRY",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (d.has_min && (d.min_excl ? !(v > d.mn) : !(v >= d.mn))) return false;",
+   "mutated": "    if (!(d.has_min && (d.min_excl ? !(v > d.mn) : !(v >= d.mn)))) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 375,
+   "function": "dino8::kernel::cad2d::sv::Store::LoadDrawing(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      space_ = saved_space;",
+   "mutated": "      ;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 56,
+   "function": "dino8::kernel::cad2d::sv::Def::PerSpace() const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  Def PerSpace() const { Def d = *this; d.per_space = true; return d; }",
+   "mutated": "  Def PerSpace() const { Def d = *this; d.per_space = false; return d; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 329,
+   "function": "dino8::kernel::cad2d::sv::Store::SaveDrawing[abi:cxx11]() const",
+   "row": "REGISTRY",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "          if (kv.first.compare(0, prefix.size(), prefix) == 0) out << kv.first << \"=\" << Format(d, kv.second) << \"\\n\";",
+   "mutated": "          if (kv.first.compare(0, prefix.size(), prefix) != 0) out << kv.first << \"=\" << Format(d, kv.second) << \"\\n\";",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 283,
+   "function": "dino8::kernel::cad2d::sv::Store::SetPoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (d->type != Type::Point) return Res::BadType;",
+   "mutated": "    if (d->type != Type::Point) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 420,
+   "function": "dino8::kernel::cad2d::sv::Store::Put(dino8::kernel::cad2d::sv::Def const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (!ParseReal(text, v.x)) return Res::BadType;",
+   "mutated": "      if (!ParseReal(text, v.x)) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 74,
+   "function": "dino8::kernel::cad2d::sv::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b + 1]))) --b;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sv::Def::MinExcl(double) const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  Def MinExcl(double v) const { Def d = *this; d.has_min = true; d.min_excl = true; d.mn = v; return d; }",
+   "mutated": "  Def MinExcl(double v) const { Def d = *this; d.has_min = false; d.min_excl = true; d.mn = v; return d; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 268,
+   "function": "dino8::kernel::cad2d::sv::Store::SetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Put(*d, text);",
+   "mutated": "    return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 84,
+   "function": "dino8::kernel::cad2d::sv::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long&)",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sv::Def::Ro() const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  Def Ro() const { Def d = *this; d.readonly = true; return d; }",
+   "mutated": "  Def Ro() const { Def d = *this; d.readonly = false; return d; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 383,
+   "function": "dino8::kernel::cad2d::sv::Store::Format[abi:cxx11](dino8::kernel::cad2d::sv::Def const&, dino8::kernel::cad2d::sv::Val const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (d.type == Type::Text) return v.s;",
+   "mutated": "    if (d.type == Type::Text) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::sv::Def::Saved() const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  Def Saved() const { Def d = *this; d.drawing = true; return d; }",
+   "mutated": "  Def Saved() const { Def d = *this; d.drawing = false; return d; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 248,
+   "function": "dino8::kernel::cad2d::sv::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 390,
+   "function": "dino8::kernel::cad2d::sv::Store::Key[abi:cxx11](dino8::kernel::cad2d::sv::Def const&) const",
+   "row": "REGISTRY",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (d.per_space) return d.name + \"#\" + std::to_string(space_);",
+   "mutated": "    if (d.per_space) return d.name - \"#\" + std::to_string(space_);",
+   "status": "COMPILE_FAILED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 298,
+   "function": "dino8::kernel::cad2d::sv::Store::GetNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "row": "REGISTRY",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out = Current(*d).x;",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 396,
+   "function": "dino8::kernel::cad2d::sv::Store::Current(dino8::kernel::cad2d::sv::Def const&) const",
+   "row": "REGISTRY",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (it != vals_.end()) return it->second;",
+   "mutated": "    if (it == vals_.end()) return it->second;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 305,
+   "function": "dino8::kernel::cad2d::sv::Store::GetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 316,
+   "function": "dino8::kernel::cad2d::sv::Store::Num(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "row": "REGISTRY",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double Num(const std::string& name) const { double v = 0; GetNumber(name, v); return v; }",
+   "mutated": "  double Num(const std::string& name) const { double v = 1; GetNumber(name, v); return v; }",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 97,
+   "function": "dino8::kernel::cad2d::sv::ParsePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (c == std::string::npos) return false;",
+   "mutated": "  if (c == std::string::npos) return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sv::Def::Max(double) const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  Def Max(double v) const { Def d = *this; d.has_max = true; d.mx = v; return d; }",
+   "mutated": "  Def Max(double v) const { Def d = *this; d.has_max = false; d.mx = v; return d; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 69,
+   "function": "dino8::kernel::cad2d::sv::Up(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 292,
+   "function": "dino8::kernel::cad2d::sv::Store::SetInternal(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Put(*d, text);",
+   "mutated": "    return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 313,
+   "function": "dino8::kernel::cad2d::sv::Store::GetPoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&) const",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 277,
+   "function": "dino8::kernel::cad2d::sv::Store::SetNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Put(*d, b);",
+   "mutated": "    return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 377,
+   "function": "dino8::kernel::cad2d::sv::Store::LoadDrawing(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return applied;",
+   "mutated": "    return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 88,
+   "function": "dino8::kernel::cad2d::sv::ParseReal(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (t.empty()) return false;",
+   "mutated": "  if (t.empty()) return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 402,
+   "function": "dino8::kernel::cad2d::sv::Store::NumberOk(dino8::kernel::cad2d::sv::Def const&, double)",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (d.valid && !d.valid(v)) return false;",
+   "mutated": "    if (d.valid && !d.valid(v)) return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 285,
+   "function": "dino8::kernel::cad2d::sv::Store::SetPoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double)",
+   "row": "REGISTRY",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    std::snprintf(b, sizeof b, \"%.17g,%.17g\", x, y);",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 323,
+   "function": "dino8::kernel::cad2d::sv::Store::SaveDrawing[abi:cxx11]() const",
+   "row": "REGISTRY",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!d.drawing) continue;",
+   "mutated": "      if (d.drawing) continue;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 414,
+   "function": "dino8::kernel::cad2d::sv::Store::Put(dino8::kernel::cad2d::sv::Def const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    } else if (d.type == Type::Int) {",
+   "mutated": "    } else if (d.type != Type::Int) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sv::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 266,
+   "function": "dino8::kernel::cad2d::sv::Store::SetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!d) return Res::Unknown;",
+   "mutated": "    if (d) return Res::Unknown;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 83,
+   "function": "dino8::kernel::cad2d::sv::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long&)",
+   "row": "REGISTRY",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = v;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 384,
+   "function": "dino8::kernel::cad2d::sv::Store::Format[abi:cxx11](dino8::kernel::cad2d::sv::Def const&, dino8::kernel::cad2d::sv::Val const&)",
+   "row": "REGISTRY",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (d.type == Type::Point) { std::snprintf(b, sizeof b, \"%.17g,%.17g\", v.x, v.y); return b; }",
+   "mutated": "    if (d.type != Type::Point) { std::snprintf(b, sizeof b, \"%.17g,%.17g\", v.x, v.y); return b; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 247,
+   "function": "dino8::kernel::cad2d::sv::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (d.name == u) return &d;",
+   "mutated": "    if (d.name != u) return &d;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 391,
+   "function": "dino8::kernel::cad2d::sv::Store::Key[abi:cxx11](dino8::kernel::cad2d::sv::Def const&) const",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return d.name;",
+   "mutated": "    return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 297,
+   "function": "dino8::kernel::cad2d::sv::Store::GetNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "row": "REGISTRY",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!d || (d->type != Type::Int && d->type != Type::Real)) return false;",
+   "mutated": "    if (!d && (d->type != Type::Int && d->type != Type::Real)) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 303,
+   "function": "dino8::kernel::cad2d::sv::Store::GetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) const",
+   "row": "REGISTRY",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!d || d->type != Type::Text) return false;",
+   "mutated": "    if (!d && d->type != Type::Text) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 394,
+   "function": "dino8::kernel::cad2d::sv::Store::Current(dino8::kernel::cad2d::sv::Def const&) const",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (!d.mirror.empty()) return Current(*Find(d.mirror));",
+   "mutated": "    if (!d.mirror.empty()) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::sv::ParsePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&)",
+   "row": "REGISTRY",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  return ParseReal(text.substr(0, c), x) && ParseReal(text.substr(c + 1), y);",
+   "mutated": "  return ParseReal(text.substr(1, c), x) && ParseReal(text.substr(c + 1), y);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 311,
+   "function": "dino8::kernel::cad2d::sv::Store::GetPoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&) const",
+   "row": "REGISTRY",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    x = v.x;",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 272,
+   "function": "dino8::kernel::cad2d::sv::Store::SetNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double)",
+   "row": "REGISTRY",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!d) return Res::Unknown;",
+   "mutated": "    if (d) return Res::Unknown;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 92,
+   "function": "dino8::kernel::cad2d::sv::ParseReal(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "row": "REGISTRY",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = v;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 403,
+   "function": "dino8::kernel::cad2d::sv::Store::NumberOk(dino8::kernel::cad2d::sv::Def const&, double)",
+   "row": "REGISTRY",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 282,
+   "function": "dino8::kernel::cad2d::sv::Store::SetPoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double)",
+   "row": "REGISTRY",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (d->readonly) return Res::ReadOnly;",
+   "mutated": "    if (!(d->readonly)) return Res::ReadOnly;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 324,
+   "function": "dino8::kernel::cad2d::sv::Store::SaveDrawing[abi:cxx11]() const",
+   "row": "REGISTRY",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "      if (!d.per_vp && !d.per_space) {",
+   "mutated": "      if (!d.per_vp || !d.per_space) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 358,
+   "function": "dino8::kernel::cad2d::sv::Store::LoadDrawing(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      char sep = 0;",
+   "mutated": "      char sep = 1;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::sv::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t a = 0, b = s.size();",
+   "mutated": "  size_t a = 1, b = s.size();",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 424,
+   "function": "dino8::kernel::cad2d::sv::Store::Put(dino8::kernel::cad2d::sv::Def const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Res::Ok;",
+   "mutated": "    return {};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 267,
+   "function": "dino8::kernel::cad2d::sv::Store::SetText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "REGISTRY",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (d->readonly) return Res::ReadOnly;",
+   "mutated": "    if (d->readonly) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 81,
+   "function": "dino8::kernel::cad2d::sv::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long&)",
+   "row": "REGISTRY",
+   "operator": "literal-int",
+   "desc": "10 -> 11",
+   "original": "  const long long v = std::strtoll(t.c_str(), &end, 10);",
+   "mutated": "  const long long v = std::strtoll(t.c_str(), &end, 11);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 385,
+   "function": "dino8::kernel::cad2d::sv::Store::Format[abi:cxx11](dino8::kernel::cad2d::sv::Def const&, dino8::kernel::cad2d::sv::Val const&)",
+   "row": "REGISTRY",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    std::snprintf(b, sizeof b, \"%.17g\", v.x);",
+   "mutated": "    ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 389,
+   "function": "dino8::kernel::cad2d::sv::Store::Key[abi:cxx11](dino8::kernel::cad2d::sv::Def const&) const",
+   "row": "REGISTRY",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (d.per_vp) return d.name + \"@\" + std::to_string(cvport_);",
+   "mutated": "    if (d.per_vp) return d.name + \"@\" - std::to_string(cvport_);",
+   "status": "COMPILE_FAILED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 242,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "UNMAPPED",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

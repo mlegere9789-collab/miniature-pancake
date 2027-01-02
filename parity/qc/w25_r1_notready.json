@@ -1,0 +1,8 @@
+{
+ "D8-REVIT-CENSUS-0772": "tests added; raw gate 27/36 = 75.0%; 6 survivors sit on the orthographic branch of the shared camera check that reset target never reaches (it refuses an orthographic view first), 3 others are equivalent",
+ "D8-RHINO-PAIN-0071": "tests added (three new, own mutants 12/13); raw gate 55/63 = 87.3% on the whole candidate pool; all 8 survivors are equivalent (clamp >= / <=, dead initial value, distance 0 either way, return {} = nullopt)",
+ "D8-REVIT-CENSUS-0961": "no test change: raw gate 42/52 = 80.8% (candidate pool exhausted); all 10 survivors are equivalent (buffer capacity 700, decimals limit 340 where 324 suffice, PlainDecimal early returns whose output variable is initialised to 0 and then refused by Make, second-colon search offset)",
+ "D8-GH-CENSUS-0097": "no test change: raw gate 43/53 = 81.1%; all 10 survivors are equivalent for the Even slider (shared lattice code whose offset is 0 for Even: tie rule, max - offset, min - offset; whitespace trim bounds; return {} = nullopt; float clamp <=)",
+ "D8-ARCHICAD-MEP-0009": "no test change: raw gate 53/60 = 88.3%; all 7 survivors are equivalent (continuity of the friction factor at Re 2300, return {} of 0.0, dead initial values, out-of-bounds read of a vector<char> padding byte)",
+ "D8-RHINO-CENSUS-0045": "no test change: raw gate 20/60 = 33.3% (3 timeout kills); the test runs the whole adaptive tessellation (386 executed lines) but asserts only the starting grid the row states, so most survivors are in the adaptive refinement; not repairable in the time box (needs an independent oracle for the refined mesh)"
+}

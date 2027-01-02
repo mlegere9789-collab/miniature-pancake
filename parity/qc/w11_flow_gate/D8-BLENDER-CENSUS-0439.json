@@ -1,0 +1,695 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11FlowGradientTextureSevenTypes"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp:222-249"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp"
+ ],
+ "commit": "9d471a0ee52ecd59a4a39c1c0a48c190528c7611",
+ "seed": "1",
+ "executed_line_count": 15,
+ "candidate_mutants": 52,
+ "baseline": {
+  "extra::Sq11FlowGradientTextureSevenTypes": {
+   "seconds": 0.01,
+   "checks_ok": 156,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11FlowGradientTextureSevenTypes"
+   ]
+  }
+ },
+ "mutants_tried": 23,
+ "killed": 15,
+ "survived": 1,
+ "compile_failed": 7,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9375,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 235,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double f = 0;",
+   "mutated": "      double f = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 231,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Point3d p = c.Pt(0);",
+   "mutated": "      const Point3d p = c.Pt(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (0.250000,0.000000,0.000000) [solved]: Factor 0.250000 (got 0.000000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 232,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int type = c.Int(1, 0);",
+   "mutated": "      const int type = c.Int(-1, 0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 1 at (0.500000,0.000000,0.000000) [solved]: Factor 0.250000 (got 0.500000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 232,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int type = c.Int(1, 0);",
+   "mutated": "      const int type = c.Int(2, 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 1 at (0.500000,0.000000,0.000000) [solved]: Factor 0.250000 (got 0.500000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 233,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (type < 0 || type > 6) { c.Fail(\"Gradient Texture: Type must be 0 to 6\"); return; }",
+   "mutated": "      if (type < 0 && type > 6) { c.Fail(\"Gradient Texture: Type must be 0 to 6\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Type -1 is flagged and gives no output",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 233,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (type < 0 || type > 6) { c.Fail(\"Gradient Texture: Type must be 0 to 6\"); return; }",
+   "mutated": "      if (type < 0 || type > 5) { c.Fail(\"Gradient Texture: Type must be 0 to 6\"); return; }",
+   "operator": "literal-int",
+   "desc": "6 -> 5",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 6 at (1.000000,0.000000,0.000000) [solved]: Factor 0.500000 (got nan)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 234,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(double)#1}::operator()(double) const",
+   "original": "      auto clamp01 = [](double v) { return std::clamp(v, 0.0, 1.0); };",
+   "mutated": "      auto clamp01 = [](double v) { return std::clamp(v, 0.0, 2.0); };",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (1.500000,0.000000,0.000000) [solved]: Factor 1.000000 (got 1.500000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 234,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(double)#1}::operator()(double) const",
+   "original": "      auto clamp01 = [](double v) { return std::clamp(v, 0.0, 1.0); };",
+   "mutated": "      auto clamp01 = [](double v) { return std::clamp(v, 0.0, -1.0); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (-0.500000,0.000000,0.000000) [solved]: Factor 0.000000 (got -1.000000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 238,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 1: { const double t = std::max(p.x, 0.0); f = clamp01(t * t); break; }",
+   "mutated": "        case 1: { const double t = std::max(p.x, 0.0); f = clamp01(t / t); break; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 1 at (0.500000,0.000000,0.000000) [solved]: Factor 0.250000 (got 1.000000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 239,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 2: { const double t = clamp01(p.x); f = t * t * (3.0 - 2.0 * t); break; }",
+   "mutated": "        case 2: { const double t = clamp01(p.x); f = t / t * (3.0 - 2.0 * t); break; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 2 at (0.000000,0.000000,0.000000) [solved]: Factor 0.000000 (got -nan)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 240,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 3: f = clamp01((p.x + p.y) * 0.5); break;",
+   "mutated": "        case 3: f = clamp01((p.x + p.y) / 0.5); break;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 3 at (0.500000,1.000000,5.000000) [solved]: Factor 0.750000 (got 1.000000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 241,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 4: f = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); break;",
+   "mutated": "        case 4: f = clamp01(1.0 + std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); break;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 4 at (0.300000,0.400000,0.000000) [solved]: Factor 0.500000 (got 1.000000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 242,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        case 5: { const double t = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); f = t * t; break; }",
+   "mutated": "        case 5: { const double t = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z / p.z)); f = t * t; break; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 5 at (0.300000,0.400000,0.000000) [solved]: Factor 0.250000 (got -nan)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 243,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        default: f = clamp01(std::atan2(p.y, p.x) / (2.0 * bl::kPi) + 0.5); break;",
+   "mutated": "        default: f = clamp01(std::atan2(p.y, p.x) / (2.0 * bl::kPi) - 0.5); break;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 6 at (1.000000,0.000000,0.000000) [solved]: Factor 0.500000 (got 0.000000)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 245,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(f));",
+   "mutated": "      c.Out(1, Value::Number(f));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (-0.500000,0.000000,0.000000) [solved]: Factor 0.000000 (got nan)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 245,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(f));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (-0.500000,0.000000,0.000000) [solved]: Factor 0.000000 (got nan)",
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 237,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 0: f = clamp01(p.x); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:237:35: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 238,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 1: { const double t = std::max(p.x, 0.0); f = clamp01(t * t); continue; }",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:238:76: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 239,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 2: { const double t = clamp01(p.x); f = t * t * (3.0 - 2.0 * t); continue; }",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:239:79: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 240,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 3: f = clamp01((p.x + p.y) * 0.5); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:240:49: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 241,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 4: f = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:241:82: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 242,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        case 5: { const double t = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); f = t * t; continue; }",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:242:108: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 243,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "        default: f = clamp01(std::atan2(p.y, p.x) / (2.0 * bl::kPi) + 0.5); continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:243:77: error: continue statement not within a loop"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 7
+  },
+  "arith": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp :: dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 13,
+   "survived": 1,
+   "compile_failed": 7
+  },
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp :: dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(double)#1}::operator()(double) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 82.7,
+  "per_mutant_wall": 3.6,
+  "per_mutant_worker_mean": 3.6,
+  "build_mean": 3.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 231,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const Point3d p = c.Pt(0);",
+   "mutated": "      const Point3d p = c.Pt(1);",
+   "build_seconds": 4.79,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (0.250000,0.000000,0.000000) [solved]: Factor 0.250000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 232,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const int type = c.Int(1, 0);",
+   "mutated": "      const int type = c.Int(-1, 0);",
+   "build_seconds": 5.41,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 1 at (0.500000,0.000000,0.000000) [solved]: Factor 0.250000 (got 0.500000)",
+   "test_seconds": 0.01,
+   "seconds": 5.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 232,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const int type = c.Int(1, 0);",
+   "mutated": "      const int type = c.Int(2, 0);",
+   "build_seconds": 3.37,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 1 at (0.500000,0.000000,0.000000) [solved]: Factor 0.250000 (got 0.500000)",
+   "test_seconds": 0.01,
+   "seconds": 3.39
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 233,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (type < 0 || type > 6) { c.Fail(\"Gradient Texture: Type must be 0 to 6\"); return; }",
+   "mutated": "      if (type < 0 && type > 6) { c.Fail(\"Gradient Texture: Type must be 0 to 6\"); return; }",
+   "build_seconds": 3.9,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Type -1 is flagged and gives no output",
+   "test_seconds": 0.01,
+   "seconds": 3.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 233,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "6 -> 5",
+   "original": "      if (type < 0 || type > 6) { c.Fail(\"Gradient Texture: Type must be 0 to 6\"); return; }",
+   "mutated": "      if (type < 0 || type > 5) { c.Fail(\"Gradient Texture: Type must be 0 to 6\"); return; }",
+   "build_seconds": 3.62,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 6 at (1.000000,0.000000,0.000000) [solved]: Factor 0.500000 (got nan)",
+   "test_seconds": 0.01,
+   "seconds": 3.64
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 234,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(double)#1}::operator()(double) const",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "      auto clamp01 = [](double v) { return std::clamp(v, 0.0, 1.0); };",
+   "mutated": "      auto clamp01 = [](double v) { return std::clamp(v, 0.0, 2.0); };",
+   "build_seconds": 3.46,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (1.500000,0.000000,0.000000) [solved]: Factor 1.000000 (got 1.500000)",
+   "test_seconds": 0.01,
+   "seconds": 3.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 234,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(double)#1}::operator()(double) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "      auto clamp01 = [](double v) { return std::clamp(v, 0.0, 1.0); };",
+   "mutated": "      auto clamp01 = [](double v) { return std::clamp(v, 0.0, -1.0); };",
+   "build_seconds": 3.91,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (-0.500000,0.000000,0.000000) [solved]: Factor 0.000000 (got -1.000000)",
+   "test_seconds": 0.01,
+   "seconds": 3.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 235,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double f = 0;",
+   "mutated": "      double f = 1;",
+   "build_seconds": 3.93,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 3.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 237,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 0: f = clamp01(p.x); break;",
+   "mutated": "        case 0: f = clamp01(p.x); continue;",
+   "build_seconds": 1.52,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:237:35: error: continue statement not within a loop",
+   "seconds": 1.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 238,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        case 1: { const double t = std::max(p.x, 0.0); f = clamp01(t * t); break; }",
+   "mutated": "        case 1: { const double t = std::max(p.x, 0.0); f = clamp01(t / t); break; }",
+   "build_seconds": 3.89,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 1 at (0.500000,0.000000,0.000000) [solved]: Factor 0.250000 (got 1.000000)",
+   "test_seconds": 0.01,
+   "seconds": 3.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 238,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 1: { const double t = std::max(p.x, 0.0); f = clamp01(t * t); break; }",
+   "mutated": "        case 1: { const double t = std::max(p.x, 0.0); f = clamp01(t * t); continue; }",
+   "build_seconds": 1.74,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:238:76: error: continue statement not within a loop",
+   "seconds": 1.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 239,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        case 2: { const double t = clamp01(p.x); f = t * t * (3.0 - 2.0 * t); break; }",
+   "mutated": "        case 2: { const double t = clamp01(p.x); f = t / t * (3.0 - 2.0 * t); break; }",
+   "build_seconds": 4.85,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 2 at (0.000000,0.000000,0.000000) [solved]: Factor 0.000000 (got -nan)",
+   "test_seconds": 0.01,
+   "seconds": 4.88
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 239,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 2: { const double t = clamp01(p.x); f = t * t * (3.0 - 2.0 * t); break; }",
+   "mutated": "        case 2: { const double t = clamp01(p.x); f = t * t * (3.0 - 2.0 * t); continue; }",
+   "build_seconds": 1.5,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:239:79: error: continue statement not within a loop",
+   "seconds": 1.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 240,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        case 3: f = clamp01((p.x + p.y) * 0.5); break;",
+   "mutated": "        case 3: f = clamp01((p.x + p.y) / 0.5); break;",
+   "build_seconds": 4.23,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 3 at (0.500000,1.000000,5.000000) [solved]: Factor 0.750000 (got 1.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.26
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 240,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 3: f = clamp01((p.x + p.y) * 0.5); break;",
+   "mutated": "        case 3: f = clamp01((p.x + p.y) * 0.5); continue;",
+   "build_seconds": 1.89,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:240:49: error: continue statement not within a loop",
+   "seconds": 1.91
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 241,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "        case 4: f = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); break;",
+   "mutated": "        case 4: f = clamp01(1.0 + std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); break;",
+   "build_seconds": 4.65,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 4 at (0.300000,0.400000,0.000000) [solved]: Factor 0.500000 (got 1.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.69
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 241,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 4: f = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); break;",
+   "mutated": "        case 4: f = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); continue;",
+   "build_seconds": 1.42,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:241:82: error: continue statement not within a loop",
+   "seconds": 1.43
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 242,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        case 5: { const double t = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); f = t * t; break; }",
+   "mutated": "        case 5: { const double t = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z / p.z)); f = t * t; break; }",
+   "build_seconds": 3.93,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 5 at (0.300000,0.400000,0.000000) [solved]: Factor 0.250000 (got -nan)",
+   "test_seconds": 0.02,
+   "seconds": 3.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 242,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case 5: { const double t = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); f = t * t; break; }",
+   "mutated": "        case 5: { const double t = clamp01(1.0 - std::sqrt(p.x * p.x + p.y * p.y + p.z * p.z)); f = t * t; continue; }",
+   "build_seconds": 1.77,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:242:108: error: continue statement not within a loop",
+   "seconds": 1.78
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 243,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        default: f = clamp01(std::atan2(p.y, p.x) / (2.0 * bl::kPi) + 0.5); break;",
+   "mutated": "        default: f = clamp01(std::atan2(p.y, p.x) / (2.0 * bl::kPi) - 0.5); break;",
+   "build_seconds": 5.95,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 6 at (1.000000,0.000000,0.000000) [solved]: Factor 0.500000 (got 0.000000)",
+   "test_seconds": 0.03,
+   "seconds": 6.0
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 243,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        default: f = clamp01(std::atan2(p.y, p.x) / (2.0 * bl::kPi) + 0.5); break;",
+   "mutated": "        default: f = clamp01(std::atan2(p.y, p.x) / (2.0 * bl::kPi) + 0.5); continue;",
+   "build_seconds": 2.25,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq11Flow.cpp:243:77: error: continue statement not within a loop",
+   "seconds": 2.27
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 245,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Number(f));",
+   "mutated": "      c.Out(1, Value::Number(f));",
+   "build_seconds": 5.62,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (-0.500000,0.000000,0.000000) [solved]: Factor 0.000000 (got nan)",
+   "test_seconds": 0.01,
+   "seconds": 5.66
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 245,
+   "function": "dino8::flow::(anonymous namespace)::AddTextures()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Number(f));",
+   "mutated": "      ;",
+   "build_seconds": 4.5,
+   "killed_by": "extra::Sq11FlowGradientTextureSevenTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Gradient type 0 at (-0.500000,0.000000,0.000000) [solved]: Factor 0.000000 (got nan)",
+   "test_seconds": 0.01,
+   "seconds": 4.51
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{"row": "D8-GH-VECTOR-0002", "file": "dino8-app/src/flow/FlowNodesRows2.cpp", "note": "vector from tip to base", "result": "killed", "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"}
+{"row": "D8-GH-VECTOR-0002", "file": "dino8-app/src/flow/FlowNodesRows2.cpp", "note": "unitize on by default", "result": "killed", "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"}
+{"row": "D8-GH-VECTOR-0002", "file": "dino8-app/src/flow/FlowNodesRows2.cpp", "note": "zero limit raised", "result": "killed", "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"}
+{"row": "D8-GH-VECTOR-0002", "file": "dino8-app/src/flow/FlowNodesRows2.cpp", "note": "zero limit inclusive", "result": "killed", "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"}
+{"row": "D8-GH-VECTOR-0002", "file": "dino8-app/src/flow/FlowNodesRows2.cpp", "note": "length after unitizing", "result": "killed", "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"}
+{"row": "D8-GH-VECTOR-0002", "file": "dino8-app/src/flow/FlowNodesRows2.cpp", "note": "default tip", "result": "killed", "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"}
+{"row": "D8-GH-VECTOR-0002", "file": "dino8-app/src/flow/FlowNodesRows2.cpp", "note": "always unitized", "result": "killed", "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"}

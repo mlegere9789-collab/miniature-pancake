@@ -1,0 +1,8 @@
+{"row": "D8-BLENDER-SPLIT-0100", "file": "dino8-app/src/flow/FlowNodesBlender3.cpp", "note": "boundary rule weight", "result": "killed", "killed_by": "extra::Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules"}
+{"row": "D8-BLENDER-SPLIT-0100", "file": "dino8-app/src/flow/FlowNodesBlender3.cpp", "note": "edge point mean", "result": "killed", "killed_by": "extra::Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules"}
+{"row": "D8-BLENDER-SPLIT-0100", "file": "dino8-app/src/flow/FlowNodesBlender3.cpp", "note": "edge on three faces treated as interior", "result": "killed", "killed_by": "extra::Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules"}
+{"row": "D8-BLENDER-SPLIT-0100", "file": "dino8-app/src/flow/FlowNodesBlender3.cpp", "note": "non-manifold vertex moved", "result": "killed", "killed_by": "extra::Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules"}
+{"row": "D8-BLENDER-SPLIT-0100", "file": "dino8-app/src/flow/FlowNodesBlender3.cpp", "note": "pinch vertex moved", "result": "killed", "killed_by": "extra::Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules"}
+{"row": "D8-BLENDER-SPLIT-0100", "file": "dino8-app/src/flow/FlowNodesBlender3.cpp", "note": "interior vertex weight", "result": "killed", "killed_by": "extra::Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules"}
+{"row": "D8-BLENDER-SPLIT-0100", "file": "dino8-app/src/flow/FlowNodesBlender3.cpp", "note": "level limit 3", "result": "killed", "killed_by": "extra::Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules"}
+{"row": "D8-BLENDER-SPLIT-0100", "file": "dino8-app/src/flow/FlowNodesBlender3.cpp", "note": "edge points never averaged", "result": "killed", "killed_by": "extra::Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules"}

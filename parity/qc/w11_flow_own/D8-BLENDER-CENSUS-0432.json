@@ -1,0 +1,44 @@
+[
+ {
+  "row": "D8-BLENDER-CENSUS-0432",
+  "test": "extra::Sq11FlowStringLengthCountsCharacters",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "continuation test with a wrong mask",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0432",
+  "test": "extra::Sq11FlowStringLengthCountsCharacters",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "byte count",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0432",
+  "test": "extra::Sq11FlowStringLengthCountsCharacters",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "spaces not counted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0432",
+  "test": "extra::Sq11FlowStringLengthCountsCharacters",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "control characters not counted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0432",
+  "test": "extra::Sq11FlowStringLengthCountsCharacters",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "Length output is not an integer",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0432",
+  "test": "extra::Sq11FlowStringLengthCountsCharacters",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "four-byte characters count twice",
+  "result": "killed"
+ }
+]

@@ -1,0 +1,62 @@
+{
+ "row": "D8-AUTOCAD-LISP-0407",
+ "test": "extra::Sq16ScriptLisp0407GetDistAtPoint",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 7,
+ "killed": 7,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2621,
+   "operator": "literal-int",
+   "original": "      NeedArgs(\"vlax-curve-getDistAtPoint\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vlax-curve-getDistAtPoint\", a, 2, 3);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2622,
+   "operator": "literal-int",
+   "original": "      const P3 p = NeedP3(\"vlax-curve-getDistAtPoint\", a[1]);",
+   "mutated": "      const P3 p = NeedP3(\"vlax-curve-getDistAtPoint\", a[2]);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2623,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getDistAtPoint\", a[0], \"paramatpoint\", {p[0], p[1], p[2]});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getDistAtPoint\", a[1], \"paramatpoint\", {p[0], p[1], p[2]});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2621,
+   "operator": "unary-minus",
+   "original": "      NeedArgs(\"vlax-curve-getDistAtPoint\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vlax-curve-getDistAtPoint\", a, 2, -2);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2624,
+   "operator": "literal-tolerance",
+   "original": "      if (o[1] > 1e-6 * (1 + std::fabs(p[0]) + std::fabs(p[1]))) return Nil();",
+   "mutated": "      if (o[1] > 1e-3 * (1 + std::fabs(p[0]) + std::fabs(p[1]))) return Nil();",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2625,
+   "operator": "literal-int",
+   "original": "      return Real(CurveOp(in, \"vlax-curve-getDistAtPoint\", a[0], \"distatparam\", {o[0]})[0]);",
+   "mutated": "      return Real(CurveOp(in, \"vlax-curve-getDistAtPoint\", a[1], \"distatparam\", {o[0]})[0]);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2623,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getDistAtPoint\", a[0], \"paramatpoint\", {p[0], p[1], p[2]});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getDistAtPoint\", a[0], \"paramatpoint\", {p[0], p[1], p[1]});",
+   "gate": "sq16_g5.json"
+  }
+ ],
+ "survivors": []
+}

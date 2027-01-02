@@ -1,0 +1,98 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 352,
+  "original": "if (p.size() != 3) return std::string(what) + \" needs 3 numbers\";",
+  "mutated": "if (p.size() != 3) return std::string(what) + \" needs 3 numbersx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 354,
+  "original": "if (!Good(x)) return std::string(what) + \" must be finite numbers\";",
+  "mutated": "if (!Good(x)) return std::string(what) + \" must be finite numbersx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 364,
+  "original": "std::string e = CheckPoint(p0, \"the first point\");",
+  "mutated": "std::string e = CheckPoint(p0, \"the first pointx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 364,
+  "original": "std::string e = CheckPoint(p0, \"the first point\");",
+  "mutated": "std::string e = CheckPoint(p0, \"Zhe first point\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 365,
+  "original": "if (e.empty()) e = CheckPoint(p1, \"the second point\");",
+  "mutated": "if (e.empty()) e = CheckPoint(p1, \"the second pointx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 365,
+  "original": "if (e.empty()) e = CheckPoint(p1, \"the second point\");",
+  "mutated": "if (e.empty()) e = CheckPoint(p1, \"Zhe second point\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 367,
+  "original": "if (!Good(target) || target < 0) return \"target length must be 0 or more\";",
+  "mutated": "if (!Good(target) || target < 0) return \"target length must be 0 or morex\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 367,
+  "original": "if (!Good(target) || target < 0) return \"target length must be 0 or more\";",
+  "mutated": "if (!Good(target) || target < 0) return \"Zarget length must be 0 or more\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 368,
+  "original": "if (!Positive(strength)) return \"strength must be a number above 0\";",
+  "mutated": "if (!Positive(strength)) return \"strength must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 368,
+  "original": "if (!Positive(strength)) return \"strength must be a number above 0\";",
+  "mutated": "if (!Positive(strength)) return \"Ztrength must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 370,
+  "original": "if (!(len > 0)) return \"the two points coincide\";",
+  "mutated": "if (!(len > 0)) return \"the two points coincidex\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 370,
+  "original": "if (!(len > 0)) return \"the two points coincide\";",
+  "mutated": "if (!(len > 0)) return \"Zhe two points coincide\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

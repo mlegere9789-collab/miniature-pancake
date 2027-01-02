@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 80,
+"original": "MkSwitch(\"render.debug_passes\", false),",
+"mutated": "MkSwitch(\"render.debug_passes\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 80,
+"original": "MkSwitch(\"render.debug_passes\", false),",
+"mutated": "MkSwitch(\"render.debug_passesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

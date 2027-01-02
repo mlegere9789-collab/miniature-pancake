@@ -1,0 +1,250 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq24FlowPowerOfEClosedForms"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq24Flow.cpp:467-479"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp"
+ ],
+ "commit": "db42c7aa8b573bd895c94ed6ebc6c50093c12ce6",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 9,
+ "baseline": {
+  "extra::Sq24FlowPowerOfEClosedForms": {
+   "seconds": 0.01,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24FlowPowerOfEClosedForms"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 473,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double x = c.Num(0);",
+   "mutated": "      const double x = c.Num(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 474,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!std::isfinite(x)) { c.Fail(\"The exponent must be a finite number\"); return; }",
+   "mutated": "      if (std::isfinite(x)) { c.Fail(\"The exponent must be a finite number\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 475,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (x > 709.782712893384) { c.Fail(\"e to that power is too large for a number\"); return; }",
+   "mutated": "      if (x > -709.782712893384) { c.Fail(\"e to that power is too large for a number\"); return; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 709.782712893384",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 475,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (x > 709.782712893384) { c.Fail(\"e to that power is too large for a number\"); return; }",
+   "mutated": "      if (!(x > 709.782712893384)) { c.Fail(\"e to that power is too large for a number\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 476,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(std::exp(x)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 476,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(std::exp(x)));",
+   "mutated": "      c.Out(1, Value::Number(std::exp(x)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp :: dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 45.6,
+  "per_mutant_wall": 7.6,
+  "per_mutant_worker_mean": 14.8,
+  "build_mean": 14.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 473,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const double x = c.Num(0);",
+   "mutated": "      const double x = c.Num(1);",
+   "build_seconds": 14.47,
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "test_seconds": 0.03,
+   "seconds": 14.54
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 474,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!std::isfinite(x)) { c.Fail(\"The exponent must be a finite number\"); return; }",
+   "mutated": "      if (std::isfinite(x)) { c.Fail(\"The exponent must be a finite number\"); return; }",
+   "build_seconds": 14.68,
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "test_seconds": 0.02,
+   "seconds": 14.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 475,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 709.782712893384",
+   "original": "      if (x > 709.782712893384) { c.Fail(\"e to that power is too large for a number\"); return; }",
+   "mutated": "      if (x > -709.782712893384) { c.Fail(\"e to that power is too large for a number\"); return; }",
+   "build_seconds": 13.16,
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "test_seconds": 0.04,
+   "seconds": 13.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 475,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (x > 709.782712893384) { c.Fail(\"e to that power is too large for a number\"); return; }",
+   "mutated": "      if (!(x > 709.782712893384)) { c.Fail(\"e to that power is too large for a number\"); return; }",
+   "build_seconds": 16.43,
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "test_seconds": 0.02,
+   "seconds": 16.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 476,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Number(std::exp(x)));",
+   "mutated": "      ;",
+   "build_seconds": 15.65,
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "test_seconds": 0.02,
+   "seconds": 15.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 476,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Number(std::exp(x)));",
+   "mutated": "      c.Out(1, Value::Number(std::exp(x)));",
+   "build_seconds": 14.27,
+   "killed_by": "extra::Sq24FlowPowerOfEClosedForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Power of E: the default exponent 1 gives e",
+   "test_seconds": 0.02,
+   "seconds": 14.32
+  }
+ ]
+}

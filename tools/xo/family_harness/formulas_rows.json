@@ -1,0 +1,760 @@
+[
+ {
+  "cases": 179,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "if(c, a, b) gives a when the condition c is true and b when it is false, for number, length, area, text and boolean results (a branch of another kind or dimension than the other one is allowed), also nested, with a comparison or and/not as the condition, and with the name written in any letter case"
+   },
+   {
+    "id": "c2",
+    "text": "only the chosen branch is evaluated: an error (division by zero, an unknown name, a square root of a negative number, an unknown unit-free name, a text sum) in the other branch does not matter, and an error in the chosen branch is an error of the whole formula"
+   },
+   {
+    "id": "c3",
+    "text": "the condition must be a boolean: a number (also 0 and 1), a text, a length, an undefined value or a failing expression is refused; the six comparisons < <= > >= = <> give booleans (both sides of the equal and unequal boundaries), compare numbers of one dimension (units are converted first), compare texts and booleans with = and <> only, and refuse other mixes"
+   },
+   {
+    "id": "c4",
+    "text": "exactly three arguments are accepted (none, one, two or four are refused), and a missing closing bracket, a missing separator or an extra separator is refused"
+   }
+  ],
+  "corpus": "table of 179 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1255",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the conditional function if; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5201; comparison with the reference application's own results is not claimed.",
+  "op": "the conditional function if",
+  "rest": "text-valued results with the reference application's rules for text in numeric formulas, the match of units and types in the two branches, the formula dialog, and equality of results with the reference application for the same family file",
+  "split_id": "D8-REVIT-SPLITB-5201",
+  "statement": "Formulas provide if(c, a, b): it gives a when the boolean c is true and b when it is false, for results of any kind or dimension and also nested; only the chosen branch is evaluated, so an error in the other branch is ignored while an error in the chosen one fails the formula; a condition that is not a boolean is refused; the comparisons < <= > >= = <> that form conditions compare numbers of one dimension (units converted first) and texts or booleans for equality only; any argument count other than three and malformed brackets are refused.",
+  "test": "extra::FamFormulaFunctionsIf",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "booleans, texts, comparisons and rounding results exact (rounding to a negative number of decimals within relative 1e-12)"
+  }
+ },
+ {
+  "cases": 97,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "and(a, b, ...) is true exactly when every argument is true: the four combinations of two arguments, one argument alone, and three or four arguments with a single false one in each position"
+   },
+   {
+    "id": "c2",
+    "text": "the arguments can be comparisons, nested boolean calls and boolean variables, and the result is a boolean that conditions and not() accept"
+   },
+   {
+    "id": "c3",
+    "text": "every argument is evaluated and must be a boolean: a false argument does not hide a later argument that is a number, a text, undefined or a failing expression, and no argument at all is refused"
+   },
+   {
+    "id": "c4",
+    "text": "its sibling or(a, b, ...) is true exactly when at least one argument is true, with the same argument rules: one or more booleans, all evaluated, comparisons and nested calls allowed, and numbers, texts, undefined values and failing expressions refused even after a true argument"
+   }
+  ],
+  "corpus": "table of 97 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1256",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the boolean function and; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5202; comparison with the reference application's own results is not claimed.",
+  "op": "the boolean function and",
+  "rest": "short-circuit behaviour of the reference application, mixing of booleans with Yes/No parameters, the formula dialog, and equality of results with the reference application for the same family file",
+  "split_id": "D8-REVIT-SPLITB-5202",
+  "statement": "Formulas provide and(a, b, ...) and its sibling or(a, b, ...): and is true exactly when every argument is true and or when at least one is true, with one or more arguments; every argument is evaluated and must be a boolean, so a number, a text, a length, an undefined value or a failing expression is refused even after a deciding argument, and an empty argument list is refused; arguments can be comparisons, boolean variables or nested calls and the names are not case sensitive.",
+  "test": "extra::FamFormulaFunctionsAnd",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "booleans, texts, comparisons and rounding results exact (rounding to a negative number of decimals within relative 1e-12)"
+  }
+ },
+ {
+  "cases": 44,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "not(b) turns true into false and false into true, also for comparisons and nested calls, and the name is not case sensitive"
+   },
+   {
+    "id": "c2",
+    "text": "not() composes with and() and if()"
+   },
+   {
+    "id": "c3",
+    "text": "exactly one boolean argument is accepted: none, two, a number (also 0), a text, a length, an undefined value and a failing expression are refused"
+   }
+  ],
+  "corpus": "table of 44 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1257",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the boolean function not; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5203; comparison with the reference application's own results is not claimed.",
+  "op": "the boolean function not",
+  "rest": "the reference application's treatment of Yes/No parameters in not(), the formula dialog, and equality of results with the reference application for the same family file",
+  "split_id": "D8-REVIT-SPLITB-5203",
+  "statement": "Formulas provide not(b): it turns true into false and false into true, also for comparisons and nested calls, and composes with and and if; exactly one boolean argument is accepted and a number (also 0 or 1), a text, a length, an undefined value, a failing expression, no argument or two arguments is refused.",
+  "test": "extra::FamFormulaFunctionsNot",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "booleans, texts, comparisons and rounding results exact (rounding to a negative number of decimals within relative 1e-12)"
+  }
+ },
+ {
+  "cases": 186,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "round(x) rounds to the nearest whole number and a tie goes away from zero, for positive and negative numbers, zero and values just below and above a tie"
+   },
+   {
+    "id": "c2",
+    "text": "round(x, d) rounds to d decimals (a tie goes away from zero), also with negative d to tens, hundreds and thousands, with d between -15 and 15 accepted and d equal to 0 the same as leaving it out"
+   },
+   {
+    "id": "c3",
+    "text": "the result keeps the dimension of the argument (a length, an area, a volume or an angle), converted to metres, square metres, cubic metres or radians before rounding"
+   },
+   {
+    "id": "c4",
+    "text": "one or two arguments are accepted; the number of decimals must be a plain whole number from -15 to 15 (a fraction, a length, an angle, a text, a boolean and 16 or more in size are refused), the first argument must be a number, and a failing argument is refused"
+   }
+  ],
+  "corpus": "table of 186 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1258",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function round; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5204; comparison with the reference application's own results is not claimed.",
+  "op": "the function round",
+  "rest": "rounding of values that sit on a binary tie (such as 1.005 at two decimals), the reference application's handling of units while rounding, the formula dialog, and equality of results with the reference application for the same family file",
+  "split_id": "D8-REVIT-SPLITB-5204",
+  "statement": "Formulas provide round(x) and round(x, d): rounding to the nearest whole number or to d decimals with a tie going away from zero (2.5 gives 3, -2.5 gives -3), d from -15 to 15 where a negative d rounds to tens, hundreds and so on, the result keeping the dimension of x (a length, area, volume or angle in base units); a fractional d, a d with a dimension, a d beyond 15, a text, a boolean, a failing argument and an argument count other than one or two are refused.",
+  "test": "extra::FamFormulaFunctionsRound",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "booleans, texts, comparisons and rounding results exact (rounding to a negative number of decimals within relative 1e-12)"
+  }
+ },
+ {
+  "cases": 199,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "roundup(x) rounds away from zero to a whole number: a positive number with any fractional part goes up, a negative one goes down, a whole number stays, and zero stays zero"
+   },
+   {
+    "id": "c2",
+    "text": "roundup(x, d) rounds away from zero at d decimals, with negative d to tens, hundreds and thousands: 3.14159 at 2 decimals is 3.15, minus 3.14159 is minus 3.15, 1234.1 at -2 is 1300"
+   },
+   {
+    "id": "c3",
+    "text": "a product that lies within 1e-9 (relative to its size, at least absolute 1e-9) of a whole number counts as that whole number, so floating-point noise never adds a step (0.1 + 0.2 at one decimal is 0.3, 3.14 at 2 decimals is 3.14), while a distance of 2e-9 or more is a real fraction"
+   },
+   {
+    "id": "c4",
+    "text": "the result keeps the dimension of the argument (length, area, volume, angle), rounded in the base unit"
+   },
+   {
+    "id": "c5",
+    "text": "one or two arguments are accepted; the number of decimals must be a plain whole number from -15 to 15; non-numbers and failing arguments are refused"
+   }
+  ],
+  "corpus": "table of 199 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1259",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function roundup; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5205; comparison with the reference application's own results is not claimed.",
+  "op": "the function roundup",
+  "rest": "the reference application's own noise handling for roundup, rounding of values that sit on a binary tie, the formula dialog, and equality of results with the reference application for the same family file",
+  "split_id": "D8-REVIT-SPLITB-5205",
+  "statement": "Formulas provide roundup(x) and roundup(x, d): rounding away from zero (2.1 gives 3, -2.1 gives -3, a whole number stays) to a whole number or d decimals with d from -15 to 15, negative d going to tens and hundreds; a product within 1e-9 of a whole number (relative to its size, at least 1e-9 absolute, the bound included) counts as that whole number so floating-point noise adds no step (0.1 + 0.2 at one decimal gives 0.3) while 2e-9 away is a real fraction; the result keeps the dimension of x; a bad decimals value, a non-number, a failing argument and a wrong argument count are refused.",
+  "test": "extra::FamFormulaFunctionsRoundup",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "booleans, texts, comparisons and rounding results exact (rounding to a negative number of decimals within relative 1e-12)"
+  }
+ },
+ {
+  "cases": 74,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "abs(x) is the distance from zero of a plain number: positive stays, negative changes sign, zero stays zero (also minus zero), for small, large and fractional values"
+   },
+   {
+    "id": "c2",
+    "text": "the result keeps the dimension of the argument: a length, an area, a volume and an angle stay what they are, the value in base units (mm to m, deg to rad)"
+   },
+   {
+    "id": "c3",
+    "text": "abs() composes with other functions and arithmetic"
+   },
+   {
+    "id": "c4",
+    "text": "exactly one numeric argument is accepted: none, two, a text, a boolean, an undefined value and a failing expression are refused"
+   }
+  ],
+  "corpus": "table of 74 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1262",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function abs; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5206; comparison with the reference application's own results is not claimed.",
+  "op": "the function abs",
+  "rest": "the reference application's handling of abs for Yes/No and text parameters, the formula dialog, and equality of results with the reference application for the same family file",
+  "split_id": "D8-REVIT-SPLITB-5206",
+  "statement": "Formulas provide abs(x), the distance of x from zero: positive stays, negative changes sign, zero (also minus zero) gives zero, a length, area, volume or angle keeps its dimension in base units, and it composes with arithmetic and other functions; exactly one numeric argument is accepted and a text, a boolean, an undefined value, a failing expression, no argument or two arguments is refused.",
+  "test": "extra::FamFormulaFunctionsAbs",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "booleans, texts, comparisons and rounding results exact (rounding to a negative number of decimals within relative 1e-12)"
+  }
+ },
+ {
+  "cases": 83,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "pi is the constant 3.14159265358979323846 (the double nearest to it), a plain number, and its name is not case sensitive"
+   },
+   {
+    "id": "c2",
+    "text": "pi works in arithmetic and as a value for other functions: 2 * pi, pi / 2, pi squared, a circle's area and circumference from a radius of 2 m (pi * r ^ 2 is an area, 2 * pi * r is a length), sin and cos at multiples of pi, comparisons with 3 and 3.15, and rounding of pi"
+   },
+   {
+    "id": "c3",
+    "text": "pi is a constant and not a function and not a unit or a part of a longer name: pi(), a number directly followed by pi, two numbers side by side, pim and pi_2 (other names) are refused"
+   }
+  ],
+  "corpus": "table of 83 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1263",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the constant pi; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5207; comparison with the reference application's own results is not claimed.",
+  "op": "the constant pi",
+  "rest": "more digits than a double holds, the reference application's own spelling of the constant, the formula dialog, and equality of results with the reference application for the same family file",
+  "split_id": "D8-REVIT-SPLITB-5207",
+  "statement": "Formulas provide the constant pi, 3.14159265358979323846 as a plain number whose name is not case sensitive, usable in arithmetic and as an argument (2 * pi, pi / 2, a circle's area pi * r ^ 2 is an area and 2 * pi * r a length for a length r, sin and cos at multiples of pi, rounding of pi); pi is a constant and not a function, a unit or a part of a longer name, so pi(), 3pi, 2 pi, pi 2 and pim are refused.",
+  "test": "extra::FamFormulaFunctionsPi",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 111,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "log(x) is the base-ten logarithm of a positive plain number: whole powers of ten give whole numbers (also below 1), and 2, 3, 5, 0.5, 1234.5678 and 1e300 and 1e-300 give their closed-form logarithm"
+   },
+   {
+    "id": "c2",
+    "text": "log composes with arithmetic and other functions: logarithm of a product is the sum of logarithms, of a power is the multiple of a logarithm, of a root is half, log of exp and ln, and a logarithm inside a sum, a scaling or a rounding"
+   },
+   {
+    "id": "c3",
+    "text": "a number that is not positive (zero, negative, minus zero) is refused, while the smallest and tiny positive numbers are accepted"
+   },
+   {
+    "id": "c4",
+    "text": "the argument must be a plain number: a length, an area, a volume, an angle, a text, a boolean, an undefined value, a missing or an extra argument are refused; the result is a plain number"
+   }
+  ],
+  "corpus": "table of 111 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1265",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function log (base ten); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5208; comparison with the reference application's own results is not claimed.",
+  "op": "the function log (base ten)",
+  "rest": "a logarithm to a chosen base, the reference application's results for the same family file, and the formula dialog",
+  "split_id": "D8-REVIT-SPLITB-5208",
+  "statement": "Formulas provide log(x), the base-ten logarithm of a positive plain number: powers of ten give whole numbers exactly (10^-3 to 10^6 and 1e15, also below 1), other values agree with the closed form to a relative 1e-12, and it composes with arithmetic and other functions (the logarithm of a product, power, root, exp and ln); zero, negative numbers and minus zero are refused, as are a length, area, volume, angle, text, boolean, undefined value, a failing argument, no argument and two arguments; the result is a plain number.",
+  "test": "extra::FamFormulaFunctionsLog",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 81,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ln(x) is the natural logarithm of a positive plain number, the inverse of exp: ln(1) is 0, e gives 1, e squared gives 2, and 2, 10, 0.5, 100, 1e300 and 1e-300 give their closed-form logarithm"
+   },
+   {
+    "id": "c2",
+    "text": "ln composes with other functions: exp and ln cancel, the logarithm of a product is the sum, of a power the multiple, a ratio of logarithms is a change of base, and results can be scaled, summed or rounded"
+   },
+   {
+    "id": "c3",
+    "text": "a number that is not positive (zero, negative, minus zero) is refused, the smallest positive numbers are accepted"
+   },
+   {
+    "id": "c4",
+    "text": "the argument must be a plain number: a length, an area, a volume, an angle, a text, a boolean, an undefined value, a missing or an extra argument are refused; the result is a plain number"
+   }
+  ],
+  "corpus": "table of 81 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1266",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function ln (natural logarithm); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5209; comparison with the reference application's own results is not claimed.",
+  "op": "the function ln (natural logarithm)",
+  "rest": "a logarithm to a chosen base, the reference application's results for the same family file, and the formula dialog",
+  "split_id": "D8-REVIT-SPLITB-5209",
+  "statement": "Formulas provide ln(x), the natural logarithm of a positive plain number: ln(1) is 0, e gives 1, other values agree with the closed form to a relative 1e-12, and it composes with exp, arithmetic and other functions (the logarithm of a product, power and ratio); zero, negative numbers and minus zero are refused, as are a length, area, volume, angle, text, boolean, undefined value, a failing argument, no argument and two arguments; the result is a plain number.",
+  "test": "extra::FamFormulaFunctionsLn",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 99,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sin(x) of a plain number is the sine of x radians, a plain number: values at 0, 0.5, 1, negative arguments, multiples of pi, large arguments (100, 1e6) and tiny arguments agree with the closed-form value to a relative 1e-12"
+   },
+   {
+    "id": "c2",
+    "text": "sin accepts an angle: degrees are converted to radians first (30deg, 45deg, 60deg, 90deg, 180deg, 360deg and turns beyond a full circle, negatives) and an angle in radians is used as it is"
+   },
+   {
+    "id": "c3",
+    "text": "the result is a plain number and sin combines with other values: scaled by a length, in a sum, in a comparison, squared and in the identities (sin^2 + cos^2 = 1, tan = sin / cos, double angle, odd and even symmetry), and with the angle results of asin, acos and atan"
+   },
+   {
+    "id": "c4",
+    "text": "exactly one argument that is a plain number or an angle is accepted: a length, an area, a volume, a text, a boolean, an undefined value, no argument, two arguments, a failing expression and a missing bracket are refused"
+   }
+  ],
+  "corpus": "table of 99 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1267",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function sin; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5210; comparison with the reference application's own results is not claimed.",
+  "op": "the function sin",
+  "rest": "very large arguments where the C library may differ in the last digit, the reference application's results for the same family file, and the formula dialog",
+  "split_id": "D8-REVIT-SPLITB-5210",
+  "statement": "Formulas provide sin(x): the sine of a plain number in radians or of an angle (degrees converted first, turns beyond a circle and negatives included), a plain number agreeing with the closed form to a relative 1e-12 (plus 1e-14 absolute near zero), combining with other values (scaling a length, sums, the identity sin^2 + cos^2 = 1, double angles, the angle results of asin, acos and atan); a length, area, volume, text, boolean, undefined value, a failing argument, no argument and two arguments are refused; the result is a plain number.",
+  "test": "extra::FamFormulaFunctionsSin",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 99,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "cos(x) of a plain number is the cosine of x radians, a plain number: values at 0, 0.5, 1, negative arguments, multiples of pi, large arguments (100, 1e6) and tiny arguments agree with the closed-form value to a relative 1e-12"
+   },
+   {
+    "id": "c2",
+    "text": "cos accepts an angle: degrees are converted to radians first (30deg, 45deg, 60deg, 90deg, 180deg, 360deg and turns beyond a full circle, negatives) and an angle in radians is used as it is"
+   },
+   {
+    "id": "c3",
+    "text": "the result is a plain number and cos combines with other values: scaled by a length, in a sum, in a comparison, squared and in the identities (sin^2 + cos^2 = 1, tan = sin / cos, double angle, odd and even symmetry), and with the angle results of asin, acos and atan"
+   },
+   {
+    "id": "c4",
+    "text": "exactly one argument that is a plain number or an angle is accepted: a length, an area, a volume, a text, a boolean, an undefined value, no argument, two arguments, a failing expression and a missing bracket are refused"
+   }
+  ],
+  "corpus": "table of 99 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1268",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function cos; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5211; comparison with the reference application's own results is not claimed.",
+  "op": "the function cos",
+  "rest": "very large arguments where the C library may differ in the last digit, the reference application's results for the same family file, and the formula dialog",
+  "split_id": "D8-REVIT-SPLITB-5211",
+  "statement": "Formulas provide cos(x): the cosine of a plain number in radians or of an angle (degrees converted first, turns beyond a circle and negatives included), a plain number agreeing with the closed form to a relative 1e-12 (plus 1e-14 absolute near zero), combining with other values (scaling a length, sums, the identity sin^2 + cos^2 = 1, double angles, the angle results of asin, acos and atan); a length, area, volume, text, boolean, undefined value, a failing argument, no argument and two arguments are refused; the result is a plain number.",
+  "test": "extra::FamFormulaFunctionsCos",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 99,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "tan(x) of a plain number is the tangent of x radians, a plain number: values at 0, 0.5, 1, negative arguments, multiples of pi, large arguments (100, 1e6) and tiny arguments agree with the closed-form value to a relative 1e-12"
+   },
+   {
+    "id": "c2",
+    "text": "tan accepts an angle: degrees are converted to radians first (30deg, 45deg, 60deg, 90deg, 180deg, 360deg and turns beyond a full circle, negatives) and an angle in radians is used as it is"
+   },
+   {
+    "id": "c3",
+    "text": "the result is a plain number and tan combines with other values: scaled by a length, in a sum, in a comparison, squared and in the identities (sin^2 + cos^2 = 1, tan = sin / cos, double angle, odd and even symmetry), and with the angle results of asin, acos and atan"
+   },
+   {
+    "id": "c4",
+    "text": "exactly one argument that is a plain number or an angle is accepted: a length, an area, a volume, a text, a boolean, an undefined value, no argument, two arguments, a failing expression and a missing bracket are refused"
+   }
+  ],
+  "corpus": "table of 99 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1269",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function tan; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5212; comparison with the reference application's own results is not claimed.",
+  "op": "the function tan",
+  "rest": "arguments at or very near an odd multiple of 90 degrees where the value is huge, very large arguments, the reference application's results for the same family file, and the formula dialog",
+  "split_id": "D8-REVIT-SPLITB-5212",
+  "statement": "Formulas provide tan(x): the tangent of a plain number in radians or of an angle (degrees converted first, turns beyond a circle and negatives included), a plain number agreeing with the closed form to a relative 1e-12 (plus 1e-14 absolute near zero), combining with other values (scaling a length, sums, tan = sin / cos, the angle results of asin, acos and atan); a length, area, volume, text, boolean, undefined value, a failing argument, no argument and two arguments are refused; the result is a plain number.",
+  "test": "extra::FamFormulaFunctionsTan",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 85,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "asin(x) is the arc sine of a plain number from -1 to 1 and its value is an angle in radians: 0, +-0.5, +-1 (the ends are accepted), 0.1, 0.9, 0.7071... and other values agree with the closed form to a relative 1e-12"
+   },
+   {
+    "id": "c2",
+    "text": "the result is an Angle (not a plain number): it adds to angles, scales by plain numbers, divides by angles to a plain number and compares with angles, and cannot be added to a plain number or a length"
+   },
+   {
+    "id": "c3",
+    "text": "an argument outside -1 to 1 is refused (just outside on both sides, and far outside), while -1 and 1 are accepted"
+   },
+   {
+    "id": "c4",
+    "text": "the argument must be a plain number: an angle, a length, an area, a volume, a text, a boolean, an undefined value, no argument or two arguments are refused"
+   }
+  ],
+  "corpus": "table of 85 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1270",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function asin; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5213; comparison with the reference application's own results is not claimed.",
+  "op": "the function asin",
+  "rest": "a result shown in degrees, the reference application's results for the same family file, and the formula dialog",
+  "split_id": "D8-REVIT-SPLITB-5213",
+  "statement": "Formulas provide asin(x): the arc sine of a plain number from -1 to 1 (both ends accepted, just outside refused) as an angle in radians that adds to angles, scales by plain numbers, divides by angles to a plain number and compares with angles but cannot be added to a plain number or a length; an angle, length, area, volume, text, boolean, undefined value, a failing argument, no argument and two arguments are refused.",
+  "test": "extra::FamFormulaFunctionsAsin",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 88,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "acos(x) is the arc cosine of a plain number from -1 to 1 and its value is an angle in radians from 0 to pi: 1 gives 0, 0 gives pi/2, -1 gives pi, +-0.5, 0.1, 0.9, 0.7071... and other values agree with the closed form to a relative 1e-12"
+   },
+   {
+    "id": "c2",
+    "text": "the result is an Angle (not a plain number): it adds to angles, scales by plain numbers, divides by angles to a plain number and compares with angles, and cannot be added to a plain number or a length"
+   },
+   {
+    "id": "c3",
+    "text": "an argument outside -1 to 1 is refused (just outside on both sides, and far outside), while -1 and 1 are accepted"
+   },
+   {
+    "id": "c4",
+    "text": "the argument must be a plain number: an angle, a length, an area, a volume, a text, a boolean, an undefined value, no argument or two arguments are refused"
+   }
+  ],
+  "corpus": "table of 88 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1271",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function acos; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5214; comparison with the reference application's own results is not claimed.",
+  "op": "the function acos",
+  "rest": "a result shown in degrees, the reference application's results for the same family file, and the formula dialog",
+  "split_id": "D8-REVIT-SPLITB-5214",
+  "statement": "Formulas provide acos(x): the arc cosine of a plain number from -1 to 1 (both ends accepted, just outside refused) as an angle in radians from 0 to pi that adds to angles, scales by plain numbers, divides by angles to a plain number and compares with angles but cannot be added to a plain number or a length; an angle, length, area, volume, text, boolean, undefined value, a failing argument, no argument and two arguments are refused.",
+  "test": "extra::FamFormulaFunctionsAcos",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 73,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "atan(x) is the arc tangent of a plain number and its value is an angle in radians between -pi/2 and pi/2: 0, +-1 (pi/4), the square root of 3 (pi/3), 0.5, 2, 10 and +-1e300 (close to +-pi/2) agree with the closed form to a relative 1e-12"
+   },
+   {
+    "id": "c2",
+    "text": "atan has no restricted range (large and small arguments are accepted, including the ones that asin and acos refuse); the result is an Angle: it adds to angles, scales by plain numbers, divides by angles to a plain number, compares with angles and cannot be added to a plain number or a length"
+   },
+   {
+    "id": "c3",
+    "text": "the argument must be a plain number: an angle, a length, an area, a volume, a text, a boolean, an undefined value, no argument or two arguments are refused"
+   }
+  ],
+  "corpus": "table of 73 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1272",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function atan; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5215; comparison with the reference application's own results is not claimed.",
+  "op": "the function atan",
+  "rest": "a two-argument arc tangent, a result shown in degrees, the reference application's results for the same family file, and the formula dialog",
+  "split_id": "D8-REVIT-SPLITB-5215",
+  "statement": "Formulas provide atan(x): the arc tangent of any plain number (also huge ones, which approach pi/2) as an angle in radians between -pi/2 and pi/2 that adds to angles, scales by plain numbers, divides by angles to a plain number and compares with angles but cannot be added to a plain number or a length; an angle, length, area, volume, text, boolean, undefined value, a failing argument, no argument and two arguments are refused.",
+  "test": "extra::FamFormulaFunctionsAtan",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 425,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "x^y of plain numbers is x to the power y: whole, negative and fractional exponents, a negative base with a whole exponent, zero and one as base, and 0^0 = 1; 2^1023 is still finite"
+   },
+   {
+    "id": "c2",
+    "text": "the operator binds tighter than a minus sign on its left and than * / + - : -2^2 = -4, 2*3^2 = 18, 2+3^2 = 11, 12/2^2 = 3; it is right associative (2^3^2 = 512, 2^2^3 = 256), a minus sign in the exponent belongs to the exponent (2^-2 = 0.25, 2^-2^2 = 2^-4), and brackets change the order"
+   },
+   {
+    "id": "c3",
+    "text": "a length to the power 1, 2 or 3 is a length, an area or a volume (units mm, cm, m, km, m2, m3, deg and rad are converted to base units first), an area or volume to the power 1 stays, an angle to the power 1 stays, and a plain number to any power is a plain number; variables with dimensions work too"
+   },
+   {
+    "id": "c4",
+    "text": "a dimensioned base with an exponent other than 1, 2 or 3 (0, 4, negative, fractional), an area or volume squared, an angle squared and an exponent that has a dimension are refused; a number to a dimensioned exponent too"
+   },
+   {
+    "id": "c5",
+    "text": "operands must be numbers; a result that is not a finite number is refused: a text, a boolean or an undefined value on either side, a negative base with a fractional exponent, zero to a negative power, an overflow (10^309, 2^1024, 1e200^2) and a division by zero in an operand"
+   },
+   {
+    "id": "c6",
+    "text": "pow(x, y) and power(x, y) (any letter case) are the same operation as x^y with exactly two arguments, with the same dimension and refusal rules"
+   },
+   {
+    "id": "c7",
+    "text": "numbers are read with a decimal point (.5 and 5. included), a decimal exponent (1e3, 1E-3, 1e+3), and a unit directly after the number (mm, cm, m, km, m2, m3, deg, rad) that is converted to base units; an unknown unit, a space before the unit and a stray character are refused"
+   },
+   {
+    "id": "c8",
+    "text": "arithmetic is unit-aware: + and - need one dimension, a plain number scales any dimension, length times length is an area, length times area is a volume, area over length is a length, volume over length is an area, volume over area is a length, equal dimensions divide to a plain number, products beyond a volume, quotients that would leave a negative power, an angle times a length and a division by zero are refused, and brackets, unary signs and spaces do not change the result"
+   }
+  ],
+  "corpus": "table of 425 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "id": "D8-REVIT-CENSUS-1273",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the power operator and its operator and unit syntax; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5216; comparison with the reference application's own results is not claimed.",
+  "op": "the power operator and its operator and unit syntax",
+  "rest": "powers of dimensioned values the engine does not model (negative or fractional exponents of a length), units other than the eight above (feet, inches), the reference application's own operator spelling and precedence, the formula dialog, and equality of results with the reference application for the same family file",
+  "split_id": "D8-REVIT-SPLITB-5216",
+  "statement": "Formulas provide x^y and the equal functions pow(x, y) and power(x, y): numbers to a whole, negative or fractional power with 0^0 = 1; the operator binds tighter than unary minus on its left and than * / + - (-2^2 is -4, 2*3^2 is 18), is right associative (2^3^2 is 512) and a minus sign after it belongs to the exponent; a length to the power 1, 2 or 3 is a length, area or volume and any other power of a dimensioned base, a dimensioned exponent, a non-number, a negative base with a fractional exponent, zero to a negative power and an overflow are refused; numbers are read with a decimal point and an exponent and a unit (mm, cm, m, km, m2, m3, deg, rad) that is converted to base units, and + - * / are unit-aware (length times length is an area, area over length is a length, unlike dimensions in a sum or a division by zero are refused).",
+  "test": "extra::FamFormulaFunctionsPower",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "relative 1e-12 plus absolute 1e-14 on numbers from transcendental functions and powers; every other result exact"
+  }
+ },
+ {
+  "cases": 218,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every length unit (mm, cm, m, km, in, ft, yd) shows base-unit lengths divided by its metre size: 1 in is 0.0254 m, 1 ft is 0.3048 m, 1 yd is 0.9144 m (so a yard is three feet and a foot twelve inches), 1 km is 1000 m"
+   },
+   {
+    "id": "c2",
+    "text": "the unit symbol follows the number after one space when shown, is left out when symbol display is off, the decimals setting 0 to 8 gives that many digits after the point, and a value that shows as zero has no minus sign"
+   },
+   {
+    "id": "c3",
+    "text": "a rounding increment (in the display unit) rounds the value to the nearest multiple of it with a tie going away from zero before the decimals are cut; zero suppression drops trailing zeros and a bare point; the plus option puts a + before a positive value that does not show as zero"
+   },
+   {
+    "id": "c4",
+    "text": "a format is accepted when its unit is a length unit, its decimals are 0 to 8 and its rounding is a finite number that is not negative; a refused format changes nothing (the default metre, 2 decimals display stays); showing a value in a unit that is not a length unit gives no text"
+   },
+   {
+    "id": "c5",
+    "text": "typed text is a number with an optional length unit id, or a sheet-length id (lmm, lcm, lin: millimetre, centimetre, inch) that reads as the same length (an unknown unit, a unit of another quantity, a hexadecimal number, text that is not a number and a number that is not finite are refused); without a unit id the number is in the unit of the current setting"
+   }
+  ],
+  "corpus": "table of 218 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "id": "D8-REVIT-CENSUS-1015",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of length values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5217; comparison with the reference application's own results is not claimed.",
+  "op": "the unit display and reading of length values (bim8_units.h)",
+  "rest": "the per-discipline and per-project scoping of the settings, feet-and-inch and fractional-inch display styles, the digit grouping and decimal symbol, the settings dialog, and equality with the reference application's displayed text",
+  "split_id": "D8-REVIT-SPLITB-5217",
+  "statement": "Length unit settings: a base-unit length (metres) is shown in mm, cm, m, km, in, ft or yd (inch 0.0254 m, foot 0.3048 m, yard 0.9144 m) with 0 to 8 decimals, the unit symbol after one space or none, an optional rounding increment (nearest multiple, tie away from zero), optional zero suppression and optional plus sign, a value that shows as zero without a minus sign; a format with a unit of another quantity, decimals outside 0 to 8 or a negative or non-finite rounding is refused and changes nothing; typed text is read as a number with an optional length unit id (or a sheet-length id lmm, lcm, lin meaning mm, cm, in), and unknown ids, ids of other quantities, hexadecimal numbers and non-finite numbers are refused.",
+  "test": "extra::FamFormulaFunctionsUnitsLength",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "formatted text exact; a parsed value within relative 1e-12"
+  }
+ },
+ {
+  "cases": 155,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every area unit (mm2, cm2, m2, ha, in2, ft2, yd2) shows square metres divided by its square-metre size: in2 is the square of 0.0254 m, ft2 of 0.3048 m, yd2 of 0.9144 m (so a square yard is nine square feet), a hectare is 10000 m2"
+   },
+   {
+    "id": "c2",
+    "text": "the symbol follows after one space when shown and is left out when symbol display is off, the decimals 0 to 8 give that many digits, and a value that shows as zero has no minus sign"
+   },
+   {
+    "id": "c3",
+    "text": "a rounding increment rounds to the nearest multiple with a tie away from zero before the decimals are cut; zero suppression and the plus option behave as for lengths"
+   },
+   {
+    "id": "c4",
+    "text": "a format is accepted when its unit is an area unit, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing; showing a value in a unit that is not one of its units gives no text"
+   },
+   {
+    "id": "c5",
+    "text": "typed text is a number with an optional area unit id (length and volume ids, unknown ids, hexadecimal and non-finite numbers are refused); without a unit id the number is in the unit of the current setting"
+   }
+  ],
+  "corpus": "table of 155 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "id": "D8-REVIT-CENSUS-1016",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of area values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5218; comparison with the reference application's own results is not claimed.",
+  "op": "the unit display and reading of area values (bim8_units.h)",
+  "rest": "the per-discipline and per-project scoping of the settings, acre and other units, the digit grouping and decimal symbol, the settings dialog, and equality with the reference application's displayed text",
+  "split_id": "D8-REVIT-SPLITB-5218",
+  "statement": "Area unit settings: a base-unit area (square metres) is shown in mm2, cm2, m2, ha, in2, ft2 or yd2 (square of the length definitions, hectare 10000 m2) with 0 to 8 decimals, the symbol after one space or none, an optional rounding increment, zero suppression and plus sign, no minus sign on a value that shows as zero; a format with a unit of another quantity or bad decimals or rounding is refused and changes nothing; typed text is read as a number with an optional area unit id and unknown ids, ids of other quantities, hexadecimal and non-finite numbers are refused.",
+  "test": "extra::FamFormulaFunctionsUnitsArea",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "formatted text exact; a parsed value within relative 1e-12"
+  }
+ },
+ {
+  "cases": 152,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every volume unit (cm3, L, m3, in3, ft3, yd3, gal) shows cubic metres divided by its cubic-metre size: in3 is the cube of 0.0254 m, ft3 of 0.3048 m, yd3 of 0.9144 m (a cubic yard is 27 cubic feet), a litre is 1e-3 m3, a US gallon is 231 cubic inches"
+   },
+   {
+    "id": "c2",
+    "text": "the symbol follows after one space when shown and is left out when symbol display is off, the decimals 0 to 8 give that many digits, and a value that shows as zero has no minus sign"
+   },
+   {
+    "id": "c3",
+    "text": "a rounding increment rounds to the nearest multiple with a tie away from zero before the decimals are cut; zero suppression and the plus option behave as for lengths"
+   },
+   {
+    "id": "c4",
+    "text": "a format is accepted when its unit is a volume unit, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing; showing a value in a unit that is not one of its units gives no text"
+   },
+   {
+    "id": "c5",
+    "text": "typed text is a number with an optional volume unit id (other ids, unknown ids, hexadecimal and non-finite numbers are refused); without a unit id the number is in the unit of the current setting"
+   }
+  ],
+  "corpus": "table of 152 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "id": "D8-REVIT-CENSUS-1017",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of volume values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5219; comparison with the reference application's own results is not claimed.",
+  "op": "the unit display and reading of volume values (bim8_units.h)",
+  "rest": "the per-discipline and per-project scoping of the settings, other volume units, the digit grouping and decimal symbol, the settings dialog, and equality with the reference application's displayed text",
+  "split_id": "D8-REVIT-SPLITB-5219",
+  "statement": "Volume unit settings: a base-unit volume (cubic metres) is shown in cm3, L, m3, in3, ft3, yd3 or gal (cube of the length definitions, litre 1e-3 m3, US gallon 231 cubic inches) with 0 to 8 decimals, the symbol after one space or none, an optional rounding increment, zero suppression and plus sign, no minus sign on a value that shows as zero; a format with a unit of another quantity or bad decimals or rounding is refused and changes nothing; typed text is read as a number with an optional volume unit id and unknown ids, ids of other quantities, hexadecimal and non-finite numbers are refused.",
+  "test": "extra::FamFormulaFunctionsUnitsVolume",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "formatted text exact; a parsed value within relative 1e-12"
+  }
+ },
+ {
+  "cases": 120,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every angle unit shows radians divided by its radian size: a degree is pi/180 rad (so pi rad is 180 degrees, pi/2 is 90, a full turn 360), a gradian is pi/200 rad (pi rad is 200 gradians), and a radian is itself"
+   },
+   {
+    "id": "c2",
+    "text": "the degree symbol follows the number with no space, the radian symbol rad and the gradian symbol gon follow after one space, the symbol is left out when symbol display is off, decimals 0 to 8 give that many digits and a value that shows as zero has no minus sign"
+   },
+   {
+    "id": "c3",
+    "text": "a rounding increment (in the display unit) rounds to the nearest multiple with a tie away from zero before the decimals are cut; zero suppression and the plus option behave as for lengths"
+   },
+   {
+    "id": "c4",
+    "text": "a format is accepted when its unit is an angle unit (deg, rad, grad), decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing (the default degree, 2 decimals display stays); showing a value in a unit that is not one of its units gives no text"
+   },
+   {
+    "id": "c5",
+    "text": "typed text is a number with an optional angle unit id (other ids, unknown ids, hexadecimal and non-finite numbers are refused); without a unit id the number is in the unit of the current setting"
+   }
+  ],
+  "corpus": "table of 120 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "id": "D8-REVIT-CENSUS-1018",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of angle values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5220; comparison with the reference application's own results is not claimed.",
+  "op": "the unit display and reading of angle values (bim8_units.h)",
+  "rest": "degrees-minutes-seconds display, the per-discipline and per-project scoping of the settings, the digit grouping and decimal symbol, the settings dialog, and equality with the reference application's displayed text",
+  "split_id": "D8-REVIT-SPLITB-5220",
+  "statement": "Angle unit settings: a base-unit angle (radians) is shown in degrees (pi/180 rad), radians or gradians (pi/200 rad) with 0 to 8 decimals, the degree sign without a space and the other symbols (rad, gon) after one space or none, an optional rounding increment, zero suppression and plus sign, no minus sign on a value that shows as zero; a format with a unit of another quantity or bad decimals or rounding is refused and changes nothing (degrees with 2 decimals is the default); typed text is read as a number with an optional angle unit id and unknown ids, ids of other quantities, hexadecimal and non-finite numbers are refused.",
+  "test": "extra::FamFormulaFunctionsUnitsAngle",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "formatted text exact; a parsed value within relative 1e-12"
+  }
+ },
+ {
+  "cases": 137,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a slope is held as rise over run and shown in the chosen style: percent is 100 times it, degrees is the arctangent of it in degrees, ratio is 1:N with N the run per unit of rise (a slope of zero reads level), rise12 is 12 times it with the text :12 after it"
+   },
+   {
+    "id": "c2",
+    "text": "percent and degrees follow the number with the symbol % or the degree sign without a space and omit it when symbol display is off, the ratio and rise styles always include their 1: or :12 text, decimals 0 to 8 give that many digits and a value that shows as zero has no minus sign"
+   },
+   {
+    "id": "c3",
+    "text": "a rounding increment (in the display unit) rounds to the nearest multiple with a tie away from zero before the decimals are cut; zero suppression and the plus option behave as for lengths and a ratio gets the plus before its 1:"
+   },
+   {
+    "id": "c4",
+    "text": "a format is accepted when its unit is one of percent, degrees, ratio, rise12, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing (the default percent, 2 decimals display stays); showing a value in a unit that is not one of its units gives no text"
+   },
+   {
+    "id": "c5",
+    "text": "typed slope text is not read: the reading function refuses every input, including a plain number and a number with a slope unit id"
+   }
+  ],
+  "corpus": "table of 137 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "id": "D8-REVIT-CENSUS-1019",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of slope values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5221; comparison with the reference application's own results is not claimed.",
+  "op": "the unit display and reading of slope values (bim8_units.h)",
+  "rest": "reading typed slope text, negative ratios, the per-discipline and per-project scoping of the settings, the settings dialog, and equality with the reference application's displayed text",
+  "split_id": "D8-REVIT-SPLITB-5221",
+  "statement": "Slope unit settings: a slope held as rise over run is shown as a percentage (100 times it), in degrees (the arctangent in degrees), as a ratio 1:N (a flat slope reads level) or as rise per twelve (12 times it, followed by :12), with 0 to 8 decimals, the percent and degree symbols after the number without a space or none, an optional rounding increment, zero suppression and plus sign, no minus sign on a value that shows as zero; a format with a unit of another quantity or bad decimals or rounding is refused and changes nothing (percent with 2 decimals is the default); typed slope text is not read.",
+  "test": "extra::FamFormulaFunctionsUnitsSlope",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "formatted text exact; a parsed value within relative 1e-12"
+  }
+ },
+ {
+  "cases": 107,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a currency amount is shown with the currency symbol in front of the number with no space ($ for usd, the euro sign for eur, the pound sign for gbp), the default is usd with 2 decimals, and the amount is not converted between currencies"
+   },
+   {
+    "id": "c2",
+    "text": "the symbol is left out when symbol display is off, decimals 0 to 8 give that many digits and an amount that shows as zero has no minus sign"
+   },
+   {
+    "id": "c3",
+    "text": "a rounding increment rounds to the nearest multiple with a tie away from zero before the decimals are cut; zero suppression drops trailing zeros and a bare point after the symbol; the plus option puts a + before the symbol of a positive amount that does not show as zero"
+   },
+   {
+    "id": "c4",
+    "text": "a format is accepted when its unit is usd, eur or gbp, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing and an untouched setting shows usd with 2 decimals; showing a value in a unit that is not one of its units gives no text"
+   },
+   {
+    "id": "c5",
+    "text": "typed currency text is not read: the reading function refuses every input, including a plain number and a number with a currency id"
+   }
+  ],
+  "corpus": "table of 107 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "id": "D8-REVIT-CENSUS-1020",
+  "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of currency values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5222; comparison with the reference application's own results is not claimed.",
+  "op": "the unit display and reading of currency values (bim8_units.h)",
+  "rest": "reading typed currency text, negative amounts, other currencies, digit grouping and decimal symbol, exchange rates, the settings dialog, and equality with the reference application's displayed text",
+  "split_id": "D8-REVIT-SPLITB-5222",
+  "statement": "Currency unit settings: an amount is shown in usd, eur or gbp with the symbol ($, euro sign, pound sign) directly before the number, 0 to 8 decimals, no symbol when symbol display is off, an optional rounding increment, zero suppression and plus sign (before the symbol), no minus sign on an amount that shows as zero; a format with a unit of another quantity or bad decimals or rounding is refused and changes nothing (usd with 2 decimals is the default); typed currency text is not read and no conversion between currencies is made.",
+  "test": "extra::FamFormulaFunctionsUnitsCurrency",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "formatted text exact; a parsed value within relative 1e-12"
+  }
+ }
+]

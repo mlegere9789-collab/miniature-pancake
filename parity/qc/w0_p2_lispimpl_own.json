@@ -1,0 +1,664 @@
+{
+ "mutants": [
+  {
+   "function": "*pop-error-mode*",
+   "id": 1001,
+   "killed": true,
+   "mutant": "returns nil instead of T",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1002,
+   "killed": true,
+   "mutant": "returns the integer 1",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1003,
+   "killed": true,
+   "mutant": "returns the real 1.0",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1004,
+   "killed": true,
+   "mutant": "returns the string \"T\"",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1005,
+   "killed": true,
+   "mutant": "returns the symbol T (not the true value)",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1006,
+   "killed": true,
+   "mutant": "argument limit 1 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1007,
+   "killed": true,
+   "mutant": "argument minimum 1 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1008,
+   "killed": true,
+   "mutant": "argument limit 2 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1009,
+   "killed": true,
+   "mutant": "no argument check at all",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1010,
+   "killed": true,
+   "mutant": "no upper argument limit",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1011,
+   "killed": true,
+   "mutant": "erases the program variable keep",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1012,
+   "killed": true,
+   "mutant": "sets the program variable keep to 0",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1013,
+   "killed": true,
+   "mutant": "sets *error* to 1",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1014,
+   "killed": true,
+   "mutant": "returns nil on every third call",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1015,
+   "killed": true,
+   "mutant": "returns nil from the fifth call on",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1016,
+   "killed": true,
+   "mutant": "returns the list (T)",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1017,
+   "killed": true,
+   "mutant": "accepts a nil argument",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1018,
+   "killed": true,
+   "mutant": "accepts the argument T",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*pop-error-mode*",
+   "id": 1019,
+   "killed": true,
+   "mutant": "erases the program function keepf",
+   "row": "D8-AUTOCAD-LISP-0085",
+   "test": "extra::FamLispImplRow0085"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2001,
+   "killed": true,
+   "mutant": "returns nil instead of T",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2002,
+   "killed": true,
+   "mutant": "returns the integer 1",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2003,
+   "killed": true,
+   "mutant": "returns the real 1.0",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2004,
+   "killed": true,
+   "mutant": "returns the string \"T\"",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2005,
+   "killed": true,
+   "mutant": "returns the symbol T (not the true value)",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2006,
+   "killed": true,
+   "mutant": "argument limit 1 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2007,
+   "killed": true,
+   "mutant": "argument minimum 1 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2008,
+   "killed": true,
+   "mutant": "argument limit 2 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2009,
+   "killed": true,
+   "mutant": "no argument check at all",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2010,
+   "killed": true,
+   "mutant": "no upper argument limit",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2011,
+   "killed": true,
+   "mutant": "erases the program variable keep",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2012,
+   "killed": true,
+   "mutant": "sets the program variable keep to 0",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2013,
+   "killed": true,
+   "mutant": "sets *error* to 1",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2014,
+   "killed": true,
+   "mutant": "returns nil on every third call",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2015,
+   "killed": true,
+   "mutant": "returns nil from the fifth call on",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2016,
+   "killed": true,
+   "mutant": "returns the list (T)",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2017,
+   "killed": true,
+   "mutant": "accepts a nil argument",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2018,
+   "killed": true,
+   "mutant": "accepts the argument T",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-command*",
+   "id": 2019,
+   "killed": true,
+   "mutant": "erases the program function keepf",
+   "row": "D8-AUTOCAD-LISP-0086",
+   "test": "extra::FamLispImplRow0086"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3001,
+   "killed": true,
+   "mutant": "returns nil instead of T",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3002,
+   "killed": true,
+   "mutant": "returns the integer 1",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3003,
+   "killed": true,
+   "mutant": "returns the real 1.0",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3004,
+   "killed": true,
+   "mutant": "returns the string \"T\"",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3005,
+   "killed": true,
+   "mutant": "returns the symbol T (not the true value)",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3006,
+   "killed": true,
+   "mutant": "argument limit 1 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3007,
+   "killed": true,
+   "mutant": "argument minimum 1 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3008,
+   "killed": true,
+   "mutant": "argument limit 2 instead of 0",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3009,
+   "killed": true,
+   "mutant": "no argument check at all",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3010,
+   "killed": true,
+   "mutant": "no upper argument limit",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3011,
+   "killed": true,
+   "mutant": "erases the program variable keep",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3012,
+   "killed": true,
+   "mutant": "sets the program variable keep to 0",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3013,
+   "killed": true,
+   "mutant": "sets *error* to 1",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3014,
+   "killed": true,
+   "mutant": "returns nil on every third call",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3015,
+   "killed": true,
+   "mutant": "returns nil from the fifth call on",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3016,
+   "killed": true,
+   "mutant": "returns the list (T)",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3017,
+   "killed": true,
+   "mutant": "accepts a nil argument",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3018,
+   "killed": true,
+   "mutant": "accepts the argument T",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "*push-error-using-stack*",
+   "id": 3019,
+   "killed": true,
+   "mutant": "erases the program function keepf",
+   "row": "D8-AUTOCAD-LISP-0087",
+   "test": "extra::FamLispImplRow0087"
+  },
+  {
+   "function": "function",
+   "id": 4001,
+   "killed": true,
+   "mutant": "a lambda expression gives the raw (lambda ...) list instead of the function",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "function",
+   "id": 4002,
+   "killed": true,
+   "mutant": "the symbol and the list branches are swapped",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "function",
+   "id": 4003,
+   "killed": true,
+   "mutant": "no argument count check",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "function",
+   "id": 4004,
+   "killed": true,
+   "mutant": "refuses only more than two items",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "function",
+   "id": 4005,
+   "killed": true,
+   "mutant": "refuses only fewer than two items",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "function",
+   "id": 4006,
+   "killed": true,
+   "mutant": "a symbol gives nil",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "function",
+   "id": 4007,
+   "killed": true,
+   "mutant": "always evaluates its argument",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "function",
+   "id": 4008,
+   "killed": true,
+   "mutant": "never evaluates its argument",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "function",
+   "id": 4009,
+   "killed": true,
+   "mutant": "gives a list holding the function",
+   "row": "D8-AUTOCAD-LISP-0560",
+   "test": "extra::FamLispImplRow0560"
+  },
+  {
+   "function": "angtof",
+   "id": 5001,
+   "killed": true,
+   "mutant": "a bearing angle is refused only below -100 degrees",
+   "row": "D8-AUTOCAD-LISP-0112",
+   "test": "extra::FamLispImplRow0112"
+  },
+  {
+   "function": "angtof",
+   "id": 5002,
+   "killed": true,
+   "mutant": "a bearing angle is refused only above 100 degrees",
+   "row": "D8-AUTOCAD-LISP-0112",
+   "test": "extra::FamLispImplRow0112"
+  },
+  {
+   "function": "angtof",
+   "id": 5003,
+   "killed": true,
+   "mutant": "a bearing angle of exactly 0 is refused",
+   "row": "D8-AUTOCAD-LISP-0112",
+   "test": "extra::FamLispImplRow0112"
+  },
+  {
+   "function": "angtof",
+   "id": 5004,
+   "killed": true,
+   "mutant": "a bearing angle of exactly 90 is refused",
+   "row": "D8-AUTOCAD-LISP-0112",
+   "test": "extra::FamLispImplRow0112"
+  },
+  {
+   "function": "cvunit",
+   "id": 6001,
+   "killed": true,
+   "mutant": "dimension vectors compared on length only",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  },
+  {
+   "function": "cvunit",
+   "id": 6002,
+   "killed": true,
+   "mutant": "dimension vectors compared on length and mass only",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  },
+  {
+   "function": "cvunit",
+   "id": 6003,
+   "killed": true,
+   "mutant": "dimension vectors compared on length, mass and time only",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  },
+  {
+   "function": "cvunit",
+   "id": 6004,
+   "killed": true,
+   "mutant": "dimension vectors compared without the angle exponent",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  },
+  {
+   "function": "cvunit",
+   "id": 6005,
+   "killed": true,
+   "mutant": "dimension vectors compared without the length exponent",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  },
+  {
+   "function": "cvunit",
+   "id": 6006,
+   "killed": true,
+   "mutant": "dimension vectors compared without the mass exponent",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  },
+  {
+   "function": "cvunit",
+   "id": 6007,
+   "killed": true,
+   "mutant": "dimension vectors compared without the time exponent",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  },
+  {
+   "function": "cvunit",
+   "id": 6008,
+   "killed": true,
+   "mutant": "dimension vectors compared without the temperature exponent",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  },
+  {
+   "function": "cvunit",
+   "id": 6009,
+   "killed": true,
+   "mutant": "unit lookup without the bar check",
+   "row": "D8-AUTOCAD-LISP-0141",
+   "test": "extra::FamLispImplRow0141"
+  }
+ ],
+ "source": "dino8-app/src/script/Lisp.cpp",
+ "summary": {
+  "D8-AUTOCAD-LISP-0085": {
+   "own_killed": 19,
+   "own_mutants": 19
+  },
+  "D8-AUTOCAD-LISP-0086": {
+   "own_killed": 19,
+   "own_mutants": 19
+  },
+  "D8-AUTOCAD-LISP-0087": {
+   "own_killed": 19,
+   "own_mutants": 19
+  },
+  "D8-AUTOCAD-LISP-0112": {
+   "own_killed": 4,
+   "own_mutants": 4
+  },
+  "D8-AUTOCAD-LISP-0141": {
+   "own_killed": 9,
+   "own_mutants": 9
+  },
+  "D8-AUTOCAD-LISP-0560": {
+   "own_killed": 9,
+   "own_mutants": 9
+  }
+ },
+ "tool": "own_mutants_lispimpl.py"
+}

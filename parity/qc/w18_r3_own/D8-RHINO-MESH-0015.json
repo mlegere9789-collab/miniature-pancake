@@ -1,0 +1,88 @@
+[
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1113,
+  "old": "!(chord_tolerance > 0.0)",
+  "new": "!(chord_tolerance >= 0.0)",
+  "result": "equivalent",
+  "why": "inner TessellateToClosedMeshAdaptive refuses a non-positive tolerance itself, so the outer check is defence in depth: the same std::invalid_argument comes out"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1113,
+  "old": "|| !Finite(chord_tolerance)",
+  "new": "&& !Finite(chord_tolerance)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1113,
+  "old": " || !Finite(chord_tolerance)",
+  "new": "",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1113,
+  "old": "!(chord_tolerance > 0.0)",
+  "new": "(chord_tolerance > 0.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1113,
+  "old": "chord_tolerance > 0.0",
+  "new": "chord_tolerance > 1.0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1113,
+  "old": "Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+  "new": ";",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1114,
+  "old": "return brep.TessellateToClosedMeshAdaptive(chord_tolerance);",
+  "new": "return Mesh();",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1114,
+  "old": "(chord_tolerance)",
+  "new": "(chord_tolerance * 20.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1113,
+  "old": "!(chord_tolerance > 0.0)",
+  "new": "!(chord_tolerance > -1.0)",
+  "result": "equivalent",
+  "why": "inner TessellateToClosedMeshAdaptive refuses a non-positive tolerance itself, so the outer check is defence in depth: the same std::invalid_argument comes out"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1114,
+  "old": "(chord_tolerance)",
+  "new": "(chord_tolerance + 1.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1114,
+  "old": "(chord_tolerance)",
+  "new": "(chord_tolerance + 0.5)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 1114,
+  "old": "TessellateToClosedMeshAdaptive(chord_tolerance)",
+  "new": "TessellateToClosedMeshAdaptive(1000.0 * chord_tolerance)",
+  "result": "killed"
+ }
+]

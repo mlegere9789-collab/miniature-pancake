@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 35,
+"original": "ms::MkSwitch(\"pattern.drafting_scales_with_view\", true),",
+"mutated": "ms::MkSwitch(\"pattern.drafting_scales_with_view\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 35,
+"original": "ms::MkSwitch(\"pattern.drafting_scales_with_view\", true),",
+"mutated": "ms::MkSwitch(\"pattern.drafting_scales_with_viewx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

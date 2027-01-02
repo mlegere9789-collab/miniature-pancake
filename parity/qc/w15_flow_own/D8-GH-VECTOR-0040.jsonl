@@ -1,0 +1,9 @@
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "axis only from pairs with the first point", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "deviations added up", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "boundary excluded", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default tolerance 1e-5", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "negative tolerance accepted", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "an empty list is collinear", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "cross length not divided by the line length", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "last of equally far pairs wins", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}
+{"row": "D8-GH-VECTOR-0040", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "tiny clouds give deviation 0", "result": "killed", "killed_by": "extra::Sq26FlowCollinearPointsWithinTolerance"}

@@ -1,0 +1,397 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11DraftingDimlunitFormats"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h:102-103,118-121,128-131"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h"
+ ],
+ "commit": "810197a4a71e2dd550b827e6bb6f5cf8d29f887d",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 11,
+ "baseline": {
+  "extra::Sq11DraftingDimlunitFormats": {
+   "seconds": 0.0,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11DraftingDimlunitFormats"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (!(unit_code == 2)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (unit_code == -2) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: decimal text with DIMZIN 8 drops trailing zeros",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (unit_code == 1) {",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (unit_code != 2) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (unit_code == 3) {",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 3 engineering 5432.1 in with 1 decimal",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 119,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "  u.lunits = unit_code;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 120,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "  u.luprec = dec;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 130,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "original": "  const double v = dimdetail::RoundToMultiple(measured * s.dimlfac, s.dimrnd);",
+   "mutated": "  const double v = dimdetail::RoundToMultiple(measured / s.dimlfac, s.dimrnd);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 5 text of 543.21 x DIMLFAC 10",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 131,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "original": "  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "killed_by": "extra::Sq11DraftingDimlunitFormats"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 131,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return s.prefix - dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_dimtext.h:131:19: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 131,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) - s.suffix;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_dimtext.h:131:85: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 2
+  }
+ },
+ "seconds": {
+  "wall_total": 18.4,
+  "per_mutant_wall": 1.7,
+  "per_mutant_worker_mean": 3.3,
+  "build_mean": 3.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (!(unit_code == 2)) {",
+   "build_seconds": 3.01,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "test_seconds": 0.01,
+   "seconds": 3.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (unit_code == -2) {",
+   "build_seconds": 3.27,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: decimal text with DIMZIN 8 drops trailing zeros",
+   "test_seconds": 0.01,
+   "seconds": 3.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (unit_code == 1) {",
+   "build_seconds": 3.57,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "test_seconds": 0.01,
+   "seconds": 3.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (unit_code != 2) {",
+   "build_seconds": 3.39,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "test_seconds": 0.01,
+   "seconds": 3.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "  if (unit_code == 2) {",
+   "mutated": "  if (unit_code == 3) {",
+   "build_seconds": 4.0,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 3 engineering 5432.1 in with 1 decimal",
+   "test_seconds": 0.01,
+   "seconds": 4.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 119,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  u.lunits = unit_code;",
+   "mutated": "  ;",
+   "build_seconds": 4.12,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "test_seconds": 0.01,
+   "seconds": 4.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 120,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  u.luprec = dec;",
+   "mutated": "  ;",
+   "build_seconds": 4.4,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "test_seconds": 0.01,
+   "seconds": 4.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 130,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double v = dimdetail::RoundToMultiple(measured * s.dimlfac, s.dimrnd);",
+   "mutated": "  const double v = dimdetail::RoundToMultiple(measured / s.dimlfac, s.dimrnd);",
+   "build_seconds": 4.42,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 5 text of 543.21 x DIMLFAC 10",
+   "test_seconds": 0.01,
+   "seconds": 4.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 131,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;",
+   "mutated": "  return s.prefix - dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;",
+   "build_seconds": 1.2,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_dimtext.h:131:19: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 131,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;",
+   "mutated": "  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) - s.suffix;",
+   "build_seconds": 0.98,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_dimtext.h:131:85: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 0.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 131,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;",
+   "mutated": "  return {};",
+   "build_seconds": 3.38,
+   "killed_by": "extra::Sq11DraftingDimlunitFormats",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimlunit 1 scientific 5432.1 with 3 decimals",
+   "test_seconds": 0.0,
+   "seconds": 3.38
+  }
+ ]
+}

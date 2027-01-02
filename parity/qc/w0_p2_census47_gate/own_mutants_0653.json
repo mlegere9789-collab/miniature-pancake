@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 56,
+"original": "ms::MkSwitch(\"screen.fills\", true),",
+"mutated": "ms::MkSwitch(\"screen.fills\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 56,
+"original": "ms::MkSwitch(\"screen.fills\", true),",
+"mutated": "ms::MkSwitch(\"screen.fillsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

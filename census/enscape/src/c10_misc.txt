@@ -1,0 +1,20 @@
+Wind Animation For Vegetation|Rendering|feature|Trees and grass sway in the wind|Foliage wind|
+Animated Water|Rendering|feature|Water surface moves over time|Water animation determinism|
+Window Reflections|Rendering|feature|Glass reflects the surroundings|Window reflections|
+Soft Shadows|Rendering|feature|Penumbra from large light sources|Soft shadow width|
+Volumetric Light|Rendering|feature|Visible light beams in fog or haze|Volumetric light shafts|U
+Sky Reflection On Glass|Rendering|feature|Sky visible in reflections of windows|Sky in glass|
+Illumination Of Emissive Panels|Rendering|feature|Light panels in ceilings brighten rooms|Ceiling light panels|
+Two Point Perspective Mode|Camera|feature|Vertical lines stay parallel in the view|Perspective correction|
+Lens Distortion Control|Camera|setting|Barrel or pincushion warping of the image|Lens distortion|U
+Render Style White|Render Style|setting|All surfaces in plain white with lighting|White mode|
+Render Style Clay|Render Style|setting|Uniform clay colour with shading|Clay mode|U
+Render Style Outline|Render Style|setting|Line drawing look over simple shading|Outline style|U
+Render Style Depth|Render Style|setting|Greyscale by distance|Depth view|U
+Render Style Material ID|Render Style|setting|Flat colour per material|Material identifier view|U
+Background Colour|Render Style|setting|Plain colour behind the model|Solid colour background|U
+Background Image|Render Style|setting|Picture behind the model|Background image|U
+Pause Rendering When Idle|Enscape Settings > Rendering|setting|Save graphics resources when the window is unfocused||U
+Render Window On Second Monitor|Enscape UI|feature|Place the render window on another display||U
+Update Notification|Enscape UI|feature|Message when a newer version is available||U
+Rhino Render Mesh Settings|Host: Rhino|feature|Rhino mesh density options feed Enscape meshing|Mesh tolerance|

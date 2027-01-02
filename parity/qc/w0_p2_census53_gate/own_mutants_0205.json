@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 35,
+"original": "MkSwitch(\"acad.arrayeditstate\", false),",
+"mutated": "MkSwitch(\"acad.arrayeditstate\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 35,
+"original": "MkSwitch(\"acad.arrayeditstate\", false),",
+"mutated": "MkSwitch(\"acad.arrayeditstatex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

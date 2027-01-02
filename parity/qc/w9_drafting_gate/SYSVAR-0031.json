@@ -1,0 +1,371 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0031",
+ "tests": [
+  "extra::Sq9DraftingPolylineDefaults"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 19,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 1,
+  "unresolved": 0,
+  "first_pass_rate": 0.95,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   19
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   698,
+   "return <expr> -> return {}",
+   "returning {} for a double is 0, the same value as the original"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 699,
+   "function": "dino8::kernel::cad2d::sv::PolylinePatternPhaseAtVertex(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::fmod(length_so_far, pattern_length);",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 701,
+   "function": "dino8::kernel::cad2d::sv::EllipseCommandMakesPolyline(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline bool EllipseCommandMakesPolyline(const Store& s) { return s.Num(\"PELLIPSE\") != 0; }",
+   "mutated": "inline bool EllipseCommandMakesPolyline(const Store& s) { return s.Num(\"PELLIPSE\") != 1; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 698,
+   "function": "dino8::kernel::cad2d::sv::PolylinePatternPhaseAtVertex(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (s.Num(\"PLINEGEN\") == 0 || pattern_length <= 0) return 0;",
+   "mutated": "  if (s.Num(\"PLINEGEN\") == 0 || pattern_length <= 0) return {};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 221,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"PLINEGEN\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PLINEGEN\", 0).Min(0).Max(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 220,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"PLINEWID\", 0).Min(0).Saved(),",
+   "mutated": "      MkReal(\"PLINEWID\", 1).Min(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 222,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      MkInt(\"PLINETYPE\", 2).Min(0).Max(2),",
+   "mutated": "      MkInt(\"PLINETYPE\", 2).Min(0).Max(3),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 223,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"PELLIPSE\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PELLIPSE\", 1).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 698,
+   "function": "dino8::kernel::cad2d::sv::PolylinePatternPhaseAtVertex(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  if (s.Num(\"PLINEGEN\") == 0 || pattern_length <= 0) return 0;",
+   "mutated": "  if (s.Num(\"PLINEGEN\") == 0 || pattern_length >= 0) return 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 701,
+   "function": "dino8::kernel::cad2d::sv::EllipseCommandMakesPolyline(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline bool EllipseCommandMakesPolyline(const Store& s) { return s.Num(\"PELLIPSE\") != 0; }",
+   "mutated": "inline bool EllipseCommandMakesPolyline(const Store& s) { return s.Num(\"PELLIPSE\") == 0; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 221,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"PLINEGEN\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PLINEGEN\", 0).Min(0).Max(-1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 220,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"PLINEWID\", 0).Min(0).Saved(),",
+   "mutated": "      MkReal(\"PLINEWID\", 0).Min(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 222,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      MkInt(\"PLINETYPE\", 2).Min(0).Max(2),",
+   "mutated": "      MkInt(\"PLINETYPE\", 2).Min(0).Max(-2),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 223,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"PELLIPSE\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PELLIPSE\", 0).Min(0).Max(-1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 698,
+   "function": "dino8::kernel::cad2d::sv::PolylinePatternPhaseAtVertex(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (s.Num(\"PLINEGEN\") == 0 || pattern_length <= 0) return 0;",
+   "mutated": "  if (!(s.Num(\"PLINEGEN\") == 0 || pattern_length <= 0)) return 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 221,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"PLINEGEN\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PLINEGEN\", 0).Min(0).Max(2).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 222,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"PLINETYPE\", 2).Min(0).Max(2),",
+   "mutated": "      MkInt(\"PLINETYPE\", 2).Min(1).Max(2),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 223,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"PELLIPSE\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PELLIPSE\", 0).Min(0).Max(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 698,
+   "function": "dino8::kernel::cad2d::sv::PolylinePatternPhaseAtVertex(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (s.Num(\"PLINEGEN\") == 0 || pattern_length <= 0) return 0;",
+   "mutated": "  if (s.Num(\"PLINEGEN\") == 0 || pattern_length <= 0) return 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 221,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"PLINEGEN\", 0).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"PLINEGEN\", 1).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 222,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "      MkInt(\"PLINETYPE\", 2).Min(0).Max(2),",
+   "mutated": "      MkInt(\"PLINETYPE\", 1).Min(0).Max(2),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingPolylineDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (s.Num(\"PLINEGEN\") == 0 || pattern_length <= 0) return 0;",
+   "new": "if (s.Num(\"PLINEGEN\") != 0 || pattern_length <= 0) return 0;",
+   "desc": "PLINEGEN inverted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PLINEGEN 0: the pattern restarts at every vertex"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingPolylineDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return std::fmod(length_so_far, pattern_length);",
+   "new": "return length_so_far;",
+   "desc": "phase is the whole length",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PLINEGEN 1: phases 1.5, 0, 1.9 and 1 (10 mod 3)"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingPolylineDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"PLINETYPE\", 2).Min(0).Max(2),",
+   "new": "MkInt(\"PLINETYPE\", 2).Min(0).Max(2).Saved(),",
+   "desc": "PLINETYPE saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PLINETYPE is a session setting"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingPolylineDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"PELLIPSE\", 0).Min(0).Max(1).Saved(),",
+   "new": "MkInt(\"PELLIPSE\", 1).Min(0).Max(1).Saved(),",
+   "desc": "PELLIPSE default 1",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PELLIPSE: imperial default 0.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingPolylineDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"PLINEWID\", 0).Min(0).Saved(),",
+   "new": "MkReal(\"PLINEWID\", 0).Saved(),",
+   "desc": "negative width allowed",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PLINEWID: -0.001000 below the range refused, value kept"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingPolylineDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"PELLIPSE\") != 0; }",
+   "new": "return s.Num(\"PELLIPSE\") == 0; }",
+   "desc": "PELLIPSE inverted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PELLIPSE 0: the ellipse command makes a true ellipse"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0031",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingPolylineDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"PLINEGEN\", 0).Min(0).Max(1).Saved(),",
+   "new": "MkInt(\"PLINEGEN\", 0).Min(0).Max(1),",
+   "desc": "PLINEGEN not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: PLINEWID, PLINEGEN and PELLIPSE are written into the drawing"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

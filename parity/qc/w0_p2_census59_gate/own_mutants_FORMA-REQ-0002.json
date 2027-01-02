@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 61,
+"original": "ms::MkChoice(\"export.table_format\", {\"csv\", \"xlsx\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"export.table_format\", {\"csv\", \"xlsx\"}, \"xlsx\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 61,
+"original": "ms::MkChoice(\"export.table_format\", {\"csv\", \"xlsx\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"export.table_formatx\", {\"csv\", \"xlsx\"}, \"csv\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 61,
+"original": "ms::MkChoice(\"export.table_format\", {\"csv\", \"xlsx\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"export.table_format\", {\"csvz\", \"xlsx\"}, \"csv\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 61,
+"original": "ms::MkChoice(\"export.table_format\", {\"csv\", \"xlsx\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"export.table_format\", {\"csv\"}, \"csv\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

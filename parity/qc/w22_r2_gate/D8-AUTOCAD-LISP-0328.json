@@ -1,0 +1,385 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0328FileSize",
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany",
+  "extra::Sq22R2FileSizeOfAFileThatCannotBeOpenedIsNilAndOfAReadableOneIsItsLength"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:2999-3011"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "f331eac008a16a1a89146c9d4a448a9b9ea659b9",
+ "seed": "2",
+ "executed_line_count": 12,
+ "candidate_mutants": 17,
+ "baseline": {
+  "extra::Sq8ScriptLisp0328FileSize": {
+   "seconds": 0.02,
+   "checks_ok": 14,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0328FileSize"
+   ]
+  },
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+   ]
+  },
+  "extra::Sq22R2FileSizeOfAFileThatCannotBeOpenedIsNilAndOfAReadableOneIsItsLength": {
+   "seconds": 0.02,
+   "checks_ok": 2,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileSizeOfAFileThatCannotBeOpenedIsNilAndOfAReadableOneIsItsLength"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 6,
+ "survived": 1,
+ "compile_failed": 4,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8571,
+ "survivors": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3008,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      std::fclose(fp);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3000,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-file-size\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-size\", a, -1, 1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got error: too few arguments to vl-file-size]",
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3000,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-file-size\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-size\", a, 1, 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got error: too many arguments to vl-file-size]",
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3003,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-size\", a[0]));",
+   "mutated": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-size\", a[1]));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got error: bad argument type: stringp:  in vl-file-size]",
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3004,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (fs::is_directory(p, ec)) return Int(0);",
+   "mutated": "      if (!(fs::is_directory(p, ec))) return Int(0);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got 0 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3005,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!fs::is_regular_file(p, ec)) return Nil();",
+   "mutated": "      if (fs::is_regular_file(p, ec)) return Nil();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3007,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!fp) return Nil();   // there but not readable",
+   "mutated": "      if (fp) return Nil();   // there but not readable",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3004,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      if (fs::is_directory(p, ec)) return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3004:44: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3005,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      if (!fs::is_regular_file(p, ec)) return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3005:48: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3007,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      if (!fp) return {};   // there but not readable",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3007:24: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3010,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3010:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 4
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 4
+  }
+ },
+ "seconds": {
+  "wall_total": 415.5,
+  "per_mutant_wall": 37.8,
+  "per_mutant_worker_mean": 37.8,
+  "build_mean": 37.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3000,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      NeedArgs(\"vl-file-size\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-size\", a, -1, 1);",
+   "build_seconds": 47.79,
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got error: too few arguments to vl-file-size]",
+   "test_seconds": 0.03,
+   "seconds": 47.86
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3000,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      NeedArgs(\"vl-file-size\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-size\", a, 1, 0);",
+   "build_seconds": 41.73,
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got error: too many arguments to vl-file-size]",
+   "test_seconds": 0.03,
+   "seconds": 41.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3003,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-size\", a[0]));",
+   "mutated": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-size\", a[1]));",
+   "build_seconds": 55.3,
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got error: bad argument type: stringp:  in vl-file-size]",
+   "test_seconds": 0.02,
+   "seconds": 55.34
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3004,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (fs::is_directory(p, ec)) return Int(0);",
+   "mutated": "      if (fs::is_directory(p, ec)) return {};",
+   "build_seconds": 6.54,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3004:44: error: returning initializer list",
+   "seconds": 6.57
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3004,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (fs::is_directory(p, ec)) return Int(0);",
+   "mutated": "      if (!(fs::is_directory(p, ec))) return Int(0);",
+   "build_seconds": 58.69,
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got 0 (type 2)]",
+   "test_seconds": 0.02,
+   "seconds": 58.74
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3005,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (!fs::is_regular_file(p, ec)) return Nil();",
+   "mutated": "      if (!fs::is_regular_file(p, ec)) return {};",
+   "build_seconds": 9.97,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3005:48: error: returning initializer list",
+   "seconds": 10.0
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3005,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!fs::is_regular_file(p, ec)) return Nil();",
+   "mutated": "      if (fs::is_regular_file(p, ec)) return Nil();",
+   "build_seconds": 57.6,
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got nil (type 0)]",
+   "test_seconds": 0.03,
+   "seconds": 57.66
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3007,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (!fp) return Nil();   // there but not readable",
+   "mutated": "      if (!fp) return {};   // there but not readable",
+   "build_seconds": 11.02,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3007:24: error: returning initializer list",
+   "seconds": 11.04
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3007,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!fp) return Nil();   // there but not readable",
+   "mutated": "      if (fp) return Nil();   // there but not readable",
+   "build_seconds": 64.21,
+   "killed_by": "extra::Sq8ScriptLisp0328FileSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got nil (type 0)]",
+   "test_seconds": 0.03,
+   "seconds": 64.28
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3008,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      std::fclose(fp);",
+   "mutated": "      ;",
+   "build_seconds": 53.68,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 53.75
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3010,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#144}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return ec ? Nil() : Int(static_cast<long long>(n));",
+   "mutated": "      return {};",
+   "build_seconds": 8.35,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3010:15: error: returning initializer list",
+   "seconds": 8.42
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "row": "D8-BLENDER-SPLIT-0276",
+ "tests": [
+  "extra::Sq10MeshShrinkFattenWeightsAndEvenThickness"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 31,
+ "killed": 26,
+ "equivalent": 5,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "h1",
+   "desc": "even factor inverted",
+   "killed": true,
+   "first_failure": "FAILED: even thickness: R' = 2 + d sqrt 3 = 2.86603, volume 31.3891",
+   "equivalent": null
+  },
+  {
+   "id": "h2",
+   "desc": "weights ignored",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "h3",
+   "desc": "weight applied twice",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "h4",
+   "desc": "normals not unitized",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "h5",
+   "desc": "vertex normal weighted by face count instead of area",
+   "killed": true,
+   "first_failure": "FAILED: ridge vertices move along the area-weighted normal (1, 0, 3)/sqrt 10",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2133_0",
+   "desc": " < : for (int v = 0; v < nv; ++v) { -> for (int v = 0; v <= nv; ++v) {",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "loop bound one too large reads one slot past a vector: undefined behaviour"
+  },
+  {
+   "id": "0276_2127_1",
+   "desc": "\\b0\\b(?!\\.): for (int v = 0; v < nv; ++v) { -> for (int v = 1; v < nv; ++v) {",
+   "killed": true,
+   "first_failure": "FAILED: even thickness: R' = 2 + d sqrt 3 = 2.86603, volume 31.3891",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2139_2",
+   "desc": "delete: out.raw().m_FN.Destroy(); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: the result carries no stale face or vertex normals (the vertices moved)",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2128_3",
+   "desc": " / : const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<s -> const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<s",
+   "killed": true,
+   "first_failure": "FAILED: even thickness: R' = 2 + d sqrt 3 = 2.86603, volume 31.3891",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2129_4",
+   "desc": "1e-6: if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c; -> if (c >= 1e-3) factor[static_cast<size_t>(v)] = 1.0 / c;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "threshold flip (1e-6 to 1e-3) for a mean cosine that never lies between the two values"
+  },
+  {
+   "id": "0276_2109_5",
+   "desc": "\\b0\\b(?!\\.): std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(0, 0,  -> std::vector<Vector3d> normals(static_cast<size_t>(nv), Vector3d(1, 0, ",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2136_6",
+   "desc": "delete: out.raw().m_V[v] = ON_3fPoint(moved); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2128_7",
+   "desc": " > : const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<s -> const double c = count[static_cast<size_t>(v)] >= 0 ? sum[static_cast<",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a vertex with no faces gives 0/0 = NaN, which fails the next comparison like the 0 it replaces"
+  },
+  {
+   "id": "0276_2135_8",
+   "desc": " \\+ : const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w  -> const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) - (distance * w ",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2121_9",
+   "desc": "negate: if (!fn.Unitize()) continue; -> if (!(!fn.Unitize())) continue;",
+   "killed": true,
+   "first_failure": "FAILED: even thickness: R' = 2 + d sqrt 3 = 2.86603, volume 31.3891",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2124_10",
+   "desc": "\\+\\+: ++count[static_cast<size_t>(v)]; -> --count[static_cast<size_t>(v)];",
+   "killed": true,
+   "first_failure": "FAILED: even thickness: R' = 2 + d sqrt 3 = 2.86603, volume 31.3891",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2116_11",
+   "desc": "negate: if (even) { -> if (!(even)) {",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2134_12",
+   "desc": "\\b0\\b(?!\\.): const double w = weights.empty() ? 1.0 : weights[static_cast<size_t>(v -> const double w = weights.empty() ? 1.1 : weights[static_cast<size_t>(v",
+   "killed": true,
+   "first_failure": "FAILED: no weights: every vertex moves by 0.5, R' = 2.5",
+   "equivalent": null
+  },
+  {
+   "id": "0276_2135_13",
+   "desc": " \\* : const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance * w  -> const ON_3dPoint moved = ON_3dPoint(out.raw().m_V[v]) + (distance / w ",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2129_3",
+   "desc": " / : if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c; -> if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 * c;",
+   "killed": true,
+   "first_failure": "FAILED: weights together with even thickness: vertex i moves by d w_i sqrt 3 along its axis",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2115_4",
+   "desc": "\\b1\\.0\\b: std::vector<double> factor(static_cast<size_t>(nv), 1.0); -> std::vector<double> factor(static_cast<size_t>(nv), 0.0);",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2121_5",
+   "desc": "\\bcontinue;: if (!fn.Unitize()) continue; -> if (!fn.Unitize()) break;",
+   "killed": true,
+   "first_failure": "FAILED: a zero-area triangle in front of the faces changes nothing: every octahedron vertex still moves by d sqrt 3",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2129_6",
+   "desc": " >= : if (c >= 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c; -> if (c > 1e-6) factor[static_cast<size_t>(v)] = 1.0 / c;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a mean cosine of exactly 1e-6 does not occur"
+  },
+  {
+   "id": "b0276_2128_7",
+   "desc": "\\b0\\b(?!\\.): const double c = count[static_cast<size_t>(v)] > 0 ? sum[static_cast<s -> const double c = count[static_cast<size_t>(v)] > 1 ? sum[static_cast<s",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a vertex of a single face has its normal along the face normal, mean cosine 1, factor 1 either way"
+  },
+  {
+   "id": "b0276_2127_9",
+   "desc": "\\+\\+: for (int v = 0; v < nv; ++v) { -> for (int v = 0; v < nv; --v) {",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2117_15",
+   "desc": "\\b0\\b(?!\\.): std::vector<double> sum(static_cast<size_t>(nv), 0.0); -> std::vector<double> sum(static_cast<size_t>(nv), 0.1);",
+   "killed": true,
+   "first_failure": "FAILED: weights together with even thickness: vertex i moves by d w_i sqrt 3 along its axis",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2118_17",
+   "desc": "\\b0\\b(?!\\.): std::vector<int> count(static_cast<size_t>(nv), 0); -> std::vector<int> count(static_cast<size_t>(nv), 1);",
+   "killed": true,
+   "first_failure": "FAILED: weights together with even thickness: vertex i moves by d w_i sqrt 3 along its axis",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2133_19",
+   "desc": "\\b0\\b(?!\\.): for (int v = 0; v < nv; ++v) { -> for (int v = 1; v < nv; ++v) {",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2138_21",
+   "desc": "delete: out.raw().m_N.Destroy(); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: the result carries no stale face or vertex normals (the vertices moved)",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2115_22",
+   "desc": "\\b0\\b(?!\\.): std::vector<double> factor(static_cast<size_t>(nv), 1.0); -> std::vector<double> factor(static_cast<size_t>(nv), 1.1);",
+   "killed": true,
+   "first_failure": "FAILED: weights (1, 0, 0.5, 2, -1, 0.25) at d = 0.5: vertex i at (2 + 0.5 w_i) on its axis",
+   "equivalent": null
+  },
+  {
+   "id": "b0276_2134_23",
+   "desc": "\\b1\\.0\\b: const double w = weights.empty() ? 1.0 : weights[static_cast<size_t>(v -> const double w = weights.empty() ? 0.0 : weights[static_cast<size_t>(v",
+   "killed": true,
+   "first_failure": "FAILED: no weights: every vertex moves by 0.5, R' = 2.5",
+   "equivalent": null
+  }
+ ]
+}

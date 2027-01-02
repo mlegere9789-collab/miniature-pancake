@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 52,
+"original": "ms::MkChoice(\"render.default_engine\", {\"fast\", \"standard\", \"detailed\"}, \"fast\"),",
+"mutated": "ms::MkChoice(\"render.default_engine\", {\"fast\", \"standard\", \"detailed\"}, \"standard\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 52,
+"original": "ms::MkChoice(\"render.default_engine\", {\"fast\", \"standard\", \"detailed\"}, \"fast\"),",
+"mutated": "ms::MkChoice(\"render.default_enginex\", {\"fast\", \"standard\", \"detailed\"}, \"fast\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 52,
+"original": "ms::MkChoice(\"render.default_engine\", {\"fast\", \"standard\", \"detailed\"}, \"fast\"),",
+"mutated": "ms::MkChoice(\"render.default_engine\", {\"fastz\", \"standard\", \"detailed\"}, \"fast\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 52,
+"original": "ms::MkChoice(\"render.default_engine\", {\"fast\", \"standard\", \"detailed\"}, \"fast\"),",
+"mutated": "ms::MkChoice(\"render.default_engine\", {\"fast\", \"standard\"}, \"fast\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

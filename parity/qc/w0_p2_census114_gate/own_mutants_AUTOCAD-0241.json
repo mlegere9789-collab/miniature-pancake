@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 32,
+"original": "ms::MkWhole(\"command.active_kinds\", 0, 0, 127),",
+"mutated": "ms::MkWhole(\"command.active_kinds\", 1, 0, 127),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 32,
+"original": "ms::MkWhole(\"command.active_kinds\", 0, 0, 127),",
+"mutated": "ms::MkWhole(\"command.active_kindsx\", 0, 0, 127),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 32,
+"original": "ms::MkWhole(\"command.active_kinds\", 0, 0, 127),",
+"mutated": "ms::MkWhole(\"command.active_kinds\", 0, 1, 127),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 32,
+"original": "ms::MkWhole(\"command.active_kinds\", 0, 0, 127),",
+"mutated": "ms::MkWhole(\"command.active_kinds\", 0, -1, 127),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 32,
+"original": "ms::MkWhole(\"command.active_kinds\", 0, 0, 127),",
+"mutated": "ms::MkWhole(\"command.active_kinds\", 0, 0, 128),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 32,
+"original": "ms::MkWhole(\"command.active_kinds\", 0, 0, 127),",
+"mutated": "ms::MkWhole(\"command.active_kinds\", 0, 0, 126),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 138,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 138,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

@@ -1,0 +1,496 @@
+# Revit API namespaces @scripting-api-ai
+Autodesk.Revit.DB | f | namespace with the database model, elements, geometry and parameters
+Autodesk.Revit.UI | f | namespace with user interface classes, ribbon, task dialogs and external commands
+Autodesk.Revit.UI.Selection | f | namespace with pick and selection classes
+Autodesk.Revit.UI.Events | f | namespace with user interface event arguments
+Autodesk.Revit.ApplicationServices | f | namespace with application, options and journaling services
+Autodesk.Revit.Attributes | f | namespace with attributes such as Transaction mode
+Autodesk.Revit.Creation | f | namespace with factories that create elements and geometry
+Autodesk.Revit.Exceptions | f | namespace with Revit specific exception classes
+Autodesk.Revit.DB.Architecture | f | namespace with rooms, stairs, railings and topography
+Autodesk.Revit.DB.Structure | f | namespace with rebar, loads, analytical model and structural types
+Autodesk.Revit.DB.Structure.StructuralSections | f | namespace with structural section shape parameters
+Autodesk.Revit.DB.Mechanical | f | namespace with ducts and mechanical systems
+Autodesk.Revit.DB.Plumbing | f | namespace with pipes and piping systems
+Autodesk.Revit.DB.Electrical | f | namespace with circuits, wires, cable trays and conduits
+Autodesk.Revit.DB.Analysis | f | namespace with energy analysis and analysis visualization
+Autodesk.Revit.DB.Events | f | namespace with database event arguments
+Autodesk.Revit.DB.ExtensibleStorage | f | namespace for attaching custom data to elements
+Autodesk.Revit.DB.ExternalService | f | namespace for external service registration
+Autodesk.Revit.DB.Fabrication | f | namespace with fabrication parts and configuration
+Autodesk.Revit.DB.IFC | f | namespace with IFC import and export classes
+Autodesk.Revit.DB.Lighting | f | namespace with light groups and light types
+Autodesk.Revit.DB.Macros | f | namespace with macro entry points
+Autodesk.Revit.DB.Steel | f | namespace with steel fabrication elements
+Autodesk.Revit.DB.Visual | f | namespace with material assets and appearance
+Autodesk.Revit.DB.PointClouds | f | namespace with point cloud classes
+Autodesk.Revit.DB.DirectContext3D | f | namespace for custom 3D graphics drawn into views
+Autodesk.Revit.DB.Plumbing.PlumbingUtils | uncertain | f | uncertain
+Autodesk.Revit.DB.Structure.RebarShapeDefinition | uncertain | f | uncertain
+Autodesk.Revit.DB.Document | uncertain | f | uncertain
+# Revit API: application and document @scripting-api-ai
+Application | p | represents the running Revit application and its settings
+UIApplication | p | represents the application as seen by the user interface
+ControlledApplication | p | represents the application with limited access during events
+UIControlledApplication | p | represents the application at start-up with ribbon control
+Document | p | represents a project or family document
+UIDocument | p | represents the user interface view of a document
+UIView | p | represents a view window in the interface
+ExternalCommandData | p | data passed to an external command
+IExternalCommand | p | interface implemented by add-in commands
+IExternalApplication | p | interface implemented by add-in applications
+IExternalCommandAvailability | p | interface that sets when a command is enabled
+IExternalEventHandler | p | interface of handlers run through external events
+ExternalEvent | p | lets a modeless window ask Revit to run code
+IUpdater | p | interface of updaters in the dynamic model update framework
+UpdaterRegistry | p | registers and manages updaters
+UpdaterId | p | unique id of an updater
+ChangePriority | p | priority class of an updater trigger
+UpdaterData | p | data passed to an updater when executed
+TaskDialog | p | Revit-style message dialog
+TaskDialogResult | p | result value of a task dialog
+TaskDialogCommonButtons | p | standard buttons of a task dialog
+TaskDialogIcon | p | icons of a task dialog
+RibbonPanel | p | panel on a ribbon tab
+RibbonItem | p | base class of ribbon controls
+PushButton | p | ribbon button that runs a command
+PushButtonData | p | definition data for a push button
+PulldownButton | p | ribbon dropdown with several commands
+PulldownButtonData | p | definition data for a pulldown button
+SplitButton | p | ribbon split button
+SplitButtonData | p | definition data for a split button
+ToggleButton | p | ribbon toggle button
+ComboBox | p | ribbon combo box
+TextBox | p | ribbon text box
+RadioButtonGroup | p | ribbon radio button group
+StackedItemData | p | definition data for stacked ribbon items
+DockablePane | p | docked user interface pane
+IDockablePaneProvider | p | interface that provides dockable pane content
+DockablePaneId | p | id of a dockable pane
+DockablePaneProviderData | p | data describing a dockable pane
+DockablePaneState | p | state of a dockable pane
+Selection (UI) | p | gives access to the user selection
+ISelectionFilter | p | interface that restricts what a user may pick
+ObjectType | p | kinds of objects a pick can return
+PickedBox | p | result of a box pick
+Result | p | return value of an external command
+TransactionAttribute | p | attribute that sets a command transaction mode
+TransactionMode | p | manual or read-only mode of a command
+RegenerationAttribute | p | attribute that sets regeneration option
+JournalingAttribute | p | attribute that sets journaling mode
+ControlledApplication.DocumentOpened | uncertain | p | uncertain
+Autodesk.Revit.Creation.Application | p | factory creating geometry and utility objects
+Autodesk.Revit.Creation.Document | p | factory creating elements in a project document
+FamilyItemFactory | p | factory creating family elements in a family document
+ItemFactoryBase | p | base class of element factories
+# Revit API: elements and geometry @scripting-api-ai
+Element | p | base class of all model and view elements
+ElementId | p | unique integer id of an element
+ElementType | p | base class of types such as wall types
+Category | p | classification of elements such as walls or doors
+Categories | p | collection of all categories in a document
+BuiltInCategory | p | enumeration of built-in categories
+BuiltInParameter | p | enumeration of built-in parameters
+Parameter | p | named value attached to an element
+Definition | p | description of a parameter
+InternalDefinition | p | definition of a project or built-in parameter
+ExternalDefinition | p | definition of a shared parameter in a file
+DefinitionFile | p | shared parameter file
+DefinitionGroup | p | group of definitions inside a shared parameter file
+ParameterElement | p | element holding a project parameter
+SharedParameterElement | p | element holding a shared parameter
+GlobalParameter | p | project-wide parameter element
+ForgeTypeId | p | identifier of data type, unit or parameter group
+SpecTypeId | p | identifiers of parameter spec types
+UnitTypeId | p | identifiers of units
+GroupTypeId | p | identifiers of parameter groups
+ParameterTypeId | p | identifiers of built-in parameters
+UnitUtils | p | converts values between units
+Units | p | project unit settings
+FormatOptions | p | formatting of unit display
+FilteredElementCollector | p | searches the document for elements by filters
+FilteredWorksetCollector | p | searches the document for worksets
+ElementFilter | p | base class of element filters
+ElementQuickFilter | p | base class of fast filters
+ElementSlowFilter | p | base class of slow filters
+ElementClassFilter | p | filters by element class
+ElementCategoryFilter | p | filters by category
+ElementMulticlassFilter | p | filters by several classes
+ElementMulticategoryFilter | p | filters by several categories
+ElementIsElementTypeFilter | p | filters element types or instances
+ElementIsCurveDrivenFilter | p | filters curve-driven elements
+ElementOwnerViewFilter | p | filters elements owned by a view
+ElementLevelFilter | p | filters elements by level
+ElementDesignOptionFilter | p | filters by design option
+ElementWorksetFilter | p | filters by workset
+ElementPhaseStatusFilter | p | filters by phase status
+ElementStructuralTypeFilter | p | filters by structural type
+ElementParameterFilter | p | filters by parameter rules
+ExclusionFilter | p | excludes given element ids
+FamilyInstanceFilter | p | filters instances of a family symbol
+FamilySymbolFilter | p | filters symbols of a family
+LogicalAndFilter | p | combines filters with and
+LogicalOrFilter | p | combines filters with or
+BoundingBoxContainsPointFilter | p | filters elements that contain a point
+BoundingBoxIntersectsFilter | p | filters elements intersecting a bounding box
+BoundingBoxIsInsideFilter | p | filters elements inside a bounding box
+ElementIntersectsElementFilter | p | filters elements that intersect another element
+ElementIntersectsSolidFilter | p | filters elements that intersect a solid
+ElementIntersectsBoundingBoxFilter | p | filters elements that intersect a box
+ParameterFilterElement | p | view filter element with category and rules
+ParameterFilterRuleFactory | p | creates parameter filter rules
+FilterRule | p | base class of filter rules
+FilterStringRule | p | filter rule on text
+FilterIntegerRule | p | filter rule on integers
+FilterDoubleRule | p | filter rule on numbers
+FilterElementIdRule | p | filter rule on element ids
+Transaction | p | unit of change to the document
+SubTransaction | p | nested sub unit of change
+TransactionGroup | p | group of transactions
+TransactionStatus | p | status of a transaction
+FailureMessage | p | message describing a failure
+FailuresAccessor | p | gives access to failures during processing
+FailureMessageAccessor | p | accessor for one failure
+IFailuresPreprocessor | p | interface to preprocess failures
+IFailuresProcessor | p | interface to process failures
+FailureDefinitionId | p | id of a failure definition
+BuiltInFailures | p | catalogue of built-in failure ids
+FailureSeverity | p | severity levels of failures
+FailureProcessingResult | p | result of failure handling
+FailureHandlingOptions | p | options for failure handling in a transaction
+TransactWithCentralOptions | p | options for operations with the central model
+SynchronizeWithCentralOptions | p | options when synchronising
+RelinquishOptions | p | options for relinquishing ownership
+OpenOptions | p | options for opening documents
+SaveOptions | p | options for saving documents
+SaveAsOptions | p | options for saving documents under a new name
+WorksetConfiguration | p | defines which worksets to open
+WorksharingUtils | p | utilities for worksharing status and ownership
+Workset | p | named group of elements in a workshared model
+WorksetId | p | id of a workset
+WorksetTable | p | table of worksets in a document
+WorksharingDisplaySettings | p | settings of worksharing display modes
+ModelPath | p | location of a model file
+ModelPathUtils | p | converts between user paths and model paths
+CentralModelPath | uncertain | p | uncertain
+FilePath | p | file path used for models
+XYZ | p | point or vector in 3D
+UV | p | point or vector in 2D
+Line | p | straight curve
+Arc | p | circular arc curve
+Ellipse | p | elliptical curve
+HermiteSpline | p | curve defined by points and tangents
+NurbSpline | p | non-uniform rational B-spline curve
+CylindricalHelix | p | helical curve
+Curve | p | base class of curves
+CurveLoop | p | ordered loop of curves
+CurveArray | p | array of curves
+CurveArrArray | p | array of curve arrays
+CurveElement | p | base class of curve elements
+ModelCurve | p | model line element
+DetailCurve | p | detail line element
+SketchPlane | p | plane used for sketching
+Plane | p | plane defined by origin and axes
+Transform | p | affine transformation
+BoundingBoxXYZ | p | axis-aligned box in 3D
+BoundingBoxUV | p | box in 2D
+Outline | p | axis-aligned box used in filters
+Options (Geometry) | p | options that control geometry extraction
+GeometryElement | p | container of geometry objects
+GeometryObject | p | base class of geometry objects
+GeometryInstance | p | placed instance of symbol geometry
+Solid | p | closed volume of faces
+Face | p | bounded surface of a solid
+PlanarFace | p | planar face
+CylindricalFace | p | cylindrical face
+ConicalFace | p | conical face
+RevolvedFace | p | revolved face
+RuledFace | p | ruled face
+HermiteFace | p | hermite spline face
+Edge | p | boundary curve between faces
+Mesh | p | triangulated surface
+SolidUtils | p | utilities for solids
+BooleanOperationsUtils | p | boolean operations for solids
+JoinGeometryUtils | p | utilities for joining and cutting geometry
+GeometryCreationUtilities | p | creates solids by extrusion, revolution and sweep
+CurveLoopIterator | p | iterator over a curve loop
+ElementTransformUtils | p | copy, move, rotate and mirror elements
+LinkElementId | p | id of an element that may live in a link
+Reference | p | stable pointer to geometry
+ReferenceArray | p | array of references
+ReferencePlane | p | reference plane element
+DatumPlane | p | base class of datum elements
+Level | p | level element
+Grid | p | grid element
+Wall | p | wall element
+WallType | p | wall type
+WallSweep | p | wall sweep or reveal element
+WallSweepInfo | p | sweep or reveal definition data
+Floor | p | floor element
+FloorType | p | floor type
+Ceiling | p | ceiling element
+CeilingType | p | ceiling type
+RoofBase | p | base class of roofs
+FootPrintRoof | p | roof created from a footprint
+ExtrusionRoof | p | roof created by extrusion
+RoofType | p | roof type
+Opening | p | opening cut in a host
+CurtainSystem | p | curtain system on faces
+CurtainGrid | p | grid of a curtain wall
+CurtainGridLine | p | line of a curtain grid
+Panel | p | curtain panel element
+Mullion | p | mullion element
+MullionType | p | mullion type
+FamilyInstance | p | placed instance of a family symbol
+FamilySymbol | p | type of a loadable family
+Family | p | loadable family definition
+FamilyManager | p | manages types and parameters in a family document
+FamilyParameter | p | parameter of a family
+FamilyType | p | one type within a family
+IFamilyLoadOptions | p | interface controlling family load behaviour
+AssemblyInstance | p | assembly element
+AssemblyViewUtils | p | creates assembly views
+Part | p | part created from an element layer
+PartUtils | p | utilities for parts
+DividedSurface | p | divided surface element
+DividedPath | p | divided path element
+AdaptiveComponentFamilyUtils | p | utilities for adaptive families
+AdaptiveComponentInstanceUtils | p | utilities for adaptive instances
+Group | p | group instance
+GroupType | p | group type
+Dimension | p | dimension element
+DimensionType | p | dimension type
+SpotDimension | p | spot dimension element
+TextNote | p | text note element
+TextNoteType | p | text note type
+TextNoteOptions | p | options for creating text notes
+IndependentTag | p | tag element
+TagMode | p | tag mode enum
+TagOrientation | p | tag orientation enum
+AnnotationSymbol | p | annotation symbol element
+RevisionCloud | p | revision cloud element
+Revision | p | revision element
+View | p | base class of views
+View3D | p | 3D view
+ViewPlan | p | plan view
+ViewSection | p | section or elevation or callout view
+ViewSheet | p | sheet view
+ViewDrafting | p | drafting view
+ViewSchedule | p | schedule view
+ViewFamilyType | p | view type
+ViewFamily | p | view family enum
+Viewport | p | view placed on a sheet
+OverrideGraphicSettings | p | graphic override settings
+DisplayStyle | p | visual style enum
+ScheduleDefinition | p | definition of a schedule
+ScheduleField | p | field of a schedule
+ScheduleFilter | p | filter of a schedule
+ScheduleSortGroupField | p | sort and group field of a schedule
+TableData | p | data of a table view
+TableSectionData | p | section of a table
+Material | p | material element
+AppearanceAssetElement | p | rendering appearance asset element
+PropertySetElement | p | structural or thermal asset element
+StructuralAsset | p | structural properties of a material
+ThermalAsset | p | thermal properties of a material
+FillPatternElement | p | fill pattern element
+LinePatternElement | p | line pattern element
+GraphicsStyle | p | graphics style of line and category
+GraphicsStyleType | p | enum of graphics style kinds
+Phase | p | phase element
+PhaseFilter | p | phase filter element
+DesignOption | p | design option element
+ProjectLocation | p | project location element
+SiteLocation | p | geographic site location
+ProjectPosition | p | position in shared coordinates
+ProjectInfo | p | project information element
+BasePoint | p | project base point or survey point
+SunAndShadowSettings | p | sun and shadow settings of a view
+ColorFillScheme | p | colour scheme for rooms or areas
+ColorFillLegend | p | legend of a colour scheme
+PrintManager | p | manages printing
+PrintSetup | p | print setup settings
+ViewSheetSet | p | named set of sheets and views
+ViewSet | p | set of views
+PrintParameters | p | print parameters
+PaperSize | p | paper size
+RevitLinkType | p | type of linked Revit model
+RevitLinkInstance | p | instance of linked Revit model
+ImportInstance | p | instance of an imported CAD file
+CADLinkType | p | type of a CAD link
+DWGImportOptions | p | options for importing DWG
+DWGExportOptions | p | options for exporting DWG
+DXFExportOptions | uncertain | p | uncertain
+DGNExportOptions | p | options for exporting DGN
+IFCExportOptions | p | options for exporting IFC
+IFCImportOptions | p | options for importing IFC
+PDFExportOptions | p | options for exporting PDF
+ImageExportOptions | p | options for exporting images
+NavisworksExportOptions | p | options for exporting NWC
+FBXExportOptions | p | options for exporting FBX
+SATExportOptions | p | options for exporting SAT
+ExportDWGSettings | p | stored DWG export setup
+ExporterIFC | p | IFC exporter context
+IExporterIFC | uncertain | p | uncertain
+Autodesk.Revit.DB.IFC.IFCFile | uncertain | p | uncertain
+PointCloudInstance | p | placed point cloud
+PointCloudType | p | point cloud type
+PointCloudFilter | p | filter for points
+PointCollection | p | collection of points
+CloudPoint | p | one point of a cloud
+Schema | p | extensible storage schema
+SchemaBuilder | p | builds extensible storage schemas
+Entity | p | extensible storage record on an element
+Field | p | field of an extensible storage schema
+FieldBuilder | p | builds schema fields
+ExternalServiceRegistry | p | registry of external services
+IExternalServer | p | interface for external service servers
+ExternalServiceId | p | id of an external service
+IDirectContext3DServer | p | interface that draws custom 3D graphics
+DrawContext | p | context used when drawing custom graphics
+VertexBuffer | p | buffer of vertices for drawing
+IndexBuffer | p | buffer of indices for drawing
+EffectInstance | p | effect settings for drawing
+VertexFormat | p | vertex format for drawing
+# Revit API: structure, MEP, analysis, architecture @bim-struct-mep
+Rebar | p | reinforcement bar element
+RebarBarType | p | rebar bar type
+RebarShape | p | rebar shape element
+RebarContainer | p | container of rebar items
+RebarInSystem | p | rebar generated by an area or path system
+RebarCoverType | p | rebar cover type
+RebarConstraintsManager | p | manages constraints of rebar
+RebarShapeDefinitionBySegments | p | rebar shape defined by segments
+RebarShapeDefinitionByArc | p | rebar shape defined by arc
+AreaReinforcement | p | area reinforcement element
+PathReinforcement | p | path reinforcement element
+FabricArea | p | fabric area element
+FabricSheet | p | fabric sheet element
+StructuralType | p | enum of structural role
+StructuralMaterialType | p | enum of structural material
+AnalyticalMember | p | analytical member element
+AnalyticalPanel | p | analytical panel element
+AnalyticalOpening | p | analytical opening element
+AnalyticalModel | p | legacy analytical model of an element
+BoundaryConditions | p | boundary condition element
+LoadCase | p | load case element
+LoadCombination | p | load combination element
+LoadNature | p | nature of a load case
+LoadUsage | p | usage of a load combination
+PointLoad | p | point load element
+LineLoad | p | line load element
+AreaLoad | p | area load element
+StructuralConnectionHandler | p | structural connection element
+StructuralConnectionHandlerType | p | structural connection type
+StructuralSection | p | structural section data
+StructuralSectionShape | p | enum of structural section shapes
+Duct | p | duct element
+FlexDuct | p | flexible duct element
+DuctType | p | duct type
+DuctInsulation | p | duct insulation element
+DuctLining | p | duct lining element
+MechanicalSystem | p | duct system
+MechanicalUtils | p | utilities for ducts and mechanical systems
+Pipe | p | pipe element
+FlexPipe | p | flexible pipe element
+PipeType | p | pipe type
+PipeInsulation | p | pipe insulation element
+PipingSystem | p | piping system
+PipingSystemType | p | piping system type
+PlumbingUtils | p | utilities for pipes
+ElectricalSystem | p | electrical circuit
+ElectricalSystemType | p | enum of electrical system types
+Wire | p | wire element
+WireType | p | wire type
+CableTray | p | cable tray element
+CableTrayType | p | cable tray type
+Conduit | p | conduit element
+ConduitType | p | conduit type
+CableTrayConduitBase | p | base class of trays and conduits
+PanelScheduleView | p | panel schedule view
+PanelScheduleTemplate | p | panel schedule template
+ElectricalSetting | p | electrical settings of a document
+Connector | p | connection point of an MEP element
+ConnectorElement | p | connector element inside a family
+ConnectorManager | p | manages connectors of an element
+ConnectorSet | p | set of connectors
+ConnectorType | p | enum of connector types
+Domain | p | enum of connector domain
+FlowDirectionType | p | enum of flow direction
+MEPCurve | p | base class of MEP curves
+MEPModel | p | MEP data of a family instance
+MEPSystem | p | base class of MEP systems
+MEPSystemType | p | base class of system types
+MEPSection | p | section of an MEP system
+EnergyAnalysisDetailModel | p | energy analytical model of the building
+EnergyAnalysisOpening | p | energy analytical opening
+EnergyAnalysisSpace | p | energy analytical space
+EnergyAnalysisSurface | p | energy analytical surface
+MassEnergyAnalyticalModel | p | energy analytical model of masses
+MassZone | p | zone inside a conceptual mass
+SpatialFieldManager | p | manages analysis result display
+AnalysisDisplayStyle | p | analysis display style element
+AnalysisDisplayColoredSurfaceSettings | p | colour settings for surface display
+AnalysisDisplayMarkersAndTextSettings | p | settings for marker display
+AnalysisDisplayVectorSettings | p | settings for vector display
+AnalysisDisplayDeformedShapeSettings | p | settings for deformed shape display
+AnalysisDisplayLegendSettings | p | legend settings
+AnalysisDisplayColorSettings | p | colour range settings
+FieldDomainPointsByXYZ | p | analysis points in xyz
+FieldDomainPointsByUV | p | analysis points in uv
+FieldValues | p | values of an analysis field
+ValueAtPoint | p | value at an analysis point
+PathOfTravel | p | path of travel element
+RouteAnalysisSettings | p | settings of route analysis
+Room | p | room element
+RoomFilter | p | filter for rooms
+RoomTag | p | room tag element
+Area | p | area element
+Space | p | MEP space element
+Zone | p | HVAC zone element
+SpatialElement | p | base class of rooms, areas and spaces
+SpatialElementBoundaryOptions | p | options for retrieving boundary segments
+SpatialElementGeometryCalculator | p | computes room and space geometry
+Stairs | p | stairs element
+StairsType | p | stairs type
+StairsRun | p | stairs run element
+StairsLanding | p | stairs landing element
+StairsSupport | p | stairs support element
+StairsRunType | p | stairs run type
+StairsLandingType | p | stairs landing type
+StairsSupportType | p | stairs support type
+StairsEditScope | p | edit scope for stairs
+Railing | p | railing element
+RailingType | p | railing type
+TopographySurface | p | toposurface element
+SiteSubRegion | p | subregion of a toposurface
+BuildingPad | p | building pad element
+Toposolid | p | toposolid element
+TopographyEditScope | p | edit scope for topography
+FabricationPart | p | fabrication part element
+FabricationConfiguration | p | fabrication configuration
+FabricationService | p | fabrication service
+Asset | p | rendering or physical asset
+AssetProperty | p | property of an asset
+AppearanceAssetEditScope | p | edit scope for appearance assets
+LightGroup | uncertain | p | uncertain
+ApplicationEntryPoint | p | macro entry point for the application
+DocumentEntryPoint | p | macro entry point for a document
+DocumentOpenedEventArgs | p | event data of opened documents
+DocumentChangedEventArgs | p | event data of changed documents
+DocumentSavingEventArgs | p | event data before saving
+DocumentSavedEventArgs | p | event data after saving
+DocumentClosingEventArgs | p | event data before closing
+ViewActivatedEventArgs | p | event data when a view activates
+FailuresProcessingEventArgs | p | event data for failure processing
+DocumentSynchronizingWithCentralEventArgs | p | event data before sync
+DocumentSynchronizedWithCentralEventArgs | p | event data after sync
+FileExportingEventArgs | p | event data before export
+FileImportingEventArgs | p | event data before import
+ProgressChangedEventArgs | p | event data for progress
+InvalidOperationException (Revit) | p | exception for illegal operations
+ArgumentException (Revit) | p | exception for bad arguments
+OperationCanceledException (Revit) | p | exception raised on cancelled operations
+AutoJoinFailedException | p | exception raised when auto join fails
+ForbiddenForDynamicUpdateException | p | exception when an updater does a forbidden change
+ModificationOutsideTransactionException | p | exception when modifying outside a transaction

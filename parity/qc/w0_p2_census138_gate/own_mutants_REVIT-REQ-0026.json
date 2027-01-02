@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 55,
+"original": "ms::MkWhole(\"curtain.mullion_segments\", 16, 2, 512),",
+"mutated": "ms::MkWhole(\"curtain.mullion_segments\", 17, 2, 512),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 55,
+"original": "ms::MkWhole(\"curtain.mullion_segments\", 16, 2, 512),",
+"mutated": "ms::MkWhole(\"curtain.mullion_segmentsx\", 16, 2, 512),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 55,
+"original": "ms::MkWhole(\"curtain.mullion_segments\", 16, 2, 512),",
+"mutated": "ms::MkWhole(\"curtain.mullion_segments\", 16, 3, 512),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 55,
+"original": "ms::MkWhole(\"curtain.mullion_segments\", 16, 2, 512),",
+"mutated": "ms::MkWhole(\"curtain.mullion_segments\", 16, 1, 512),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 55,
+"original": "ms::MkWhole(\"curtain.mullion_segments\", 16, 2, 512),",
+"mutated": "ms::MkWhole(\"curtain.mullion_segments\", 16, 2, 513),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 55,
+"original": "ms::MkWhole(\"curtain.mullion_segments\", 16, 2, 512),",
+"mutated": "ms::MkWhole(\"curtain.mullion_segments\", 16, 2, 511),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

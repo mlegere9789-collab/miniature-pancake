@@ -1,0 +1,422 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowData.cpp:233-246",
+  "FlowNodesVector.cpp:164-169"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowData.cpp",
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "823f0e04b473bd5e9e2bb0b2445734bf5cac96a9",
+ "seed": "1",
+ "executed_line_count": 10,
+ "candidate_mutants": 16,
+ "baseline": {
+  "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes": {
+   "seconds": 0.03,
+   "checks_ok": 39,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 6,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 239,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "mutated": "    case Kind::Curve: if (!(curve)) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move polyline curve [solved]: every control vertex is moved by (3, -2, 5)",
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 240,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "mutated": "    case Kind::Surface: if (!(surface)) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move bilinear patch [solved]: corner 0 is moved by (-1, 4, 0.5)",
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 241,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "mutated": "    case Kind::Brep: if (!(brep)) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move box solid [solved]: the corners are moved by (1,1,1) and the volume is 72",
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 242,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "mutated": "    case Kind::Mesh: if (!(mesh)) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move box mesh [solved]: every vertex is moved by (10, 20, 30)",
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 245,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Move polyline curve [solved]: a curve with 4 control vertices comes out",
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 167,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, c.In(0).Transformed(MoveXform(c.Vec(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(1, c.In(0).Transformed(MoveXform(c.Vec(1)))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Move polyline curve [solved]: a curve with 4 control vertices comes out",
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 167,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, c.In(0).Transformed(MoveXform(c.Vec(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, c.In(0).Transformed(MoveXform(c.Vec(-1)))); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move polyline curve [solved]: every control vertex is moved by (3, -2, 5)",
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "    case Kind::Point: r.point = x / point; break;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:236:35: error: no match for \u2018operator/\u2019 (operand types are \u2018const ON_Xform\u2019 and \u2018const dino8::kernel::Point3d\u2019 {aka \u2018const ON_3dPoint\u2019})"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Point: r.point = x * point; continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:236:44: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 239,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:239:153: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 240,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:240:165: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 241,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:241:97: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 242,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } continue;",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:242:97: error: continue statement not within a loop"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 5
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowData.cpp :: dino8::flow::Value::Transformed(ON_Xform const&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 6
+  },
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 81.3,
+  "per_mutant_wall": 6.3,
+  "per_mutant_worker_mean": 6.3,
+  "build_mean": 6.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    case Kind::Point: r.point = x * point; break;",
+   "mutated": "    case Kind::Point: r.point = x / point; break;",
+   "build_seconds": 3.26,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:236:35: error: no match for \u2018operator/\u2019 (operand types are \u2018const ON_Xform\u2019 and \u2018const dino8::kernel::Point3d\u2019 {aka \u2018const ON_3dPoint\u2019})",
+   "seconds": 3.29
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Point: r.point = x * point; break;",
+   "mutated": "    case Kind::Point: r.point = x * point; continue;",
+   "build_seconds": 3.08,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:236:44: error: continue statement not within a loop",
+   "seconds": 3.12
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 239,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "mutated": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } continue;",
+   "build_seconds": 3.19,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:239:153: error: continue statement not within a loop",
+   "seconds": 3.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 239,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    case Kind::Curve: if (curve) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "mutated": "    case Kind::Curve: if (!(curve)) { kernel::NurbsCurve c = *curve; c.raw().Transform(x); r.curve = std::make_shared<kernel::NurbsCurve>(std::move(c)); } break;",
+   "build_seconds": 11.85,
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move polyline curve [solved]: every control vertex is moved by (3, -2, 5)",
+   "test_seconds": 0.03,
+   "seconds": 11.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 240,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "mutated": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } continue;",
+   "build_seconds": 4.31,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:240:165: error: continue statement not within a loop",
+   "seconds": 4.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 240,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    case Kind::Surface: if (surface) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "mutated": "    case Kind::Surface: if (!(surface)) { kernel::NurbsSurface s = *surface; s.raw().Transform(x); r.surface = std::make_shared<kernel::NurbsSurface>(std::move(s)); } break;",
+   "build_seconds": 3.64,
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move bilinear patch [solved]: corner 0 is moved by (-1, 4, 0.5)",
+   "test_seconds": 0.04,
+   "seconds": 3.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 241,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "mutated": "    case Kind::Brep: if (!(brep)) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "build_seconds": 3.61,
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move box solid [solved]: the corners are moved by (1,1,1) and the volume is 72",
+   "test_seconds": 0.02,
+   "seconds": 3.68
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 241,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } break;",
+   "mutated": "    case Kind::Brep: if (brep) { r.brep = std::make_shared<kernel::Brep>(brep->Transform(x)); } continue;",
+   "build_seconds": 6.64,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:241:97: error: continue statement not within a loop",
+   "seconds": 6.67
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 242,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "mutated": "    case Kind::Mesh: if (!(mesh)) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "build_seconds": 5.15,
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move box mesh [solved]: every vertex is moved by (10, 20, 30)",
+   "test_seconds": 0.03,
+   "seconds": 5.23
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 242,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } break;",
+   "mutated": "    case Kind::Mesh: if (mesh) { r.mesh = std::make_shared<kernel::Mesh>(mesh->Transform(x)); } continue;",
+   "build_seconds": 4.7,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowData.cpp:242:97: error: continue statement not within a loop",
+   "seconds": 4.73
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 245,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 3.4,
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Move polyline curve [solved]: a curve with 4 control vertices comes out",
+   "test_seconds": 0.02,
+   "seconds": 3.44
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 167,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, c.In(0).Transformed(MoveXform(c.Vec(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(1, c.In(0).Transformed(MoveXform(c.Vec(1)))); };",
+   "build_seconds": 14.71,
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Move polyline curve [solved]: a curve with 4 control vertices comes out",
+   "test_seconds": 0.02,
+   "seconds": 14.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 167,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, c.In(0).Transformed(MoveXform(c.Vec(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, c.In(0).Transformed(MoveXform(c.Vec(-1)))); };",
+   "build_seconds": 13.02,
+   "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Move polyline curve [solved]: every control vertex is moved by (3, -2, 5)",
+   "test_seconds": 0.02,
+   "seconds": 13.09
+  }
+ ]
+}

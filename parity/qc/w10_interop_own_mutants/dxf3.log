@@ -1,0 +1,3 @@
+KILLED dxf-section-not-cleared |  | FAILED: dxf: a 3DFACE after the ENDSEC of ENTITIES is not read, the one inside is (r2)
+KILLED dxf-bad-number-skipped |  | FAILED: refusals: a coordinate given twice, the second not a number is refused (r4)
+summary 2 killed of 2

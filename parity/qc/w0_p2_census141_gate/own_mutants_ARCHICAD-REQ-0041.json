@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 70,
+"original": "ms::MkChoice(\"dimension.second_unit\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"dimension.second_unit\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\"}, \"millimetre\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 70,
+"original": "ms::MkChoice(\"dimension.second_unit\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"dimension.second_unitx\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 70,
+"original": "ms::MkChoice(\"dimension.second_unit\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"dimension.second_unit\", {\"nonez\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 70,
+"original": "ms::MkChoice(\"dimension.second_unit\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"dimension.second_unit\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 70,
+"original": "ms::MkChoice(\"dimension.second_unit\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"dimension.second_unit\", {\"none\", \"millimetre\", \"centimetre\", \"metre\", \"inch\", \"foot\", \"zz\"}, \"none\"),",
+"status": "killed",
+"round": "word added"
+}
+]

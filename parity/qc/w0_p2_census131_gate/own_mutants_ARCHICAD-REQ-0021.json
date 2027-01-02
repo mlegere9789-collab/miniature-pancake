@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 73,
+"original": "ms::MkWhole(\"publish.flatten_dpi\", 300, 72, 1200),",
+"mutated": "ms::MkWhole(\"publish.flatten_dpi\", 301, 72, 1200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 73,
+"original": "ms::MkWhole(\"publish.flatten_dpi\", 300, 72, 1200),",
+"mutated": "ms::MkWhole(\"publish.flatten_dpix\", 300, 72, 1200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 73,
+"original": "ms::MkWhole(\"publish.flatten_dpi\", 300, 72, 1200),",
+"mutated": "ms::MkWhole(\"publish.flatten_dpi\", 300, 73, 1200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 73,
+"original": "ms::MkWhole(\"publish.flatten_dpi\", 300, 72, 1200),",
+"mutated": "ms::MkWhole(\"publish.flatten_dpi\", 300, 71, 1200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 73,
+"original": "ms::MkWhole(\"publish.flatten_dpi\", 300, 72, 1200),",
+"mutated": "ms::MkWhole(\"publish.flatten_dpi\", 300, 72, 1201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 73,
+"original": "ms::MkWhole(\"publish.flatten_dpi\", 300, 72, 1200),",
+"mutated": "ms::MkWhole(\"publish.flatten_dpi\", 300, 72, 1199),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 48,
+  "original": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-9) {",
+  "mutated": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-8) {",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-BLENDER-CENSUS-1850 [scale 1.001e-09 on x, rotated about (1,2,2) 40 degrees] the call threw: dino8::kernel::ClearLocation: the matrix is not a locati"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 48,
+  "original": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-9) {",
+  "mutated": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 2e-9) {",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-BLENDER-CENSUS-1850 [scale 1.001e-09 on x, rotated about (1,2,2) 40 degrees] the call threw: dino8::kernel::ClearLocation: the matrix is not a locati"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 48,
+  "original": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-9) {",
+  "mutated": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1.5e-9) {",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-BLENDER-CENSUS-1850 [scale 1.001e-09 on x, rotated about (1,2,2) 40 degrees] the call threw: dino8::kernel::ClearLocation: the matrix is not a locati"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 48,
+  "original": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-9) {",
+  "mutated": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1.002e-9) {",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-BLENDER-CENSUS-1850 [scale 1.001e-09 on x, rotated about (1,2,2) 40 degrees] the call threw: dino8::kernel::ClearLocation: the matrix is not a locati"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 48,
+  "original": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-9) {",
+  "mutated": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 9.98e-10) {",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-BLENDER-CENSUS-1850 [last row entry 0 exactly 1e-9] the call threw: dino8::kernel::ClearLocation: the matrix is not a location / rotation / scale pro"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 48,
+  "original": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-9) {",
+  "mutated": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 5e-10) {",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-BLENDER-CENSUS-1850 [last row entry 0 exactly 1e-9] the call threw: dino8::kernel::ClearLocation: the matrix is not a location / rotation / scale pro"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+  "line": 48,
+  "original": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-9) {",
+  "mutated": "inline bool DecomposeTrs(const ON_Xform& m, TrsParts& out, double tolerance = 1e-10) {",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-BLENDER-CENSUS-1850 [last row entry 0 exactly 1e-9] the call threw: dino8::kernel::ClearLocation: the matrix is not a location / rotation / scale pro"
+ }
+]

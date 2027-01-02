@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 70,
+"original": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"metric\"),",
+"mutated": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"imperial\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 70,
+"original": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"metric\"),",
+"mutated": "MkChoice(\"acad.measureinitx\", {\"imperial\", \"metric\"}, \"metric\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 70,
+"original": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"metric\"),",
+"mutated": "MkChoice(\"acad.measureinit\", {\"imperialz\", \"metric\"}, \"metric\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 70,
+"original": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"metric\"),",
+"mutated": "MkChoice(\"acad.measureinit\", {\"metric\"}, \"metric\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

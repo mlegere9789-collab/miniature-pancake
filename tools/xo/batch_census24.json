@@ -1,0 +1,781 @@
+{
+ "batch_id": "p2-census24",
+ "branch": "w0-p2-census24",
+ "scope_note": "These credits cover 25 Grasshopper rows (list arithmetic with broadcasting, trig functions with domain limits, majority, clamp, extremes, weighted mean, complex argument, triangle angles, domain division and search, set difference, disjointness, nearest member, ordinal text sort, stream selection, rotation of a direction), each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "note": "Claimed code: every function of gh_censustwentyfour.cpp including the anonymous helpers (lines 11-220), gated in two ranges with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate counts, so nothing is sampled out), at the branch tip 613da9c7a (code and tests unchanged since), seed 505; tuning runs used seeds 101, 202, 303 and 404 (earlier tips). Survivors are labelled in censustwentyfour_survivor_labels.json. The header declares the functions and result types and holds no logic.",
+  "tests_run": "all 25 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census24_gate/numbers.json",
+    "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+    "lines": "11-113",
+    "what": "Broadcast helpers, Subtract, Multiply, Divide, Power, Negative, Majority3, Sinc, ArcCosine, ArcTangent, Secant, CoTangent, Cube, Clamp, Extremes, WeightedAverage",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-GH-MATHS-0110",
+     "D8-GH-MATHS-0111",
+     "D8-GH-MATHS-0112",
+     "D8-GH-MATHS-0113",
+     "D8-GH-MATHS-0114",
+     "D8-GH-MATHS-0129",
+     "D8-GH-MATHS-0132",
+     "D8-GH-MATHS-0133",
+     "D8-GH-MATHS-0134",
+     "D8-GH-MATHS-0135",
+     "D8-GH-MATHS-0136",
+     "D8-GH-MATHS-0144",
+     "D8-GH-MATHS-0156",
+     "D8-GH-MATHS-0157",
+     "D8-GH-MATHS-0159"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census24_gate/shapes.json",
+    "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+    "lines": "114-220",
+    "what": "ComplexArgument, TriangleAngles, DivideDomain2, FindDomain, SetDifference, Disjoint, FindSimilar, SortText, StreamFilter, RotateDirection",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-GH-MATHS-0150",
+     "D8-GH-MATHS-0140",
+     "D8-GH-MATHS-0141",
+     "D8-GH-MATHS-0161",
+     "D8-GH-SETS-0098",
+     "D8-GH-SETS-0100",
+     "D8-GH-SETS-0104",
+     "D8-GH-SETS-0108",
+     "D8-GH-SETS-0110",
+     "D8-GH-XFORM-0033"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-GH-MATHS-0110",
+   "tests": [
+    "extra::FamCensusTwentyFourSubtraction"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "element-wise difference of equal lists"
+    },
+    {
+     "id": "c2",
+     "text": "the shorter list repeats its last number"
+    },
+    {
+     "id": "c3",
+     "text": "IEEE special values"
+    },
+    {
+     "id": "c4",
+     "text": "empty lists refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8501"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0111",
+   "tests": [
+    "extra::FamCensusTwentyFourMultiplication"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "element-wise product of equal lists"
+    },
+    {
+     "id": "c2",
+     "text": "the shorter list repeats its last number"
+    },
+    {
+     "id": "c3",
+     "text": "IEEE special values"
+    },
+    {
+     "id": "c4",
+     "text": "empty lists refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8502"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0112",
+   "tests": [
+    "extra::FamCensusTwentyFourDivision"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "element-wise quotient of equal lists"
+    },
+    {
+     "id": "c2",
+     "text": "the shorter list repeats its last number"
+    },
+    {
+     "id": "c3",
+     "text": "division by zero and infinities"
+    },
+    {
+     "id": "c4",
+     "text": "empty lists refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8503"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0113",
+   "tests": [
+    "extra::FamCensusTwentyFourNegative"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every number changes sign"
+    },
+    {
+     "id": "c2",
+     "text": "zero signs, infinities and NaN"
+    },
+    {
+     "id": "c3",
+     "text": "empty list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8504"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0114",
+   "tests": [
+    "extra::FamCensusTwentyFourPower"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "element-wise power of equal lists"
+    },
+    {
+     "id": "c2",
+     "text": "the shorter list repeats its last number"
+    },
+    {
+     "id": "c3",
+     "text": "special values of pow"
+    },
+    {
+     "id": "c4",
+     "text": "empty lists refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8505"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0129",
+   "tests": [
+    "extra::FamCensusTwentyFourGateMajority"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "true when at least two inputs are true"
+    },
+    {
+     "id": "c2",
+     "text": "false otherwise"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8506"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0132",
+   "tests": [
+    "extra::FamCensusTwentyFourSinc"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "sin(x)/x away from zero"
+    },
+    {
+     "id": "c2",
+     "text": "value 1 at zero and the series near zero"
+    },
+    {
+     "id": "c3",
+     "text": "non-finite refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8507"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0133",
+   "tests": [
+    "extra::FamCensusTwentyFourArcCosine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "interior values"
+    },
+    {
+     "id": "c2",
+     "text": "the end values"
+    },
+    {
+     "id": "c3",
+     "text": "outside -1..1 refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8508"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0134",
+   "tests": [
+    "extra::FamCensusTwentyFourArcTangent"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ordinary values"
+    },
+    {
+     "id": "c2",
+     "text": "infinite limits and huge values"
+    },
+    {
+     "id": "c3",
+     "text": "NaN refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8509"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0135",
+   "tests": [
+    "extra::FamCensusTwentyFourSecant"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "1/cos(x) values"
+    },
+    {
+     "id": "c2",
+     "text": "values at the pole stay finite"
+    },
+    {
+     "id": "c3",
+     "text": "non-finite refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8510"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0136",
+   "tests": [
+    "extra::FamCensusTwentyFourCoTangent"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "cos(x)/sin(x) values"
+    },
+    {
+     "id": "c2",
+     "text": "near-pole values stay finite"
+    },
+    {
+     "id": "c3",
+     "text": "zero sine and non-finite refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8511"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0144",
+   "tests": [
+    "extra::FamCensusTwentyFourCube"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "x*x*x values"
+    },
+    {
+     "id": "c2",
+     "text": "the overflow limit and underflow"
+    },
+    {
+     "id": "c3",
+     "text": "NaN refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8512"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0150",
+   "tests": [
+    "extra::FamCensusTwentyFourTriangleTrigonometry"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the angles of typical triangles"
+    },
+    {
+     "id": "c2",
+     "text": "angles follow the side order, extreme sizes"
+    },
+    {
+     "id": "c3",
+     "text": "flat, impossible and invalid sides refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8513"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0140",
+   "tests": [
+    "extra::FamCensusTwentyFourDivideDomain2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "cell ranges and the u-fastest order"
+    },
+    {
+     "id": "c2",
+     "text": "reversed, uneven and degenerate domains"
+    },
+    {
+     "id": "c3",
+     "text": "the cell limit and refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8514"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0141",
+   "tests": [
+    "extra::FamCensusTwentyFourFindDomain"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the first containing interval"
+    },
+    {
+     "id": "c2",
+     "text": "ends included and overlap"
+    },
+    {
+     "id": "c3",
+     "text": "reversed intervals"
+    },
+    {
+     "id": "c4",
+     "text": "no interval, NaN and empty list refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8515"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0156",
+   "tests": [
+    "extra::FamCensusTwentyFourClamp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "inside the range and at its ends"
+    },
+    {
+     "id": "c2",
+     "text": "clamped to an end"
+    },
+    {
+     "id": "c3",
+     "text": "ends given in either order"
+    },
+    {
+     "id": "c4",
+     "text": "NaN refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8516"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0157",
+   "tests": [
+    "extra::FamCensusTwentyFourExtremes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "lowest and highest of a list"
+    },
+    {
+     "id": "c2",
+     "text": "single, equal, negative and infinite"
+    },
+    {
+     "id": "c3",
+     "text": "empty list and NaN refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8517"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0159",
+   "tests": [
+    "extra::FamCensusTwentyFourWeightedAverage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "sum of value times weight over sum of weights"
+    },
+    {
+     "id": "c2",
+     "text": "scaling, negative and zero weights"
+    },
+    {
+     "id": "c3",
+     "text": "mismatches, zero sum, overflow refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/numbers.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8518"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0161",
+   "tests": [
+    "extra::FamCensusTwentyFourComplexArgument"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "angle of the four quadrants"
+    },
+    {
+     "id": "c2",
+     "text": "axes, signed zero, extreme sizes and the modulus"
+    },
+    {
+     "id": "c3",
+     "text": "origin and non-finite parts refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8519"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0098",
+   "tests": [
+    "extra::FamCensusTwentyFourSetDifference"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "items of the first list not in the second"
+    },
+    {
+     "id": "c2",
+     "text": "each item once, first-appearance order"
+    },
+    {
+     "id": "c3",
+     "text": "case, empty lists and empty text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8520"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0100",
+   "tests": [
+    "extra::FamCensusTwentyFourDisjoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "true when nothing is shared"
+    },
+    {
+     "id": "c2",
+     "text": "false when an item is shared"
+    },
+    {
+     "id": "c3",
+     "text": "case, empty lists and empty text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8521"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0104",
+   "tests": [
+    "extra::FamCensusTwentyFourFindSimilarMember"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the nearest member"
+    },
+    {
+     "id": "c2",
+     "text": "ties go to the first"
+    },
+    {
+     "id": "c3",
+     "text": "target beyond the ends"
+    },
+    {
+     "id": "c4",
+     "text": "empty list and NaN refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8522"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0108",
+   "tests": [
+    "extra::FamCensusTwentyFourSortText"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ascending order of plain words"
+    },
+    {
+     "id": "c2",
+     "text": "ordinal byte order"
+    },
+    {
+     "id": "c3",
+     "text": "empty, single, repeated and empty text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8523"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0110",
+   "tests": [
+    "extra::FamCensusTwentyFourStreamFilter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the numbered list is passed on whole"
+    },
+    {
+     "id": "c2",
+     "text": "a gate out of range is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8524"
+   ]
+  },
+  {
+   "id": "D8-GH-XFORM-0033",
+   "tests": [
+    "extra::FamCensusTwentyFourRotateDirection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "rotation about the origin carrying one direction onto the other"
+    },
+    {
+     "id": "c2",
+     "text": "rotation about another centre"
+    },
+    {
+     "id": "c3",
+     "text": "parallel directions leave the point"
+    },
+    {
+     "id": "c4",
+     "text": "zero, opposite and non-finite refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census24_gate/shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8525"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSurface.cpp:195-208"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSurface.cpp"
+ ],
+ "commit": "1a2cce31e99999c48d4aa1e74e7cd4efee770613",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 37,
+ "baseline": {
+  "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives": {
+   "seconds": 0.02,
+   "checks_ok": 49,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 12,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.9231,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const kernel::Interval du = s.Domain(0), dv = s.Domain(1);",
+   "mutated": "      const kernel::Interval du = s.Domain(0), dv = s.Domain(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 199,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).surface) return;",
+   "mutated": "      if (c.In(0).surface) return;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 199,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).surface) return;",
+   "mutated": "      if (!c.In(1).surface) return;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 200,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const auto& s = *c.In(0).surface;",
+   "mutated": "      const auto& s = *c.In(1).surface;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const kernel::Interval du = s.Domain(0), dv = s.Domain(1);",
+   "mutated": "      const kernel::Interval du = s.Domain(1), dv = s.Domain(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the normal does not depend on the parameter domain: the same direction at the same fractions",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double u = du.min + (du.max - du.min) * std::clamp(c.Num(1, 0.5), 0.0, 1.0);",
+   "mutated": "      const double u = du.min - (du.max - du.min) * std::clamp(c.Num(1, 0.5), 0.0, 1.0);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.500000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got -0.000000, 0.447214, 0.894427)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double u = du.min + (du.max - du.min) * std::clamp(c.Num(1, 0.5), 0.0, 1.0);",
+   "mutated": "      const double u = du.min + (du.max - du.min) * std::clamp(c.Num(1, 0.5), 0.0, 2.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: fractions outside 0..1 are clamped: (1.7, -2) acts as (1, 0)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 203,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double v = dv.min + (dv.max - dv.min) * std::clamp(c.Num(2, 0.5), 0.0, 1.0);",
+   "mutated": "      const double v = dv.min + (dv.max - dv.min) * std::clamp(c.Num(2, 0.5), 0.0, -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.707107, -0.000000, 0.707107)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 203,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double v = dv.min + (dv.max - dv.min) * std::clamp(c.Num(2, 0.5), 0.0, 1.0);",
+   "mutated": "      const double v = dv.min + (dv.max - dv.min) * std::clamp(c.Num(1, 0.5), 0.0, 1.0);",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.500000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 1.000000)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 204,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Point(s.PointAt(u, v)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): the point is (u, v, u v)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 204,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Point(s.PointAt(u, v)));",
+   "mutated": "      c.Out(1, Value::Point(s.PointAt(u, v)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 205,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Vector(s.NormalAt(u, v)));",
+   "mutated": "      c.Out(0, Value::Vector(s.NormalAt(u, v)));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 205,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Vector(s.NormalAt(u, v)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSurface.cpp :: dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 12,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 133.4,
+  "per_mutant_wall": 10.3,
+  "per_mutant_worker_mean": 10.3,
+  "build_mean": 10.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 199,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).surface) return;",
+   "mutated": "      if (c.In(0).surface) return;",
+   "build_seconds": 9.31,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "test_seconds": 0.02,
+   "seconds": 9.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 199,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).surface) return;",
+   "mutated": "      if (!c.In(1).surface) return;",
+   "build_seconds": 9.7,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "test_seconds": 0.02,
+   "seconds": 9.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 200,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const auto& s = *c.In(0).surface;",
+   "mutated": "      const auto& s = *c.In(1).surface;",
+   "build_seconds": 8.95,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 8.99
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const kernel::Interval du = s.Domain(0), dv = s.Domain(1);",
+   "mutated": "      const kernel::Interval du = s.Domain(1), dv = s.Domain(1);",
+   "build_seconds": 9.3,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the normal does not depend on the parameter domain: the same direction at the same fractions",
+   "test_seconds": 0.01,
+   "seconds": 9.33
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const kernel::Interval du = s.Domain(0), dv = s.Domain(1);",
+   "mutated": "      const kernel::Interval du = s.Domain(0), dv = s.Domain(-1);",
+   "build_seconds": 9.46,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 9.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      const double u = du.min + (du.max - du.min) * std::clamp(c.Num(1, 0.5), 0.0, 1.0);",
+   "mutated": "      const double u = du.min - (du.max - du.min) * std::clamp(c.Num(1, 0.5), 0.0, 1.0);",
+   "build_seconds": 12.21,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.500000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got -0.000000, 0.447214, 0.894427)",
+   "test_seconds": 0.01,
+   "seconds": 12.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "      const double u = du.min + (du.max - du.min) * std::clamp(c.Num(1, 0.5), 0.0, 1.0);",
+   "mutated": "      const double u = du.min + (du.max - du.min) * std::clamp(c.Num(1, 0.5), 0.0, 2.0);",
+   "build_seconds": 10.2,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fractions outside 0..1 are clamped: (1.7, -2) acts as (1, 0)",
+   "test_seconds": 0.03,
+   "seconds": 10.27
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 203,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "      const double v = dv.min + (dv.max - dv.min) * std::clamp(c.Num(2, 0.5), 0.0, 1.0);",
+   "mutated": "      const double v = dv.min + (dv.max - dv.min) * std::clamp(c.Num(2, 0.5), 0.0, -1.0);",
+   "build_seconds": 12.16,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.707107, -0.000000, 0.707107)",
+   "test_seconds": 0.02,
+   "seconds": 12.2
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 203,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "      const double v = dv.min + (dv.max - dv.min) * std::clamp(c.Num(2, 0.5), 0.0, 1.0);",
+   "mutated": "      const double v = dv.min + (dv.max - dv.min) * std::clamp(c.Num(1, 0.5), 0.0, 1.0);",
+   "build_seconds": 13.46,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.500000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 1.000000)",
+   "test_seconds": 0.02,
+   "seconds": 13.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 204,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Point(s.PointAt(u, v)));",
+   "mutated": "      ;",
+   "build_seconds": 9.57,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): the point is (u, v, u v)",
+   "test_seconds": 0.01,
+   "seconds": 9.59
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 204,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Point(s.PointAt(u, v)));",
+   "mutated": "      c.Out(1, Value::Point(s.PointAt(u, v)));",
+   "build_seconds": 9.07,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "test_seconds": 0.02,
+   "seconds": 9.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 205,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      c.Out(1, Value::Vector(s.NormalAt(u, v)));",
+   "mutated": "      c.Out(0, Value::Vector(s.NormalAt(u, v)));",
+   "build_seconds": 9.32,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 9.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 205,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(1, Value::Vector(s.NormalAt(u, v)));",
+   "mutated": "      ;",
+   "build_seconds": 10.13,
+   "killed_by": "extra::Sq15FlowEvaluateSurfaceNormalIsTheUnitCrossOfTheDerivatives",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: bilinear patch at (0.000000, 0.000000): normal (-v,-u,1)/sqrt(1+u^2+v^2) (got 0.000000, 0.000000, 0.000000)",
+   "test_seconds": 0.02,
+   "seconds": 10.19
+  }
+ ]
+}

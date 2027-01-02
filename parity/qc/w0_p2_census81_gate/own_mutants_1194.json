@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 77,
+"original": "MkSwitch(\"save.default_relative_paths\", true),",
+"mutated": "MkSwitch(\"save.default_relative_paths\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 77,
+"original": "MkSwitch(\"save.default_relative_paths\", true),",
+"mutated": "MkSwitch(\"save.default_relative_pathsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

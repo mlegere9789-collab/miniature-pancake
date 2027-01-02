@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 63,
+"original": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 1, 50),",
+"mutated": "ms::MkWhole(\"dimension.snap_tolerance_px\", 9, 1, 50),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 63,
+"original": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 1, 50),",
+"mutated": "ms::MkWhole(\"dimension.snap_tolerance_pxx\", 8, 1, 50),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 63,
+"original": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 1, 50),",
+"mutated": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 2, 50),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 63,
+"original": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 1, 50),",
+"mutated": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 0, 50),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 63,
+"original": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 1, 50),",
+"mutated": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 1, 51),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 63,
+"original": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 1, 50),",
+"mutated": "ms::MkWhole(\"dimension.snap_tolerance_px\", 8, 1, 49),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

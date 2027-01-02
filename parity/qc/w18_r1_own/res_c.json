@@ -1,0 +1,838 @@
+{
+ "D8-ENSCAPE-LIGHT-0005#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    true,
+    [
+     "FAILED: spot cone: equal inner and outer angles make a hard cone that includes its edge"
+    ]
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    false,
+    []
+   ]
+  },
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta >= outerAngle) return 0.0;",
+  "why": "edge of the outer angle (hard-cone edge)",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-LIGHT-0005#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    true,
+    [
+     "FAILED: spot cone: equal inner and outer angles make a hard cone that includes its edge"
+    ]
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    false,
+    []
+   ]
+  },
+  "old": "if (theta <= innerAngle) return 1.0;",
+  "new": "if (theta < innerAngle) return 1.0;",
+  "why": "inner edge excluded",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0005#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    true,
+    [
+     "FAILED: spot cone: full strength at the axis, inside the inner angle and exactly at it"
+    ]
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    false,
+    []
+   ]
+  },
+  "old": "if (theta <= innerAngle) return 1.0;\n  const double t",
+  "new": "if (theta <= innerAngle) return 0.9;\n  const double t",
+  "why": "inside strength 0.9",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-LIGHT-0005#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    true,
+    [
+     "FAILED: spot cone: no light beyond the outer angle (and none at it)"
+    ]
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    false,
+    []
+   ]
+  },
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > outerAngle) return 0.1;",
+  "why": "outside strength 0.1",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0005#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    true,
+    [
+     "FAILED: spot cone: no light beyond the outer angle (and none at it)"
+    ]
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    true,
+    [
+     "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)"
+    ]
+   ]
+  },
+  "old": "const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+  "new": "const double t = (theta - innerAngle) / (outerAngle - innerAngle);",
+  "why": "reversed ramp",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0005#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    true,
+    [
+     "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)"
+    ]
+   ]
+  },
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t;",
+  "why": "linear ramp",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-LIGHT-0005#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    true,
+    [
+     "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)"
+    ]
+   ]
+  },
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t;",
+  "why": "quadratic ramp",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-LIGHT-0005#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    true,
+    [
+     "FAILED: spot cone: between the angles the strength is partial"
+    ]
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    true,
+    [
+     "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)"
+    ]
+   ]
+  },
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * (3.0 - 2.0 * t);",
+  "why": "missing t factor",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0005#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    true,
+    [
+     "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)"
+    ]
+   ]
+  },
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t * (2.0 - t);",
+  "why": "wrong smoothstep polynomial",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0005#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    true,
+    [
+     "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)"
+    ]
+   ]
+  },
+  "old": "/ (outerAngle - innerAngle);",
+  "new": "/ (outerAngle + innerAngle);",
+  "why": "ramp width is the sum",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0005#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0005",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeInnerFullOuterDark": [
+    true,
+    [
+     "FAILED: spot cone: no light beyond the outer angle (and none at it)"
+    ]
+   ],
+   "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": [
+    false,
+    []
+   ]
+  },
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > 2.0 * outerAngle) return 0.0;",
+  "why": "outer angle doubled",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0006#1": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    false,
+    []
+   ]
+  },
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta >= outerAngle) return 0.0;",
+  "why": "edge of the outer angle (hard-cone edge)",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0006#2": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    false,
+    []
+   ]
+  },
+  "old": "if (theta <= innerAngle) return 1.0;",
+  "new": "if (theta < innerAngle) return 1.0;",
+  "why": "inner edge excluded",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-LIGHT-0006#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: non-increasing and within [0, 1] over 0 to 60 degrees in 0.01 degree steps"
+    ]
+   ]
+  },
+  "old": "if (theta <= innerAngle) return 1.0;\n  const double t",
+  "new": "if (theta <= innerAngle) return 0.9;\n  const double t",
+  "why": "inside strength 0.9",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0006#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: non-increasing and within [0, 1] over 0 to 60 degrees in 0.01 degree steps"
+    ]
+   ]
+  },
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > outerAngle) return 0.1;",
+  "why": "outside strength 0.1",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0006#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+    ]
+   ]
+  },
+  "old": "const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+  "new": "const double t = (theta - innerAngle) / (outerAngle - innerAngle);",
+  "why": "reversed ramp",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0006#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+    ]
+   ]
+  },
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t;",
+  "why": "linear ramp",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0006#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+    ]
+   ]
+  },
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t;",
+  "why": "quadratic ramp",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-LIGHT-0006#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+    ]
+   ]
+  },
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * (3.0 - 2.0 * t);",
+  "why": "missing t factor",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0006#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+    ]
+   ]
+  },
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t * (2.0 - t);",
+  "why": "wrong smoothstep polynomial",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0006#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+    ]
+   ]
+  },
+  "old": "/ (outerAngle - innerAngle);",
+  "new": "/ (outerAngle + innerAngle);",
+  "why": "ramp width is the sum",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-LIGHT-0006#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpotConeSmoothFalloff": [
+    true,
+    [
+     "FAILED: spot falloff: non-increasing and within [0, 1] over 0 to 60 degrees in 0.01 degree steps"
+    ]
+   ]
+  },
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > 2.0 * outerAngle) return 0.0;",
+  "why": "outer angle doubled",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0010#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero removes the perturbation"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero strength leaves the flat normal for a texel with z = 0.5"
+    ]
+   ]
+  },
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "(2.0 * texel.r - 1.0)",
+  "why": "strength ignored on x",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0010#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: the green tilt scales like the red one"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero strength leaves the flat normal for a texel with z = 0.5"
+    ]
+   ]
+  },
+  "old": "(2.0 * texel.g - 1.0) * strength",
+  "new": "(2.0 * texel.g - 1.0)",
+  "why": "strength ignored on y",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-MATERIAL-0010#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: half strength halves the tangent of the tilt"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    false,
+    []
+   ]
+  },
+  "old": "2.0 * texel.b - 1.0};",
+  "new": "(2.0 * texel.b - 1.0) * strength};",
+  "why": "strength on z",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0010#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero removes the perturbation"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero strength leaves the flat normal for a texel with z = 0.5"
+    ]
+   ]
+  },
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "(2.0 * texel.r - 1.0) + strength",
+  "why": "strength added",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-MATERIAL-0010#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: the green tilt scales like the red one"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero strength leaves the flat normal for a texel with z = 0.5"
+    ]
+   ]
+  },
+  "old": "(2.0 * texel.g - 1.0) * strength",
+  "new": "(2.0 * texel.g - 1.0) / strength",
+  "why": "strength divides",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-MATERIAL-0010#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    false,
+    []
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero strength leaves the flat normal for a texel with z = 0.5"
+    ]
+   ]
+  },
+  "old": "return {0.0, 0.0, 1.0};",
+  "new": "return {0.0, 0.0, 0.0};",
+  "why": "degenerate texel not flat",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-MATERIAL-0010#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: half strength halves the tangent of the tilt"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero strength leaves the flat normal for a texel with z = 0.5"
+    ]
+   ]
+  },
+  "old": "if (!(len > 0.0)) return",
+  "new": "if (len > 0.0) return",
+  "why": "degenerate guard inverted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0010#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: half strength halves the tangent of the tilt"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    false,
+    []
+   ]
+  },
+  "old": "n.x * n.x + n.y * n.y + n.z * n.z",
+  "new": "n.x * n.x + n.y * n.y",
+  "why": "length without z",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0010#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero removes the perturbation"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    true,
+    [
+     "FAILED: normal strength: the same texel at strength 1 tilts to (0.7071, -0.7071, 0)"
+    ]
+   ]
+  },
+  "old": "return {n.x / len, n.y / len, n.z / len};",
+  "new": "return {n.x, n.y, n.z};",
+  "why": "not normalised",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-MATERIAL-0010#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: zero removes the perturbation"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    false,
+    []
+   ]
+  },
+  "old": "return {n.x / len, n.y / len, n.z / len};",
+  "new": "return {n.x / len, n.y / len, n.z};",
+  "why": "z not normalised",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0010#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0010",
+  "kills": {
+   "extra::Sq8OutscapeNormalMapStrengthScalesTilt": [
+    true,
+    [
+     "FAILED: normal strength: half strength halves the tangent of the tilt"
+    ]
+   ],
+   "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": [
+    true,
+    [
+     "FAILED: normal strength: the same texel at strength 1 tilts to (0.7071, -0.7071, 0)"
+    ]
+   ]
+  },
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "(texel.r - 1.0) * strength",
+  "why": "x remap",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0006#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    true,
+    [
+     "FAILED: specular: 0, 0.25, 0.5, 0.75, 1 give 0, 0.02, 0.04, 0.06, 0.08"
+    ]
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: half metallic at specular 0.5 gives (0.17, 0.37, 0.47)"
+    ]
+   ]
+  },
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.04 * SafeClamp01(specular);",
+  "why": "dielectric constant 0.04",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-MATERIAL-0006#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    true,
+    [
+     "FAILED: specular: values outside 0..1 clamp"
+    ]
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    false,
+    []
+   ]
+  },
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.08 * specular;",
+  "why": "specular not clamped",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0006#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    true,
+    [
+     "FAILED: specular: 0, 0.25, 0.5, 0.75, 1 give 0, 0.02, 0.04, 0.06, 0.08"
+    ]
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: half metallic at specular 0.5 gives (0.17, 0.37, 0.47)"
+    ]
+   ]
+  },
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.08 * SafeClamp01(specular) + 0.01;",
+  "why": "offset",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0006#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    false,
+    []
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: a full metal reflects its base colour in every channel whatever the specular control"
+    ]
+   ]
+  },
+  "old": "return {d * (1.0 - m) + baseColour.r * m,",
+  "new": "return {d + baseColour.r * m,",
+  "why": "red dielectric not weighted",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0006#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    false,
+    []
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: a full metal reflects its base colour in every channel whatever the specular control"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.b * m};",
+  "new": "d * (1.0 - m) - baseColour.b * m};",
+  "why": "blue metal sign",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0006#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    false,
+    []
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: a full metal reflects its base colour in every channel whatever the specular control"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.g * m,",
+  "new": "d * (1.0 - m) - baseColour.g * m,",
+  "why": "green metal sign",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0006#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    false,
+    []
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: a full metal reflects its base colour in every channel whatever the specular control"
+    ]
+   ]
+  },
+  "old": "return {d * (1.0 - m) + baseColour.r * m,",
+  "new": "return {d * (1.0 - m) - baseColour.r * m,",
+  "why": "red metal sign",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0006#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    true,
+    [
+     "FAILED: specular: 0, 0.25, 0.5, 0.75, 1 give 0, 0.02, 0.04, 0.06, 0.08"
+    ]
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: a full metal reflects its base colour in every channel whatever the specular control"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.g * m,",
+  "new": "d * (1.0 - m) + baseColour.g * (1.0 - m),",
+  "why": "green weight inverted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0006#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    false,
+    []
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: a full metal reflects its base colour in every channel whatever the specular control"
+    ]
+   ]
+  },
+  "old": "const double m = SafeClamp01(metallic)",
+  "new": "const double m = 0.5 * SafeClamp01(metallic)",
+  "why": "metal halved",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0006#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0006",
+  "kills": {
+   "extra::Sq8OutscapeSpecularScalesNonMetalReflectance": [
+    false,
+    []
+   ],
+   "extra::Sq18R1MetalIgnoresTheSpecularControl": [
+    true,
+    [
+     "FAILED: specular: a full metal reflects its base colour in every channel whatever the specular control"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.b * m};",
+  "new": "d * (1.0 - m) + baseColour.r * m};",
+  "why": "blue from red",
+  "sec": 3.5
+ }
+}

@@ -1,0 +1,1433 @@
+{"name": "DDPTYPE", "category": "Home > Draw", "kind": "command", "note": "opens the dialog that sets point style and size"}
+{"name": "CIRCLE TAN TAN RADIUS", "category": "Home > Draw", "kind": "feature", "note": "circle tangent to two objects with given radius"}
+{"name": "CIRCLE TAN TAN TAN", "category": "Home > Draw", "kind": "feature", "note": "circle tangent to three objects"}
+{"name": "ARC 3-POINT", "category": "Home > Draw", "kind": "feature", "note": "arc through three points"}
+{"name": "U", "category": "Home > Modify", "kind": "command", "note": "undoes the last operation"}
+{"name": "PEDIT TAPER", "category": "Home > Modify", "kind": "feature", "note": "polyline vertex option tapering width"}
+{"name": "PEDIT BREAK", "category": "Home > Modify", "kind": "feature", "note": "polyline vertex option breaking between vertices"}
+{"name": "PEDIT MOVE", "category": "Home > Modify", "kind": "feature", "note": "polyline vertex option moving a vertex"}
+{"name": "PEDIT STRAIGHTEN", "category": "Home > Modify", "kind": "feature", "note": "polyline vertex option straightening segments"}
+{"name": "PEDIT TANGENT", "category": "Home > Modify", "kind": "feature", "note": "polyline vertex option setting tangent direction"}
+{"name": "AA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for AREA"}
+{"name": "AL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for ALIGN"}
+{"name": "AR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for ARRAY"}
+{"name": "ATT", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for ATTDEF"}
+{"name": "ATE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for ATTEDIT"}
+{"name": "B", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for BLOCK"}
+{"name": "BO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for BOUNDARY"}
+{"name": "BR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for BREAK"}
+{"name": "CH", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PROPERTIES"}
+{"name": "CHA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for CHAMFER"}
+{"name": "CO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for COPY"}
+{"name": "CP", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for COPY"}
+{"name": "D", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMSTYLE"}
+{"name": "DAL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMALIGNED"}
+{"name": "DAN", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMANGULAR"}
+{"name": "DBA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMBASELINE"}
+{"name": "DCE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMCENTER"}
+{"name": "DCO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMCONTINUE"}
+{"name": "DDI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMDIAMETER"}
+{"name": "DED", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMEDIT"}
+{"name": "DI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIST"}
+{"name": "DIV", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIVIDE"}
+{"name": "DLI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMLINEAR"}
+{"name": "DO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DONUT"}
+{"name": "DOR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMORDINATE"}
+{"name": "DOV", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMOVERRIDE"}
+{"name": "DR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DRAWORDER"}
+{"name": "DRA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DIMRADIUS"}
+{"name": "DS", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DSETTINGS"}
+{"name": "DT", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for TEXT"}
+{"name": "ED", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DDEDIT"}
+{"name": "EL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for ELLIPSE"}
+{"name": "EX", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for EXTEND"}
+{"name": "EXT", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for EXTRUDE"}
+{"name": "F", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for FILLET"}
+{"name": "FI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for FILTER"}
+{"name": "G", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for GROUP"}
+{"name": "GR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DDGRIPS"}
+{"name": "H", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for HATCH"}
+{"name": "HE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for HATCHEDIT"}
+{"name": "HI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for HIDE"}
+{"name": "I", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for INSERT"}
+{"name": "IAD", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for IMAGEADJUST"}
+{"name": "IAT", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for IMAGEATTACH"}
+{"name": "ICL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for IMAGECLIP"}
+{"name": "IM", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for IMAGE"}
+{"name": "IMP", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for IMPORT"}
+{"name": "INF", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for INTERFERE"}
+{"name": "IO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for INSERTOBJ"}
+{"name": "L", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for LINE"}
+{"name": "LA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for LAYER"}
+{"name": "LE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for QLEADER"}
+{"name": "LEN", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for LENGTHEN"}
+{"name": "LS", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for LIST"}
+{"name": "LT", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for LINETYPE"}
+{"name": "LTS", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for LTSCALE"}
+{"name": "LW", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for LWEIGHT"}
+{"name": "MA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MATCHPROP"}
+{"name": "ME", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MEASURE"}
+{"name": "MI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MIRROR"}
+{"name": "ML", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MLINE"}
+{"name": "MO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PROPERTIES"}
+{"name": "MS", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MSPACE"}
+{"name": "MT", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MTEXT"}
+{"name": "MV", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MVIEW"}
+{"name": "O", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for OFFSET"}
+{"name": "OP", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for OPTIONS"}
+{"name": "ORBIT", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for 3DORBIT"}
+{"name": "OS", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for OSNAP"}
+{"name": "P", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PAN"}
+{"name": "PA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PASTESPEC"}
+{"name": "PARAM", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for BPARAMETER"}
+{"name": "PE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PEDIT"}
+{"name": "PL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PLINE"}
+{"name": "PO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for POINT"}
+{"name": "POL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for POLYGON"}
+{"name": "PR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PROPERTIES"}
+{"name": "PRCLOSE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PROPERTIESCLOSE"}
+{"name": "PRE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PREVIEW"}
+{"name": "PS", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PSPACE"}
+{"name": "PU", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for PURGE"}
+{"name": "R", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for REDRAW"}
+{"name": "RA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for REDRAWALL"}
+{"name": "RE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for REGEN"}
+{"name": "REA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for REGENALL"}
+{"name": "REC", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for RECTANG"}
+{"name": "REG", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for REGION"}
+{"name": "REN", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for RENAME"}
+{"name": "REV", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for REVOLVE"}
+{"name": "RO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for ROTATE"}
+{"name": "RR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for RENDER"}
+{"name": "SC", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SCALE"}
+{"name": "SE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DSETTINGS"}
+{"name": "SEC", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SECTION"}
+{"name": "SHA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SHADEMODE"}
+{"name": "SL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SLICE"}
+{"name": "SN", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SNAP"}
+{"name": "SO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SOLID"}
+{"name": "SP", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SPELL"}
+{"name": "SPL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SPLINE"}
+{"name": "SPE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SPLINEDIT"}
+{"name": "SU", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for SUBTRACT"}
+{"name": "T", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MTEXT"}
+{"name": "TB", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for TABLE"}
+{"name": "TI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for TILEMODE"}
+{"name": "TOL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for TOLERANCE"}
+{"name": "TOR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for TORUS"}
+{"name": "TR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for TRIM"}
+{"name": "UC", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for UCSMAN"}
+{"name": "UN", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for UNITS"}
+{"name": "UNI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for UNION"}
+{"name": "V", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for VIEW"}
+{"name": "VP", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for DDVPOINT"}
+{"name": "W", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for WBLOCK"}
+{"name": "WE", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for WEDGE"}
+{"name": "XA", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for XATTACH"}
+{"name": "XB", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for XBIND"}
+{"name": "XC", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for XCLIP"}
+{"name": "XL", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for XLINE"}
+{"name": "XR", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for XREF"}
+{"name": "Z", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for ZOOM"}
+{"name": "3A", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for 3DARRAY"}
+{"name": "3DO", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for 3DORBIT"}
+{"name": "3F", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for 3DFACE"}
+{"name": "3P", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for 3DPOLY"}
+{"name": "MLD", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for MLEADER"}
+{"name": "AP", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for APPLOAD"}
+{"name": "LI", "category": "Home > Modify (aliases from acad.pgp)", "kind": "command", "note": "alias for LIST"}
+{"name": "DTEXT", "category": "Annotate > Text", "kind": "command", "note": "creates single-line text with on-screen display while typing"}
+{"name": "MTEXT IMPORT TEXT", "category": "Annotate > Text", "kind": "feature", "note": "in-place editor importing a text or RTF file"}
+{"name": "MTEXT AUTOCAPS", "category": "Annotate > Text", "kind": "feature", "note": "in-place editor option typing capitals automatically"}
+{"name": "MTEXT RULER", "category": "Annotate > Text", "kind": "feature", "note": "in-place editor ruler with indents and tabs"}
+{"name": "MTEXT PARAGRAPH", "category": "Annotate > Text", "kind": "feature", "note": "in-place editor paragraph settings dialog"}
+{"name": "MTEXT CLEAR FORMATTING", "category": "Annotate > Text", "kind": "feature", "note": "in-place editor removing character and paragraph formatting"}
+{"name": "MTEXT EDIT DICTIONARIES", "category": "Annotate > Text", "kind": "feature", "note": "in-place editor custom word lists"}
+{"name": "DIMSTYLE STATUS", "category": "Annotate > Dimensions", "kind": "feature", "note": "dimension style option listing variable values"}
+{"name": "SELECTSIMILAR ANNOTATIVE", "category": "Annotate > Markup and scale", "kind": "feature", "note": "selects objects with same annotative state"}
+{"name": "LAYERSTATE EDIT", "category": "Home > Layers", "kind": "feature", "note": "layer state option editing saved properties"}
+{"name": "BPARAMETER BASEPOINT", "category": "Insert and Block", "kind": "feature", "note": "dynamic block parameter defining the base point"}
+{"name": "PARAMETER SET LINEAR MOVE", "category": "Insert and Block", "kind": "feature", "note": "block authoring set pairing linear and move"}
+{"name": "PARAMETER SET LINEAR MOVE PAIR", "category": "Insert and Block", "kind": "feature", "note": "block authoring set with two linear moves"}
+{"name": "PARAMETER SET LINEAR STRETCH PAIR", "category": "Insert and Block", "kind": "feature", "note": "block authoring set with two linear stretches"}
+{"name": "PARAMETER SET POLAR MOVE", "category": "Insert and Block", "kind": "feature", "note": "block authoring set pairing polar and move"}
+{"name": "PARAMETER SET POLAR STRETCH PAIR", "category": "Insert and Block", "kind": "feature", "note": "block authoring set with two polar stretches"}
+{"name": "PARAMETER SET XY MOVE PAIR", "category": "Insert and Block", "kind": "feature", "note": "block authoring set with two XY moves"}
+{"name": "PARAMETER SET XY MOVE BOX SET", "category": "Insert and Block", "kind": "feature", "note": "block authoring set with four XY moves"}
+{"name": "PARAMETER SET XY ARRAY BOX SET", "category": "Insert and Block", "kind": "feature", "note": "block authoring set with four XY arrays"}
+{"name": "PARAMETER SET ROTATION SET", "category": "Insert and Block", "kind": "feature", "note": "block authoring set pairing rotation and rotate"}
+{"name": "POINTCLOUDINDEX", "category": "Insert > Reference and Import", "kind": "command", "note": "converts scan files into indexed point cloud files"}
+{"name": "POINTCLOUDCLIP", "category": "Insert > Reference and Import", "kind": "command", "note": "crops a point cloud with a boundary"}
+{"name": "DXFIN", "category": "Insert > Reference and Import", "kind": "command", "note": "loads a DXF file"}
+{"name": "DXFOUT", "category": "Insert > Reference and Import", "kind": "command", "note": "saves a DXF file"}
+{"name": "PSIN", "category": "Insert > Reference and Import", "kind": "command", "note": "imports a PostScript file"}
+{"name": "PSOUT", "category": "Insert > Reference and Import", "kind": "command", "note": "exports a PostScript file"}
+{"name": "PSFILL", "category": "Insert > Reference and Import", "kind": "command", "note": "fills a polyline with a PostScript pattern"}
+{"name": "PSDRAG", "category": "Insert > Reference and Import", "kind": "command", "note": "controls PostScript import display"}
+{"name": "MAPCONNECT", "category": "Insert > Reference and Import", "kind": "command", "note": "connects to map data sources in Map 3D"}
+{"name": "MAPIMPORT", "category": "Insert > Reference and Import", "kind": "command", "note": "imports GIS data in Map 3D"}
+{"name": "3DCONFIG", "category": "View and navigation", "kind": "command", "note": "opens graphics system configuration"}
+{"name": "REDRAWALL", "category": "View and navigation", "kind": "command", "note": "refreshes the display in all viewports"}
+{"name": "REGENAUTO", "category": "View and navigation", "kind": "command", "note": "controls automatic regeneration"}
+{"name": "DDVPOINT", "category": "View and navigation", "kind": "command", "note": "sets viewing direction with a dialog"}
+{"name": "SOLIDEDIT EXTRUDE FACES", "category": "Draw and modify 3D", "kind": "feature", "note": "solid editing extruding selected faces"}
+{"name": "SOLIDEDIT MOVE FACES", "category": "Draw and modify 3D", "kind": "feature", "note": "solid editing moving selected faces"}
+{"name": "SOLIDEDIT ROTATE FACES", "category": "Draw and modify 3D", "kind": "feature", "note": "solid editing rotating selected faces"}
+{"name": "SOLIDEDIT DELETE FACES", "category": "Draw and modify 3D", "kind": "feature", "note": "solid editing deleting faces and healing the solid"}
+{"name": "SOLIDEDIT COPY FACES", "category": "Draw and modify 3D", "kind": "feature", "note": "solid editing copying faces as regions or bodies"}
+{"name": "SOLIDEDIT COPY EDGES", "category": "Draw and modify 3D", "kind": "feature", "note": "solid editing copying edges as geometry"}
+{"name": "SOLIDEDIT CLEAN", "category": "Draw and modify 3D", "kind": "feature", "note": "solid editing removing redundant edges and vertices"}
+{"name": "SHELL", "category": "Draw and modify 3D", "kind": "command", "note": "hollows out a solid body"}
+{"name": "SWEEP BASEPOINT", "category": "Draw and modify 3D", "kind": "feature", "note": "sweep option choosing profile base point"}
+{"name": "POLYSOLID JUSTIFY", "category": "Draw and modify 3D", "kind": "feature", "note": "polysolid option choosing left, centre or right"}
+{"name": "RMAT", "category": "Lighting, materials, render", "kind": "command", "note": "legacy materials dialog"}
+{"name": "REPLAY", "category": "Lighting, materials, render", "kind": "command", "note": "shows an image saved by render"}
+{"name": "TREESTAT", "category": "Utilities and inquiry", "kind": "command", "note": "displays information on the spatial index"}
+{"name": "DWGUNITS", "category": "Utilities and inquiry", "kind": "command", "note": "sets drawing insert units and scale"}
+{"name": "MENULOAD", "category": "Utilities and inquiry", "kind": "command", "note": "loads partial customisation files"}
+{"name": "MENUUNLOAD", "category": "Utilities and inquiry", "kind": "command", "note": "unloads partial customisation files"}
+{"name": "VLIDE", "category": "Utilities and inquiry", "kind": "command", "note": "starts the Visual LISP environment"}
+{"name": "ABOUT", "category": "Utilities and inquiry", "kind": "command", "note": "shows product information"}
+{"name": "SIGNIN", "category": "Utilities and inquiry", "kind": "command", "note": "signs in to an Autodesk account"}
+{"name": "SIGNOUT", "category": "Utilities and inquiry", "kind": "command", "note": "signs out of an Autodesk account"}
+{"name": "MOVEM", "category": "Express Tools", "kind": "command", "note": "moves objects between model and paper space multiple times"}
+{"name": "SCRIPTPRO", "category": "Express Tools", "kind": "command", "note": "runs a script on a list of drawings"}
+{"name": "3DCONVERSIONMODE", "category": "System variables > A to C", "kind": "setting", "note": "controls conversion of materials and lights from older drawings"}
+{"name": "3DDWFPREC", "category": "System variables > A to C", "kind": "setting", "note": "precision of 3D DWF publishing"}
+{"name": "3DSELECTIONMODE", "category": "System variables > A to C", "kind": "setting", "note": "selection order priority of overlapping 3D objects"}
+{"name": "ACADPREFIX", "category": "System variables > A to C", "kind": "setting", "note": "search path list set by the environment"}
+{"name": "ACTPATH", "category": "System variables > A to C", "kind": "setting", "note": "folder where action macros are stored"}
+{"name": "ACTRECORDERSTATE", "category": "System variables > A to C", "kind": "setting", "note": "whether the action recorder is recording or idle"}
+{"name": "ACTUI", "category": "System variables > A to C", "kind": "setting", "note": "state of the action recorder panel"}
+{"name": "ADCSTATE", "category": "System variables > A to C", "kind": "setting", "note": "whether DesignCenter is open"}
+{"name": "APSTATE", "category": "System variables > A to C", "kind": "setting", "note": "state of the Application Manager window"}
+{"name": "ARRAYASSOCIATIVITY", "category": "System variables > A to C", "kind": "setting", "note": "new arrays are associative by default"}
+{"name": "ARRAYEDITSTATE", "category": "System variables > A to C", "kind": "setting", "note": "whether array edit mode is active"}
+{"name": "ARRAYTYPE", "category": "System variables > A to C", "kind": "setting", "note": "default array type for the quick array"}
+{"name": "ATTDIA", "category": "System variables > A to C", "kind": "setting", "note": "dialog or command-line prompts for attribute entry"}
+{"name": "ATTMULTI", "category": "System variables > A to C", "kind": "setting", "note": "allows multiline attributes"}
+{"name": "ATTREQ", "category": "System variables > A to C", "kind": "setting", "note": "prompts for attribute values on insert"}
+{"name": "AUTOCOMPLETEDELAY", "category": "System variables > A to C", "kind": "setting", "note": "delay before command auto-complete list appears"}
+{"name": "AUTOCOMPLETEMODE", "category": "System variables > A to C", "kind": "setting", "note": "keyword search and auto-complete behaviours in command line"}
+{"name": "BACKZ", "category": "System variables > A to C", "kind": "setting", "note": "back clipping plane offset"}
+{"name": "BACTIONCOLOR", "category": "System variables > A to C", "kind": "setting", "note": "colour of actions in the Block Editor"}
+{"name": "BDEPENDENCYHIGHLIGHT", "category": "System variables > A to C", "kind": "setting", "note": "highlights dependent objects when parameters are selected"}
+{"name": "BGRIPOBJCOLOR", "category": "System variables > A to C", "kind": "setting", "note": "colour of dynamic block grips in the Block Editor"}
+{"name": "BGRIPOBJSIZE", "category": "System variables > A to C", "kind": "setting", "note": "size of dynamic block grips in the Block Editor"}
+{"name": "BINDTYPE", "category": "System variables > A to C", "kind": "setting", "note": "how xref names are handled when binding"}
+{"name": "BLIPMODE", "category": "System variables > A to C", "kind": "setting", "note": "shows marker blips when points are picked"}
+{"name": "BLOCKTESTWINDOW", "category": "System variables > A to C", "kind": "setting", "note": "whether the block test window is open"}
+{"name": "BPARAMETERCOLOR", "category": "System variables > A to C", "kind": "setting", "note": "colour of parameters in the Block Editor"}
+{"name": "BPARAMETERFONT", "category": "System variables > A to C", "kind": "setting", "note": "font of parameter text in the Block Editor"}
+{"name": "BPARAMETERSIZE", "category": "System variables > A to C", "kind": "setting", "note": "size of parameter text and features"}
+{"name": "BPTEXTHEIGHT", "category": "System variables > A to C", "kind": "setting", "note": "height of parameter text in the Block Editor"}
+{"name": "BTMARKDISPLAY", "category": "System variables > A to C", "kind": "setting", "note": "shows value-set markers in the Block Editor"}
+{"name": "BVMODE", "category": "System variables > A to C", "kind": "setting", "note": "display of objects not visible in a visibility state"}
+{"name": "CALCINPUT", "category": "System variables > A to C", "kind": "setting", "note": "evaluates formulas and global constants in text boxes"}
+{"name": "CAMERADISPLAY", "category": "System variables > A to C", "kind": "setting", "note": "shows or hides camera objects"}
+{"name": "CAMERAHEIGHT", "category": "System variables > A to C", "kind": "setting", "note": "default camera height"}
+{"name": "CANNOSCALEVALUE", "category": "System variables > A to C", "kind": "setting", "note": "value of the current annotation scale"}
+{"name": "CAPTURETHUMBNAILS", "category": "System variables > A to C", "kind": "setting", "note": "thumbnail capture for named views"}
+{"name": "CDATE", "category": "System variables > A to C", "kind": "setting", "note": "calendar date and time in decimal format"}
+{"name": "CENTERLAYER", "category": "System variables > A to C", "kind": "setting", "note": "layer for new centre marks and centrelines"}
+{"name": "CENTERLTSCALE", "category": "System variables > A to C", "kind": "setting", "note": "linetype scale for centrelines"}
+{"name": "CENTERMT", "category": "System variables > A to C", "kind": "setting", "note": "controls stretching of centre lines with grips"}
+{"name": "CIRCLERAD", "category": "System variables > A to C", "kind": "setting", "note": "default circle radius"}
+{"name": "CLEANSCREENSTATE", "category": "System variables > A to C", "kind": "setting", "note": "whether clean screen is on"}
+{"name": "CLIPROMPTLINES", "category": "System variables > A to C", "kind": "setting", "note": "number of lines in command line prompt history"}
+{"name": "CLIPROMPTUPDATELINES", "category": "System variables > A to C", "kind": "setting", "note": "lines displayed when the prompt updates"}
+{"name": "CLISTATE", "category": "System variables > A to C", "kind": "setting", "note": "whether the command line is open"}
+{"name": "CMATERIAL", "category": "System variables > A to C", "kind": "setting", "note": "current material for new objects"}
+{"name": "CMDACTIVE", "category": "System variables > A to C", "kind": "setting", "note": "bitcode of active command types"}
+{"name": "CMDINPUTHISTORYMAX", "category": "System variables > A to C", "kind": "setting", "note": "maximum command input history entries"}
+{"name": "CMDNAMES", "category": "System variables > A to C", "kind": "setting", "note": "names of active commands and transparent commands"}
+{"name": "CMLEADERSTYLE", "category": "System variables > A to C", "kind": "setting", "note": "current multileader style"}
+{"name": "CMLJUST", "category": "System variables > A to C", "kind": "setting", "note": "multiline justification"}
+{"name": "CMLSCALE", "category": "System variables > A to C", "kind": "setting", "note": "multiline scale factor"}
+{"name": "CMLSTYLE", "category": "System variables > A to C", "kind": "setting", "note": "current multiline style"}
+{"name": "COLORTHEME", "category": "System variables > A to C", "kind": "setting", "note": "dark or light interface theme"}
+{"name": "COMPASS", "category": "System variables > A to C", "kind": "setting", "note": "shows or hides the 3D compass"}
+{"name": "CONSTRAINTBARDISPLAY", "category": "System variables > A to C", "kind": "setting", "note": "display of constraint bars after commands"}
+{"name": "CONSTRAINTNAMEFORMAT", "category": "System variables > A to C", "kind": "setting", "note": "dimensional constraint text format"}
+{"name": "CONSTRAINTSOLVEMODE", "category": "System variables > A to C", "kind": "setting", "note": "constraint behaviour when editing constrained geometry"}
+{"name": "COORDS", "category": "System variables > A to C", "kind": "setting", "note": "coordinate display style on status bar"}
+{"name": "CPLOTSTYLE", "category": "System variables > A to C", "kind": "setting", "note": "current plot style for new objects"}
+{"name": "CROSSINGAREACOLOR", "category": "System variables > A to C", "kind": "setting", "note": "colour of the crossing selection area"}
+{"name": "CSHADOW", "category": "System variables > A to C", "kind": "setting", "note": "shadow display property of the 3D object"}
+{"name": "CTAB", "category": "System variables > A to C", "kind": "setting", "note": "name of the current layout tab"}
+{"name": "CTABLESTYLE", "category": "System variables > A to C", "kind": "setting", "note": "current table style"}
+{"name": "CURSORBADGE", "category": "System variables > A to C", "kind": "setting", "note": "shows cursor badges for command state"}
+{"name": "CURSORSIZE", "category": "System variables > A to C", "kind": "setting", "note": "crosshair size as percent of screen"}
+{"name": "DBCSTATUS", "category": "System variables > A to C", "kind": "setting", "note": "status of dbConnect manager"}
+{"name": "DEFAULTGIZMO", "category": "System variables > A to C", "kind": "setting", "note": "default gizmo for subobject selection"}
+{"name": "DEFAULTLIGHTING", "category": "System variables > A to C", "kind": "setting", "note": "enables default lighting"}
+{"name": "DEFAULTLIGHTINGTYPE", "category": "System variables > A to C", "kind": "setting", "note": "type of default lighting"}
+{"name": "DEFLPLSTYLE", "category": "System variables > A to C", "kind": "setting", "note": "default plot style for layer zero"}
+{"name": "DEFPLSTYLE", "category": "System variables > A to C", "kind": "setting", "note": "default plot style for new objects"}
+{"name": "DEMANDLOAD", "category": "System variables > A to C", "kind": "setting", "note": "demand loading of third-party applications"}
+{"name": "DGNMAPPINGPATH", "category": "System variables > A to C", "kind": "setting", "note": "path to DGN mapping setup files"}
+{"name": "DIASTAT", "category": "System variables > A to C", "kind": "setting", "note": "exit mode of the last dialog"}
+{"name": "DIMADEC", "category": "System variables > A to C", "kind": "setting", "note": "decimal places for angular dimensions"}
+{"name": "DIMALT", "category": "System variables > A to C", "kind": "setting", "note": "enables alternate units"}
+{"name": "DIMALTD", "category": "System variables > A to C", "kind": "setting", "note": "decimal places of alternate units"}
+{"name": "DIMALTF", "category": "System variables > A to C", "kind": "setting", "note": "multiplier for alternate units"}
+{"name": "DIMALTRND", "category": "System variables > A to C", "kind": "setting", "note": "rounding of alternate units"}
+{"name": "DIMALTTD", "category": "System variables > A to C", "kind": "setting", "note": "decimals of alternate tolerance"}
+{"name": "DIMALTTZ", "category": "System variables > A to C", "kind": "setting", "note": "zero suppression of alternate tolerance values"}
+{"name": "DIMALTU", "category": "System variables > A to C", "kind": "setting", "note": "format of alternate units"}
+{"name": "DIMALTZ", "category": "System variables > A to C", "kind": "setting", "note": "zero suppression of alternate units"}
+{"name": "DIMANNO", "category": "System variables > A to C", "kind": "setting", "note": "whether the dimension style is annotative"}
+{"name": "DIMAPOST", "category": "System variables > A to C", "kind": "setting", "note": "prefix or suffix for alternate dimension text"}
+{"name": "DIMARCSYM", "category": "System variables > A to C", "kind": "setting", "note": "placement of arc symbol in arc length dimensions"}
+{"name": "DIMASO", "category": "System variables > A to C", "kind": "setting", "note": "obsolete associative dimension switch"}
+{"name": "DIMATFIT", "category": "System variables > A to C", "kind": "setting", "note": "placement of text and arrows when space is short"}
+{"name": "DIMAUNIT", "category": "System variables > A to C", "kind": "setting", "note": "unit format of angular dimensions"}
+{"name": "DIMAZIN", "category": "System variables > A to C", "kind": "setting", "note": "zero suppression of angular dimensions"}
+{"name": "DIMBLK", "category": "System variables > A to C", "kind": "setting", "note": "arrowhead block name"}
+{"name": "DIMBLK1", "category": "System variables > A to C", "kind": "setting", "note": "first arrowhead block name"}
+{"name": "DIMBLK2", "category": "System variables > A to C", "kind": "setting", "note": "second arrowhead block name"}
+{"name": "DIMCLRD", "category": "System variables > A to C", "kind": "setting", "note": "colour of dimension lines"}
+{"name": "DIMCLRE", "category": "System variables > A to C", "kind": "setting", "note": "colour of extension lines"}
+{"name": "DIMCLRT", "category": "System variables > A to C", "kind": "setting", "note": "colour of dimension text"}
+{"name": "DIMCONSTRAINTICON", "category": "System variables > A to C", "kind": "setting", "note": "display of lock icons for dimensional constraints"}
+{"name": "DIMDLE", "category": "System variables > A to C", "kind": "setting", "note": "dimension line extension beyond ticks"}
+{"name": "DIMDSEP", "category": "System variables > A to C", "kind": "setting", "note": "decimal separator character"}
+{"name": "DIMFRAC", "category": "System variables > A to C", "kind": "setting", "note": "fraction format for architectural and fractional units"}
+{"name": "DIMFXL", "category": "System variables > A to C", "kind": "setting", "note": "length of fixed extension lines"}
+{"name": "DIMFXLON", "category": "System variables > A to C", "kind": "setting", "note": "enables fixed length extension lines"}
+{"name": "DIMJOGANG", "category": "System variables > A to C", "kind": "setting", "note": "angle of jog in radius dimensions"}
+{"name": "DIMLDRBLK", "category": "System variables > A to C", "kind": "setting", "note": "arrowhead type for leaders"}
+{"name": "DIMLTEX1", "category": "System variables > A to C", "kind": "setting", "note": "linetype of first extension line"}
+{"name": "DIMLTEX2", "category": "System variables > A to C", "kind": "setting", "note": "linetype of second extension line"}
+{"name": "DIMLTYPE", "category": "System variables > A to C", "kind": "setting", "note": "linetype of the dimension line"}
+{"name": "DIMLUNIT", "category": "System variables > A to C", "kind": "setting", "note": "unit format of linear dimensions"}
+{"name": "DIMLWD", "category": "System variables > A to C", "kind": "setting", "note": "lineweight of dimension lines"}
+{"name": "DIMLWE", "category": "System variables > A to C", "kind": "setting", "note": "lineweight of extension lines"}
+{"name": "DIMPOST", "category": "System variables > A to C", "kind": "setting", "note": "prefix or suffix for dimension text"}
+{"name": "DIMSAH", "category": "System variables > A to C", "kind": "setting", "note": "separate arrowhead blocks"}
+{"name": "DIMSD1", "category": "System variables > A to C", "kind": "setting", "note": "suppresses the first dimension line"}
+{"name": "DIMSD2", "category": "System variables > A to C", "kind": "setting", "note": "suppresses the second dimension line"}
+{"name": "DIMSE1", "category": "System variables > A to C", "kind": "setting", "note": "suppresses the first extension line"}
+{"name": "DIMSE2", "category": "System variables > A to C", "kind": "setting", "note": "suppresses the second extension line"}
+{"name": "DIMSHO", "category": "System variables > A to C", "kind": "setting", "note": "obsolete dynamic dimension display"}
+{"name": "DIMSOXD", "category": "System variables > A to C", "kind": "setting", "note": "suppresses outside dimension lines"}
+{"name": "DIMTDEC", "category": "System variables > A to C", "kind": "setting", "note": "decimals of tolerance values"}
+{"name": "DIMTFAC", "category": "System variables > A to C", "kind": "setting", "note": "scale of tolerance text height"}
+{"name": "DIMTIX", "category": "System variables > A to C", "kind": "setting", "note": "forces text inside extension lines"}
+{"name": "DIMTMOVE", "category": "System variables > A to C", "kind": "setting", "note": "how dimension text moves from default position"}
+{"name": "DIMTOLJ", "category": "System variables > A to C", "kind": "setting", "note": "vertical justification of tolerance values"}
+{"name": "DIMTSZ", "category": "System variables > A to C", "kind": "setting", "note": "size of oblique tick strokes"}
+{"name": "DIMTVP", "category": "System variables > A to C", "kind": "setting", "note": "vertical offset of dimension text"}
+{"name": "DIMTXSTY", "category": "System variables > A to C", "kind": "setting", "note": "text style of dimension text"}
+{"name": "DIMTXTDIRECTION", "category": "System variables > A to C", "kind": "setting", "note": "reading direction of dimension text"}
+{"name": "DIMTZIN", "category": "System variables > A to C", "kind": "setting", "note": "zero suppression of tolerance values"}
+{"name": "DIMUNIT", "category": "System variables > A to C", "kind": "setting", "note": "obsolete unit format"}
+{"name": "DIMUPT", "category": "System variables > A to C", "kind": "setting", "note": "cursor controls text placement and user positioned text"}
+{"name": "DIMZIN", "category": "System variables > A to C", "kind": "setting", "note": "zero suppression of primary units"}
+{"name": "DONUTID", "category": "System variables > A to C", "kind": "setting", "note": "inner diameter of donuts"}
+{"name": "DONUTOD", "category": "System variables > A to C", "kind": "setting", "note": "outer diameter of donuts"}
+{"name": "DRAGP1", "category": "System variables > A to C", "kind": "setting", "note": "regen drag input sampling rate"}
+{"name": "DRAGP2", "category": "System variables > A to C", "kind": "setting", "note": "fast drag input sampling rate"}
+{"name": "DRAGVS", "category": "System variables > A to C", "kind": "setting", "note": "visual style during 3D object creation"}
+{"name": "DRAWORDERCTL", "category": "System variables > A to C", "kind": "setting", "note": "draw order behaviour on object modification"}
+{"name": "DRSTATE", "category": "System variables > A to C", "kind": "setting", "note": "whether Drawing Recovery Manager is open"}
+{"name": "DTEXTED", "category": "System variables > A to C", "kind": "setting", "note": "single-line text editing interface"}
+{"name": "DYNCONSTRAINTMODE", "category": "System variables > A to C", "kind": "setting", "note": "shows constraint names for dynamic dimensional constraints"}
+{"name": "DYNINFOTIPS", "category": "System variables > A to C", "kind": "setting", "note": "shows Shift hints in grip tooltips"}
+{"name": "DYNPIFORMAT", "category": "System variables > A to C", "kind": "setting", "note": "pointer input polar or Cartesian format"}
+{"name": "DYNPIVIS", "category": "System variables > A to C", "kind": "setting", "note": "when pointer input is displayed"}
+{"name": "DYNTOOLTIPS", "category": "System variables > A to C", "kind": "setting", "note": "applies tooltip appearance settings to dynamic input"}
+{"name": "EDGEMODE", "category": "System variables > E to P", "kind": "setting", "note": "trim and extend boundary edge mode"}
+{"name": "ENTERPRISEMENU", "category": "System variables > E to P", "kind": "setting", "note": "name and path of enterprise customisation file"}
+{"name": "ERHIGHLIGHT", "category": "System variables > E to P", "kind": "setting", "note": "highlights reference in the External References palette on selection"}
+{"name": "EXPERT", "category": "System variables > E to P", "kind": "setting", "note": "suppresses certain prompts"}
+{"name": "EXPLMODE", "category": "System variables > E to P", "kind": "setting", "note": "whether EXPLODE scales non-uniform blocks"}
+{"name": "EXPORTMODELSPACE", "category": "System variables > E to P", "kind": "setting", "note": "what is exported from model space to PDF and DWF"}
+{"name": "EXPORTPAGESETUP", "category": "System variables > E to P", "kind": "setting", "note": "page setup used when exporting layouts"}
+{"name": "EXTNAMES", "category": "System variables > E to P", "kind": "setting", "note": "allows long named object names with special characters"}
+{"name": "FACETERDEVNORMAL", "category": "System variables > E to P", "kind": "setting", "note": "maximum angle deviation of facets from smooth surfaces"}
+{"name": "FACETERDEVSURFACE", "category": "System variables > E to P", "kind": "setting", "note": "maximum deviation of faceted mesh from the surface"}
+{"name": "FACETERGRIDRATIO", "category": "System variables > E to P", "kind": "setting", "note": "maximum aspect ratio of mesh grids"}
+{"name": "FACETERMAXEDGELENGTH", "category": "System variables > E to P", "kind": "setting", "note": "maximum edge length of mesh facets"}
+{"name": "FACETERMAXGRID", "category": "System variables > E to P", "kind": "setting", "note": "maximum grid lines per mesh face"}
+{"name": "FACETERMESHTYPE", "category": "System variables > E to P", "kind": "setting", "note": "mesh type produced when converting objects"}
+{"name": "FACETERMINUGRID", "category": "System variables > E to P", "kind": "setting", "note": "minimum grid lines in U for mesh facets"}
+{"name": "FACETERMINVGRID", "category": "System variables > E to P", "kind": "setting", "note": "minimum grid lines in V for mesh facets"}
+{"name": "FACETERPRIMITIVEMODE", "category": "System variables > E to P", "kind": "setting", "note": "uses tessellation settings for mesh primitives"}
+{"name": "FACETERSMOOTHLEV", "category": "System variables > E to P", "kind": "setting", "note": "default smoothness level when converting"}
+{"name": "FACETRATIO", "category": "System variables > E to P", "kind": "setting", "note": "aspect ratio of faceting for cylinders and cones"}
+{"name": "FILETABPREVIEW", "category": "System variables > E to P", "kind": "setting", "note": "file tab preview display"}
+{"name": "FILETABTHUMBHOVER", "category": "System variables > E to P", "kind": "setting", "note": "thumbnail preview when pointing at file tabs"}
+{"name": "FRAMESELECTION", "category": "System variables > E to P", "kind": "setting", "note": "selection of objects with hidden or off frames"}
+{"name": "FRONTZ", "category": "System variables > E to P", "kind": "setting", "note": "front clipping plane offset"}
+{"name": "FULLOPEN", "category": "System variables > E to P", "kind": "setting", "note": "whether the drawing is fully or partially open"}
+{"name": "FULLPLOTPATH", "category": "System variables > E to P", "kind": "setting", "note": "whether full path is sent to plot spooler"}
+{"name": "GEOLATLONGFORMAT", "category": "System variables > E to P", "kind": "setting", "note": "format for latitude and longitude display"}
+{"name": "GEOMARKERVISIBILITY", "category": "System variables > E to P", "kind": "setting", "note": "visibility of geographic location marker"}
+{"name": "GFANG", "category": "System variables > E to P", "kind": "setting", "note": "gradient angle"}
+{"name": "GFCLR1", "category": "System variables > E to P", "kind": "setting", "note": "first gradient colour"}
+{"name": "GFCLR2", "category": "System variables > E to P", "kind": "setting", "note": "second gradient colour"}
+{"name": "GFCLRLUM", "category": "System variables > E to P", "kind": "setting", "note": "gradient tint or shade value"}
+{"name": "GFCLRSTATE", "category": "System variables > E to P", "kind": "setting", "note": "one-colour or two-colour gradient"}
+{"name": "GFSHIFT", "category": "System variables > E to P", "kind": "setting", "note": "gradient shifted or centred"}
+{"name": "GLOBALOPACITY", "category": "System variables > E to P", "kind": "setting", "note": "transparency of all objects in the drawing"}
+{"name": "GRIDDISPLAY", "category": "System variables > E to P", "kind": "setting", "note": "grid display behaviour"}
+{"name": "GRIDMAJOR", "category": "System variables > E to P", "kind": "setting", "note": "frequency of major grid lines"}
+{"name": "GRIPBLOCK", "category": "System variables > E to P", "kind": "setting", "note": "grips within block references"}
+{"name": "GRIPCOLOR", "category": "System variables > E to P", "kind": "setting", "note": "colour of unselected grips"}
+{"name": "GRIPCONTOUR", "category": "System variables > E to P", "kind": "setting", "note": "colour of grip outline"}
+{"name": "GRIPDYNCOLOR", "category": "System variables > E to P", "kind": "setting", "note": "colour of dynamic block custom grips"}
+{"name": "GRIPHOT", "category": "System variables > E to P", "kind": "setting", "note": "colour of selected grips"}
+{"name": "GRIPHOVER", "category": "System variables > E to P", "kind": "setting", "note": "colour of grips when hovering"}
+{"name": "GRIPMULTIFUNCTIONAL", "category": "System variables > E to P", "kind": "setting", "note": "grip menu access method"}
+{"name": "GRIPSIZE", "category": "System variables > E to P", "kind": "setting", "note": "size of grip boxes"}
+{"name": "GRIPTIPS", "category": "System variables > E to P", "kind": "setting", "note": "grip tooltips display"}
+{"name": "GTAUTO", "category": "System variables > E to P", "kind": "setting", "note": "gizmo appearance on subobject selection"}
+{"name": "GTDEFAULT", "category": "System variables > E to P", "kind": "setting", "note": "start of 3DMOVE, 3DROTATE, 3DSCALE with gizmo"}
+{"name": "GTLOCATION", "category": "System variables > E to P", "kind": "setting", "note": "gizmo location at selection set centre or UCS origin"}
+{"name": "HALOGAP", "category": "System variables > E to P", "kind": "setting", "note": "gap between hidden lines"}
+{"name": "HANDLES", "category": "System variables > E to P", "kind": "setting", "note": "obsolete handle switch"}
+{"name": "HIDEPRECISION", "category": "System variables > E to P", "kind": "setting", "note": "precision of hide and shade calculations"}
+{"name": "HPBOUND", "category": "System variables > E to P", "kind": "setting", "note": "type of object created by boundary detection"}
+{"name": "HPBOUNDRETAIN", "category": "System variables > E to P", "kind": "setting", "note": "retains boundary objects for new hatches"}
+{"name": "HPDOUBLE", "category": "System variables > E to P", "kind": "setting", "note": "doubles user-defined hatch pattern"}
+{"name": "HPISLANDDETECTION", "category": "System variables > E to P", "kind": "setting", "note": "island detection style"}
+{"name": "HPISLANDDETECTIONMODE", "category": "System variables > E to P", "kind": "setting", "note": "island detection of the hatch dialog"}
+{"name": "HPOBJWARNING", "category": "System variables > E to P", "kind": "setting", "note": "number of objects before hatch warning"}
+{"name": "HPORIGINMODE", "category": "System variables > E to P", "kind": "setting", "note": "how hatch origin is determined"}
+{"name": "HPQUICKPREVIEW", "category": "System variables > E to P", "kind": "setting", "note": "preview while picking internal points"}
+{"name": "HPSPACE", "category": "System variables > E to P", "kind": "setting", "note": "spacing of user-defined hatch lines"}
+{"name": "IMAGEHLT", "category": "System variables > E to P", "kind": "setting", "note": "highlights entire image or its frame"}
+{"name": "IMPLIEDFACE", "category": "System variables > E to P", "kind": "setting", "note": "detection of implied faces for press-pull"}
+{"name": "INETLOCATION", "category": "System variables > E to P", "kind": "setting", "note": "default internet location"}
+{"name": "INPUTHISTORYMODE", "category": "System variables > E to P", "kind": "setting", "note": "content of the input history list"}
+{"name": "INSBASE", "category": "System variables > E to P", "kind": "setting", "note": "insertion base point of the drawing"}
+{"name": "INSNAME", "category": "System variables > E to P", "kind": "setting", "note": "default block name for INSERT"}
+{"name": "INSUNITSDEFTARGET", "category": "System variables > E to P", "kind": "setting", "note": "target drawing units default"}
+{"name": "INTELLIGENTUPDATE", "category": "System variables > E to P", "kind": "setting", "note": "graphics refresh rate"}
+{"name": "INTERFERECOLOR", "category": "System variables > E to P", "kind": "setting", "note": "colour of interfering objects"}
+{"name": "INTERFEREOBJVS", "category": "System variables > E to P", "kind": "setting", "note": "visual style of interfering objects"}
+{"name": "INTERFEREVPVS", "category": "System variables > E to P", "kind": "setting", "note": "visual style of viewport during interference checking"}
+{"name": "INTERSECTIONCOLOR", "category": "System variables > E to P", "kind": "setting", "note": "colour of polylines at intersection of surfaces"}
+{"name": "INTERSECTIONDISPLAY", "category": "System variables > E to P", "kind": "setting", "note": "display of intersection polylines"}
+{"name": "LASTPROMPT", "category": "System variables > E to P", "kind": "setting", "note": "last string echoed to command line"}
+{"name": "LAYERDLGMODE", "category": "System variables > E to P", "kind": "setting", "note": "layer manager dialog or palette mode"}
+{"name": "LAYEREVALCTL", "category": "System variables > E to P", "kind": "setting", "note": "controls the new layer detection notification"}
+{"name": "LAYERFILTERALERT", "category": "System variables > E to P", "kind": "setting", "note": "warns when many layer filters exist"}
+{"name": "LAYERMANAGERSTATE", "category": "System variables > E to P", "kind": "setting", "note": "whether the layer manager is open"}
+{"name": "LAYOUTREGENCTL", "category": "System variables > E to P", "kind": "setting", "note": "display list update strategy on layout switch"}
+{"name": "LENSLENGTH", "category": "System variables > E to P", "kind": "setting", "note": "camera lens length in mm"}
+{"name": "LIGHTGLYPHDISPLAY", "category": "System variables > E to P", "kind": "setting", "note": "display of light glyphs"}
+{"name": "LIGHTLISTSTATE", "category": "System variables > E to P", "kind": "setting", "note": "whether the light list is open"}
+{"name": "LISPINIT", "category": "System variables > E to P", "kind": "setting", "note": "whether AutoLISP variables persist between drawings"}
+{"name": "LOCKUI", "category": "System variables > E to P", "kind": "setting", "note": "locks position of toolbars and palettes"}
+{"name": "LOFTANG1", "category": "System variables > E to P", "kind": "setting", "note": "loft draft angle of first cross section"}
+{"name": "LOFTANG2", "category": "System variables > E to P", "kind": "setting", "note": "loft draft angle of last cross section"}
+{"name": "LOFTMAG1", "category": "System variables > E to P", "kind": "setting", "note": "magnitude of first section draft angle"}
+{"name": "LOFTMAG2", "category": "System variables > E to P", "kind": "setting", "note": "magnitude of last section draft angle"}
+{"name": "LOFTNORMALS", "category": "System variables > E to P", "kind": "setting", "note": "normals control of lofted surface"}
+{"name": "LOFTPARAM", "category": "System variables > E to P", "kind": "setting", "note": "shape of lofted solids or surfaces"}
+{"name": "LOGFILEMODE", "category": "System variables > E to P", "kind": "setting", "note": "whether text window content is written to a log"}
+{"name": "LOGFILENAME", "category": "System variables > E to P", "kind": "setting", "note": "name of the log file"}
+{"name": "LOGFILEPATH", "category": "System variables > E to P", "kind": "setting", "note": "path of the log file"}
+{"name": "LOGINNAME", "category": "System variables > E to P", "kind": "setting", "note": "name of the logged-in user"}
+{"name": "LONGITUDE", "category": "System variables > E to P", "kind": "setting", "note": "longitude of drawing location"}
+{"name": "LTGAPSELECTION", "category": "System variables > E to P", "kind": "setting", "note": "selectability of gaps in linetypes"}
+{"name": "MATSTATE", "category": "System variables > E to P", "kind": "setting", "note": "whether the materials window is open"}
+{"name": "MBUTTONPAN", "category": "System variables > E to P", "kind": "setting", "note": "behaviour of the third button of a pointing device"}
+{"name": "MEASUREINIT", "category": "System variables > E to P", "kind": "setting", "note": "initial drawing units metric or imperial"}
+{"name": "MENUBAR", "category": "System variables > E to P", "kind": "setting", "note": "display of the menu bar"}
+{"name": "MENUCTL", "category": "System variables > E to P", "kind": "setting", "note": "page switching of the screen menu"}
+{"name": "MENUECHO", "category": "System variables > E to P", "kind": "setting", "note": "menu echo and prompt suppression"}
+{"name": "MIRRHATCH", "category": "System variables > E to P", "kind": "setting", "note": "hatch reflection when mirroring"}
+{"name": "MSOLESCALE", "category": "System variables > E to P", "kind": "setting", "note": "scale of OLE objects in model space"}
+{"name": "MTEXTCOLUMN", "category": "System variables > E to P", "kind": "setting", "note": "default column setting for multiline text"}
+{"name": "MTEXTFIXED", "category": "System variables > E to P", "kind": "setting", "note": "size and position of in-place editor"}
+{"name": "MTEXTTOOLBAR", "category": "System variables > E to P", "kind": "setting", "note": "display of the text formatting toolbar"}
+{"name": "MTJIGSTRING", "category": "System variables > E to P", "kind": "setting", "note": "sample text for MTEXT in-place jig"}
+{"name": "MYDOCUMENTSPREFIX", "category": "System variables > E to P", "kind": "setting", "note": "path to the user documents folder"}
+{"name": "NAVBARDISPLAY", "category": "System variables > E to P", "kind": "setting", "note": "navigation bar display"}
+{"name": "NAVSWHEELMODE", "category": "System variables > E to P", "kind": "setting", "note": "steering wheel type"}
+{"name": "NAVSWHEELOPACITYBIG", "category": "System variables > E to P", "kind": "setting", "note": "opacity of big steering wheels"}
+{"name": "NAVSWHEELOPACITYMINI", "category": "System variables > E to P", "kind": "setting", "note": "opacity of mini steering wheels"}
+{"name": "NAVSWHEELSIZEBIG", "category": "System variables > E to P", "kind": "setting", "note": "size of big steering wheels"}
+{"name": "NAVSWHEELSIZEMINI", "category": "System variables > E to P", "kind": "setting", "note": "size of mini steering wheels"}
+{"name": "NAVVCUBEDISPLAY", "category": "System variables > E to P", "kind": "setting", "note": "ViewCube display in viewports"}
+{"name": "NAVVCUBELOCATION", "category": "System variables > E to P", "kind": "setting", "note": "corner where the ViewCube appears"}
+{"name": "NAVVCUBEOPACITY", "category": "System variables > E to P", "kind": "setting", "note": "opacity of the ViewCube when inactive"}
+{"name": "NAVVCUBEORIENT", "category": "System variables > E to P", "kind": "setting", "note": "orientation of the ViewCube following UCS"}
+{"name": "NAVVCUBESIZE", "category": "System variables > E to P", "kind": "setting", "note": "size of the ViewCube"}
+{"name": "NOMUTT", "category": "System variables > E to P", "kind": "setting", "note": "suppresses message display"}
+{"name": "NORTHDIRECTION", "category": "System variables > E to P", "kind": "setting", "note": "angle of north relative to the WCS"}
+{"name": "OBJECTISOLATIONMODE", "category": "System variables > E to P", "kind": "setting", "note": "whether isolated objects persist between sessions"}
+{"name": "OBSCUREDCOLOR", "category": "System variables > E to P", "kind": "setting", "note": "colour of obscured lines"}
+{"name": "OBSCUREDLTYPE", "category": "System variables > E to P", "kind": "setting", "note": "linetype of obscured lines"}
+{"name": "OLEHIDE", "category": "System variables > E to P", "kind": "setting", "note": "OLE object display in views"}
+{"name": "OLEQUALITY", "category": "System variables > E to P", "kind": "setting", "note": "quality of OLE objects when plotting"}
+{"name": "OLESTARTUP", "category": "System variables > E to P", "kind": "setting", "note": "loads the source application of embedded OLE for plotting"}
+{"name": "OPMSTATE", "category": "System variables > E to P", "kind": "setting", "note": "whether the Properties palette is open"}
+{"name": "OSNAPHATCH", "category": "System variables > E to P", "kind": "setting", "note": "object snap on hatch objects"}
+{"name": "OSNAPNODELEGACY", "category": "System variables > E to P", "kind": "setting", "note": "whether node snap applies to multiline text"}
+{"name": "OSOPTIONS", "category": "System variables > E to P", "kind": "setting", "note": "object snap ignores hatch, negative Z on dynamic UCS"}
+{"name": "PALETTEOPAQUE", "category": "System variables > E to P", "kind": "setting", "note": "opacity of palettes"}
+{"name": "PAPERUPDATE", "category": "System variables > E to P", "kind": "setting", "note": "warning when printing a layout with a different paper size"}
+{"name": "PARAMETERCOPYMODE", "category": "System variables > E to P", "kind": "setting", "note": "copies constraints and parameters when copying"}
+{"name": "PARAMETERSSTATUS", "category": "System variables > E to P", "kind": "setting", "note": "whether the Parameters Manager is open"}
+{"name": "PDFSHX", "category": "System variables > E to P", "kind": "setting", "note": "stores SHX text as comments in PDF"}
+{"name": "PEDITACCEPT", "category": "System variables > E to P", "kind": "setting", "note": "suppresses the prompt to convert objects into polylines"}
+{"name": "PLATFORM", "category": "System variables > E to P", "kind": "setting", "note": "operating system platform"}
+{"name": "PLINECONVERTMODE", "category": "System variables > E to P", "kind": "setting", "note": "fit curve type for converted polylines"}
+{"name": "PLINEREVERSEWIDTHS", "category": "System variables > E to P", "kind": "setting", "note": "whether reversing polylines swaps widths"}
+{"name": "PLOTLEGACY", "category": "System variables > E to P", "kind": "setting", "note": "legacy plot dialog selection"}
+{"name": "PLOTTRANSPARENCYOVERRIDE", "category": "System variables > E to P", "kind": "setting", "note": "whether object transparency plots"}
+{"name": "PLQUIET", "category": "System variables > E to P", "kind": "setting", "note": "suppresses plot dialogs in scripts"}
+{"name": "POLARADDANG", "category": "System variables > E to P", "kind": "setting", "note": "stores additional polar angles"}
+{"name": "POLARANG", "category": "System variables > E to P", "kind": "setting", "note": "polar angle increment"}
+{"name": "POLARDIST", "category": "System variables > E to P", "kind": "setting", "note": "polar snap distance"}
+{"name": "POLYSIDES", "category": "System variables > E to P", "kind": "setting", "note": "default number of polygon sides"}
+{"name": "POPUPS", "category": "System variables > E to P", "kind": "setting", "note": "status of display driver support for dialogs"}
+{"name": "PRODUCT", "category": "System variables > E to P", "kind": "setting", "note": "product name"}
+{"name": "PROGRAM", "category": "System variables > E to P", "kind": "setting", "note": "program name"}
+{"name": "PROJMODE", "category": "System variables > E to P", "kind": "setting", "note": "projection mode for trim and extend"}
+{"name": "PROPOBJLIMIT", "category": "System variables > E to P", "kind": "setting", "note": "maximum objects for the Properties palette"}
+{"name": "PROXYWEBSEARCH", "category": "System variables > E to P", "kind": "setting", "note": "checks for object enablers online"}
+{"name": "PSTYLEPOLICY", "category": "System variables > E to P", "kind": "setting", "note": "whether named or colour plot style mode is the default"}
+{"name": "PSVPSCALE", "category": "System variables > E to P", "kind": "setting", "note": "view scale factor of new viewports"}
+{"name": "PUBLISHALLSHEETS", "category": "System variables > E to P", "kind": "setting", "note": "publishes all sheets from open drawings"}
+{"name": "PUBLISHCOLLATE", "category": "System variables > E to P", "kind": "setting", "note": "publish job collation"}
+{"name": "PUCSBASE", "category": "System variables > E to P", "kind": "setting", "note": "name of the base UCS for paper space UCS"}
+{"name": "QAFLAGS", "category": "System variables > Q to Z", "kind": "setting", "note": "internal quality assurance flags"}
+{"name": "QNEWTEMPLATE", "category": "System variables > Q to Z", "kind": "setting", "note": "default template file used by QNEW"}
+{"name": "QTEXTMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "quick text mode"}
+{"name": "QVDRAWINGPIN", "category": "System variables > Q to Z", "kind": "setting", "note": "pins the drawing preview"}
+{"name": "RASTERDPI", "category": "System variables > Q to Z", "kind": "setting", "note": "resolution used to convert units for raster export and plot"}
+{"name": "RASTERPREVIEW", "category": "System variables > Q to Z", "kind": "setting", "note": "thumbnail preview stored with drawing"}
+{"name": "RASTERTHRESHOLD", "category": "System variables > Q to Z", "kind": "setting", "note": "size at which raster preview is skipped"}
+{"name": "RECOVERYMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "recovery information recorded after system failure"}
+{"name": "REFEDITNAME", "category": "System variables > Q to Z", "kind": "setting", "note": "name of the reference being edited"}
+{"name": "RENDERUSERLIGHTS", "category": "System variables > Q to Z", "kind": "setting", "note": "whether lights are considered when rendering"}
+{"name": "REPORTERROR", "category": "System variables > Q to Z", "kind": "setting", "note": "enables error reporting after crash"}
+{"name": "RIBBONCONTEXTSELECT", "category": "System variables > Q to Z", "kind": "setting", "note": "how contextual ribbon tabs appear"}
+{"name": "RIBBONDOCKEDHEIGHT", "category": "System variables > Q to Z", "kind": "setting", "note": "height of the docked horizontal ribbon"}
+{"name": "RIBBONSELECTMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "whether ribbon stays after selection"}
+{"name": "RIBBONSTATE", "category": "System variables > Q to Z", "kind": "setting", "note": "whether the ribbon is open"}
+{"name": "RTDISPLAY", "category": "System variables > Q to Z", "kind": "setting", "note": "raster and OLE display during realtime zoom"}
+{"name": "SAVENAME", "category": "System variables > Q to Z", "kind": "setting", "note": "name and path of the saved drawing"}
+{"name": "SCREENBOXES", "category": "System variables > Q to Z", "kind": "setting", "note": "number of screen menu boxes"}
+{"name": "SCREENMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "text or graphics display state"}
+{"name": "SCREENSIZE", "category": "System variables > Q to Z", "kind": "setting", "note": "size of the current viewport in pixels"}
+{"name": "SELECTIONAREA", "category": "System variables > Q to Z", "kind": "setting", "note": "colour shading in selection windows"}
+{"name": "SELECTIONAREAOPACITY", "category": "System variables > Q to Z", "kind": "setting", "note": "transparency of selection area"}
+{"name": "SELECTIONEFFECT", "category": "System variables > Q to Z", "kind": "setting", "note": "visual effect for selection highlight"}
+{"name": "SELECTIONEFFECTCOLOR", "category": "System variables > Q to Z", "kind": "setting", "note": "colour for the selection highlight effect"}
+{"name": "SELECTIONPREVIEWLIMIT", "category": "System variables > Q to Z", "kind": "setting", "note": "maximum objects previewed"}
+{"name": "SELECTSIMILARMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "properties compared by select similar"}
+{"name": "SETBYLAYERMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "properties changed by SETBYLAYER"}
+{"name": "SHADEDGE", "category": "System variables > Q to Z", "kind": "setting", "note": "shading of edges in rendering"}
+{"name": "SHADEDIF", "category": "System variables > Q to Z", "kind": "setting", "note": "ratio of diffuse to ambient light"}
+{"name": "SHADOWPLANELOCATION", "category": "System variables > Q to Z", "kind": "setting", "note": "location of the shadow plane"}
+{"name": "SHORTCUTMENUDURATION", "category": "System variables > Q to Z", "kind": "setting", "note": "time before right-click shows menu"}
+{"name": "SHOWLAYERUSAGE", "category": "System variables > Q to Z", "kind": "setting", "note": "shows layer-in-use icons"}
+{"name": "SHOWPAGESETUPFORNEWLAYOUTS", "category": "System variables > Q to Z", "kind": "setting", "note": "page setup dialog for new layouts"}
+{"name": "SHPNAME", "category": "System variables > Q to Z", "kind": "setting", "note": "default shape name"}
+{"name": "SKYSTATUS", "category": "System variables > Q to Z", "kind": "setting", "note": "sky background and illumination"}
+{"name": "SMOOTHMESHGRID", "category": "System variables > Q to Z", "kind": "setting", "note": "maximum grid size for mesh smoothing"}
+{"name": "SMOOTHMESHMAXFACE", "category": "System variables > Q to Z", "kind": "setting", "note": "maximum faces in a smooth mesh"}
+{"name": "SNAPBASE", "category": "System variables > Q to Z", "kind": "setting", "note": "snap and grid origin"}
+{"name": "SNAPISOPAIR", "category": "System variables > Q to Z", "kind": "setting", "note": "current isometric plane"}
+{"name": "SNAPSTYL", "category": "System variables > Q to Z", "kind": "setting", "note": "snap style standard or isometric"}
+{"name": "SNAPTYPE", "category": "System variables > Q to Z", "kind": "setting", "note": "snap type grid or polar"}
+{"name": "SORTENTS", "category": "System variables > Q to Z", "kind": "setting", "note": "object sort order for selection, snap, draw, plot, regen"}
+{"name": "SPLFRAME", "category": "System variables > Q to Z", "kind": "setting", "note": "display of spline and mesh control frames"}
+{"name": "SPLINESEGS", "category": "System variables > Q to Z", "kind": "setting", "note": "line segments per spline patch"}
+{"name": "SPLINETYPE", "category": "System variables > Q to Z", "kind": "setting", "note": "type of spline curve from PEDIT"}
+{"name": "SSFOUND", "category": "System variables > Q to Z", "kind": "setting", "note": "sheet set file name when searching"}
+{"name": "SSLOCATE", "category": "System variables > Q to Z", "kind": "setting", "note": "opens the sheet set when drawing opens"}
+{"name": "SSMAUTOOPEN", "category": "System variables > Q to Z", "kind": "setting", "note": "automatic display of the sheet set manager"}
+{"name": "SSMPOLLTIME", "category": "System variables > Q to Z", "kind": "setting", "note": "time between status updates of sheet set"}
+{"name": "SSMSHEETSTATUS", "category": "System variables > Q to Z", "kind": "setting", "note": "how often sheet set status is refreshed"}
+{"name": "SSMSTATE", "category": "System variables > Q to Z", "kind": "setting", "note": "whether the sheet set manager is open"}
+{"name": "STANDARDSVIOLATION", "category": "System variables > Q to Z", "kind": "setting", "note": "warns on standards violations"}
+{"name": "STARTMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "how Start tab is shown"}
+{"name": "STEPSIZE", "category": "System variables > Q to Z", "kind": "setting", "note": "step size in walk mode"}
+{"name": "STEPSPERSEC", "category": "System variables > Q to Z", "kind": "setting", "note": "steps per second in walk mode"}
+{"name": "SUNPROPERTIESSTATE", "category": "System variables > Q to Z", "kind": "setting", "note": "whether the sun properties window is open"}
+{"name": "SURFTYPE", "category": "System variables > Q to Z", "kind": "setting", "note": "surface fit type for PEDIT smooth"}
+{"name": "TABLEINDICATOR", "category": "System variables > Q to Z", "kind": "setting", "note": "row and column headings in table cell editing"}
+{"name": "TBCUSTOMIZE", "category": "System variables > Q to Z", "kind": "setting", "note": "whether toolbars can be customised by dragging"}
+{"name": "TDUCREATE", "category": "System variables > Q to Z", "kind": "setting", "note": "universal time of creation"}
+{"name": "TDUPDATE", "category": "System variables > Q to Z", "kind": "setting", "note": "local time of last update"}
+{"name": "TDUSRTIMER", "category": "System variables > Q to Z", "kind": "setting", "note": "user elapsed timer"}
+{"name": "TEMPOVERRIDES", "category": "System variables > Q to Z", "kind": "setting", "note": "enables temporary override keys"}
+{"name": "TEMPPREFIX", "category": "System variables > Q to Z", "kind": "setting", "note": "folder for temporary files"}
+{"name": "TEXTED", "category": "System variables > Q to Z", "kind": "setting", "note": "text editor used by DTEXT"}
+{"name": "TEXTOUTPUTFILEFORMAT", "category": "System variables > Q to Z", "kind": "setting", "note": "Unicode format of log files"}
+{"name": "TIMEZONE", "category": "System variables > Q to Z", "kind": "setting", "note": "time zone of the drawing location"}
+{"name": "TOOLTIPMERGE", "category": "System variables > Q to Z", "kind": "setting", "note": "merges drafting tooltips into one"}
+{"name": "TOOLTIPSIZE", "category": "System variables > Q to Z", "kind": "setting", "note": "tooltip size"}
+{"name": "TOOLTIPTRANSPARENCY", "category": "System variables > Q to Z", "kind": "setting", "note": "tooltip transparency"}
+{"name": "TPSTATE", "category": "System variables > Q to Z", "kind": "setting", "note": "whether the tool palettes window is open"}
+{"name": "TRACEWID", "category": "System variables > Q to Z", "kind": "setting", "note": "default trace width"}
+{"name": "TRACKPATH", "category": "System variables > Q to Z", "kind": "setting", "note": "alignment path display for object snap tracking"}
+{"name": "TRAYICONS", "category": "System variables > Q to Z", "kind": "setting", "note": "whether the tray is displayed"}
+{"name": "TRAYNOTIFY", "category": "System variables > Q to Z", "kind": "setting", "note": "whether service notifications display"}
+{"name": "TRAYTIMEOUT", "category": "System variables > Q to Z", "kind": "setting", "note": "time notifications are displayed"}
+{"name": "TREEDEPTH", "category": "System variables > Q to Z", "kind": "setting", "note": "spatial index depth"}
+{"name": "TREEMAX", "category": "System variables > Q to Z", "kind": "setting", "note": "limits memory consumed during drawing regeneration"}
+{"name": "TRUSTEDDOMAINS", "category": "System variables > Q to Z", "kind": "setting", "note": "list of trusted internet domains"}
+{"name": "TSPACEFAC", "category": "System variables > Q to Z", "kind": "setting", "note": "text line spacing factor"}
+{"name": "TSPACETYPE", "category": "System variables > Q to Z", "kind": "setting", "note": "line spacing type in multiline text"}
+{"name": "TSTACKALIGN", "category": "System variables > Q to Z", "kind": "setting", "note": "vertical alignment of stacked text"}
+{"name": "TSTACKSIZE", "category": "System variables > Q to Z", "kind": "setting", "note": "percent of stacked text height"}
+{"name": "UCSAXISANG", "category": "System variables > Q to Z", "kind": "setting", "note": "default angle for rotating UCS about an axis"}
+{"name": "UCSBASE", "category": "System variables > Q to Z", "kind": "setting", "note": "base UCS for orthographic UCS definitions"}
+{"name": "UCSDETECT", "category": "System variables > Q to Z", "kind": "setting", "note": "dynamic UCS detection"}
+{"name": "UCSNAME", "category": "System variables > Q to Z", "kind": "setting", "note": "name of the current UCS"}
+{"name": "UCSSELECTMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "allows clicking UCS icon grips"}
+{"name": "UCSVIEW", "category": "System variables > Q to Z", "kind": "setting", "note": "saves current UCS with named views"}
+{"name": "UCSXDIR", "category": "System variables > Q to Z", "kind": "setting", "note": "X direction of current UCS"}
+{"name": "UCSYDIR", "category": "System variables > Q to Z", "kind": "setting", "note": "Y direction of current UCS"}
+{"name": "UNDOCTL", "category": "System variables > Q to Z", "kind": "setting", "note": "state of the UNDO feature"}
+{"name": "UNDOMARKS", "category": "System variables > Q to Z", "kind": "setting", "note": "number of marks in undo history"}
+{"name": "VIEWMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "viewing mode of current viewport"}
+{"name": "VPLAYEROVERRIDES", "category": "System variables > Q to Z", "kind": "setting", "note": "indicates layer overrides in the current viewport"}
+{"name": "VPLAYEROVERRIDESMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "display of layer override in layout viewports"}
+{"name": "VPROTATEASSOC", "category": "System variables > Q to Z", "kind": "setting", "note": "rotation of view with viewport rotation"}
+{"name": "VSBACKGROUNDS", "category": "System variables > Q to Z", "kind": "setting", "note": "display of backgrounds in visual styles"}
+{"name": "VSEDGECOLOR", "category": "System variables > Q to Z", "kind": "setting", "note": "colour of edges in visual styles"}
+{"name": "VSEDGEJITTER", "category": "System variables > Q to Z", "kind": "setting", "note": "wobble of edges for sketchy effect"}
+{"name": "VSEDGELEX", "category": "System variables > Q to Z", "kind": "setting", "note": "length of line extension"}
+{"name": "VSEDGEOVERHANG", "category": "System variables > Q to Z", "kind": "setting", "note": "lines extending beyond intersections"}
+{"name": "VSEDGES", "category": "System variables > Q to Z", "kind": "setting", "note": "type of edges displayed"}
+{"name": "VSEDGESMOOTH", "category": "System variables > Q to Z", "kind": "setting", "note": "smoothing angle of edges"}
+{"name": "VSFACECOLORMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "how face colours are calculated"}
+{"name": "VSFACEHIGHLIGHT", "category": "System variables > Q to Z", "kind": "setting", "note": "specular highlights on faces"}
+{"name": "VSFACEOPACITY", "category": "System variables > Q to Z", "kind": "setting", "note": "transparency of faces"}
+{"name": "VSHALOGAP", "category": "System variables > Q to Z", "kind": "setting", "note": "halo gap percentage"}
+{"name": "VSHIDEPRECISION", "category": "System variables > Q to Z", "kind": "setting", "note": "precision of hidden line computations in a visual style"}
+{"name": "VSINTERSECTIONCOLOR", "category": "System variables > Q to Z", "kind": "setting", "note": "colour of intersection edges"}
+{"name": "VSINTERSECTIONEDGES", "category": "System variables > Q to Z", "kind": "setting", "note": "display of intersection edges"}
+{"name": "VSINTERSECTIONLTYPE", "category": "System variables > Q to Z", "kind": "setting", "note": "linetype of intersection edges"}
+{"name": "VSISOONTOP", "category": "System variables > Q to Z", "kind": "setting", "note": "isolines displayed on top of shaded faces"}
+{"name": "VSLIGHTINGQUALITY", "category": "System variables > Q to Z", "kind": "setting", "note": "lighting quality of visual styles"}
+{"name": "VSMATERIALMODE", "category": "System variables > Q to Z", "kind": "setting", "note": "display of materials in visual styles"}
+{"name": "VSMAX", "category": "System variables > Q to Z", "kind": "setting", "note": "upper right corner of the virtual screen"}
+{"name": "VSMIN", "category": "System variables > Q to Z", "kind": "setting", "note": "lower left corner of the virtual screen"}
+{"name": "VSMONOCOLOR", "category": "System variables > Q to Z", "kind": "setting", "note": "colour of faces for monochrome mode"}
+{"name": "VSOBSCUREDCOLOR", "category": "System variables > Q to Z", "kind": "setting", "note": "colour of obscured edges"}
+{"name": "VSOBSCUREDEDGES", "category": "System variables > Q to Z", "kind": "setting", "note": "display of obscured edges"}
+{"name": "VSOBSCUREDLTYPE", "category": "System variables > Q to Z", "kind": "setting", "note": "linetype of obscured edges"}
+{"name": "VSSHADOWS", "category": "System variables > Q to Z", "kind": "setting", "note": "shadows in the visual style"}
+{"name": "VSSILHEDGES", "category": "System variables > Q to Z", "kind": "setting", "note": "silhouette edge display"}
+{"name": "VSSILHWIDTH", "category": "System variables > Q to Z", "kind": "setting", "note": "silhouette edge width"}
+{"name": "VSSTATE", "category": "System variables > Q to Z", "kind": "setting", "note": "whether the visual styles manager is open"}
+{"name": "VSTRANSPARENCYQUALITY", "category": "System variables > Q to Z", "kind": "setting", "note": "transparency quality in visual styles"}
+{"name": "VTDURATION", "category": "System variables > Q to Z", "kind": "setting", "note": "duration of smooth view transition"}
+{"name": "VTENABLE", "category": "System variables > Q to Z", "kind": "setting", "note": "smooth view transitions on or off"}
+{"name": "VTFPS", "category": "System variables > Q to Z", "kind": "setting", "note": "minimum frame rate of smooth view transitions"}
+{"name": "WHIPTHREAD", "category": "System variables > Q to Z", "kind": "setting", "note": "multithreaded regeneration"}
+{"name": "WINDOWAREACOLOR", "category": "System variables > Q to Z", "kind": "setting", "note": "colour of the window selection area"}
+{"name": "WMFBKGND", "category": "System variables > Q to Z", "kind": "setting", "note": "background transparency of WMF"}
+{"name": "WMFFOREGND", "category": "System variables > Q to Z", "kind": "setting", "note": "foreground colour assignment of WMF"}
+{"name": "WORLDUCS", "category": "System variables > Q to Z", "kind": "setting", "note": "whether UCS equals WCS"}
+{"name": "WORLDVIEW", "category": "System variables > Q to Z", "kind": "setting", "note": "UCS changes to WCS for VPOINT and DVIEW"}
+{"name": "WRITESTAT", "category": "System variables > Q to Z", "kind": "setting", "note": "read-only status of the drawing file"}
+{"name": "WSAUTOSAVE", "category": "System variables > Q to Z", "kind": "setting", "note": "saves workspace changes automatically"}
+{"name": "WSCURRENT", "category": "System variables > Q to Z", "kind": "setting", "note": "name of the current workspace"}
+{"name": "XEDIT", "category": "System variables > Q to Z", "kind": "setting", "note": "allows in-place editing of the drawing as xref"}
+{"name": "XFADECTL", "category": "System variables > Q to Z", "kind": "setting", "note": "fade of objects not in the edited reference"}
+{"name": "XLOADPATH", "category": "System variables > Q to Z", "kind": "setting", "note": "path for xref temporary copies"}
+{"name": "XREFTYPE", "category": "System variables > Q to Z", "kind": "setting", "note": "default attach or overlay type"}
+{"name": "ZOOMFACTOR", "category": "System variables > Q to Z", "kind": "setting", "note": "zoom increment per mouse wheel step"}
+{"name": "ZOOMWHEEL", "category": "System variables > Q to Z", "kind": "setting", "note": "direction of wheel zoom"}
+{"name": "plusp", "category": "AutoLISP > arithmetic and logic", "kind": "feature", "note": "tests for positive"}
+{"name": "cddr", "category": "AutoLISP > lists and strings", "kind": "feature", "note": "list after the first two items"}
+{"name": "caar", "category": "AutoLISP > lists and strings", "kind": "feature", "note": "first of the first item"}
+{"name": "cdar", "category": "AutoLISP > lists and strings", "kind": "feature", "note": "rest of the first item"}
+{"name": "cadar", "category": "AutoLISP > lists and strings", "kind": "feature", "note": "second item of the first sublist"}
+{"name": "cadddr", "category": "AutoLISP > lists and strings", "kind": "feature", "note": "fourth item of a list"}
+{"name": "term_dialog", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "terminates all dialogs"}
+{"name": "get_tile", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "reads a tile value"}
+{"name": "get_attr", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "reads a tile attribute"}
+{"name": "client_data_tile", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "attaches data to a tile"}
+{"name": "dimx_tile", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "width of a tile in pixels"}
+{"name": "dimy_tile", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "height of a tile in pixels"}
+{"name": "start_list", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "starts a list box update"}
+{"name": "add_list", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "adds a list item"}
+{"name": "end_list", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "ends a list box update"}
+{"name": "start_image", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "starts an image update"}
+{"name": "end_image", "category": "AutoLISP > dialogs (DCL)", "kind": "feature", "note": "ends an image update"}
+{"name": "boxed_column", "category": "DCL tile types", "kind": "component", "note": "column with border and label"}
+{"name": "boxed_radio_column", "category": "DCL tile types", "kind": "component", "note": "radio buttons in a bordered column"}
+{"name": "boxed_radio_row", "category": "DCL tile types", "kind": "component", "note": "radio buttons in a bordered row"}
+{"name": "boxed_row", "category": "DCL tile types", "kind": "component", "note": "row with border and label"}
+{"name": "button", "category": "DCL tile types", "kind": "component", "note": "push button tile"}
+{"name": "column", "category": "DCL tile types", "kind": "component", "note": "vertical layout container"}
+{"name": "concatenation", "category": "DCL tile types", "kind": "component", "note": "text pieces joined into one line"}
+{"name": "edit_box", "category": "DCL tile types", "kind": "component", "note": "single-line text entry tile"}
+{"name": "errtile", "category": "DCL tile types", "kind": "component", "note": "error message area"}
+{"name": "list_box", "category": "DCL tile types", "kind": "component", "note": "scrollable list tile"}
+{"name": "paragraph", "category": "DCL tile types", "kind": "component", "note": "multi-line text group"}
+{"name": "popup_list", "category": "DCL tile types", "kind": "component", "note": "drop-down list tile"}
+{"name": "radio_button", "category": "DCL tile types", "kind": "component", "note": "radio button tile"}
+{"name": "radio_column", "category": "DCL tile types", "kind": "component", "note": "column of radio buttons"}
+{"name": "radio_row", "category": "DCL tile types", "kind": "component", "note": "row of radio buttons"}
+{"name": "row", "category": "DCL tile types", "kind": "component", "note": "horizontal layout container"}
+{"name": "slider", "category": "DCL tile types", "kind": "component", "note": "slider tile"}
+{"name": "spacer", "category": "DCL tile types", "kind": "component", "note": "empty layout space"}
+{"name": "toggle", "category": "DCL tile types", "kind": "component", "note": "check box tile"}
+{"name": "ok_only", "category": "DCL tile types", "kind": "component", "note": "prebuilt dialog button subassembly"}
+{"name": "ok_cancel_help", "category": "DCL tile types", "kind": "component", "note": "prebuilt OK, Cancel and Help buttons"}
+{"name": "ok_cancel_help_errtile", "category": "DCL tile types", "kind": "component", "note": "prebuilt buttons with error tile"}
+{"name": "ok_cancel_help_info", "category": "DCL tile types", "kind": "component", "note": "prebuilt buttons with info button"}
+{"name": "DIESEL eval", "category": "DIESEL", "kind": "feature", "note": "DIESEL function evaluating an expression"}
+{"name": "DIESEL strlen", "category": "DIESEL", "kind": "feature", "note": "DIESEL function measuring string length"}
+{"name": "DIESEL upper", "category": "DIESEL", "kind": "feature", "note": "DIESEL function converting to upper case"}
+{"name": "DIESEL getenv", "category": "DIESEL", "kind": "feature", "note": "DIESEL function reading an environment variable"}
+{"name": "DIESEL index", "category": "DIESEL", "kind": "feature", "note": "DIESEL function selecting item from a list"}
+{"name": "DIESEL rtos", "category": "DIESEL", "kind": "feature", "note": "DIESEL function converting number to string"}
+{"name": "DIESEL xor", "category": "DIESEL", "kind": "feature", "note": "DIESEL exclusive or"}
+{"name": "DIESEL fix", "category": "DIESEL", "kind": "feature", "note": "DIESEL integer truncation"}
+{"name": "DIESEL eq", "category": "DIESEL", "kind": "feature", "note": "DIESEL equality test"}
+{"name": "AcadApplication", "category": "ActiveX automation > application objects", "kind": "component", "note": "top-level application object"}
+{"name": "AcadDocuments", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of open drawings"}
+{"name": "AcadDocument", "category": "ActiveX automation > application objects", "kind": "component", "note": "one open drawing"}
+{"name": "AcadModelSpace", "category": "ActiveX automation > application objects", "kind": "component", "note": "model space block collection"}
+{"name": "AcadPaperSpace", "category": "ActiveX automation > application objects", "kind": "component", "note": "paper space block collection"}
+{"name": "AcadBlocks", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of block definitions"}
+{"name": "AcadBlock", "category": "ActiveX automation > application objects", "kind": "component", "note": "a block definition"}
+{"name": "AcadLayers", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of layers"}
+{"name": "AcadLayer", "category": "ActiveX automation > application objects", "kind": "component", "note": "one layer"}
+{"name": "AcadLineTypes", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of linetypes"}
+{"name": "AcadLineType", "category": "ActiveX automation > application objects", "kind": "component", "note": "one linetype"}
+{"name": "AcadTextStyles", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of text styles"}
+{"name": "AcadTextStyle", "category": "ActiveX automation > application objects", "kind": "component", "note": "one text style"}
+{"name": "AcadDimStyles", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of dimension styles"}
+{"name": "AcadDimStyle", "category": "ActiveX automation > application objects", "kind": "component", "note": "one dimension style"}
+{"name": "AcadUCSs", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of named UCSs"}
+{"name": "AcadUCS", "category": "ActiveX automation > application objects", "kind": "component", "note": "one named UCS"}
+{"name": "AcadViews", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of named views"}
+{"name": "AcadView", "category": "ActiveX automation > application objects", "kind": "component", "note": "one named view"}
+{"name": "AcadViewports", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of viewport configurations"}
+{"name": "AcadViewport", "category": "ActiveX automation > application objects", "kind": "component", "note": "one tiled viewport"}
+{"name": "AcadRegisteredApplications", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of registered applications"}
+{"name": "AcadRegisteredApplication", "category": "ActiveX automation > application objects", "kind": "component", "note": "one registered application"}
+{"name": "AcadGroups", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of groups"}
+{"name": "AcadGroup", "category": "ActiveX automation > application objects", "kind": "component", "note": "one group"}
+{"name": "AcadSelectionSets", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of selection sets"}
+{"name": "AcadSelectionSet", "category": "ActiveX automation > application objects", "kind": "component", "note": "one selection set"}
+{"name": "AcadDictionaries", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of dictionaries"}
+{"name": "AcadDictionary", "category": "ActiveX automation > application objects", "kind": "component", "note": "one dictionary"}
+{"name": "AcadMaterials", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of materials"}
+{"name": "AcadMaterial", "category": "ActiveX automation > application objects", "kind": "component", "note": "one material"}
+{"name": "AcadPlotConfigurations", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of page setups"}
+{"name": "AcadPlotConfiguration", "category": "ActiveX automation > application objects", "kind": "component", "note": "one page setup"}
+{"name": "AcadLayouts", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of layouts"}
+{"name": "AcadLayout", "category": "ActiveX automation > application objects", "kind": "component", "note": "one layout"}
+{"name": "AcadSummaryInfo", "category": "ActiveX automation > application objects", "kind": "component", "note": "drawing summary properties"}
+{"name": "AcadUtility", "category": "ActiveX automation > application objects", "kind": "component", "note": "helper methods for input and conversion"}
+{"name": "AcadPlot", "category": "ActiveX automation > application objects", "kind": "component", "note": "plotting operations"}
+{"name": "AcadDatabase", "category": "ActiveX automation > application objects", "kind": "component", "note": "the drawing database"}
+{"name": "AcadHyperlinks", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of hyperlinks"}
+{"name": "AcadHyperlink", "category": "ActiveX automation > application objects", "kind": "component", "note": "one hyperlink"}
+{"name": "AcadMenuBar", "category": "ActiveX automation > application objects", "kind": "component", "note": "the menu bar"}
+{"name": "AcadMenuGroups", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of menu groups"}
+{"name": "AcadMenuGroup", "category": "ActiveX automation > application objects", "kind": "component", "note": "one menu group"}
+{"name": "AcadPopupMenus", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of pull-down menus"}
+{"name": "AcadPopupMenu", "category": "ActiveX automation > application objects", "kind": "component", "note": "one pull-down menu"}
+{"name": "AcadPopupMenuItem", "category": "ActiveX automation > application objects", "kind": "component", "note": "one menu item"}
+{"name": "AcadToolbars", "category": "ActiveX automation > application objects", "kind": "component", "note": "collection of toolbars"}
+{"name": "AcadToolbar", "category": "ActiveX automation > application objects", "kind": "component", "note": "one toolbar"}
+{"name": "AcadToolbarItem", "category": "ActiveX automation > application objects", "kind": "component", "note": "one toolbar button"}
+{"name": "AcadState", "category": "ActiveX automation > application objects", "kind": "component", "note": "application state information"}
+{"name": "AcadSectionManager", "category": "ActiveX automation > application objects", "kind": "component", "note": "manages section planes of a drawing"}
+{"name": "AcadSection", "category": "ActiveX automation > application objects", "kind": "component", "note": "one section plane object"}
+{"name": "AcadSectionSettings", "category": "ActiveX automation > application objects", "kind": "component", "note": "section display settings"}
+{"name": "AcadLayerStateManager", "category": "ActiveX automation > application objects", "kind": "component", "note": "manages layer states"}
+{"name": "AcadSortentsTable", "category": "ActiveX automation > application objects", "kind": "component", "note": "draw order of objects in a block"}
+{"name": "AcadIdPair", "category": "ActiveX automation > application objects", "kind": "component", "note": "pair of object ids for cloning"}
+{"name": "AcadAcCmColor", "category": "ActiveX automation > application objects", "kind": "component", "note": "true colour or colour book value"}
+{"name": "AcadSecurityParams", "category": "ActiveX automation > application objects", "kind": "component", "note": "digital signature and password parameters"}
+{"name": "AcadDynamicBlockReferenceProperty", "category": "ActiveX automation > application objects", "kind": "component", "note": "property of a dynamic block reference"}
+{"name": "AcadObject", "category": "ActiveX automation > application objects", "kind": "component", "note": "base class of all database objects"}
+{"name": "AcadEntity", "category": "ActiveX automation > application objects", "kind": "component", "note": "base class of graphical objects"}
+{"name": "AcadPreferences", "category": "ActiveX automation > application objects", "kind": "component", "note": "application preferences root"}
+{"name": "AcadPreferencesFiles", "category": "ActiveX automation > application objects", "kind": "component", "note": "file path preferences"}
+{"name": "AcadPreferencesDisplay", "category": "ActiveX automation > application objects", "kind": "component", "note": "display preferences"}
+{"name": "AcadPreferencesOpenSave", "category": "ActiveX automation > application objects", "kind": "component", "note": "open and save preferences"}
+{"name": "AcadPreferencesOutput", "category": "ActiveX automation > application objects", "kind": "component", "note": "output preferences"}
+{"name": "AcadPreferencesSystem", "category": "ActiveX automation > application objects", "kind": "component", "note": "system preferences"}
+{"name": "AcadPreferencesUser", "category": "ActiveX automation > application objects", "kind": "component", "note": "user preference settings"}
+{"name": "AcadPreferencesDrafting", "category": "ActiveX automation > application objects", "kind": "component", "note": "drafting preferences"}
+{"name": "AcadPreferencesSelection", "category": "ActiveX automation > application objects", "kind": "component", "note": "selection preferences"}
+{"name": "AcadPreferencesProfiles", "category": "ActiveX automation > application objects", "kind": "component", "note": "profile preferences"}
+{"name": "Acad3DFace", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "3D face object"}
+{"name": "Acad3DPolyline", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "3D polyline object"}
+{"name": "Acad3DSolid", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "3D solid object"}
+{"name": "AcadArc", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "arc object"}
+{"name": "AcadAttribute", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "attribute definition object"}
+{"name": "AcadAttributeReference", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "attribute value in a block reference"}
+{"name": "AcadBlockReference", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "block insertion object"}
+{"name": "AcadCircle", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "circle object"}
+{"name": "AcadDim3PointAngular", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "three-point angular dimension"}
+{"name": "AcadDimAligned", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "aligned dimension"}
+{"name": "AcadDimAngular", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "angular dimension"}
+{"name": "AcadDimArcLength", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "arc length dimension"}
+{"name": "AcadDimDiametric", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "diameter dimension"}
+{"name": "AcadDimOrdinate", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "ordinate dimension"}
+{"name": "AcadDimRadial", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "radius dimension"}
+{"name": "AcadDimRadialLarge", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "jogged radius dimension"}
+{"name": "AcadDimRotated", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "rotated linear dimension"}
+{"name": "AcadEllipse", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "ellipse object"}
+{"name": "AcadExternalReference", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "xref insertion"}
+{"name": "AcadGeoPositionMarker", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "geographic position marker"}
+{"name": "AcadHatch", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "hatch object"}
+{"name": "AcadHelix", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "helix object"}
+{"name": "AcadLeader", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "leader object"}
+{"name": "AcadLight", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "light object"}
+{"name": "AcadLine", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "line object"}
+{"name": "AcadLWPolyline", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "lightweight polyline"}
+{"name": "AcadMInsertBlock", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "rectangular array of block insertions"}
+{"name": "AcadMLeader", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "multileader object"}
+{"name": "AcadMLine", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "multiline object"}
+{"name": "AcadMText", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "multiline text object"}
+{"name": "AcadOle", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "OLE object"}
+{"name": "AcadPViewport", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "paper space viewport"}
+{"name": "AcadPlaneSurface", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "planar surface"}
+{"name": "AcadRasterImage", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "raster image object"}
+{"name": "AcadPoint", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "point object"}
+{"name": "AcadPolyfaceMesh", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "polyface mesh"}
+{"name": "AcadPolygonMesh", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "polygon mesh"}
+{"name": "AcadPolyline", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "2D or 3D polyline"}
+{"name": "AcadRay", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "ray object"}
+{"name": "AcadRegion", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "region object"}
+{"name": "AcadShape", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "shape object"}
+{"name": "AcadSolid", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "2D solid"}
+{"name": "AcadSpline", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "spline object"}
+{"name": "AcadSubDMesh", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "mesh object"}
+{"name": "AcadSurface", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "surface object"}
+{"name": "AcadExtrudedSurface", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "extruded surface"}
+{"name": "AcadLoftedSurface", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "lofted surface"}
+{"name": "AcadRevolvedSurface", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "revolved surface"}
+{"name": "AcadSweptSurface", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "swept surface"}
+{"name": "AcadNurbSurface", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "NURBS surface"}
+{"name": "AcadTable", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "table object"}
+{"name": "AcadText", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "single-line text object"}
+{"name": "AcadTolerance", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "feature control frame object"}
+{"name": "AcadTrace", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "trace object"}
+{"name": "AcadUnderlay", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "external underlay"}
+{"name": "AcadDgnUnderlay", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "DGN underlay"}
+{"name": "AcadDwfUnderlay", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "DWF underlay"}
+{"name": "AcadPdfUnderlay", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "PDF underlay"}
+{"name": "AcadWipeout", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "wipeout object"}
+{"name": "AcadXline", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "construction line"}
+{"name": "AcadSun", "category": "ActiveX automation > graphical objects", "kind": "component", "note": "sun object"}
+{"name": "AcadApplication events", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "application events such as BeginCommand and EndOpen"}
+{"name": "AcadDocument events", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "drawing events such as BeginSave and ObjectAdded"}
+{"name": "SendCommand", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method sending a command string to the drawing"}
+{"name": "GetEntity", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "utility method prompting for an entity"}
+{"name": "GetKeyword", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "utility method prompting for a keyword"}
+{"name": "GetSubEntity", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "utility method prompting for a nested entity"}
+{"name": "AddLine", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding a line to a space"}
+{"name": "AddCircle", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding a circle to a space"}
+{"name": "AddLightWeightPolyline", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding an optimised polyline"}
+{"name": "AddMText", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding multiline text"}
+{"name": "AddHatch", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding a hatch"}
+{"name": "AddDimAligned", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding an aligned dimension"}
+{"name": "AddBox", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding a solid box"}
+{"name": "AddRevolvedSolid", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding a revolved solid"}
+{"name": "AddExtrudedSolid", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding an extruded solid"}
+{"name": "AddMLeader", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding a multileader"}
+{"name": "AddTable", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding a table"}
+{"name": "AddPViewport", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method adding a layout viewport"}
+{"name": "InsertBlock", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method inserting a block reference"}
+{"name": "SelectOnScreen", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "selection set method prompting for objects"}
+{"name": "SelectAtPoint", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "selection set method choosing at a point"}
+{"name": "SelectByPolygon", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "selection set method choosing by polygon"}
+{"name": "CopyObjects", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method copying objects to another owner"}
+{"name": "GetBoundingBox", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method returning object extents"}
+{"name": "ScaleEntity", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method scaling an object"}
+{"name": "TransformBy", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method transforming by a matrix"}
+{"name": "IntersectWith", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "method finding intersections between objects"}
+{"name": "ZoomExtents", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "application method zooming to extents"}
+{"name": "ZoomWindow", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "application method zooming to a window"}
+{"name": "PlotToFile", "category": "ActiveX automation > events and methods", "kind": "feature", "note": "plot method plotting to a file"}
+{"name": "Help and Miscellaneous File Names", "category": "Options dialog > Files tab", "kind": "setting", "note": "help, default internet location and configuration file names"}
+{"name": "Text Editor, Dictionary and Font File Names", "category": "Options dialog > Files tab", "kind": "setting", "note": "editor, dictionaries, alternate font and font map"}
+{"name": "Print File, Spooler and Prolog Section Names", "category": "Options dialog > Files tab", "kind": "setting", "note": "plot spool settings and PostScript prolog name"}
+{"name": "Color Book Locations", "category": "Options dialog > Files tab", "kind": "setting", "note": "folder of colour book files"}
+{"name": "Plot and Publish Log File Location", "category": "Options dialog > Files tab", "kind": "setting", "note": "folder for publish job logs"}
+{"name": "Temporary External Reference File Location", "category": "Options dialog > Files tab", "kind": "setting", "note": "folder for demand-loaded xref copies"}
+{"name": "i-drop Associated File Location", "category": "Options dialog > Files tab", "kind": "setting", "note": "folder for i-drop downloaded files"}
+{"name": "Display scroll bars in drawing window", "category": "Options dialog > Display tab", "kind": "setting", "note": "shows scroll bars in the canvas"}
+{"name": "Use large buttons for Toolbars", "category": "Options dialog > Display tab", "kind": "setting", "note": "switches toolbar icons to 32 pixels"}
+{"name": "Resize ribbon icons to standard sizes", "category": "Options dialog > Display tab", "kind": "setting", "note": "scales ribbon icons to icon size"}
+{"name": "Show shortcut keys in ToolTips", "category": "Options dialog > Display tab", "kind": "setting", "note": "adds keyboard shortcuts to tooltips"}
+{"name": "Fonts", "category": "Options dialog > Display tab", "kind": "setting", "note": "sets fonts for the command line and the text window"}
+{"name": "Display Layout and Model tabs", "category": "Options dialog > Display tab", "kind": "setting", "note": "shows the layout tab strip"}
+{"name": "Display printable area", "category": "Options dialog > Display tab", "kind": "setting", "note": "shows the margin dotted line in layouts"}
+{"name": "Display paper background", "category": "Options dialog > Display tab", "kind": "setting", "note": "shows paper as a sheet in layouts"}
+{"name": "Display paper shadow", "category": "Options dialog > Display tab", "kind": "setting", "note": "shows a shadow behind the paper in layouts"}
+{"name": "Show Page Setup Manager for new layouts", "category": "Options dialog > Display tab", "kind": "setting", "note": "opens page setup on new layout"}
+{"name": "Create viewport in new layouts", "category": "Options dialog > Display tab", "kind": "setting", "note": "adds a viewport automatically in new layouts"}
+{"name": "Arc and circle smoothness", "category": "Options dialog > Display tab", "kind": "setting", "note": "sets display segment count of curves"}
+{"name": "Segments in a polyline curve", "category": "Options dialog > Display tab", "kind": "setting", "note": "number of segments per spline-fit polyline curve"}
+{"name": "Rendered object smoothness", "category": "Options dialog > Display tab", "kind": "setting", "note": "scales smoothness of shaded and rendered solids"}
+{"name": "Contour lines per surface", "category": "Options dialog > Display tab", "kind": "setting", "note": "number of isolines displayed on surfaces"}
+{"name": "Pan and zoom with raster and OLE", "category": "Options dialog > Display tab", "kind": "setting", "note": "displays raster and OLE during realtime pan and zoom"}
+{"name": "Highlight raster image frame only", "category": "Options dialog > Display tab", "kind": "setting", "note": "highlights only the frame of selected images"}
+{"name": "Show text boundary frame only", "category": "Options dialog > Display tab", "kind": "setting", "note": "displays text as boundary boxes"}
+{"name": "Draw true silhouettes for solids and surfaces", "category": "Options dialog > Display tab", "kind": "setting", "note": "shows silhouette edges in wireframe"}
+{"name": "Crosshair size", "category": "Options dialog > Display tab", "kind": "setting", "note": "length of cursor crosshair lines"}
+{"name": "Xref display fade", "category": "Options dialog > Display tab", "kind": "setting", "note": "intensity of externally referenced objects"}
+{"name": "In-place edit and annotative representation fade", "category": "Options dialog > Display tab", "kind": "setting", "note": "intensity of objects not being edited"}
+{"name": "Layout elements", "category": "Options dialog > Display tab", "kind": "setting", "note": "group of layout display settings"}
+{"name": "Maintain visual fidelity for annotative objects", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "stores per-scale annotative representations in the file"}
+{"name": "Maintain drawing size compatibility", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "limits drawing size to previous versions"}
+{"name": "Thumbnail Preview Settings", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "controls saved preview images"}
+{"name": "Incremental save percentage", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "amount of unused space allowed in a saved file"}
+{"name": "Minutes between saves", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "auto-save interval"}
+{"name": "Create backup copy with each save", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "writes a .bak file"}
+{"name": "Full-time CRC validation", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "checks each object when read"}
+{"name": "Maintain a log file", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "writes session text to a log file"}
+{"name": "Number of recently-used files", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "length of recent file list"}
+{"name": "Display full path in title", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "shows full path in the title bar"}
+{"name": "Retain changes to xref layers", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "keeps layer property edits across sessions"}
+{"name": "Allow other users to Refedit the current drawing", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "permits in-place editing by others"}
+{"name": "Show Proxy Information dialog box", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "warns about proxies on open"}
+{"name": "Application menu recent documents", "category": "Options dialog > Open and Save tab", "kind": "setting", "note": "number of items in the recent list"}
+{"name": "Default plot settings for new drawings", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "sets default output device and plot options"}
+{"name": "Use as default output device", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "default plotter for new drawings"}
+{"name": "Use last successful plot settings", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "reuses last plot configuration"}
+{"name": "Add or Configure Plotters", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "opens the plotter manager"}
+{"name": "Keep the layout paper size if possible", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "retains layout paper size if the plotter supports it"}
+{"name": "Use the plot device paper size", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "uses the plotter default paper size"}
+{"name": "System printer spool alert", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "warning level for spooler conflicts"}
+{"name": "OLE plot quality", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "quality used for OLE objects"}
+{"name": "Use OLE application when plotting OLE objects", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "opens source app for plot"}
+{"name": "Specify plot offset relative to", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "offset from edge or printable area"}
+{"name": "Default plot style behavior for new drawings", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "colour-dependent or named plot styles"}
+{"name": "Default plot style for layer 0", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "style assigned to layer 0"}
+{"name": "Default plot style for objects", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "style for new objects"}
+{"name": "Add or Edit Plot Style Tables", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "opens the plot style manager"}
+{"name": "Background processing options", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "enables background plot and publish"}
+{"name": "Plot stamp settings", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "opens the plot stamp dialog"}
+{"name": "Plot and Publish log file", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "writes a record of published jobs"}
+{"name": "Automatically save publish log as a single file", "category": "Options dialog > Plot and Publish tab", "kind": "setting", "note": "consolidates logs"}
+{"name": "Layout Regen Options", "category": "Options dialog > System tab", "kind": "setting", "note": "when layouts are regenerated"}
+{"name": "Regen when switching layouts", "category": "Options dialog > System tab", "kind": "setting", "note": "regenerates on every layout switch"}
+{"name": "Cache model tab and last layout", "category": "Options dialog > System tab", "kind": "setting", "note": "keeps regenerated tabs in memory"}
+{"name": "Cache model tab and all layouts", "category": "Options dialog > System tab", "kind": "setting", "note": "caches all tabs"}
+{"name": "General Options", "category": "Options dialog > System tab", "kind": "setting", "note": "group of general system options"}
+{"name": "Hidden Messages Settings", "category": "Options dialog > System tab", "kind": "setting", "note": "resets suppressed dialog messages"}
+{"name": "Show all warning messages", "category": "Options dialog > System tab", "kind": "setting", "note": "resets all warning prompts"}
+{"name": "Beep on error in user input", "category": "Options dialog > System tab", "kind": "setting", "note": "sounds a beep on invalid input"}
+{"name": "Load acad.lsp with every drawing", "category": "Options dialog > System tab", "kind": "setting", "note": "reloads startup lisp per drawing"}
+{"name": "Infocenter Balloon Notifications", "category": "Options dialog > System tab", "kind": "setting", "note": "settings for communication center notices"}
+{"name": "Store links index in drawing file", "category": "Options dialog > System tab", "kind": "setting", "note": "saves links index with the drawing"}
+{"name": "Open tables in read-only mode", "category": "Options dialog > System tab", "kind": "setting", "note": "opens database tables read only"}
+{"name": "Live Enabler Options", "category": "Options dialog > System tab", "kind": "setting", "note": "online object enabler checks"}
+{"name": "Security", "category": "Options dialog > System tab", "kind": "setting", "note": "secure load and trusted locations settings"}
+{"name": "Windows Standard Behavior", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "double-click and shortcut menu behaviours"}
+{"name": "Display hyperlink cursor and shortcut menu", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "marks hyperlinks with a cursor icon"}
+{"name": "Display hyperlink tooltip", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "shows hyperlink text in a tooltip"}
+{"name": "Display background of fields", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "shows grey backdrop for fields"}
+{"name": "Field Update Settings", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "selects events that update fields"}
+{"name": "Priority for Coordinate Data Entry", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "running snap vs keyboard entry priority"}
+{"name": "Keyboard entry", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "typed coordinates override snaps"}
+{"name": "Keyboard entry except scripts", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "typed coordinates override except in scripts"}
+{"name": "Associative Dimensioning", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "makes new dimensions associative"}
+{"name": "Combine zoom and pan commands", "category": "Options dialog > User Preferences tab", "kind": "setting", "note": "merges view changes in undo"}
+{"name": "Magnet", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "pulls cursor to snap points"}
+{"name": "Ignore negative Z object snaps for Dynamic UCS", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "skips negative Z snaps"}
+{"name": "Replace Z value with current elevation", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "uses current elevation for snapped points"}
+{"name": "AutoTrack Settings", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "group of tracking display options"}
+{"name": "Display polar tracking vector", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "shows polar path line"}
+{"name": "Display full-screen tracking vector", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "shows tracking line across the whole screen"}
+{"name": "Display AutoTrack tooltip", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "shows tracking tooltip"}
+{"name": "Alignment Point Acquisition", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "how alignment points are acquired"}
+{"name": "Automatic acquire", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "alignment points acquire when hovering"}
+{"name": "Camera Glyph Settings", "category": "Options dialog > Drafting tab", "kind": "setting", "note": "colours and size of camera glyphs"}
+{"name": "3D Crosshairs", "category": "Options dialog > 3D Modeling tab", "kind": "setting", "note": "crosshair display for 3D with axis labels"}
+{"name": "Show Z axis in crosshairs", "category": "Options dialog > 3D Modeling tab", "kind": "setting", "note": "draws Z axis in the cursor"}
+{"name": "Label axes in standard crosshairs", "category": "Options dialog > 3D Modeling tab", "kind": "setting", "note": "labels axes"}
+{"name": "Use different crosshair colours for axes", "category": "Options dialog > 3D Modeling tab", "kind": "setting", "note": "tints axes by colour"}
+{"name": "Display ViewCube or UCS icon", "category": "Options dialog > 3D Modeling tab", "kind": "setting", "note": "controls ViewCube and UCS icon visibility in viewports"}
+{"name": "Visual style while creating 3D objects", "category": "Options dialog > 3D Modeling tab", "kind": "setting", "note": "visual style used during creation"}
+{"name": "Deletion control while creating 3D objects", "category": "Options dialog > 3D Modeling tab", "kind": "setting", "note": "whether profiles are retained"}
+{"name": "Animation settings", "category": "Options dialog > 3D Modeling tab", "kind": "setting", "note": "animation output settings"}
+{"name": "Selection Modes", "category": "Options dialog > Selection tab", "kind": "setting", "note": "group of selection behaviour switches"}
+{"name": "Use Shift to add to selection", "category": "Options dialog > Selection tab", "kind": "setting", "note": "uses Shift for additive selection"}
+{"name": "Implied windowing", "category": "Options dialog > Selection tab", "kind": "setting", "note": "clicking blank area starts a window"}
+{"name": "Allow press and drag on object", "category": "Options dialog > Selection tab", "kind": "setting", "note": "permits window drag starting on object"}
+{"name": "Visual Effect Settings", "category": "Options dialog > Selection tab", "kind": "setting", "note": "selection effect, window and crossing colours"}
+{"name": "Selection Area Effect", "category": "Options dialog > Selection tab", "kind": "setting", "note": "colour shading of selection windows"}
+{"name": "Window Selection Colour", "category": "Options dialog > Selection tab", "kind": "setting", "note": "colour of window selection areas"}
+{"name": "Crossing Selection Colour", "category": "Options dialog > Selection tab", "kind": "setting", "note": "colour of crossing selection areas"}
+{"name": "Unselected grip colour", "category": "Options dialog > Selection tab", "kind": "setting", "note": "colour of cold grips"}
+{"name": "Selected grip colour", "category": "Options dialog > Selection tab", "kind": "setting", "note": "colour of warm grips"}
+{"name": "Hover grip colour", "category": "Options dialog > Selection tab", "kind": "setting", "note": "colour of grips under the cursor"}
+{"name": "Enable grips", "category": "Options dialog > Selection tab", "kind": "setting", "note": "shows grips when objects are selected"}
+{"name": "Show grip tips", "category": "Options dialog > Selection tab", "kind": "setting", "note": "tooltips on grips"}
+{"name": "Allow Ctrl+cycling behavior", "category": "Options dialog > Selection tab", "kind": "setting", "note": "Ctrl cycles through grip options"}
+{"name": "Show single grip on groups", "category": "Options dialog > Selection tab", "kind": "setting", "note": "one grip for the whole group"}
+{"name": "Show bounding box for groups", "category": "Options dialog > Selection tab", "kind": "setting", "note": "bounding box around group"}
+{"name": "Object selection limit for display of grips", "category": "Options dialog > Selection tab", "kind": "setting", "note": "number of selected objects over which grips hide"}
+{"name": "Profiles", "category": "Options dialog > Profiles tab", "kind": "setting", "note": "named sets of option values"}
+{"name": "Add to List", "category": "Options dialog > Profiles tab", "kind": "setting", "note": "saves the current setup as a profile"}
+{"name": "Rename profile", "category": "Options dialog > Profiles tab", "kind": "setting", "note": "renames a profile"}
+{"name": "Delete profile", "category": "Options dialog > Profiles tab", "kind": "setting", "note": "removes a profile"}
+{"name": "Set Current profile", "category": "Options dialog > Profiles tab", "kind": "setting", "note": "makes a profile active"}
+{"name": "Reset profile", "category": "Options dialog > Profiles tab", "kind": "setting", "note": "restores profile defaults"}
+{"name": "Equal X and Y spacing", "category": "Drafting Settings dialog", "kind": "setting", "note": "keeps snap intervals equal"}
+{"name": "Snap angle", "category": "Drafting Settings dialog", "kind": "setting", "note": "rotation angle for snap and grid"}
+{"name": "Snap X base", "category": "Drafting Settings dialog", "kind": "setting", "note": "origin of snap along X"}
+{"name": "Snap Y base", "category": "Drafting Settings dialog", "kind": "setting", "note": "origin of snap along Y"}
+{"name": "Major line every", "category": "Drafting Settings dialog", "kind": "setting", "note": "number of grid lines per major line"}
+{"name": "Allow subdivision of grid below grid spacing", "category": "Drafting Settings dialog", "kind": "setting", "note": "adds finer grid lines when zoomed in"}
+{"name": "Track orthogonally only", "category": "Drafting Settings dialog", "kind": "setting", "note": "object snap tracking along ortho paths"}
+{"name": "Track using all polar angle settings", "category": "Drafting Settings dialog", "kind": "setting", "note": "object snap tracking along polar paths"}
+{"name": "Object snap modes for 3D objects", "category": "Drafting Settings dialog", "kind": "setting", "note": "vertex, midpoint on edge, centre of face, knot, perpendicular, nearest to face"}
+{"name": "Point cloud snaps", "category": "Drafting Settings dialog", "kind": "setting", "note": "node, intersection, edge, corner, nearest to plane"}
+{"name": "Enable Dimension Input where possible", "category": "Drafting Settings dialog", "kind": "setting", "note": "turns dimension tooltip input on"}
+{"name": "Dimension Input Settings", "category": "Drafting Settings dialog", "kind": "setting", "note": "visibility of dimension input"}
+{"name": "Show command prompting and command input near the crosshairs", "category": "Drafting Settings dialog", "kind": "setting", "note": "prompts follow the cursor"}
+{"name": "Drafting Tooltip Appearance", "category": "Drafting Settings dialog", "kind": "setting", "note": "colour, size, transparency of tooltips"}
+{"name": "Quick Properties Palette Location", "category": "Drafting Settings dialog", "kind": "setting", "note": "cursor dependent or static"}
+{"name": "Display selection cycling list", "category": "Drafting Settings dialog", "kind": "setting", "note": "shows list of overlapping objects"}
+{"name": "Dimension line color", "category": "Dimension Style Manager", "kind": "setting", "note": "colour of dimension lines"}
+{"name": "Extend beyond ticks", "category": "Dimension Style Manager", "kind": "setting", "note": "dimension line extension beyond oblique ticks"}
+{"name": "Suppress dimension line 1", "category": "Dimension Style Manager", "kind": "setting", "note": "hides the first dimension line half"}
+{"name": "Suppress dimension line 2", "category": "Dimension Style Manager", "kind": "setting", "note": "hides the second dimension line half"}
+{"name": "Extension line color", "category": "Dimension Style Manager", "kind": "setting", "note": "colour of extension lines"}
+{"name": "Extension line 1 linetype", "category": "Dimension Style Manager", "kind": "setting", "note": "linetype of the first extension line"}
+{"name": "Extension line 2 linetype", "category": "Dimension Style Manager", "kind": "setting", "note": "linetype of the second extension line"}
+{"name": "Suppress extension line 1", "category": "Dimension Style Manager", "kind": "setting", "note": "hides the first extension line"}
+{"name": "Suppress extension line 2", "category": "Dimension Style Manager", "kind": "setting", "note": "hides the second extension line"}
+{"name": "Extend beyond dim lines", "category": "Dimension Style Manager", "kind": "setting", "note": "extension line overshoot"}
+{"name": "Radius jog angle", "category": "Dimension Style Manager", "kind": "setting", "note": "angle of jog on radius dimensions"}
+{"name": "Linear jog height factor", "category": "Dimension Style Manager", "kind": "setting", "note": "height of jog on linear dimensions"}
+{"name": "Fraction height scale", "category": "Dimension Style Manager", "kind": "setting", "note": "scale of fraction text relative to text height"}
+{"name": "Offset from dim line", "category": "Dimension Style Manager", "kind": "setting", "note": "gap between text and dimension line"}
+{"name": "Text placement when not in default position", "category": "Dimension Style Manager", "kind": "setting", "note": "beside dimension line or over with leader"}
+{"name": "Use overall scale of", "category": "Dimension Style Manager", "kind": "setting", "note": "manual dimension scale factor"}
+{"name": "Place text manually", "category": "Dimension Style Manager", "kind": "setting", "note": "text positioned by cursor"}
+{"name": "Draw dim line between ext lines", "category": "Dimension Style Manager", "kind": "setting", "note": "forces dimension line inside"}
+{"name": "Decimal separator", "category": "Dimension Style Manager", "kind": "setting", "note": "period, comma or space"}
+{"name": "Round off", "category": "Dimension Style Manager", "kind": "setting", "note": "rounding increment of dimension values"}
+{"name": "Prefix", "category": "Dimension Style Manager", "kind": "setting", "note": "text before dimension values"}
+{"name": "Suffix", "category": "Dimension Style Manager", "kind": "setting", "note": "text after dimension values"}
+{"name": "Apply to layout dimensions only", "category": "Dimension Style Manager", "kind": "setting", "note": "scales only paper space dimensions"}
+{"name": "Zero feet suppression", "category": "Dimension Style Manager", "kind": "setting", "note": "omits feet when zero"}
+{"name": "Zero inches suppression", "category": "Dimension Style Manager", "kind": "setting", "note": "omits inches when zero"}
+{"name": "Alternate unit placement", "category": "Dimension Style Manager", "kind": "setting", "note": "after or below primary values"}
+{"name": "Tolerance vertical position", "category": "Dimension Style Manager", "kind": "setting", "note": "text alignment of tolerance relative to value"}
+{"name": "\\P", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text paragraph break code"}
+{"name": "\\L", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text underline on code"}
+{"name": "\\O", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text overline on code"}
+{"name": "\\K", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text strikethrough on code"}
+{"name": "\\F", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text font change code"}
+{"name": "\\H", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text height change code"}
+{"name": "\\W", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text width factor code"}
+{"name": "\\Q", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text oblique angle code"}
+{"name": "\\T", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text tracking code"}
+{"name": "\\A", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text vertical alignment code"}
+{"name": "\\C", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text colour code"}
+{"name": "\\U+", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "unicode character escape in text"}
+{"name": "%%d", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "degree symbol code"}
+{"name": "%%p", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "plus-minus symbol code"}
+{"name": "%%c", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "diameter symbol code"}
+{"name": "%%o", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "overscore toggle code"}
+{"name": "%%u", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "underscore toggle code"}
+{"name": "Static columns", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "multiline text columns with fixed height"}
+{"name": "Use Big Font", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "uses an Asian big font with shape file"}
+{"name": "Table delete row", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "removes a table row"}
+{"name": "Table delete column", "category": "Text and MTEXT formatting codes", "kind": "feature", "note": "removes a table column"}
+{"name": "Hatch Recreate Boundary", "category": "Hatch and gradient", "kind": "feature", "note": "regenerates boundary of existing hatch"}
+{"name": "Hatch Type", "category": "Hatch and gradient", "kind": "feature", "note": "solid, gradient, pattern or user defined"}
+{"name": "Hatch Match Properties", "category": "Hatch and gradient", "kind": "feature", "note": "copies hatch properties from another hatch"}
+{"name": "Hatch Use Current Origin", "category": "Hatch and gradient", "kind": "feature", "note": "match properties using the current origin"}
+{"name": "Hatch Use Source Hatch Origin", "category": "Hatch and gradient", "kind": "feature", "note": "match properties using source origin"}
+{"name": "Hatch Gradient Linear", "category": "Hatch and gradient", "kind": "feature", "note": "gradient in a line direction"}
+{"name": "Hatch Gradient Cylinder", "category": "Hatch and gradient", "kind": "feature", "note": "gradient resembling a cylinder"}
+{"name": "Hatch Gradient Inverted Cylinder", "category": "Hatch and gradient", "kind": "feature", "note": "cylinder gradient with reversed colours"}
+{"name": "Hatch Gradient Spherical", "category": "Hatch and gradient", "kind": "feature", "note": "gradient radiating from a point"}
+{"name": "Hatch Gradient Inverted Spherical", "category": "Hatch and gradient", "kind": "feature", "note": "spherical gradient with reversed colours"}
+{"name": "Hatch Gradient Hemispherical", "category": "Hatch and gradient", "kind": "feature", "note": "gradient shaped like a hemisphere"}
+{"name": "Hatch Gradient Inverted Hemispherical", "category": "Hatch and gradient", "kind": "feature", "note": "hemispherical gradient reversed"}
+{"name": "Hatch Gradient Curved", "category": "Hatch and gradient", "kind": "feature", "note": "gradient with curved shading"}
+{"name": "Hatch Gradient Inverted Curved", "category": "Hatch and gradient", "kind": "feature", "note": "curved gradient reversed"}
+{"name": "ANSI32", "category": "Hatch pattern names", "kind": "feature", "note": "steel pattern"}
+{"name": "ANSI33", "category": "Hatch pattern names", "kind": "feature", "note": "bronze, brass, copper pattern"}
+{"name": "ANSI34", "category": "Hatch pattern names", "kind": "feature", "note": "plastic, rubber pattern"}
+{"name": "ANSI35", "category": "Hatch pattern names", "kind": "feature", "note": "fire brick, refractory pattern"}
+{"name": "ANSI36", "category": "Hatch pattern names", "kind": "feature", "note": "marble, slate, glass pattern"}
+{"name": "ANSI37", "category": "Hatch pattern names", "kind": "feature", "note": "lead, zinc, magnesium pattern"}
+{"name": "ANSI38", "category": "Hatch pattern names", "kind": "feature", "note": "aluminium pattern"}
+{"name": "AR-B816C", "category": "Hatch pattern names", "kind": "feature", "note": "8x16 block with mortar pattern"}
+{"name": "AR-B88", "category": "Hatch pattern names", "kind": "feature", "note": "8x8 block pattern"}
+{"name": "AR-BRELM", "category": "Hatch pattern names", "kind": "feature", "note": "standard brick elevation pattern"}
+{"name": "AR-BRSTD", "category": "Hatch pattern names", "kind": "feature", "note": "standard brick section pattern"}
+{"name": "AR-CONC", "category": "Hatch pattern names", "kind": "feature", "note": "random dot and stone concrete pattern"}
+{"name": "AR-HBONE", "category": "Hatch pattern names", "kind": "feature", "note": "herringbone pattern"}
+{"name": "AR-PARQ1", "category": "Hatch pattern names", "kind": "feature", "note": "2x12 parquet flooring pattern"}
+{"name": "AR-RROOF", "category": "Hatch pattern names", "kind": "feature", "note": "roof shingle pattern"}
+{"name": "AR-RSHKE", "category": "Hatch pattern names", "kind": "feature", "note": "roof shake pattern"}
+{"name": "AR-SAND", "category": "Hatch pattern names", "kind": "feature", "note": "random dot sand pattern"}
+{"name": "BRASS", "category": "Hatch pattern names", "kind": "feature", "note": "brass lines pattern"}
+{"name": "BRICK", "category": "Hatch pattern names", "kind": "feature", "note": "brick masonry pattern"}
+{"name": "BRSTONE", "category": "Hatch pattern names", "kind": "feature", "note": "brick and stone pattern"}
+{"name": "CLAY", "category": "Hatch pattern names", "kind": "feature", "note": "clay pattern"}
+{"name": "CORK", "category": "Hatch pattern names", "kind": "feature", "note": "cork insulation pattern"}
+{"name": "DASH", "category": "Hatch pattern names", "kind": "feature", "note": "dash pattern"}
+{"name": "DOLMIT", "category": "Hatch pattern names", "kind": "feature", "note": "geological rock pattern"}
+{"name": "DOTS", "category": "Hatch pattern names", "kind": "feature", "note": "dot pattern"}
+{"name": "EARTH", "category": "Hatch pattern names", "kind": "feature", "note": "earth pattern"}
+{"name": "ESCHER", "category": "Hatch pattern names", "kind": "feature", "note": "Escher pattern"}
+{"name": "FLEX", "category": "Hatch pattern names", "kind": "feature", "note": "flexible material pattern"}
+{"name": "GOST_GLASS", "category": "Hatch pattern names", "kind": "feature", "note": "glass pattern for GOST"}
+{"name": "GOST_GROUND", "category": "Hatch pattern names", "kind": "feature", "note": "ground pattern for GOST"}
+{"name": "GOST_WOOD", "category": "Hatch pattern names", "kind": "feature", "note": "wood pattern for GOST"}
+{"name": "GRASS", "category": "Hatch pattern names", "kind": "feature", "note": "grass pattern"}
+{"name": "GRATE", "category": "Hatch pattern names", "kind": "feature", "note": "grate pattern"}
+{"name": "GRAVEL", "category": "Hatch pattern names", "kind": "feature", "note": "gravel pattern"}
+{"name": "HEX", "category": "Hatch pattern names", "kind": "feature", "note": "hexagon pattern"}
+{"name": "HONEY", "category": "Hatch pattern names", "kind": "feature", "note": "honeycomb pattern"}
+{"name": "HOUND", "category": "Hatch pattern names", "kind": "feature", "note": "houndstooth pattern"}
+{"name": "INSUL", "category": "Hatch pattern names", "kind": "feature", "note": "insulation pattern"}
+{"name": "ACAD_ISO02W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO dash hatch pattern"}
+{"name": "ACAD_ISO03W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO dash space hatch pattern"}
+{"name": "ACAD_ISO04W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO long dash dot hatch pattern"}
+{"name": "ACAD_ISO05W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO long dash double dot hatch pattern"}
+{"name": "ACAD_ISO06W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO long dash triple dot hatch pattern"}
+{"name": "ACAD_ISO07W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO dot hatch pattern"}
+{"name": "ACAD_ISO08W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO long dash short dash hatch pattern"}
+{"name": "ACAD_ISO09W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO long dash double short dash hatch pattern"}
+{"name": "ACAD_ISO10W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO dash dot hatch pattern"}
+{"name": "ACAD_ISO11W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO double dash dot hatch pattern"}
+{"name": "ACAD_ISO12W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO dash double dot hatch pattern"}
+{"name": "ACAD_ISO13W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO double dash double dot hatch pattern"}
+{"name": "ACAD_ISO14W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO dash triple dot hatch pattern"}
+{"name": "ACAD_ISO15W100", "category": "Hatch pattern names", "kind": "feature", "note": "ISO double dash triple dot hatch pattern"}
+{"name": "JIS_LC_20", "category": "Hatch pattern names", "kind": "feature", "note": "Japanese standard hatch pattern"}
+{"name": "JIS_LC_8", "category": "Hatch pattern names", "kind": "feature", "note": "Japanese standard hatch pattern"}
+{"name": "JIS_RC_10", "category": "Hatch pattern names", "kind": "feature", "note": "Japanese standard hatch pattern"}
+{"name": "JIS_STN_1E", "category": "Hatch pattern names", "kind": "feature", "note": "Japanese standard hatch pattern"}
+{"name": "JIS_WOOD", "category": "Hatch pattern names", "kind": "feature", "note": "Japanese wood hatch pattern"}
+{"name": "MUDST", "category": "Hatch pattern names", "kind": "feature", "note": "mud pattern"}
+{"name": "NET3", "category": "Hatch pattern names", "kind": "feature", "note": "diagonal net pattern"}
+{"name": "PLAST", "category": "Hatch pattern names", "kind": "feature", "note": "plastic pattern"}
+{"name": "PLASTI", "category": "Hatch pattern names", "kind": "feature", "note": "plastic pattern with spaced lines"}
+{"name": "SACNCR", "category": "Hatch pattern names", "kind": "feature", "note": "concrete pattern"}
+{"name": "SQUARE", "category": "Hatch pattern names", "kind": "feature", "note": "square pattern"}
+{"name": "STARS", "category": "Hatch pattern names", "kind": "feature", "note": "star of David pattern"}
+{"name": "SWAMP", "category": "Hatch pattern names", "kind": "feature", "note": "swamp pattern"}
+{"name": "TRIANG", "category": "Hatch pattern names", "kind": "feature", "note": "triangle pattern"}
+{"name": "ZIGZAG", "category": "Hatch pattern names", "kind": "feature", "note": "zigzag pattern"}
+{"name": "BORDER", "category": "Linetypes", "kind": "feature", "note": "border linetype"}
+{"name": "BORDER2", "category": "Linetypes", "kind": "feature", "note": "border linetype at half scale"}
+{"name": "BORDERX2", "category": "Linetypes", "kind": "feature", "note": "border linetype at double scale"}
+{"name": "CENTER2", "category": "Linetypes", "kind": "feature", "note": "centre line at half scale"}
+{"name": "CENTERX2", "category": "Linetypes", "kind": "feature", "note": "centre line at double scale"}
+{"name": "DASHDOT", "category": "Linetypes", "kind": "feature", "note": "dash dot linetype"}
+{"name": "DASHDOT2", "category": "Linetypes", "kind": "feature", "note": "dash dot at half scale"}
+{"name": "DASHDOTX2", "category": "Linetypes", "kind": "feature", "note": "dash dot at double scale"}
+{"name": "DASHED", "category": "Linetypes", "kind": "feature", "note": "dashed linetype"}
+{"name": "DASHED2", "category": "Linetypes", "kind": "feature", "note": "dashed at half scale"}
+{"name": "DASHEDX2", "category": "Linetypes", "kind": "feature", "note": "dashed at double scale"}
+{"name": "DIVIDE2", "category": "Linetypes", "kind": "feature", "note": "divide at half scale"}
+{"name": "DIVIDEX2", "category": "Linetypes", "kind": "feature", "note": "divide at double scale"}
+{"name": "DOT", "category": "Linetypes", "kind": "feature", "note": "dotted linetype"}
+{"name": "DOT2", "category": "Linetypes", "kind": "feature", "note": "dotted at half scale"}
+{"name": "DOTX2", "category": "Linetypes", "kind": "feature", "note": "dotted at double scale"}
+{"name": "HIDDEN", "category": "Linetypes", "kind": "feature", "note": "hidden linetype"}
+{"name": "HIDDEN2", "category": "Linetypes", "kind": "feature", "note": "hidden at half scale"}
+{"name": "HIDDENX2", "category": "Linetypes", "kind": "feature", "note": "hidden at double scale"}
+{"name": "PHANTOM", "category": "Linetypes", "kind": "feature", "note": "phantom linetype"}
+{"name": "PHANTOM2", "category": "Linetypes", "kind": "feature", "note": "phantom at half scale"}
+{"name": "PHANTOMX2", "category": "Linetypes", "kind": "feature", "note": "phantom at double scale"}
+{"name": "ACAD_ISO02W100 linetype", "category": "Linetypes", "kind": "feature", "note": "ISO dash linetype"}
+{"name": "ACAD_ISO04W100 linetype", "category": "Linetypes", "kind": "feature", "note": "ISO long dash dot linetype"}
+{"name": "ACAD_ISO10W100 linetype", "category": "Linetypes", "kind": "feature", "note": "ISO dash dot linetype"}
+{"name": "FENCELINE1", "category": "Linetypes", "kind": "feature", "note": "fence line with circles complex linetype"}
+{"name": "FENCELINE2", "category": "Linetypes", "kind": "feature", "note": "fence line with squares complex linetype"}
+{"name": "TRACKS", "category": "Linetypes", "kind": "feature", "note": "railroad tracks complex linetype"}
+{"name": "BATTING", "category": "Linetypes", "kind": "feature", "note": "batting complex linetype"}
+{"name": "HOT_WATER_SUPPLY", "category": "Linetypes", "kind": "feature", "note": "text-based complex linetype"}
+{"name": "GAS_LINE", "category": "Linetypes", "kind": "feature", "note": "gas line text-based complex linetype"}
+{"name": "ZIGZAG linetype", "category": "Linetypes", "kind": "feature", "note": "zigzag complex linetype"}
+{"name": "Load or Reload Linetypes", "category": "Linetypes", "kind": "feature", "note": "dialog loading definitions from LIN files"}
+{"name": "Use paper space units for scaling", "category": "Linetypes", "kind": "feature", "note": "scales linetype by layout scale"}
+{"name": "Printer or plotter name", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "output device selection"}
+{"name": "Plotter configuration Properties", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "opens PC3 editor from the plot dialog"}
+{"name": "Plot area Window", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "plots a picked window"}
+{"name": "Center the plot", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "centres plot on the sheet"}
+{"name": "Plot offset X", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "horizontal origin offset"}
+{"name": "Plot offset Y", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "vertical origin offset"}
+{"name": "Shade plot quality Draft", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "lowest quality shaded plot"}
+{"name": "Shade plot quality Preview", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "preview quality at 150 dpi"}
+{"name": "Shade plot quality Normal", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "normal quality at 300 dpi"}
+{"name": "Shade plot quality Presentation", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "presentation quality at 600 dpi"}
+{"name": "Shade plot quality Maximum", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "maximum device dpi"}
+{"name": "Shade plot quality Custom", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "custom dpi value"}
+{"name": "Hide paperspace objects", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "removes hidden lines in paper space objects"}
+{"name": "Plot style Pen number", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "pen assignment for plotter"}
+{"name": "Plot style Virtual pen", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "virtual pen for non-pen plotters"}
+{"name": "Plot style Adaptive adjustment", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "adjusts linetype scale to complete the pattern"}
+{"name": "Plot style Line end style", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "cap for plotted lines"}
+{"name": "Add Plot Style Table wizard", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "creates a plot style table"}
+{"name": "Publish Add Sheets", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "adds drawings and layouts to the list"}
+{"name": "Publish Password protection", "category": "Plot and Page Setup dialogs", "kind": "setting", "note": "sets a DWF password"}
+{"name": "Layer filter All", "category": "Layer Properties Manager", "kind": "setting", "note": "all layers in drawing"}
+{"name": "Layer filter All Used Layers", "category": "Layer Properties Manager", "kind": "setting", "note": "layers containing objects"}
+{"name": "New Layer VP Frozen in all viewports", "category": "Layer Properties Manager", "kind": "setting", "note": "creates a layer frozen in every viewport"}
+{"name": "Delete Layer", "category": "Layer Properties Manager", "kind": "setting", "note": "deletes selected layers"}
+{"name": "Invert filter", "category": "Layer Properties Manager", "kind": "setting", "note": "shows layers not matching the filter"}
+{"name": "Layer status icon", "category": "Layer Properties Manager", "kind": "setting", "note": "marks current and in-use layers"}
+{"name": "Layer Plot or No Plot", "category": "Layer Properties Manager", "kind": "setting", "note": "controls whether the layer plots"}
+{"name": "Layer New VP Freeze", "category": "Layer Properties Manager", "kind": "setting", "note": "freezes in new viewports"}
+{"name": "Layer VP Freeze", "category": "Layer Properties Manager", "kind": "setting", "note": "freezes in current viewport"}
+{"name": "Layer VP Color", "category": "Layer Properties Manager", "kind": "setting", "note": "colour override in viewport"}
+{"name": "Layer VP Linetype", "category": "Layer Properties Manager", "kind": "setting", "note": "linetype override in viewport"}
+{"name": "Layer VP Lineweight", "category": "Layer Properties Manager", "kind": "setting", "note": "lineweight override in viewport"}
+{"name": "Layer VP Transparency", "category": "Layer Properties Manager", "kind": "setting", "note": "transparency override in viewport"}
+{"name": "Layer State restore options", "category": "Layer Properties Manager", "kind": "setting", "note": "selects which properties are restored"}
+{"name": "Layer Translator Map Same", "category": "Layer Properties Manager", "kind": "setting", "note": "maps layers with identical names"}
+{"name": "Layer Translator Load", "category": "Layer Properties Manager", "kind": "setting", "note": "loads layers from a file to map to"}
+{"name": "Layer Dialog Settings Dim layer name", "category": "Layer Properties Manager", "kind": "setting", "note": "dims names of unused layers"}
+{"name": "Path type No path", "category": "External references", "kind": "feature", "note": "stores the name only"}
+{"name": "Xref Bind Insert type", "category": "External references", "kind": "feature", "note": "merges names without prefix"}
+{"name": "Xref Found At", "category": "External references", "kind": "feature", "note": "shows resolved path"}
+{"name": "Xref Select New Path", "category": "External references", "kind": "feature", "note": "repoints a reference"}
+{"name": "Xref Open", "category": "External references", "kind": "feature", "note": "opens the xref file"}
+{"name": "Xref File References list view", "category": "External references", "kind": "feature", "note": "list display of references"}
+{"name": "Xref File References tree view", "category": "External references", "kind": "feature", "note": "tree display of references"}
+{"name": "Xref Add to Working Set", "category": "External references", "kind": "feature", "note": "includes objects in in-place editing"}
+{"name": "Xref Remove from Working Set", "category": "External references", "kind": "feature", "note": "excludes objects from in-place editing"}
+{"name": "Xref Save Reference Edits", "category": "External references", "kind": "feature", "note": "commits in-place changes"}
+{"name": "Xref Lock objects not in working set", "category": "External references", "kind": "feature", "note": "fades and locks others while editing"}
+{"name": "Xref Create unique layer symbol and block names", "category": "External references", "kind": "feature", "note": "prefix new names in editing"}
+{"name": "Xref Display attribute definitions for editing", "category": "External references", "kind": "feature", "note": "shows attribute definitions while editing"}
+{"name": "Block Match block orientation to layout", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "block orientation follows layout"}
+{"name": "Block Open in block editor", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "opens editor after creation"}
+{"name": "Insert Blocks palette Libraries tab", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "lists blocks from folder or file"}
+{"name": "Insert Blocks palette Sort", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "sorts the block list"}
+{"name": "Insert Blocks palette List or Icon view", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "switches between list and icons"}
+{"name": "Write Block dialog", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "exports objects to a drawing file"}
+{"name": "Write Block Source Block", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "uses an existing block as source"}
+{"name": "Attribute Prompt", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "text asking for the value"}
+{"name": "Attribute Default", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "default value of attribute"}
+{"name": "Attribute Text settings", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "justification, style, height and rotation"}
+{"name": "Attribute Align below previous", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "places beneath last definition"}
+{"name": "Block Attribute Manager Move Up", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "reorders attribute prompts"}
+{"name": "Block Attribute Manager Move Down", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "reorders attribute prompts"}
+{"name": "Block Attribute Manager Edit", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "edits attribute properties"}
+{"name": "Block Attribute Manager Remove", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "removes an attribute from definition"}
+{"name": "Block Attribute Manager Settings", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "list display options"}
+{"name": "Dynamic block grip linear", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "stretch grip along a direction"}
+{"name": "Dynamic block grip rotation", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "circular grip rotating"}
+{"name": "Dynamic block grip polar", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "grip for distance and angle"}
+{"name": "Dynamic block grip base point", "category": "Blocks and attributes dialogs", "kind": "setting", "note": "grip moving the base point"}
+{"name": "Sheet Set view category", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "grouping of sheet views"}
+{"name": "Sheet Set Place View on a Sheet", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "drops a view onto a layout"}
+{"name": "Sheet Set Import Layouts as Sheets", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "brings in existing layouts"}
+{"name": "Sheet Set Resave All Sheets", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "resaves every sheet drawing"}
+{"name": "Data Extraction Begin", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "choose new or existing template"}
+{"name": "Data Extraction Define data source", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "pick drawings, folders or objects"}
+{"name": "Data Extraction Select properties", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "choose properties and categories"}
+{"name": "Data Extraction Refine data", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "sort, filter, combine rows"}
+{"name": "Data Extraction Choose output", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "table in drawing or external file"}
+{"name": "Data Extraction Combine identical rows", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "groups equal rows"}
+{"name": "Data Extraction Show count column", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "adds quantity column"}
+{"name": "Data Extraction Show name column", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "adds name column"}
+{"name": "Data Extraction Output XLS", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "exports to Excel format"}
+{"name": "Data Link Break", "category": "Sheet set manager and data extraction", "kind": "feature", "note": "removes a data link"}
+{"name": "Home tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab holding draw, modify, annotation, layers, block, properties, groups, utilities, clipboard, view"}
+{"name": "Annotate tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab for text, dimensions, leaders, tables, markup, annotation scaling"}
+{"name": "Parametric tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab for geometric, dimensional and manage constraints"}
+{"name": "Manage tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab for action recorder, applications, customisation, CAD standards"}
+{"name": "Output tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab for plot, export to DWF or PDF"}
+{"name": "Add-ins tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab for data, content, import, applications"}
+{"name": "Express Tools tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab for Express Tools panels"}
+{"name": "Featured Apps tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab promoting apps from Autodesk App Store"}
+{"name": "Visualize tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab for lights, materials, render"}
+{"name": "Point Cloud tab", "category": "Ribbon tabs", "kind": "feature", "note": "ribbon tab for point cloud tools"}
+{"name": "Insert Edit Reference contextual tab", "category": "Ribbon tabs", "kind": "feature", "note": "tab shown during in-place reference editing"}
+{"name": "Draw panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with drawing tools"}
+{"name": "Modify panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with editing tools"}
+{"name": "Utilities panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with measure, quick select, calculator"}
+{"name": "Data panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel for fields and data links"}
+{"name": "Location panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel for geographic location"}
+{"name": "Geometric panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with geometric constraints"}
+{"name": "Dimensional panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with dimensional constraints"}
+{"name": "Manage panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with parameters manager and delete constraints"}
+{"name": "Named Views panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with view manager"}
+{"name": "Model Viewports panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with viewport configuration"}
+{"name": "Palettes panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with palette toggles"}
+{"name": "Interface panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with file tabs, layout tabs, user interface toggles"}
+{"name": "Windows panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with switch windows and tile"}
+{"name": "Cleanup panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel with purge and audit"}
+{"name": "Boolean panel", "category": "Ribbon panels", "kind": "feature", "note": "union, subtract, intersect ribbon panel"}
+{"name": "Solid Editing panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel for solid edit tools"}
+{"name": "Primitive panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel for mesh and solid primitives"}
+{"name": "Surface Create panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel for creating surfaces"}
+{"name": "Surface Edit panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel for editing surfaces"}
+{"name": "Sun and Location panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel for sun"}
+{"name": "Animations panel", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panel for motion path and ShowMotion"}
+{"name": "Express Tools panels", "category": "Ribbon panels", "kind": "feature", "note": "ribbon panels for blocks, text, layers, dimension, draw, modify, tools"}
+{"name": "InfoCenter", "category": "Ribbon panels", "kind": "feature", "note": "search, sign-in, communication center and help area"}
+{"name": "Menu Browser search", "category": "Ribbon panels", "kind": "feature", "note": "searches commands in the application menu"}
+{"name": "Recent Documents list", "category": "Ribbon panels", "kind": "feature", "note": "list of recently opened files"}
+{"name": "Open Documents list", "category": "Ribbon panels", "kind": "feature", "note": "list of drawings open"}
+{"name": "File tabs", "category": "Ribbon panels", "kind": "feature", "note": "tabs for open drawings"}
+{"name": "Command Line window", "category": "Ribbon panels", "kind": "feature", "note": "dockable area for commands and prompts"}
+{"name": "Quick View Layouts", "category": "Ribbon panels", "kind": "feature", "note": "thumbnails of layouts"}
+{"name": "Coordinates readout", "category": "Status bar", "kind": "feature", "note": "shows cursor X Y Z coordinates"}
+{"name": "Model or Paper space button", "category": "Status bar", "kind": "feature", "note": "toggles between spaces in a layout"}
+{"name": "Workspace Switching control", "category": "Status bar", "kind": "feature", "note": "status bar drop-down for workspaces"}
+{"name": "Units control", "category": "Status bar", "kind": "feature", "note": "status bar drop-down for units"}
+{"name": "Lock UI toggle", "category": "Status bar", "kind": "feature", "note": "status bar button for locking interface"}
+{"name": "Customization status bar menu", "category": "Status bar", "kind": "feature", "note": "status bar menu selecting displayed items"}
+{"name": "Viewport scale control", "category": "Status bar", "kind": "feature", "note": "status bar drop-down for viewport scale"}
+{"name": "Lock viewport toggle", "category": "Status bar", "kind": "feature", "note": "status bar button locking viewport"}
+{"name": "Minimize or maximize viewport", "category": "Status bar", "kind": "feature", "note": "status bar button for viewport maximising"}
+{"name": "Status bar Model Layout buttons", "category": "Status bar", "kind": "feature", "note": "status bar buttons to switch tabs"}
+{"name": "AutoCAD Classic workspace", "category": "Workspaces and interface", "kind": "feature", "note": "legacy menu and toolbar workspace"}
+{"name": "Pull-down menus File Edit View Insert Format Tools Draw Dimension Modify Window Help", "category": "Workspaces and interface", "kind": "feature", "note": "classic menu set"}
+{"name": "CUI Customizations in All Files", "category": "Workspaces and interface", "kind": "feature", "note": "tree of loaded customisation files"}
+{"name": "CUI Properties pane", "category": "Workspaces and interface", "kind": "feature", "note": "properties of the selected interface element"}
+{"name": "CUI Dynamic Display pane", "category": "Workspaces and interface", "kind": "feature", "note": "preview of the selected element"}
+{"name": "CUI Partial customisation file", "category": "Workspaces and interface", "kind": "feature", "note": "extra CUIx loaded onto the main file"}
+{"name": "CUI Enterprise customisation file", "category": "Workspaces and interface", "kind": "feature", "note": "shared CUIx file read-only"}
+{"name": "CUI Rollover Tooltips tab", "category": "Workspaces and interface", "kind": "feature", "note": "property display for rollover"}
+{"name": "Tool palette tabs", "category": "Workspaces and interface", "kind": "feature", "note": "tabs holding tool buttons"}
+{"name": "Tool types Hatch", "category": "Workspaces and interface", "kind": "feature", "note": "tool applying a hatch"}
+{"name": "Tool types Table", "category": "Workspaces and interface", "kind": "feature", "note": "tool creating a table"}
+{"name": "Tool palette Anchor Left", "category": "Workspaces and interface", "kind": "feature", "note": "docks the palette left"}
+{"name": "Tool palette Anchor Right", "category": "Workspaces and interface", "kind": "feature", "note": "docks the palette right"}
+{"name": "Tool palette Allow Docking", "category": "Workspaces and interface", "kind": "feature", "note": "permits docking"}
+{"name": "Tool palette View options", "category": "Workspaces and interface", "kind": "feature", "note": "icon and list display modes"}
+{"name": "DesignCenter", "category": "Workspaces and interface", "kind": "feature", "note": "browser for content from other drawings"}
+{"name": "DesignCenter History tab", "category": "Workspaces and interface", "kind": "feature", "note": "recently opened content"}
+{"name": "DesignCenter Load button", "category": "Workspaces and interface", "kind": "feature", "note": "opens a file in the content area"}
+{"name": "DesignCenter Search", "category": "Workspaces and interface", "kind": "feature", "note": "searches for content by name"}
+{"name": "DesignCenter Description", "category": "Workspaces and interface", "kind": "feature", "note": "shows description of selected item"}
+{"name": "DesignCenter Favorites", "category": "Workspaces and interface", "kind": "feature", "note": "folder of shortcuts"}
+{"name": "Properties palette Toggle value of PICKADD", "category": "Workspaces and interface", "kind": "feature", "note": "switches additive selection"}
+{"name": "Properties palette Categorized", "category": "Workspaces and interface", "kind": "feature", "note": "groups properties by category"}
+{"name": "Properties palette Alphabetic", "category": "Workspaces and interface", "kind": "feature", "note": "lists properties alphabetically"}
+{"name": "Properties palette 3D Visualization", "category": "Workspaces and interface", "kind": "feature", "note": "material and shadow display"}
+{"name": "Properties palette Misc", "category": "Workspaces and interface", "kind": "feature", "note": "annotation scale, UCS icon and UCS settings"}
+{"name": "Properties palette Geometry", "category": "Workspaces and interface", "kind": "feature", "note": "geometry data of the object"}
+{"name": "Command line Internet search", "category": "Workspaces and interface", "kind": "feature", "note": "searches web for typed word"}
+{"name": "Command line Transparent commands", "category": "Workspaces and interface", "kind": "feature", "note": "commands entered with apostrophe prefix"}
+{"name": "Command aliases acad.pgp", "category": "Workspaces and interface", "kind": "feature", "note": "file defining command shortcuts"}
+{"name": "From snap", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "uses a reference point with offset for the next point"}
+{"name": "Temporary Track Point", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "sets a temporary tracking point"}
+{"name": "Tracking", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "prompts for a path of points for the next point"}
+{"name": "Mid Between 2 Points", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "snaps to the midpoint between two points"}
+{"name": "Snap to None", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "turns off object snaps for one pick"}
+{"name": "Object snap keyword END", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for endpoint"}
+{"name": "Object snap keyword MID", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for midpoint"}
+{"name": "Object snap keyword CEN", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for centre"}
+{"name": "Object snap keyword NOD", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for node"}
+{"name": "Object snap keyword QUA", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for quadrant"}
+{"name": "Object snap keyword INT", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for intersection"}
+{"name": "Object snap keyword INS", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for insertion"}
+{"name": "Object snap keyword PER", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for perpendicular"}
+{"name": "Object snap keyword TAN", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for tangent"}
+{"name": "Object snap keyword NEA", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for nearest"}
+{"name": "Object snap keyword APP", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for apparent intersection"}
+{"name": "Object snap keyword EXT", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for extension"}
+{"name": "Object snap keyword PAR", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for parallel"}
+{"name": "Object snap keyword NON", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for none"}
+{"name": "Object snap keyword QUI", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for quick"}
+{"name": "Object snap keyword GCE", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed keyword for geometric centre"}
+{"name": "Midpoint on Edge snap 3D", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "snaps to the midpoint of 3D edges"}
+{"name": "Center of Face snap 3D", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "snaps to the centre of faces"}
+{"name": "Nearest to Face snap 3D", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "snaps to the closest point on faces"}
+{"name": "Isocircle", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "ellipse option drawing circles in isometric planes"}
+{"name": "Polar coordinates", "category": "Object snaps and drafting aids", "kind": "modifier", "note": "typed distance<angle"}
+{"name": "Last selection", "category": "Selection and grips", "kind": "feature", "note": "selects the last object created"}
+{"name": "All selection", "category": "Selection and grips", "kind": "feature", "note": "selects all objects not on locked or frozen layers"}
+{"name": "Add selection mode", "category": "Selection and grips", "kind": "feature", "note": "switches to add objects"}
+{"name": "Remove selection mode", "category": "Selection and grips", "kind": "feature", "note": "switches to remove objects"}
+{"name": "Box selection", "category": "Selection and grips", "kind": "feature", "note": "window or crossing by direction of corner picks"}
+{"name": "Selection set Undo", "category": "Selection and grips", "kind": "feature", "note": "removes the last added items"}
+{"name": "Grip move mode", "category": "Selection and grips", "kind": "feature", "note": "moves selected objects"}
+{"name": "Grip scale mode", "category": "Selection and grips", "kind": "feature", "note": "scales selected objects"}
+{"name": "Grip multifunctional menu", "category": "Selection and grips", "kind": "feature", "note": "menu on hovering a grip with several options"}
+{"name": "Grip Convert to Arc", "category": "Selection and grips", "kind": "feature", "note": "converts segment to an arc"}
+{"name": "Grip Convert to Line", "category": "Selection and grips", "kind": "feature", "note": "converts segment to a line"}
+{"name": "Grip Convert to Fit points", "category": "Selection and grips", "kind": "feature", "note": "switches spline editing mode"}
+{"name": "Grip Refine", "category": "Selection and grips", "kind": "feature", "note": "adds control vertices to spline"}
+{"name": "Grip Radius", "category": "Selection and grips", "kind": "feature", "note": "edits radius of circle or arc"}
+{"name": "Grip Center", "category": "Selection and grips", "kind": "feature", "note": "moves centre of circle or arc"}
+{"name": "Grip Dimension text move", "category": "Selection and grips", "kind": "feature", "note": "moves dimension text"}
+{"name": "Grip Continue Dimension", "category": "Selection and grips", "kind": "feature", "note": "adds continued dimension from grip"}
+{"name": "Grip Flip Arrow", "category": "Selection and grips", "kind": "feature", "note": "flips dimension arrowhead"}
+{"name": "Grip Array Spacing", "category": "Selection and grips", "kind": "feature", "note": "changes array item spacing"}
+{"name": "Grip Array Levels", "category": "Selection and grips", "kind": "feature", "note": "changes number of array levels"}
+{"name": "Grip Array Axis", "category": "Selection and grips", "kind": "feature", "note": "changes axis of array"}
+{"name": "Warm grip", "category": "Selection and grips", "kind": "feature", "note": "hovering grip"}
+{"name": "Cold grip", "category": "Selection and grips", "kind": "feature", "note": "unselected grip"}
+{"name": "Object isolation", "category": "Selection and grips", "kind": "feature", "note": "temporary hiding or isolating"}
+{"name": "Synchronize multiple-scale positions", "category": "Annotative and constraints", "kind": "feature", "note": "repositions scale representations"}
+{"name": "Dimensional constraint Radial", "category": "Annotative and constraints", "kind": "feature", "note": "constrains radius"}
+{"name": "F1", "category": "Keyboard shortcuts", "kind": "feature", "note": "opens help"}
+{"name": "F2", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles the text window"}
+{"name": "F3", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles object snap"}
+{"name": "F4", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles 3D object snap"}
+{"name": "F5", "category": "Keyboard shortcuts", "kind": "feature", "note": "cycles isoplane"}
+{"name": "F6", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles dynamic UCS"}
+{"name": "F7", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles grid"}
+{"name": "F8", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles ortho mode"}
+{"name": "F9", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles snap mode"}
+{"name": "Ctrl+4", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles Sheet Set Manager"}
+{"name": "Ctrl+7", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles Markup Set Manager"}
+{"name": "Ctrl+Shift+P", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles Quick Properties"}
+{"name": "Ctrl+Shift+I", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles infer constraints"}
+{"name": "Ctrl+Shift+C", "category": "Keyboard shortcuts", "kind": "feature", "note": "copies with base point"}
+{"name": "Ctrl+Shift+V", "category": "Keyboard shortcuts", "kind": "feature", "note": "pastes as block"}
+{"name": "Ctrl+Tab", "category": "Keyboard shortcuts", "kind": "feature", "note": "switches between open drawings"}
+{"name": "Ctrl+Page Up", "category": "Keyboard shortcuts", "kind": "feature", "note": "switches to previous layout tab"}
+{"name": "Ctrl+Page Down", "category": "Keyboard shortcuts", "kind": "feature", "note": "switches to next layout tab"}
+{"name": "Ctrl+R", "category": "Keyboard shortcuts", "kind": "feature", "note": "cycles through viewports"}
+{"name": "Ctrl+K", "category": "Keyboard shortcuts", "kind": "feature", "note": "inserts hyperlink"}
+{"name": "Ctrl+T", "category": "Keyboard shortcuts", "kind": "feature", "note": "toggles tablet"}
+{"name": "Escape key", "category": "Keyboard shortcuts", "kind": "feature", "note": "cancels the current command"}
+{"name": "Alt+F8", "category": "Keyboard shortcuts", "kind": "feature", "note": "opens macro dialog"}
+{"name": "Alt+F11", "category": "Keyboard shortcuts", "kind": "feature", "note": "opens VBA editor"}
+{"name": "Scroll wheel drag pan", "category": "Keyboard shortcuts", "kind": "feature", "note": "pans with wheel held down"}
+{"name": "DDEDIT", "category": "More commands", "kind": "command", "note": "edits text and attribute definitions in a dialog"}
+{"name": "MATCHCELL", "category": "More commands", "kind": "command", "note": "copies table cell properties to other cells"}
+{"name": "SETIDROPHANDLER", "category": "More commands", "kind": "command", "note": "sets the default i-drop content handler"}
+{"name": "PCINWIZARD", "category": "More commands", "kind": "command", "note": "imports PCP and PC2 plotter settings into PC3"}
+{"name": "UCS APPLY", "category": "More commands", "kind": "feature", "note": "applies the UCS to viewports"}
+{"name": "UCSICON PROPERTIES", "category": "More commands", "kind": "feature", "note": "UCS icon style, size and colour"}
+{"name": "UCS dialog Named UCSs tab", "category": "More commands", "kind": "feature", "note": "list of saved coordinate systems"}
+{"name": "UCS dialog Orthographic UCSs tab", "category": "More commands", "kind": "feature", "note": "preset coordinate systems"}
+{"name": "UCS dialog Settings tab", "category": "More commands", "kind": "feature", "note": "UCS icon and UCS settings"}
+{"name": "Autodesk Docs integration", "category": "Cloud, web and mobile", "kind": "feature", "note": "open and save drawings in Autodesk Docs"}
+{"name": "Smart Blocks Search and Convert", "category": "Cloud, web and mobile", "kind": "feature", "note": "replaces geometry with matching blocks"}
+{"name": "Floating windows", "category": "Cloud, web and mobile", "kind": "feature", "note": "drawing windows undocked from the frame"}
+{"name": "Customer Involvement Program", "category": "Cloud, web and mobile", "kind": "feature", "note": "optional usage data feedback"}
+{"name": "Revit import", "category": "Cloud, web and mobile", "kind": "feature", "note": "imports a Revit model as geometry"}
+{"name": "Rhino 3DM import", "category": "Cloud, web and mobile", "kind": "feature", "note": "imports Rhino models"}
+{"name": "SolidWorks import", "category": "Cloud, web and mobile", "kind": "feature", "note": "imports SolidWorks parts"}
+{"name": "NX import", "category": "Cloud, web and mobile", "kind": "feature", "note": "imports NX parts"}
+{"name": "Pro/ENGINEER import", "category": "Cloud, web and mobile", "kind": "feature", "note": "imports Creo and Pro/E files"}
+{"name": "IFC import", "category": "Cloud, web and mobile", "kind": "feature", "note": "imports IFC building models"}
+{"name": "IFC export", "category": "Cloud, web and mobile", "kind": "feature", "note": "exports building models to IFC"}
+{"name": "Point Cloud Section", "category": "Cloud, web and mobile", "kind": "feature", "note": "extracts planar slices of a point cloud"}
+{"name": "Point Cloud Colour mapping", "category": "Cloud, web and mobile", "kind": "feature", "note": "colour modes for scans"}
+{"name": "MEP toolset", "category": "Industry toolsets", "kind": "feature", "note": "mechanical, electrical and plumbing building services objects"}
+{"name": "DWFx", "category": "File formats", "kind": "feature", "note": "XPS based design web format"}
+{"name": "EMF", "category": "File formats", "kind": "feature", "note": "enhanced metafile"}
+{"name": "CUIX", "category": "File formats", "kind": "feature", "note": "customisation file"}
+{"name": "PMP", "category": "File formats", "kind": "feature", "note": "plotter model parameter file"}
+{"name": "SV$", "category": "File formats", "kind": "feature", "note": "automatic save file"}
+{"name": "DWL", "category": "File formats", "kind": "feature", "note": "drawing lock file"}
+{"name": "DWL2", "category": "File formats", "kind": "feature", "note": "drawing lock file with details"}
+{"name": "XTP", "category": "File formats", "kind": "feature", "note": "tool palette export file"}
+{"name": "AEX", "category": "File formats", "kind": "feature", "note": "attribute extraction file"}

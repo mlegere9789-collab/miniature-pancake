@@ -1,0 +1,255 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/mesh_sq15.cpp:281-285"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_sq15.cpp"
+ ],
+ "commit": "4fde7342c6571171148b8dcb4b7f09f9eecf61d6",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 29,
+ "baseline": {
+  "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 282,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "original": "  if (!std::isfinite(spacing) || !(spacing > 0.0)) Bad(\"SnapToWorldGrid\", \"spacing must be finite and positive\");",
+   "mutated": "  if (std::isfinite(spacing) || !(spacing > 0.0)) Bad(\"SnapToWorldGrid\", \"spacing must be finite and positive\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple threw an uncaught exception instead of completing (dino8::kernel::SnapToWorldGrid: spacing must be finite and positive)",
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 282,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "original": "  if (!std::isfinite(spacing) || !(spacing > 0.0)) Bad(\"SnapToWorldGrid\", \"spacing must be finite and positive\");",
+   "mutated": "  if (!std::isfinite(spacing) || !(spacing >= 0.0)) Bad(\"SnapToWorldGrid\", \"spacing must be finite and positive\");",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a spacing of 0, negative, NaN or infinite and a NaN coordinate are refused",
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 283,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "original": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) Bad(\"SnapToWorldGrid\", \"the point must be finite\");",
+   "mutated": "  if (std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) Bad(\"SnapToWorldGrid\", \"the point must be finite\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple threw an uncaught exception instead of completing (dino8::kernel::SnapToWorldGrid: the point must be finite)",
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 283,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "original": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) Bad(\"SnapToWorldGrid\", \"the point must be finite\");",
+   "mutated": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) && !std::isfinite(p.z)) Bad(\"SnapToWorldGrid\", \"the point must be finite\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a spacing of 0, negative, NaN or infinite and a NaN coordinate are refused",
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 284,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "original": "  return Point3d(std::floor(p.x / spacing + 0.5) * spacing, std::floor(p.y / spacing + 0.5) * spacing, std::floor(p.z / spacing + 0.5) * spacing);",
+   "mutated": "  return Point3d(std::floor(p.x / spacing + 1.0) * spacing, std::floor(p.y / spacing + 0.5) * spacing, std::floor(p.z / spacing + 0.5) * spacing);",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 0.5: (0.2, 0.3, -0.26) -> (0, 0.5, -0.5)",
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 284,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "original": "  return Point3d(std::floor(p.x / spacing + 0.5) * spacing, std::floor(p.y / spacing + 0.5) * spacing, std::floor(p.z / spacing + 0.5) * spacing);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 0.5: (0.2, 0.3, -0.26) -> (0, 0.5, -0.5)",
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_sq15.cpp :: dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 9.4,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 1.6,
+  "build_mean": 1.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 282,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(spacing) || !(spacing > 0.0)) Bad(\"SnapToWorldGrid\", \"spacing must be finite and positive\");",
+   "mutated": "  if (std::isfinite(spacing) || !(spacing > 0.0)) Bad(\"SnapToWorldGrid\", \"spacing must be finite and positive\");",
+   "build_seconds": 1.39,
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple threw an uncaught exception instead of completing (dino8::kernel::SnapToWorldGrid: spacing must be finite and positive)",
+   "test_seconds": 0.0,
+   "seconds": 1.41
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 282,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!std::isfinite(spacing) || !(spacing > 0.0)) Bad(\"SnapToWorldGrid\", \"spacing must be finite and positive\");",
+   "mutated": "  if (!std::isfinite(spacing) || !(spacing >= 0.0)) Bad(\"SnapToWorldGrid\", \"spacing must be finite and positive\");",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a spacing of 0, negative, NaN or infinite and a NaN coordinate are refused",
+   "test_seconds": 0.02,
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 283,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) Bad(\"SnapToWorldGrid\", \"the point must be finite\");",
+   "mutated": "  if (std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) Bad(\"SnapToWorldGrid\", \"the point must be finite\");",
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple threw an uncaught exception instead of completing (dino8::kernel::SnapToWorldGrid: the point must be finite)",
+   "test_seconds": 0.01,
+   "seconds": 1.52
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 283,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) Bad(\"SnapToWorldGrid\", \"the point must be finite\");",
+   "mutated": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) && !std::isfinite(p.z)) Bad(\"SnapToWorldGrid\", \"the point must be finite\");",
+   "build_seconds": 1.46,
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a spacing of 0, negative, NaN or infinite and a NaN coordinate are refused",
+   "test_seconds": 0.01,
+   "seconds": 1.49
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 284,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  return Point3d(std::floor(p.x / spacing + 0.5) * spacing, std::floor(p.y / spacing + 0.5) * spacing, std::floor(p.z / spacing + 0.5) * spacing);",
+   "mutated": "  return Point3d(std::floor(p.x / spacing + 1.0) * spacing, std::floor(p.y / spacing + 0.5) * spacing, std::floor(p.z / spacing + 0.5) * spacing);",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 0.5: (0.2, 0.3, -0.26) -> (0, 0.5, -0.5)",
+   "test_seconds": 0.02,
+   "seconds": 1.54
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 284,
+   "function": "dino8::kernel::SnapToWorldGrid(ON_3dPoint const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return Point3d(std::floor(p.x / spacing + 0.5) * spacing, std::floor(p.y / spacing + 0.5) * spacing, std::floor(p.z / spacing + 0.5) * spacing);",
+   "mutated": "  return {};",
+   "build_seconds": 1.79,
+   "killed_by": "extra::Sq15SnapToWorldGridRoundsEveryCoordinateToTheNearestMultiple",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spacing 0.5: (0.2, 0.3, -0.26) -> (0, 0.5, -0.5)",
+   "test_seconds": 0.01,
+   "seconds": 1.83
+  }
+ ]
+}

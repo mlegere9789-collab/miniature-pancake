@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 51,
+"original": "ms::MkChoice(\"view3d.projection\", {\"parallel\", \"perspective\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view3d.projection\", {\"parallel\", \"perspective\"}, \"parallel\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 51,
+"original": "ms::MkChoice(\"view3d.projection\", {\"parallel\", \"perspective\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view3d.projectionx\", {\"parallel\", \"perspective\"}, \"perspective\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 51,
+"original": "ms::MkChoice(\"view3d.projection\", {\"parallel\", \"perspective\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view3d.projection\", {\"parallelz\", \"perspective\"}, \"perspective\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 51,
+"original": "ms::MkChoice(\"view3d.projection\", {\"parallel\", \"perspective\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view3d.projection\", {\"perspective\"}, \"perspective\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 51,
+"original": "ms::MkChoice(\"view3d.projection\", {\"parallel\", \"perspective\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view3d.projection\", {\"parallel\", \"perspective\", \"zz\"}, \"perspective\"),",
+"status": "killed",
+"round": "word added"
+}
+]

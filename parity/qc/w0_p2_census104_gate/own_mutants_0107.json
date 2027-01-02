@@ -1,0 +1,98 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 40,
+"original": "\"SN,   *SNAP\\n\"",
+"mutated": "\"SN,   *SNAPX\\n\"",
+"status": "killed",
+"round": "command changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 40,
+"original": "\"SN,   *SNAP\\n\"",
+"mutated": "\"SN9,   *SNAP\\n\"",
+"status": "killed",
+"round": "alias changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 40,
+"original": "\"SN,   *SNAP\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "line deleted"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 40,
+"original": "\"SN,   *SNAP\\n\"",
+"mutated": "\";SN,   *SNAP\\n\"",
+"status": "killed",
+"round": "line commented out"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 40,
+"original": "\"SN,   *SNAP\\n\"",
+"mutated": "\"SN,   *SOLID\\n\"",
+"status": "killed",
+"round": "command taken from the next row"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 40,
+"original": "\"SN,   *SNAP\\n\"",
+"mutated": "\"SN,   *SNAP\\n\"\n         \"SN, *OTHER\\n\"",
+"status": "killed",
+"round": "second definition wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 50,
+"original": "\"XC,   *XCLIP\\n\";",
+"mutated": "an extra line ZQ, *ZQCMD",
+"status": "killed",
+"round": "extra alias line"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+"line": 138,
+"original": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) + DraftingAliasPgpText(); }",
+"mutated": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()); }",
+"status": "killed",
+"round": "shipped list without the drafting list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+"line": 138,
+"original": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) + DraftingAliasPgpText(); }",
+"mutated": "inline std::string ShippedPgpText() { return std::string(DraftingAliasPgpText()); }",
+"status": "killed",
+"round": "shipped list without the core list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+"line": 164,
+"original": "inline std::string FullShippedPgpText() { return ShippedPgpText() + EditingAliasPgpText(); }",
+"mutated": "inline std::string FullShippedPgpText() { return ShippedPgpText(); }",
+"status": "killed",
+"round": "full list without the editing list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_alias.h",
+"line": 42,
+"original": "inline std::string AllShippedPgpText() { return sq11::FullShippedPgpText() + LeaderPlotAliasPgpText(); }",
+"mutated": "inline std::string AllShippedPgpText() { return sq11::FullShippedPgpText(); }",
+"status": "killed",
+"round": "all list without the leader list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_alias.h",
+"line": 42,
+"original": "inline std::string AllShippedPgpText() { return sq11::FullShippedPgpText() + LeaderPlotAliasPgpText(); }",
+"mutated": "inline std::string AllShippedPgpText() { return std::string(LeaderPlotAliasPgpText()); }",
+"status": "killed",
+"round": "all list without the earlier lists"
+}
+]

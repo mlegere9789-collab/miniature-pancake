@@ -1,0 +1,54 @@
+{
+ "program": "sketchup",
+ "n1_register_distinct_names": 1112,
+ "n1_register_distinct_refs_only": 633,
+ "n1_all_alias_fragments_not_used": 1819,
+ "n2_recalled_distinct": 1180,
+ "n2_recalled_incl_uncertain": 1227,
+ "m_overlap": 500,
+ "m_breakdown": {
+  "strict": 355,
+  "semantic": 85,
+  "statement": 60
+ },
+ "lincoln_petersen_N": 2624,
+ "union": 1792,
+ "unseen_estimate": 832,
+ "unseen_pct_of_N": 31.7,
+ "alt_strict_plus_semantic_only": {
+  "m": 440,
+  "N": 2982,
+  "unseen": 1130,
+  "unseen_pct_of_N": 37.9
+ },
+ "gaps_after_dedupe": 659,
+ "uncertain_items_kept_in_recall_file": 47,
+ "strata_recalled_vs_matched": {
+  "SketchUp": {
+   "n2": 845,
+   "m": 303
+  },
+  "Ruby API": {
+   "n2": 125,
+   "m": 120
+  },
+  "LayOut": {
+   "n2": 202,
+   "m": 76
+  },
+  "Style Builder": {
+   "n2": 8,
+   "m": 1
+  }
+ },
+ "unseen_range": [
+  650,
+  1700
+ ],
+ "unseen_pct_range": "25-50% of N (point estimate 32%)",
+ "excluded_from_counts": {
+  "uncertain_items_kept_in_recall_file_only": 47,
+  "definition": "items whose note says uncertain are neither counted in n2/m nor turned into Register rows"
+ },
+ "caveats": "Both lists draw on public documentation-style knowledge, so they are positively correlated and Lincoln-Petersen understates the unseen. The Register names its items at tool or page level (one row often covers a whole dialog), while the recall list names individual menu items, dialog fields and API classes, so part of the unseen count is finer-grained detail of rows the Register already holds. Ruby API recall stops at classes and modules (method-level API is far larger and out of scope); Style Builder recall is thin because the tool's interface is little documented and is end-of-support. Hidden, undocumented and per-version items cannot be seen by either list."
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 29,
+  "original": "ms::MkWhole(\"cycles.ao_bounces\", 1, 0, 1024),",
+  "mutated": "ms::MkWhole(\"cycles.ao_bouncesx\", 1, 0, 1024),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 29,
+  "original": "ms::MkWhole(\"cycles.ao_bounces\", 1, 0, 1024),",
+  "mutated": "ms::MkWhole(\"ycles.ao_bounces\", 1, 0, 1024),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 29,
+  "original": "ms::MkWhole(\"cycles.ao_bounces\", 1, 0, 1024),",
+  "mutated": "ms::MkWhole(\"cycles.ao_bounces\", 2, 0, 1024),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 29,
+  "original": "ms::MkWhole(\"cycles.ao_bounces\", 1, 0, 1024),",
+  "mutated": "ms::MkWhole(\"cycles.ao_bounces\", 1, 1, 1024),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 29,
+  "original": "ms::MkWhole(\"cycles.ao_bounces\", 1, 0, 1024),",
+  "mutated": "ms::MkWhole(\"cycles.ao_bounces\", 1, 0, 1025),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

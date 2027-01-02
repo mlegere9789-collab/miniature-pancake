@@ -1,0 +1,13 @@
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "farthest instead of nearest", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "pair not normalised (low index first)", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "pair not normalised (high index second)", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "one extra neighbour", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "count 0 accepted", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "count limit 1001", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "fractional count accepted", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "one point accepted", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "A and B swapped", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "pairs not sorted", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "duplicate pairs kept", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "line start is the high end", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}
+{"row": "D8-GH-MESH-0071", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default count 2 (3D)", "result": "killed", "killed_by": "extra::Sq24FlowProximity3DNearestNeighbourPairs"}

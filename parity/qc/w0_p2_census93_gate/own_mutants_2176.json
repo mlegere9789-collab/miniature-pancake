@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 49,
+"original": "ms::MkChoice(\"electrical.system_type\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\"}, \"power_balanced\"),",
+"mutated": "ms::MkChoice(\"electrical.system_type\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\"}, \"power_unbalanced\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 49,
+"original": "ms::MkChoice(\"electrical.system_type\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\"}, \"power_balanced\"),",
+"mutated": "ms::MkChoice(\"electrical.system_typex\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\"}, \"power_balanced\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 49,
+"original": "ms::MkChoice(\"electrical.system_type\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\"}, \"power_balanced\"),",
+"mutated": "ms::MkChoice(\"electrical.system_type\", {\"power_balancedz\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\"}, \"power_balanced\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 49,
+"original": "ms::MkChoice(\"electrical.system_type\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\"}, \"power_balanced\"),",
+"mutated": "ms::MkChoice(\"electrical.system_type\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\"}, \"power_balanced\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 49,
+"original": "ms::MkChoice(\"electrical.system_type\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\"}, \"power_balanced\"),",
+"mutated": "ms::MkChoice(\"electrical.system_type\", {\"power_balanced\", \"power_unbalanced\", \"data\", \"telephone\", \"security\", \"fire_alarm\", \"nurse_call\", \"controls\", \"zz\"}, \"power_balanced\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "bf#chk1",
+  "row": "x",
+  "tests": [
+   "extra::Sq20R2BestFitLineFollowsTheLongAxisOfEveryFrameIncludingEqualDiagonalCovariance"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "find": "const double t = (theta >= 0 ? 1.0 : -1.0)",
+  "old": "(theta >= 0 ? 1.0 : -1.0)",
+  "new": "(theta >= 0 ? 0.0 : -1.0)",
+  "line": 435,
+  "result": "killed",
+  "first": "extra::Sq20R2BestFitLineFollowsTheLongAxisOfEveryFrameIncludingEqualDiagonalCovariance: FAILED: best-fit line along the long axis of the frame diagonal +x+y (eq"
+ },
+ {
+  "id": "bf#chk2",
+  "row": "x",
+  "tests": [
+   "extra::Sq20R2BestFitLineFollowsTheLongAxisOfEveryFrameIncludingEqualDiagonalCovariance"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "find": "const double t = (theta >= 0 ? 1.0 : -1.0)",
+  "old": "std::sqrt(theta * theta + 1.0)",
+  "new": "std::sqrt(theta * theta + 0.0)",
+  "line": 435,
+  "result": "killed",
+  "first": "extra::Sq20R2BestFitLineFollowsTheLongAxisOfEveryFrameIncludingEqualDiagonalCovariance: FAILED: best-fit line along the long axis of the frame diagonal +x-z (eq"
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o5",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "if (x <= 0.0) return 0.0;",
+  "old": "x <= 0.0",
+  "new": "x <= 0.05",
+  "why": "ACES zero threshold",
+  "line": 88,
+  "result": "killed",
+  "first": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas: FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)"
+ }
+]

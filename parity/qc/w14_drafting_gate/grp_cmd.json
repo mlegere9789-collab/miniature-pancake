@@ -1,0 +1,1135 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq14XlineOptions",
+  "extra::Sq14SolidZigzagAndFill",
+  "extra::Sq14DimeditOptions",
+  "extra::Sq14MredoCountAllLast",
+  "extra::Sq14FindIncludeBits",
+  "extra::Sq14PerpendicularConstraintStays"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h"
+ ],
+ "commit": "1067741c31562e82294cbefae893d32e264499a6",
+ "seed": "1",
+ "executed_line_count": 193,
+ "candidate_mutants": 643,
+ "baseline": {
+  "extra::Sq14XlineOptions": {
+   "seconds": 0.01,
+   "checks_ok": 35,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14XlineOptions"
+   ]
+  },
+  "extra::Sq14SolidZigzagAndFill": {
+   "seconds": 0.01,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14SolidZigzagAndFill"
+   ]
+  },
+  "extra::Sq14DimeditOptions": {
+   "seconds": 0.01,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14DimeditOptions"
+   ]
+  },
+  "extra::Sq14MredoCountAllLast": {
+   "seconds": 0.02,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14MredoCountAllLast"
+   ]
+  },
+  "extra::Sq14FindIncludeBits": {
+   "seconds": 0.01,
+   "checks_ok": 64,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14FindIncludeBits"
+   ]
+  },
+  "extra::Sq14PerpendicularConstraintStays": {
+   "seconds": 0.02,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14PerpendicularConstraintStays"
+   ]
+  }
+ },
+ "mutants_tried": 30,
+ "killed": 30,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq14::XLineDistance(dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::P2)",
+   "original": "inline double XLineDistance(const XLine& l, P2 q) { return std::fabs((q.x - l.p.x) * l.d.y - (q.y - l.p.y) * l.d.x); }",
+   "mutated": "inline double XLineDistance(const XLine& l, P2 q) { return std::fabs((q.x - l.p.x) * l.d.y - (q.y + l.p.y) * l.d.x); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: through two points: direction (0.6,0.8), the line has no end, (0,0) is 0.4 away",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq14::XLineIntersect(dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::P2&)",
+   "original": "  const double den = a.d.x * b.d.y - a.d.y * b.d.x;",
+   "mutated": "  const double den = a.d.x / b.d.y - a.d.y * b.d.x;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: two lines cross at (3,5); parallel lines do not cross",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 58,
+   "function": "dino8::kernel::cad2d::sq14::XLineAtAngle(dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::Ucs2 const&)",
+   "original": "  return {p, {std::cos(a), std::sin(a)}};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: horizontal and vertical in the world UCS",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 60,
+   "function": "dino8::kernel::cad2d::sq14::XLineHorizontal(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::Ucs2 const&)",
+   "original": "inline XLine XLineHorizontal(P2 p, const Ucs2& u) { return XLineAtAngle(p, 0, u); }",
+   "mutated": "inline XLine XLineHorizontal(P2 p, const Ucs2& u) { return XLineAtAngle(p, 1, u); }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: horizontal and vertical in the world UCS",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 61,
+   "function": "dino8::kernel::cad2d::sq14::XLineVertical(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::Ucs2 const&)",
+   "original": "inline XLine XLineVertical(P2 p, const Ucs2& u) { return XLineAtAngle(p, 90, u); }",
+   "mutated": "inline XLine XLineVertical(P2 p, const Ucs2& u) { return XLineAtAngle(p, 91, u); }",
+   "operator": "literal-int",
+   "desc": "90 -> 91",
+   "tag": "check",
+   "first_failing_check": "FAILED: horizontal and vertical in the world UCS",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 64,
+   "function": "dino8::kernel::cad2d::sq14::XLineFromReference(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::CLine const&, double, dino8::kernel::cad2d::sq14::XLine&)",
+   "original": "  const double l = std::hypot(ref.b.x - ref.a.x, ref.b.y - ref.a.y);",
+   "mutated": "  const double l = std::hypot(ref.b.x + ref.a.x, ref.b.y - ref.a.y);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: a reference of zero length is refused",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq14::XLineBisect(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)",
+   "original": "    sl = 1;",
+   "mutated": "    sl = 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a straight angle: the line square to the rays",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 94,
+   "function": "dino8::kernel::cad2d::sq14::XLineOffsetDistance(dino8::kernel::cad2d::CLine const&, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset of a horizontal line by 5 to either side: y = -5 and y = 5",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::sq14::XLineOffsetThrough(dino8::kernel::cad2d::CLine const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)",
+   "original": "  const double l = std::hypot(ref.b.x - ref.a.x, ref.b.y - ref.a.y);",
+   "mutated": "  const double l = std::hypot(ref.b.x - ref.a.x, ref.b.y + ref.a.y);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset through a point: parallel through (10,0)",
+   "killed_by": "extra::Sq14XlineOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::Apply(dino8::kernel::cad2d::CLine const&, dino8::kernel::cad2d::CLine const&)",
+   "original": "    lines_[1] = second;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: already square: the second line stays put",
+   "killed_by": "extra::Sq14PerpendicularConstraintStays"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 128,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::Stretch(int, int, dino8::kernel::cad2d::P2)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: a stretched to (10,10): b turns about its middle (3,5) to the ends (5.12132,2.87868) and (0.87868,7.12132)",
+   "killed_by": "extra::Sq14PerpendicularConstraintStays"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 132,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::AngleDeg() const",
+   "original": "    const double ax = lines_[0].b.x - lines_[0].a.x, ay = lines_[0].b.y - lines_[0].a.y, bx = lines_[1].b.x - lines_[1].a.x, by = lines_[1].b.y - lines_[1].a.y;",
+   "mutated": "    const double ax = lines_[0].b.x - lines_[0].a.x, ay = lines_[0].b.y - lines_[0].a.y, bx = lines_[1].b.x - lines_[1].a.x, by = lines_[1].b.y - lines_[2].a.y;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: a stretched to (10,10): b turns about its middle (3,5) to the ends (5.12132,2.87868) and (0.87868,7.12132)",
+   "killed_by": "extra::Sq14PerpendicularConstraintStays"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 138,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::Len(dino8::kernel::cad2d::CLine const&)",
+   "original": "  static double Len(const CLine& l) { return std::hypot(l.b.x - l.a.x, l.b.y - l.a.y); }",
+   "mutated": "  static double Len(const CLine& l) { return std::hypot(l.b.x + l.a.x, l.b.y - l.a.y); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line of no length cannot take the constraint",
+   "killed_by": "extra::Sq14PerpendicularConstraintStays"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::Resolve(int)",
+   "original": "    const CLine& ref = lines_[1 - i];",
+   "mutated": "    const CLine& ref = lines_[2 - i];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: already square: the second line stays put",
+   "killed_by": "extra::Sq14PerpendicularConstraintStays"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 168,
+   "function": "dino8::kernel::cad2d::sq14::SolidIsFilled(bool, double const*, double const*)",
+   "original": "  if (!(vl > 0) || !(nl > 0)) return false;",
+   "mutated": "  if (!(vl > 0) || (nl > 0)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: FILLMODE on, looking straight along the normal: filled, either sign and any length",
+   "killed_by": "extra::Sq14SolidZigzagAndFill"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2) const",
+   "original": "  auto cross = [](P2 a, P2 b, P2 c) { return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); };",
+   "mutated": "  auto cross = [](P2 a, P2 b, P2 c) { return (b.x + a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); };",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same corners typed round the perimeter make a bow tie",
+   "killed_by": "extra::Sq14SolidZigzagAndFill"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 178,
+   "function": "dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2) const",
+   "original": "    return cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0;",
+   "mutated": "    return cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) > 0;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same corners typed round the perimeter make a bow tie",
+   "killed_by": "extra::Sq14SolidZigzagAndFill"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 188,
+   "function": "dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
+   "original": "    for (size_t k = 0; k < n; ++k) {",
+   "mutated": "    for (size_t k = 1; k < n; ++k) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same rectangle away from the origin: area 12",
+   "killed_by": "extra::Sq14SolidZigzagAndFill"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 228,
+   "function": "dino8::kernel::cad2d::sq14::DimText[abi:cxx11](dino8::kernel::cad2d::sq14::LinearDim const&, int)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: New: '<> TYP' reads 4.00 TYP; the unselected dimension is unchanged",
+   "killed_by": "extra::Sq14DimeditOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 232,
+   "function": "dino8::kernel::cad2d::sq14::DimHome(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&)",
+   "original": "  for (LinearDim* d : sel) { d->text_rotated = false; d->text_angle_deg = 0; d->text_moved = false; }",
+   "mutated": "  for (LinearDim* d : sel) { d->text_rotated = true; d->text_angle_deg = 0; d->text_moved = false; }",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: Home: the text angle is the dimension line's again, the move is dropped, the replacement text stays",
+   "killed_by": "extra::Sq14DimeditOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 238,
+   "function": "dino8::kernel::cad2d::sq14::DimNewText(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: New: '<> TYP' reads 4.00 TYP; the unselected dimension is unchanged",
+   "killed_by": "extra::Sq14DimeditOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 242,
+   "function": "dino8::kernel::cad2d::sq14::DimRotateText(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, double)",
+   "original": "  for (LinearDim* d : sel) { d->text_rotated = true; d->text_angle_deg = dr::Wrap360(deg); }",
+   "mutated": "  for (LinearDim* d : sel) { d->text_rotated = false; d->text_angle_deg = dr::Wrap360(deg); }",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Rotate 90: the text angle is 90, the other dimension keeps 0",
+   "killed_by": "extra::Sq14DimeditOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 252,
+   "function": "dino8::kernel::cad2d::sq14::DimOblique(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, double)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Oblique 45 is accepted",
+   "killed_by": "extra::Sq14DimeditOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 264,
+   "function": "dino8::kernel::cad2d::sq14::DimExtensionFeet(dino8::kernel::cad2d::sq14::LinearDim const&)",
+   "original": "  const double cr = e.x * u.y - e.y * u.x;",
+   "mutated": "  const double cr = e.x * u.y - e.y / u.x;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: square extension lines of the 30-degree dimension: feet (-3.14711,8.18301) and (1.15192,10.66506)",
+   "killed_by": "extra::Sq14DimeditOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 266,
+   "function": "dino8::kernel::cad2d::sq14::DimExtensionFeet(dino8::kernel::cad2d::sq14::LinearDim const&)::{lambda(dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2) const",
+   "original": "    const double t = ((d.line_pt.x - p.x) * u.y - (d.line_pt.y - p.y) * u.x) / cr;",
+   "mutated": "    const double t = ((d.line_pt.x - p.x) * u.y + (d.line_pt.y - p.y) * u.x) / cr;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: before editing: text 4.00, feet (1,4) and (5,4), text along the dimension line",
+   "killed_by": "extra::Sq14DimeditOptions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 288,
+   "function": "dino8::kernel::cad2d::sq14::UndoLog::Undo(unsigned long)",
+   "original": "    return k;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: Undo with a count above the number done takes back every one",
+   "killed_by": "extra::Sq14MredoCountAllLast"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 303,
+   "function": "dino8::kernel::cad2d::sq14::UndoLog::MRedo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    for (size_t i = 0; i < n; ++i) { done_.push_back(undone_.back()); undone_.pop_back(); }",
+   "mutated": "    for (size_t i = 0; i + 1 < n; ++i) { done_.push_back(undone_.back()); undone_.pop_back(); }",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: MREDO All brings back L1, L2, L3 in drawing order",
+   "killed_by": "extra::Sq14MredoCountAllLast"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 320,
+   "function": "dino8::kernel::cad2d::sq14::FindInclude::Set(int)",
+   "original": "    value_ = v;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the number 0 to 127 is read as bits: 5 is blocks and xrefs",
+   "killed_by": "extra::Sq14FindIncludeBits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 323,
+   "function": "dino8::kernel::cad2d::sq14::FindInclude::Includes(dino8::kernel::cad2d::sq14::FindBit) const",
+   "original": "  bool Includes(FindBit b) const { return (value_ & b) != 0; }",
+   "mutated": "  bool Includes(FindBit b) const { return (value_ & b) == 0; }",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: only prompt 1 answered Y gives 1",
+   "killed_by": "extra::Sq14FindIncludeBits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 330,
+   "function": "dino8::kernel::cad2d::sq14::FindInclude::Prompts(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "original": "    for (int i = 0; i < 7; ++i) {",
+   "mutated": "    for (int i = 0; i > 7; ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: only prompt 1 answered Y gives 1",
+   "killed_by": "extra::Sq14FindIncludeBits"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineDistance(dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::P2)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineIntersect(dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::P2&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineAtAngle(dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::Ucs2 const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineHorizontal(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::Ucs2 const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineVertical(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::Ucs2 const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineFromReference(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::CLine const&, double, dino8::kernel::cad2d::sq14::XLine&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineBisect(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineOffsetDistance(dino8::kernel::cad2d::CLine const&, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::XLineOffsetThrough(dino8::kernel::cad2d::CLine const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::PerpendicularPair::Apply(dino8::kernel::cad2d::CLine const&, dino8::kernel::cad2d::CLine const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::PerpendicularPair::Stretch(int, int, dino8::kernel::cad2d::P2)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::PerpendicularPair::AngleDeg() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::PerpendicularPair::Len(dino8::kernel::cad2d::CLine const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::PerpendicularPair::Resolve(int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::SolidIsFilled(bool, double const*, double const*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::DimText[abi:cxx11](dino8::kernel::cad2d::sq14::LinearDim const&, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::DimHome(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::DimNewText(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::DimRotateText(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::DimOblique(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::DimExtensionFeet(dino8::kernel::cad2d::sq14::LinearDim const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::DimExtensionFeet(dino8::kernel::cad2d::sq14::LinearDim const&)::{lambda(dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::UndoLog::Undo(unsigned long)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::UndoLog::MRedo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::FindInclude::Set(int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::FindInclude::Includes(dino8::kernel::cad2d::sq14::FindBit) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h :: dino8::kernel::cad2d::sq14::FindInclude::Prompts(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 145.0,
+  "per_mutant_wall": 4.8,
+  "per_mutant_worker_mean": 4.8,
+  "build_mean": 4.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq14::XLineDistance(dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline double XLineDistance(const XLine& l, P2 q) { return std::fabs((q.x - l.p.x) * l.d.y - (q.y - l.p.y) * l.d.x); }",
+   "mutated": "inline double XLineDistance(const XLine& l, P2 q) { return std::fabs((q.x - l.p.x) * l.d.y - (q.y + l.p.y) * l.d.x); }",
+   "build_seconds": 4.51,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: through two points: direction (0.6,0.8), the line has no end, (0,0) is 0.4 away",
+   "test_seconds": 0.02,
+   "seconds": 4.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq14::XLineIntersect(dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::sq14::XLine const&, dino8::kernel::cad2d::P2&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double den = a.d.x * b.d.y - a.d.y * b.d.x;",
+   "mutated": "  const double den = a.d.x / b.d.y - a.d.y * b.d.x;",
+   "build_seconds": 4.6,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two lines cross at (3,5); parallel lines do not cross",
+   "test_seconds": 0.01,
+   "seconds": 4.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 58,
+   "function": "dino8::kernel::cad2d::sq14::XLineAtAngle(dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::Ucs2 const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {p, {std::cos(a), std::sin(a)}};",
+   "mutated": "  return {};",
+   "build_seconds": 5.09,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: horizontal and vertical in the world UCS",
+   "test_seconds": 0.01,
+   "seconds": 5.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 60,
+   "function": "dino8::kernel::cad2d::sq14::XLineHorizontal(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::Ucs2 const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline XLine XLineHorizontal(P2 p, const Ucs2& u) { return XLineAtAngle(p, 0, u); }",
+   "mutated": "inline XLine XLineHorizontal(P2 p, const Ucs2& u) { return XLineAtAngle(p, 1, u); }",
+   "build_seconds": 5.34,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: horizontal and vertical in the world UCS",
+   "test_seconds": 0.02,
+   "seconds": 5.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 61,
+   "function": "dino8::kernel::cad2d::sq14::XLineVertical(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::Ucs2 const&)",
+   "operator": "literal-int",
+   "desc": "90 -> 91",
+   "original": "inline XLine XLineVertical(P2 p, const Ucs2& u) { return XLineAtAngle(p, 90, u); }",
+   "mutated": "inline XLine XLineVertical(P2 p, const Ucs2& u) { return XLineAtAngle(p, 91, u); }",
+   "build_seconds": 4.91,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: horizontal and vertical in the world UCS",
+   "test_seconds": 0.01,
+   "seconds": 4.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 64,
+   "function": "dino8::kernel::cad2d::sq14::XLineFromReference(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::CLine const&, double, dino8::kernel::cad2d::sq14::XLine&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double l = std::hypot(ref.b.x - ref.a.x, ref.b.y - ref.a.y);",
+   "mutated": "  const double l = std::hypot(ref.b.x + ref.a.x, ref.b.y - ref.a.y);",
+   "build_seconds": 5.28,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a reference of zero length is refused",
+   "test_seconds": 0.01,
+   "seconds": 5.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq14::XLineBisect(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    sl = 1;",
+   "mutated": "    sl = 0;",
+   "build_seconds": 4.74,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a straight angle: the line square to the rays",
+   "test_seconds": 0.01,
+   "seconds": 4.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 94,
+   "function": "dino8::kernel::cad2d::sq14::XLineOffsetDistance(dino8::kernel::cad2d::CLine const&, double, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 4.9,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset of a horizontal line by 5 to either side: y = -5 and y = 5",
+   "test_seconds": 0.01,
+   "seconds": 4.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::sq14::XLineOffsetThrough(dino8::kernel::cad2d::CLine const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::sq14::XLine&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double l = std::hypot(ref.b.x - ref.a.x, ref.b.y - ref.a.y);",
+   "mutated": "  const double l = std::hypot(ref.b.x - ref.a.x, ref.b.y + ref.a.y);",
+   "build_seconds": 4.21,
+   "killed_by": "extra::Sq14XlineOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset through a point: parallel through (10,0)",
+   "test_seconds": 0.0,
+   "seconds": 4.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::Apply(dino8::kernel::cad2d::CLine const&, dino8::kernel::cad2d::CLine const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    lines_[1] = second;",
+   "mutated": "    ;",
+   "build_seconds": 5.06,
+   "killed_by": "extra::Sq14PerpendicularConstraintStays",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: already square: the second line stays put",
+   "test_seconds": 0.07,
+   "seconds": 5.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 128,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::Stretch(int, int, dino8::kernel::cad2d::P2)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 4.18,
+   "killed_by": "extra::Sq14PerpendicularConstraintStays",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a stretched to (10,10): b turns about its middle (3,5) to the ends (5.12132,2.87868) and (0.87868,7.12132)",
+   "test_seconds": 0.07,
+   "seconds": 4.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 132,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::AngleDeg() const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    const double ax = lines_[0].b.x - lines_[0].a.x, ay = lines_[0].b.y - lines_[0].a.y, bx = lines_[1].b.x - lines_[1].a.x, by = lines_[1].b.y - lines_[1].a.y;",
+   "mutated": "    const double ax = lines_[0].b.x - lines_[0].a.x, ay = lines_[0].b.y - lines_[0].a.y, bx = lines_[1].b.x - lines_[1].a.x, by = lines_[1].b.y - lines_[2].a.y;",
+   "build_seconds": 4.17,
+   "killed_by": "extra::Sq14PerpendicularConstraintStays",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a stretched to (10,10): b turns about its middle (3,5) to the ends (5.12132,2.87868) and (0.87868,7.12132)",
+   "test_seconds": 0.03,
+   "seconds": 4.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 138,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::Len(dino8::kernel::cad2d::CLine const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  static double Len(const CLine& l) { return std::hypot(l.b.x - l.a.x, l.b.y - l.a.y); }",
+   "mutated": "  static double Len(const CLine& l) { return std::hypot(l.b.x + l.a.x, l.b.y - l.a.y); }",
+   "build_seconds": 5.05,
+   "killed_by": "extra::Sq14PerpendicularConstraintStays",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a line of no length cannot take the constraint",
+   "test_seconds": 0.06,
+   "seconds": 5.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::sq14::PerpendicularPair::Resolve(int)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    const CLine& ref = lines_[1 - i];",
+   "mutated": "    const CLine& ref = lines_[2 - i];",
+   "build_seconds": 4.62,
+   "killed_by": "extra::Sq14PerpendicularConstraintStays",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: already square: the second line stays put",
+   "test_seconds": 0.08,
+   "seconds": 4.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 168,
+   "function": "dino8::kernel::cad2d::sq14::SolidIsFilled(bool, double const*, double const*)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(vl > 0) || !(nl > 0)) return false;",
+   "mutated": "  if (!(vl > 0) || (nl > 0)) return false;",
+   "build_seconds": 4.77,
+   "killed_by": "extra::Sq14SolidZigzagAndFill",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: FILLMODE on, looking straight along the normal: filled, either sign and any length",
+   "test_seconds": 0.01,
+   "seconds": 4.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  auto cross = [](P2 a, P2 b, P2 c) { return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); };",
+   "mutated": "  auto cross = [](P2 a, P2 b, P2 c) { return (b.x + a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); };",
+   "build_seconds": 4.87,
+   "killed_by": "extra::Sq14SolidZigzagAndFill",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same corners typed round the perimeter make a bow tie",
+   "test_seconds": 0.02,
+   "seconds": 4.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 178,
+   "function": "dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)::{lambda(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    return cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0;",
+   "mutated": "    return cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) > 0;",
+   "build_seconds": 4.97,
+   "killed_by": "extra::Sq14SolidZigzagAndFill",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same corners typed round the perimeter make a bow tie",
+   "test_seconds": 0.03,
+   "seconds": 5.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 188,
+   "function": "dino8::kernel::cad2d::sq14::SolidStrip(std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (size_t k = 0; k < n; ++k) {",
+   "mutated": "    for (size_t k = 1; k < n; ++k) {",
+   "build_seconds": 5.1,
+   "killed_by": "extra::Sq14SolidZigzagAndFill",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same rectangle away from the origin: area 12",
+   "test_seconds": 0.03,
+   "seconds": 5.15
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 228,
+   "function": "dino8::kernel::cad2d::sq14::DimText[abi:cxx11](dino8::kernel::cad2d::sq14::LinearDim const&, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 4.97,
+   "killed_by": "extra::Sq14DimeditOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: New: '<> TYP' reads 4.00 TYP; the unselected dimension is unchanged",
+   "test_seconds": 0.03,
+   "seconds": 5.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 232,
+   "function": "dino8::kernel::cad2d::sq14::DimHome(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  for (LinearDim* d : sel) { d->text_rotated = false; d->text_angle_deg = 0; d->text_moved = false; }",
+   "mutated": "  for (LinearDim* d : sel) { d->text_rotated = true; d->text_angle_deg = 0; d->text_moved = false; }",
+   "build_seconds": 4.58,
+   "killed_by": "extra::Sq14DimeditOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Home: the text angle is the dimension line's again, the move is dropped, the replacement text stays",
+   "test_seconds": 0.02,
+   "seconds": 4.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 238,
+   "function": "dino8::kernel::cad2d::sq14::DimNewText(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 5.42,
+   "killed_by": "extra::Sq14DimeditOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: New: '<> TYP' reads 4.00 TYP; the unselected dimension is unchanged",
+   "test_seconds": 0.03,
+   "seconds": 5.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 242,
+   "function": "dino8::kernel::cad2d::sq14::DimRotateText(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, double)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  for (LinearDim* d : sel) { d->text_rotated = true; d->text_angle_deg = dr::Wrap360(deg); }",
+   "mutated": "  for (LinearDim* d : sel) { d->text_rotated = false; d->text_angle_deg = dr::Wrap360(deg); }",
+   "build_seconds": 4.45,
+   "killed_by": "extra::Sq14DimeditOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Rotate 90: the text angle is 90, the other dimension keeps 0",
+   "test_seconds": 0.02,
+   "seconds": 4.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 252,
+   "function": "dino8::kernel::cad2d::sq14::DimOblique(std::vector<dino8::kernel::cad2d::sq14::LinearDim*, std::allocator<dino8::kernel::cad2d::sq14::LinearDim*> >&, double)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 5.16,
+   "killed_by": "extra::Sq14DimeditOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Oblique 45 is accepted",
+   "test_seconds": 0.02,
+   "seconds": 5.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 264,
+   "function": "dino8::kernel::cad2d::sq14::DimExtensionFeet(dino8::kernel::cad2d::sq14::LinearDim const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double cr = e.x * u.y - e.y * u.x;",
+   "mutated": "  const double cr = e.x * u.y - e.y / u.x;",
+   "build_seconds": 5.02,
+   "killed_by": "extra::Sq14DimeditOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: square extension lines of the 30-degree dimension: feet (-3.14711,8.18301) and (1.15192,10.66506)",
+   "test_seconds": 0.03,
+   "seconds": 5.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 266,
+   "function": "dino8::kernel::cad2d::sq14::DimExtensionFeet(dino8::kernel::cad2d::sq14::LinearDim const&)::{lambda(dino8::kernel::cad2d::P2)#1}::operator()(dino8::kernel::cad2d::P2) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    const double t = ((d.line_pt.x - p.x) * u.y - (d.line_pt.y - p.y) * u.x) / cr;",
+   "mutated": "    const double t = ((d.line_pt.x - p.x) * u.y + (d.line_pt.y - p.y) * u.x) / cr;",
+   "build_seconds": 5.02,
+   "killed_by": "extra::Sq14DimeditOptions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: before editing: text 4.00, feet (1,4) and (5,4), text along the dimension line",
+   "test_seconds": 0.04,
+   "seconds": 5.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 288,
+   "function": "dino8::kernel::cad2d::sq14::UndoLog::Undo(unsigned long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return k;",
+   "mutated": "    return {};",
+   "build_seconds": 4.53,
+   "killed_by": "extra::Sq14MredoCountAllLast",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Undo with a count above the number done takes back every one",
+   "test_seconds": 0.05,
+   "seconds": 4.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 303,
+   "function": "dino8::kernel::cad2d::sq14::UndoLog::MRedo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (size_t i = 0; i < n; ++i) { done_.push_back(undone_.back()); undone_.pop_back(); }",
+   "mutated": "    for (size_t i = 0; i + 1 < n; ++i) { done_.push_back(undone_.back()); undone_.pop_back(); }",
+   "build_seconds": 4.57,
+   "killed_by": "extra::Sq14MredoCountAllLast",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MREDO All brings back L1, L2, L3 in drawing order",
+   "test_seconds": 0.03,
+   "seconds": 4.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 320,
+   "function": "dino8::kernel::cad2d::sq14::FindInclude::Set(int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    value_ = v;",
+   "mutated": "    ;",
+   "build_seconds": 4.02,
+   "killed_by": "extra::Sq14FindIncludeBits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the number 0 to 127 is read as bits: 5 is blocks and xrefs",
+   "test_seconds": 0.05,
+   "seconds": 4.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 323,
+   "function": "dino8::kernel::cad2d::sq14::FindInclude::Includes(dino8::kernel::cad2d::sq14::FindBit) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  bool Includes(FindBit b) const { return (value_ & b) != 0; }",
+   "mutated": "  bool Includes(FindBit b) const { return (value_ & b) == 0; }",
+   "build_seconds": 5.79,
+   "killed_by": "extra::Sq14FindIncludeBits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: only prompt 1 answered Y gives 1",
+   "test_seconds": 0.05,
+   "seconds": 5.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_draw.h",
+   "line": 330,
+   "function": "dino8::kernel::cad2d::sq14::FindInclude::Prompts(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    for (int i = 0; i < 7; ++i) {",
+   "mutated": "    for (int i = 0; i > 7; ++i) {",
+   "build_seconds": 3.67,
+   "killed_by": "extra::Sq14FindIncludeBits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: only prompt 1 answered Y gives 1",
+   "test_seconds": 0.05,
+   "seconds": 3.73
+  }
+ ]
+}

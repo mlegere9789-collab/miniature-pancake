@@ -1,0 +1,299 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h"
+ ],
+ "commit": "d34f1bef6aab344531d80f62432135a6801d2496",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 9,
+ "baseline": {
+  "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 133,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  const double e = std::max(irradiance, 0.0) / kNodePi;",
+   "mutated": "  const double e = std::max(irradiance, 1.0) / kNodePi;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: no irradiance, no radiance",
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 133,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  const double e = std::max(irradiance, 0.0) / kNodePi;",
+   "mutated": "  const double e = std::max(irradiance, 0.0) * kNodePi;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance pi returns the colour",
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) / e};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance 1: colour / pi",
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance pi returns the colour",
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 1.0) * e, std::max(colour.b, 0.0) * e};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance pi returns the colour",
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 1.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance pi returns the colour",
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 0.0) / e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance 1: colour / pi",
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) / e, std::max(colour.b, 0.0) * e};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance 1: colour / pi",
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 13.7,
+  "per_mutant_wall": 1.7,
+  "per_mutant_worker_mean": 1.7,
+  "build_mean": 1.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 133,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  const double e = std::max(irradiance, 0.0) / kNodePi;",
+   "mutated": "  const double e = std::max(irradiance, 1.0) / kNodePi;",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no irradiance, no radiance",
+   "test_seconds": 0.01,
+   "seconds": 1.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 133,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double e = std::max(irradiance, 0.0) / kNodePi;",
+   "mutated": "  const double e = std::max(irradiance, 0.0) * kNodePi;",
+   "build_seconds": 1.53,
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance pi returns the colour",
+   "test_seconds": 0.01,
+   "seconds": 1.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) / e};",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance 1: colour / pi",
+   "test_seconds": 0.01,
+   "seconds": 1.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {};",
+   "build_seconds": 1.9,
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance pi returns the colour",
+   "test_seconds": 0.01,
+   "seconds": 1.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 1.0) * e, std::max(colour.b, 0.0) * e};",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance pi returns the colour",
+   "test_seconds": 0.01,
+   "seconds": 1.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 1.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance pi returns the colour",
+   "test_seconds": 0.01,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 0.0) / e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "build_seconds": 1.54,
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance 1: colour / pi",
+   "test_seconds": 0.0,
+   "seconds": 1.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 134,
+   "function": "dino8::kernel::rendermath::DiffuseBsdfRadiance(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) * e, std::max(colour.b, 0.0) * e};",
+   "mutated": "  return {std::max(colour.r, 0.0) * e, std::max(colour.g, 0.0) / e, std::max(colour.b, 0.0) * e};",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq17OutscapeNodeDiffuseBsdfIsLambert",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: irradiance 1: colour / pi",
+   "test_seconds": 0.01,
+   "seconds": 1.57
+  }
+ ]
+}

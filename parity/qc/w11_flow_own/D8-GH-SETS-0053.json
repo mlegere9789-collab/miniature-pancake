@@ -1,0 +1,65 @@
+[
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "single branch keeps its path",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "a branch equal to the prefix loses its whole path",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "empty path not repaired",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "empty path repaired to {1}",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "two branches treated like one",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "prefix limited to one index",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "prefix compared with <=",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "one index too few erased",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0053",
+  "test": "extra::Sq11FlowSimplifyTreeCommonPrefix",
+  "file": "dino8-app/src/flow/FlowData.cpp",
+  "why": "prefix bound taken from the last branch",
+  "result": "survived"
+ }
+]

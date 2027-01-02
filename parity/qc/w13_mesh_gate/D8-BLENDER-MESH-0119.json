@@ -1,0 +1,433 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/mesh_edit.cpp:1201-1213"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "commit": "df1508ff8469a543b7b92ed3d35d61800ebef6a1",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 34,
+ "baseline": {
+  "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex": {
+   "seconds": 0.01,
+   "checks_ok": 19,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1202,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "  if (axis < 0 || axis > 2) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2\");",
+   "mutated": "  if (axis < 0 || axis > 1) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2\");",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex threw an uncaught exception instead of completing (dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2)",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1202,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "  if (axis < 0 || axis > 2) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2\");",
+   "mutated": "  if (axis <= 0 || axis > 2) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2\");",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex threw an uncaught exception instead of completing (dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2)",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1204,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "  if (active_vertex < 0 || active_vertex >= static_cast<int>(s.p.size())) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: vertex index out of range\");",
+   "mutated": "  if (active_vertex < 1 || active_vertex >= static_cast<int>(s.p.size())) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: vertex index out of range\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex threw an uncaught exception instead of completing (dino8::kernel::VerticesByAxis: vertex index out of range)",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1204,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "  if (active_vertex < 0 || active_vertex >= static_cast<int>(s.p.size())) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: vertex index out of range\");",
+   "mutated": "  if (active_vertex < 0 || active_vertex <= static_cast<int>(s.p.size())) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: vertex index out of range\");",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex threw an uncaught exception instead of completing (dino8::kernel::VerticesByAxis: vertex index out of range)",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1207,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "  for (size_t v = 0; v < s.p.size(); ++v) {",
+   "mutated": "  for (size_t v = 0; v <= s.p.size(); ++v) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Negative: the 9 vertices at coordinate 0",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1207,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "  for (size_t v = 0; v < s.p.size(); ++v) {",
+   "mutated": "  for (size_t v = 1; v < s.p.size(); ++v) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Negative: the 9 vertices at coordinate 0",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1209,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "    const bool hit = side == AxisSide::Positive ? c > c0 + threshold : side == AxisSide::Negative ? c < c0 - threshold : std::abs(c - c0) <= threshold;",
+   "mutated": "    const bool hit = side == AxisSide::Positive ? c > c0 + threshold : side == AxisSide::Negative ? c > c0 - threshold : std::abs(c - c0) <= threshold;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Negative: the 9 vertices at coordinate 0",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1209,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "    const bool hit = side == AxisSide::Positive ? c > c0 + threshold : side == AxisSide::Negative ? c < c0 - threshold : std::abs(c - c0) <= threshold;",
+   "mutated": "    const bool hit = side == AxisSide::Positive ? c > c0 + threshold : side == AxisSide::Negative ? c < c0 + threshold : std::abs(c - c0) <= threshold;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Negative: the 9 vertices at coordinate 0",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1210,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "    if (hit) out.push_back(static_cast<int>(v));",
+   "mutated": "    if (!(hit)) out.push_back(static_cast<int>(v));",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Positive: the 9 vertices at coordinate 1",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1212,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Positive: the 9 vertices at coordinate 1",
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 16.0,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 1.6,
+  "build_mean": 1.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1202,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "  if (axis < 0 || axis > 2) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2\");",
+   "mutated": "  if (axis < 0 || axis > 1) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2\");",
+   "build_seconds": 1.73,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex threw an uncaught exception instead of completing (dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2)",
+   "test_seconds": 0.01,
+   "seconds": 1.76
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1202,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (axis < 0 || axis > 2) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2\");",
+   "mutated": "  if (axis <= 0 || axis > 2) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2\");",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex threw an uncaught exception instead of completing (dino8::kernel::VerticesByAxis: axis must be 0, 1 or 2)",
+   "test_seconds": 0.02,
+   "seconds": 1.85
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1204,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (active_vertex < 0 || active_vertex >= static_cast<int>(s.p.size())) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: vertex index out of range\");",
+   "mutated": "  if (active_vertex < 1 || active_vertex >= static_cast<int>(s.p.size())) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: vertex index out of range\");",
+   "build_seconds": 1.71,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex threw an uncaught exception instead of completing (dino8::kernel::VerticesByAxis: vertex index out of range)",
+   "test_seconds": 0.01,
+   "seconds": 1.76
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1204,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  if (active_vertex < 0 || active_vertex >= static_cast<int>(s.p.size())) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: vertex index out of range\");",
+   "mutated": "  if (active_vertex < 0 || active_vertex <= static_cast<int>(s.p.size())) throw std::invalid_argument(\"dino8::kernel::VerticesByAxis: vertex index out of range\");",
+   "build_seconds": 1.63,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex threw an uncaught exception instead of completing (dino8::kernel::VerticesByAxis: vertex index out of range)",
+   "test_seconds": 0.01,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1207,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (size_t v = 0; v < s.p.size(); ++v) {",
+   "mutated": "  for (size_t v = 0; v <= s.p.size(); ++v) {",
+   "build_seconds": 1.48,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Negative: the 9 vertices at coordinate 0",
+   "test_seconds": 0.01,
+   "seconds": 1.51
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1207,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (size_t v = 0; v < s.p.size(); ++v) {",
+   "mutated": "  for (size_t v = 1; v < s.p.size(); ++v) {",
+   "build_seconds": 1.47,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Negative: the 9 vertices at coordinate 0",
+   "test_seconds": 0.01,
+   "seconds": 1.5
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1209,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    const bool hit = side == AxisSide::Positive ? c > c0 + threshold : side == AxisSide::Negative ? c < c0 - threshold : std::abs(c - c0) <= threshold;",
+   "mutated": "    const bool hit = side == AxisSide::Positive ? c > c0 + threshold : side == AxisSide::Negative ? c > c0 - threshold : std::abs(c - c0) <= threshold;",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Negative: the 9 vertices at coordinate 0",
+   "test_seconds": 0.01,
+   "seconds": 1.53
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1209,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    const bool hit = side == AxisSide::Positive ? c > c0 + threshold : side == AxisSide::Negative ? c < c0 - threshold : std::abs(c - c0) <= threshold;",
+   "mutated": "    const bool hit = side == AxisSide::Positive ? c > c0 + threshold : side == AxisSide::Negative ? c < c0 + threshold : std::abs(c - c0) <= threshold;",
+   "build_seconds": 1.22,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Negative: the 9 vertices at coordinate 0",
+   "test_seconds": 0.02,
+   "seconds": 1.26
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1210,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (hit) out.push_back(static_cast<int>(v));",
+   "mutated": "    if (!(hit)) out.push_back(static_cast<int>(v));",
+   "build_seconds": 1.53,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Positive: the 9 vertices at coordinate 1",
+   "test_seconds": 0.02,
+   "seconds": 1.58
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1212,
+   "function": "dino8::kernel::VerticesByAxis(dino8::kernel::Mesh const&, int, int, dino8::kernel::AxisSide, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.53,
+   "killed_by": "extra::Sq13MeshSelectAxisPicksTheSidesOfTheActiveVertex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis 0 Positive: the 9 vertices at coordinate 1",
+   "test_seconds": 0.01,
+   "seconds": 1.56
+  }
+ ],
+ "own_mutants": [
+  {
+   "name": "axis-aligned-strict",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: threshold 0.5: Aligned reaches the layers at exactly 0.5 (inclusive): all 27"
+   ],
+   "justification": null
+  },
+  {
+   "name": "axis-positive-inclusive",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: threshold 0.5: nothing is strictly more than 0.5 away"
+   ],
+   "justification": null
+  },
+  {
+   "name": "axis-negative-inclusive",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: threshold 0.5: nothing is strictly more than 0.5 away"
+   ],
+   "justification": null
+  },
+  {
+   "name": "axis-negative-ignores-threshold",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: threshold 0.5: nothing is strictly more than 0.5 away"
+   ],
+   "justification": null
+  },
+  {
+   "name": "axis-active-included-in-positive",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: axis 0 Positive: the 9 vertices at coordinate 1"
+   ],
+   "justification": null
+  },
+  {
+   "name": "axis-aligned-uses-active-plus",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: threshold 0.5: Aligned reaches the layers at exactly 0.5 (inclusive): all 27"
+   ],
+   "justification": null
+  },
+  {
+   "name": "axis-wrong-axis-index",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: active (1, 0, 0.5), z: 9 above, 9 below, 9 aligned"
+   ],
+   "justification": null
+  }
+ ],
+ "gate_summary": {
+  "valid_mutants": 10,
+  "killed": 10,
+  "survivors": 0,
+  "equivalent_survivors_justified": 0,
+  "raw_kill_rate": 1.0,
+  "adjusted_kill_rate": 1.0
+ }
+}

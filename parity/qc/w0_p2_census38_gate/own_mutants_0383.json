@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 160,
+"original": "MkSwitch(\"style.watermark_tile\", false),",
+"mutated": "MkSwitch(\"style.watermark_tile\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 160,
+"original": "MkSwitch(\"style.watermark_tile\", false),",
+"mutated": "MkSwitch(\"style.watermark_tilex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

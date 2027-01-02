@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 88,
+"original": "ms::MkWhole(\"command.find_seconds\", 60, 1, 600),",
+"mutated": "ms::MkWhole(\"command.find_seconds\", 61, 1, 600),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 88,
+"original": "ms::MkWhole(\"command.find_seconds\", 60, 1, 600),",
+"mutated": "ms::MkWhole(\"command.find_secondsx\", 60, 1, 600),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 88,
+"original": "ms::MkWhole(\"command.find_seconds\", 60, 1, 600),",
+"mutated": "ms::MkWhole(\"command.find_seconds\", 60, 2, 600),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 88,
+"original": "ms::MkWhole(\"command.find_seconds\", 60, 1, 600),",
+"mutated": "ms::MkWhole(\"command.find_seconds\", 60, 0, 600),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 88,
+"original": "ms::MkWhole(\"command.find_seconds\", 60, 1, 600),",
+"mutated": "ms::MkWhole(\"command.find_seconds\", 60, 1, 601),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 88,
+"original": "ms::MkWhole(\"command.find_seconds\", 60, 1, 600),",
+"mutated": "ms::MkWhole(\"command.find_seconds\", 60, 1, 599),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

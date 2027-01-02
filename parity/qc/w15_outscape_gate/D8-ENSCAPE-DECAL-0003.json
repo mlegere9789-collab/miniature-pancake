@@ -1,0 +1,494 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "69eb60f7738a4d0881f7ff042b0cb5340f19605e",
+ "seed": "1",
+ "executed_line_count": 11,
+ "candidate_mutants": 56,
+ "baseline": {
+  "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox": {
+   "seconds": 0.01,
+   "checks_ok": 283,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+   ]
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 13,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9286,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return r;",
+   "mutated": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "mutated": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height >= 0.0 && f.depth > 0.0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a decal box with an unusable size (0) covers nothing",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "mutated": "  const bool sizeOk = std::isfinite(f.width) || std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: a decal box with an unusable size (0) covers nothing",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return r;",
+   "mutated": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || std::isfinite(p.z)) return r;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  const Pt3 d = p - f.centre;",
+   "mutated": "  const Pt3 d = p + f.centre;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "mutated": "  if (std::fabs(a) >= f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 1 wide decal covers the cylinder points with |x| <= 0.5 including the face itself (u = 1 there)",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "mutated": "  if (std::fabs(a) > f.width / -2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.inside = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.inside = true;",
+   "mutated": "  r.inside = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.u = a / f.width + 0.5;",
+   "mutated": "  r.u = a / f.width - 0.5;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.u = a / f.width + 0.5;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.v = 0.5 - b / f.height;",
+   "mutated": "  r.v = 1.0 - b / f.height;",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  r.v = 0.5 - b / f.height;",
+   "mutated": "  r.v = 0.5 + b / f.height;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)": {
+   "killed": 13,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 75.4,
+  "per_mutant_wall": 5.4,
+  "per_mutant_worker_mean": 10.8,
+  "build_mean": 10.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "mutated": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height >= 0.0 && f.depth > 0.0;",
+   "build_seconds": 10.09,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a decal box with an unusable size (0) covers nothing",
+   "test_seconds": 0.02,
+   "seconds": 10.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  const bool sizeOk = std::isfinite(f.width) && std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "mutated": "  const bool sizeOk = std::isfinite(f.width) || std::isfinite(f.height) && std::isfinite(f.depth) && f.width > 0.0 && f.height > 0.0 && f.depth > 0.0;",
+   "build_seconds": 11.48,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a decal box with an unusable size (0) covers nothing",
+   "test_seconds": 0.03,
+   "seconds": 11.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return r;",
+   "mutated": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || std::isfinite(p.z)) return r;",
+   "build_seconds": 9.83,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "test_seconds": 0.03,
+   "seconds": 9.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return r;",
+   "mutated": "  if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return {};",
+   "build_seconds": 10.88,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 10.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const Pt3 d = p - f.centre;",
+   "mutated": "  const Pt3 d = p + f.centre;",
+   "build_seconds": 10.38,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "test_seconds": 0.02,
+   "seconds": 10.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "mutated": "  if (std::fabs(a) >= f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "build_seconds": 11.08,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 1 wide decal covers the cylinder points with |x| <= 0.5 including the face itself (u = 1 there)",
+   "test_seconds": 0.02,
+   "seconds": 11.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "  if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "mutated": "  if (std::fabs(a) > f.width / -2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return r;",
+   "build_seconds": 10.03,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "test_seconds": 0.02,
+   "seconds": 10.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.inside = true;",
+   "mutated": "  ;",
+   "build_seconds": 11.63,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "test_seconds": 0.02,
+   "seconds": 11.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  r.inside = true;",
+   "mutated": "  r.inside = false;",
+   "build_seconds": 11.06,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "test_seconds": 0.02,
+   "seconds": 11.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  r.u = a / f.width + 0.5;",
+   "mutated": "  r.u = a / f.width - 0.5;",
+   "build_seconds": 9.87,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)",
+   "test_seconds": 0.02,
+   "seconds": 9.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.u = a / f.width + 0.5;",
+   "mutated": "  ;",
+   "build_seconds": 11.07,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)",
+   "test_seconds": 0.02,
+   "seconds": 11.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  r.v = 0.5 - b / f.height;",
+   "mutated": "  r.v = 1.0 - b / f.height;",
+   "build_seconds": 9.42,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)",
+   "test_seconds": 0.02,
+   "seconds": 9.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  r.v = 0.5 - b / f.height;",
+   "mutated": "  r.v = 0.5 + b / f.height;",
+   "build_seconds": 12.23,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)",
+   "test_seconds": 0.02,
+   "seconds": 12.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 47,
+   "function": "dino8::kernel::outscape::DecalProject(dino8::kernel::outscape::DecalFrame const&, dino8::kernel::outscape::Pt3 const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 10.69,
+   "killed_by": "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the surface point at -53 degrees is covered",
+   "test_seconds": 0.02,
+   "seconds": 10.74
+  }
+ ]
+}

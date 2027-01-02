@@ -1,0 +1,85 @@
+{
+ "row": "D8-AUTOCAD-CENSUS-0982",
+ "group_run": "vars_group.json",
+ "tests": [
+  "extra::Sq23ErhighlightHighlightsPickedReferences",
+  "extra::Sq23TextoutputfileformatEncodesLogText",
+  "extra::Sq23EqualXYSnapSpacingKeepsTheIntervalsEqual"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h"
+ ],
+ "commit": "5f37e8959fd69a20e87929436858e779caa76f61",
+ "mutants_valid": 30,
+ "killed": 24,
+ "equivalent": 6,
+ "raw_killed": 23,
+ "raw_survived": 7,
+ "kill_rate_raw": 0.7667,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    int n = 0;",
+   "mutated": "    int n = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    bool ok = i + static_cast<size_t>(n) < t.size();  // the continuation bytes are all there",
+   "mutated": "    bool ok = i - static_cast<size_t>(n) < t.size();  // the continuation bytes are all there",
+   "operator": "arith",
+   "desc": "+ -> -"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 51,
+   "function": "dino8::kernel::cad2d::sq23::vars_detail::DecodeUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if ((d & 0xC0) != 0x80) { ok = false; break; }",
+   "mutated": "      if ((d & 0xC0) != 0x80) { ok = true; break; }",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq23::EncodeLogText(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (cp < 0x80) out.push_back(static_cast<char>(cp));",
+   "mutated": "      if (cp <= 0x80) out.push_back(static_cast<char>(cp));",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::SetEqual(bool)",
+   "original": "      double x = 0, y = 0;",
+   "mutated": "      double x = 0, y = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterX(double)",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 0, oy = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_vars.h",
+   "line": 123,
+   "function": "dino8::kernel::cad2d::sq23::SnapSpacing::EnterY(double)",
+   "original": "    double ox = 0, oy = 0;",
+   "mutated": "    double ox = 1, oy = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "equivalent_notes": "first run 30 mutants, 23 killed, 7 survived: line 41 (int n = 1) n is set in every branch that uses it; line 48 (i - n for i + n) the terminating character of a std::string is not a continuation byte, so a truncated sequence still ends in U+FFFD; line 51 (ok = true on a bad continuation byte) the partial code point is always below the minimum of its length and is replaced by U+FFFD by that test; lines 106, 116, 123 (initial values of x, y, ox, oy) are overwritten by GetPoint before use; line 73 (cp <= 0x80) is killed by the new range-edge assertions (U+0080 must be two bytes); re-run on those lines (seed 1, 16 mutants): 6 killed, 10 survived, all of them in the equivalent places (the extra variant at line 48, i + n <= size, reads the terminating character, which is no continuation byte)"
+}

@@ -1,0 +1,55 @@
+{
+ "row": "D8-AUTOCAD-LISP-0412",
+ "test": "extra::Sq16ScriptLisp0412GetParamAtPoint",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2615,
+   "operator": "literal-int",
+   "original": "      NeedArgs(\"vlax-curve-getParamAtPoint\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vlax-curve-getParamAtPoint\", a, 2, 1);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2616,
+   "operator": "literal-int",
+   "original": "      const P3 p = NeedP3(\"vlax-curve-getParamAtPoint\", a[1]);",
+   "mutated": "      const P3 p = NeedP3(\"vlax-curve-getParamAtPoint\", a[0]);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2617,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getParamAtPoint\", a[0], \"paramatpoint\", {p[0], p[1], p[2]});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getParamAtPoint\", a[0], \"paramatpoint\", {p[0], p[2], p[2]});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2615,
+   "operator": "unary-minus",
+   "original": "      NeedArgs(\"vlax-curve-getParamAtPoint\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vlax-curve-getParamAtPoint\", a, -2, 2);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2617,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getParamAtPoint\", a[0], \"paramatpoint\", {p[0], p[1], p[2]});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getParamAtPoint\", a[0], \"paramatpoint\", {p[1], p[1], p[2]});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2616,
+   "operator": "literal-int",
+   "original": "      const P3 p = NeedP3(\"vlax-curve-getParamAtPoint\", a[1]);",
+   "mutated": "      const P3 p = NeedP3(\"vlax-curve-getParamAtPoint\", a[2]);",
+   "gate": "sq16_g5.json"
+  }
+ ],
+ "survivors": []
+}

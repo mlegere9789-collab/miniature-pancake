@@ -1,0 +1,390 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::StructZoneLiveLoads",
+  "extra::Sq26StructZoneLiveLoadsRowClauses"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/struct_calc.cpp"
+ ],
+ "commit": "08f059eb5954350d8cd360581f9e4450506cc728",
+ "seed": "1",
+ "executed_line_count": 13,
+ "candidate_mutants": 11,
+ "baseline": {
+  "extra::StructZoneLiveLoads": {
+   "seconds": 0.02,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::StructZoneLiveLoads"
+   ]
+  },
+  "extra::Sq26StructZoneLiveLoadsRowClauses": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26StructZoneLiveLoadsRowClauses"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 228,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "      if (c.classification == z.classification) {",
+   "mutated": "      if (!(c.classification == z.classification)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "killed_by": "extra::StructZoneLiveLoads"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 228,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "      if (c.classification == z.classification) {",
+   "mutated": "      if (c.classification != z.classification) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "killed_by": "extra::StructZoneLiveLoads"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 229,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "        zl.mapped = true; zl.category = c.category; zl.unit_value = c.unit_value; zl.load = std::max(0.0, z.area) * c.unit_value;",
+   "mutated": "        zl.mapped = false; zl.category = c.category; zl.unit_value = c.unit_value; zl.load = std::max(0.0, z.area) * c.unit_value;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "killed_by": "extra::StructZoneLiveLoads"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 229,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "        zl.mapped = true; zl.category = c.category; zl.unit_value = c.unit_value; zl.load = std::max(0.0, z.area) * c.unit_value;",
+   "mutated": "        zl.mapped = true; zl.category = c.category; zl.unit_value = c.unit_value; zl.load = std::max(1.0, z.area) * c.unit_value;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a negative area never produces a load",
+   "killed_by": "extra::StructZoneLiveLoads"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 230,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "        break;",
+   "mutated": "        continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone load: a classification listed twice in the mapping takes the first entry (30, not 90)",
+   "killed_by": "extra::Sq26StructZoneLiveLoadsRowClauses"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 233,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "    if (!zl.mapped) ++out.unmapped;",
+   "mutated": "    if (zl.mapped) ++out.unmapped;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: a classification with no category gets no load and is counted as unmapped",
+   "killed_by": "extra::StructZoneLiveLoads"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 234,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "    out.total_load += zl.load;",
+   "mutated": "    out.total_load -= zl.load;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: total surface live load 320 kN",
+   "killed_by": "extra::StructZoneLiveLoads"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 234,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "    out.total_load += zl.load;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: total surface live load 320 kN",
+   "killed_by": "extra::StructZoneLiveLoads"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 235,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "    out.zones.push_back(zl);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "killed_by": "extra::StructZoneLiveLoads"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 237,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "killed_by": "extra::StructZoneLiveLoads"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/struct_calc.cpp :: dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 80.4,
+  "per_mutant_wall": 8.0,
+  "per_mutant_worker_mean": 8.0,
+  "build_mean": 8.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 26,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 228,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (c.classification == z.classification) {",
+   "mutated": "      if (!(c.classification == z.classification)) {",
+   "build_seconds": 7.21,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "test_seconds": 0.04,
+   "seconds": 7.24
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 228,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (c.classification == z.classification) {",
+   "mutated": "      if (c.classification != z.classification) {",
+   "build_seconds": 10.21,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "test_seconds": 0.02,
+   "seconds": 10.24
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 229,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "        zl.mapped = true; zl.category = c.category; zl.unit_value = c.unit_value; zl.load = std::max(0.0, z.area) * c.unit_value;",
+   "mutated": "        zl.mapped = false; zl.category = c.category; zl.unit_value = c.unit_value; zl.load = std::max(0.0, z.area) * c.unit_value;",
+   "build_seconds": 8.64,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "test_seconds": 0.02,
+   "seconds": 8.67
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 229,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "        zl.mapped = true; zl.category = c.category; zl.unit_value = c.unit_value; zl.load = std::max(0.0, z.area) * c.unit_value;",
+   "mutated": "        zl.mapped = true; zl.category = c.category; zl.unit_value = c.unit_value; zl.load = std::max(1.0, z.area) * c.unit_value;",
+   "build_seconds": 7.66,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a negative area never produces a load",
+   "test_seconds": 0.01,
+   "seconds": 7.68
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 230,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        break;",
+   "mutated": "        continue;",
+   "build_seconds": 7.31,
+   "killed_by": "extra::Sq26StructZoneLiveLoadsRowClauses",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone load: a classification listed twice in the mapping takes the first entry (30, not 90)",
+   "test_seconds": 0.04,
+   "seconds": 7.35
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 233,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!zl.mapped) ++out.unmapped;",
+   "mutated": "    if (zl.mapped) ++out.unmapped;",
+   "build_seconds": 8.57,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a classification with no category gets no load and is counted as unmapped",
+   "test_seconds": 0.02,
+   "seconds": 8.59
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 234,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    out.total_load += zl.load;",
+   "mutated": "    out.total_load -= zl.load;",
+   "build_seconds": 7.77,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: total surface live load 320 kN",
+   "test_seconds": 0.01,
+   "seconds": 7.8
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 234,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.total_load += zl.load;",
+   "mutated": "    ;",
+   "build_seconds": 7.25,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: total surface live load 320 kN",
+   "test_seconds": 0.02,
+   "seconds": 7.28
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 235,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.zones.push_back(zl);",
+   "mutated": "    ;",
+   "build_seconds": 6.3,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "test_seconds": 0.02,
+   "seconds": 6.33
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 237,
+   "function": "dino8::kernel::GenerateZoneLiveLoads(std::vector<dino8::kernel::ZoneLoadInput, std::allocator<dino8::kernel::ZoneLoadInput> > const&, std::vector<dino8::kernel::LoadCategory, std::allocator<dino8::kernel::LoadCategory> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 9.22,
+   "killed_by": "extra::StructZoneLiveLoads",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Office 40 m^2 x 3.0 = 120 (Cat B)",
+   "test_seconds": 0.02,
+   "seconds": 9.24
+  }
+ ]
+}

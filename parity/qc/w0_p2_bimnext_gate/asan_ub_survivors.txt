@@ -1,0 +1,8 @@
+mutant: bim3_calc.h line 672 under -fsanitize=address (g++ -O1, test TU + sq15_bim_mep.cpp + test_registry.cpp + a 3-line main):
+ERROR: AddressSanitizer: heap-buffer-overflow on address 0x507000025058 at pc 0x5607b0a43dfb bp 0x7fffc1c57d20 sp 0x7fffc1c57d10
+exit status 1 (abort) = killed
+
+mutant: bim4_calc.h line 525 under -fsanitize=address (g++ -O1, test TU + sq15_bim_mep.cpp + test_registry.cpp + a 3-line main):
+ERROR: AddressSanitizer: heap-buffer-overflow on address 0x504000024af8 at pc 0x5609726e8ddc bp 0x7ffe0a25faa0 sp 0x7ffe0a25fa90
+exit status 1 (abort) = killed
+

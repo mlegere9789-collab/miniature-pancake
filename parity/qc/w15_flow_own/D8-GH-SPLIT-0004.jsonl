@@ -1,0 +1,12 @@
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "reverse after flatten", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "simplify before graft", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "flatten does not turn graft off", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "graft does not turn flatten off", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "toggle does nothing", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "letters F and G swapped", "result": "survived", "killed_by": null}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "graft not saved", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "simplify not loaded", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "no new solve after a change", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "name is case sensitive", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowData.cpp", "note": "graft appends 0", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}
+{"row": "D8-GH-SPLIT-0004", "file": "dino8-app/src/flow/FlowData.cpp", "note": "single branch keeps its path", "result": "killed", "killed_by": "extra::Sq21FlowPortModifiersApplyInOrderAndAreSaved"}

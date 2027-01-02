@@ -1,0 +1,154 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.5, -360.0, 360.0, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degreesx\", 0.0, -360.0, 360.0, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -359.5, 360.0, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.5, 360.0, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.36, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 359.64, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 + 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare loosened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo - 1e-12 * std::fabs(sp.lo) || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real lower compare loosened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 - 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare tightened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo + 1e-12 * std::fabs(sp.lo) || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real lower compare tightened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -359.99999999999994, 360.0, false),",
+"status": "killed",
+"round": "registry lower bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.00000000000006, 360.0, false),",
+"status": "killed",
+"round": "registry lower bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.00000000000006, false),",
+"status": "killed",
+"round": "registry upper bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 359.99999999999994, false),",
+"status": "killed",
+"round": "registry upper bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 31,
+"original": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.0, false),",
+"mutated": "ms::MkReal(\"detail.repeat_rotation_degrees\", 0.0, -360.0, 360.00000000036005, false),",
+"status": "killed",
+"round": "registry upper bound raised by a relative 1e-12"
+}
+]

@@ -1,0 +1,123 @@
+{
+ "tests": [
+  "extra::Sq10UxAngleSnapIncrement"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "commit": "df779673a8cda72e790adcbbb1c36ea78ff57afe",
+ "seed": "1",
+ "executed_line_count": 41,
+ "mutants_tried": 33,
+ "killed": 32,
+ "survived": 1,
+ "compile_failed": 0,
+ "kill_rate": 0.9697,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 37,
+   "function": "dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::(anonymous namespace)::LineValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::AngleSnap::Presets()": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::AngleSnap::SetIncrement(double)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::AngleSnap::Snap(double) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::AngleSnap::ToText[abi:cxx11]() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_settings.cpp :: dino8::kernel::ux::AngleSnap::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::AngleSnap&)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "group": "angle",
+ "survivors_note": "equivalent: the line reader returns true with an empty value for a missing key and the parser refuses an empty value anyway"
+}

@@ -1,0 +1,667 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_export.h"
+ ],
+ "commit": "2024f70da40b58a6eaaaccefe9dfd96cbc703bb3",
+ "seed": "1",
+ "executed_line_count": 18,
+ "candidate_mutants": 41,
+ "baseline": {
+  "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+   ]
+  }
+ },
+ "mutants_tried": 21,
+ "killed": 16,
+ "survived": 1,
+ "compile_failed": 4,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9412,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead <= base.size() && base[lead] == '.') ++lead;",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c <= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' || c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c < 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: the letters and digits at the ends of their ranges are kept",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c != '_' || c >= 0x80;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c > 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: the stamp is zero padded",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' && c >= 0x80;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: the bytes of a non-ASCII name are kept",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "    base.push_back(ok ? static_cast<char>(c) : '_');",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  size_t lead = 0;",
+   "mutated": "  size_t lead = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead > base.size() && base[lead] == '.') ++lead;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: leading dots are dropped",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead + 1 < base.size() && base[lead] == '.') ++lead;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty name gives view",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead < base.size() || base[lead] == '.') ++lead;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead < base.size() && base[lead] != '.') ++lead;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  base = base.substr(lead);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: leading dots are dropped",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  if (base.empty()) base = \"view\";",
+   "mutated": "  if (!(base.empty())) base = \"view\";",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  std::snprintf(stamp, sizeof stamp, \"%04d%02d%02d-%02d%02d%02d\", t.year, t.month, t.day, t.hour, t.minute, t.second);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "original": "  return base + \"_\" + stamp + \".\" + ImageFormatExtension(format);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return base + \"_\" - stamp + \".\" + ImageFormatExtension(format);",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:45:21: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018char [32]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return base + \"_\" + stamp + \".\" - ImageFormatExtension(format);",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:45:35: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char*\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return base - \"_\" + stamp + \".\" + ImageFormatExtension(format);",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:45:15: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return base + \"_\" + stamp - \".\" + ImageFormatExtension(format);",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:45:29: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 4
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_export.h :: dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)": {
+   "killed": 16,
+   "survived": 1,
+   "compile_failed": 4
+  }
+ },
+ "seconds": {
+  "wall_total": 100.4,
+  "per_mutant_wall": 4.8,
+  "per_mutant_worker_mean": 4.8,
+  "build_mean": 4.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c <= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "build_seconds": 6.09,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 6.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' || c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "build_seconds": 6.65,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 6.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c < 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "build_seconds": 5.31,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the letters and digits at the ends of their ranges are kept",
+   "test_seconds": 0.01,
+   "seconds": 5.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c != '_' || c >= 0x80;",
+   "build_seconds": 5.92,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 5.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c > 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "build_seconds": 5.85,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the stamp is zero padded",
+   "test_seconds": 0.01,
+   "seconds": 5.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c >= 0x80;",
+   "mutated": "    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' && c >= 0x80;",
+   "build_seconds": 6.33,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the bytes of a non-ASCII name are kept",
+   "test_seconds": 0.01,
+   "seconds": 6.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    base.push_back(ok ? static_cast<char>(c) : '_');",
+   "mutated": "    ;",
+   "build_seconds": 5.56,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 5.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t lead = 0;",
+   "mutated": "  size_t lead = 1;",
+   "build_seconds": 5.31,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 5.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead > base.size() && base[lead] == '.') ++lead;",
+   "build_seconds": 5.75,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: leading dots are dropped",
+   "test_seconds": 0.02,
+   "seconds": 5.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead + 1 < base.size() && base[lead] == '.') ++lead;",
+   "build_seconds": 6.16,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty name gives view",
+   "test_seconds": 0.01,
+   "seconds": 6.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead < base.size() || base[lead] == '.') ++lead;",
+   "build_seconds": 6.34,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 6.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead <= base.size() && base[lead] == '.') ++lead;",
+   "build_seconds": 6.0,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 6.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "  while (lead < base.size() && base[lead] != '.') ++lead;",
+   "build_seconds": 4.78,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 4.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  base = base.substr(lead);",
+   "mutated": "  ;",
+   "build_seconds": 4.3,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: leading dots are dropped",
+   "test_seconds": 0.01,
+   "seconds": 4.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (base.empty()) base = \"view\";",
+   "mutated": "  if (!(base.empty())) base = \"view\";",
+   "build_seconds": 4.88,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 4.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(stamp, sizeof stamp, \"%04d%02d%02d-%02d%02d%02d\", t.year, t.month, t.day, t.hour, t.minute, t.second);",
+   "mutated": "  ;",
+   "build_seconds": 5.42,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 5.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return base + \"_\" + stamp + \".\" + ImageFormatExtension(format);",
+   "mutated": "  return {};",
+   "build_seconds": 5.47,
+   "killed_by": "extra::Sq15OutscapeExportNameCarriesViewNameAndTimeStamp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Living Room as PNG",
+   "test_seconds": 0.01,
+   "seconds": 5.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return base + \"_\" + stamp + \".\" + ImageFormatExtension(format);",
+   "mutated": "  return base + \"_\" - stamp + \".\" + ImageFormatExtension(format);",
+   "build_seconds": 0.84,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:45:21: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018char [32]\u2019)",
+   "seconds": 0.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return base + \"_\" + stamp + \".\" + ImageFormatExtension(format);",
+   "mutated": "  return base + \"_\" + stamp + \".\" - ImageFormatExtension(format);",
+   "build_seconds": 0.83,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:45:35: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char*\u2019)",
+   "seconds": 0.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return base + \"_\" + stamp + \".\" + ImageFormatExtension(format);",
+   "mutated": "  return base - \"_\" + stamp + \".\" + ImageFormatExtension(format);",
+   "build_seconds": 0.86,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:45:15: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 0.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ExportFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::outscape::ExportTime const&, dino8::kernel::outscape::ImageFormat)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return base + \"_\" + stamp + \".\" + ImageFormatExtension(format);",
+   "mutated": "  return base + \"_\" + stamp - \".\" + ImageFormatExtension(format);",
+   "build_seconds": 1.16,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:45:29: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
+   "seconds": 1.18
+  }
+ ],
+ "survivor_justifications": [
+  {
+   "line": 40,
+   "operator": "relational",
+   "original": "while (lead < base.size() && base[lead] == '.') ++lead;",
+   "mutated": "while (lead <= base.size() && base[lead] == '.') ++lead;",
+   "justified_as": "when every character is a dot the index reaches the size and the character there is the terminating zero, not a dot, so the loop stops at the same place"
+  }
+ ]
+}

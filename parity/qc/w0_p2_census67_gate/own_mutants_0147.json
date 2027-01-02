@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 46,
+"original": "MkWhole(\"curtainwall.scheme_columns\", 4, 1, 200),",
+"mutated": "MkWhole(\"curtainwall.scheme_columns\", 5, 1, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 46,
+"original": "MkWhole(\"curtainwall.scheme_columns\", 4, 1, 200),",
+"mutated": "MkWhole(\"curtainwall.scheme_columnsx\", 4, 1, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 46,
+"original": "MkWhole(\"curtainwall.scheme_columns\", 4, 1, 200),",
+"mutated": "MkWhole(\"curtainwall.scheme_columns\", 4, 2, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 46,
+"original": "MkWhole(\"curtainwall.scheme_columns\", 4, 1, 200),",
+"mutated": "MkWhole(\"curtainwall.scheme_columns\", 4, 0, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 46,
+"original": "MkWhole(\"curtainwall.scheme_columns\", 4, 1, 200),",
+"mutated": "MkWhole(\"curtainwall.scheme_columns\", 4, 1, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 46,
+"original": "MkWhole(\"curtainwall.scheme_columns\", 4, 1, 200),",
+"mutated": "MkWhole(\"curtainwall.scheme_columns\", 4, 1, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

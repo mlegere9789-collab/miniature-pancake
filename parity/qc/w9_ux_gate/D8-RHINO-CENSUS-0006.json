@@ -1,0 +1,50 @@
+{
+ "row": "D8-RHINO-CENSUS-0006",
+ "group": "set_recent_scale_theme",
+ "group_file": "parity/qc/w9_ux_gate/set_recent_scale_theme.json",
+ "tests": [
+  "extra::Sq9UxThemeLightDarkSystem"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "mutants_tried": 91,
+ "killed": 78,
+ "survived": 5,
+ "compile_failed": 8,
+ "kill_rate": 0.9398,
+ "seed": 1,
+ "survivors": [
+  {
+   "file": "ux_settings.cpp",
+   "line": 14,
+   "original": "while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;",
+   "mutated": "while (b + 1 < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 33,
+   "original": "return false;",
+   "mutated": "return true;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 79,
+   "original": "int cap = 0;",
+   "mutated": "int cap = 1;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 86,
+   "original": "if (line.rfind(\"recent=\", 0) != 0) continue;",
+   "mutated": "if (line.rfind(\"recent=\", 1) != 0) continue;"
+  },
+  {
+   "file": "ux_settings.cpp",
+   "line": 113,
+   "original": "int p = 0;",
+   "mutated": "int p = 1;"
+  }
+ ],
+ "survivors_note": "equivalent: Trim of an all-blank text (the right trim removes what the mutant leaves); LineValue true for a missing key (callers re-validate the empty value); two dead initialisers (int cap = 0, int p = 0); rfind(\"recent=\", 1) equals rfind(\"recent=\", 0) for any match anchored at 0"
+}

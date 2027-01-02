@@ -1,0 +1,304 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "8e255e7de2580df52bd45fe1c36eda272ed6d8a2",
+ "seed": "1",
+ "executed_line_count": 15,
+ "candidate_mutants": 10,
+ "baseline": {
+  "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve": {
+   "seconds": 0.02,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 182,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  g.exposed = {scene.r * s.exposureScale, scene.g * s.exposureScale, scene.b * s.exposureScale};",
+   "mutated": "  g.exposed = {scene.r * s.exposureScale, scene.g * s.exposureScale, scene.b / s.exposureScale};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposure 2 doubles the scene colour",
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 182,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  g.exposed = {scene.r * s.exposureScale, scene.g * s.exposureScale, scene.b * s.exposureScale};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposure 2 doubles the scene colour",
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 183,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  g.balanced = ApplyWhiteBalance(g.exposed, s.kelvin, s.tint);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the choice does change the tone-mapped result",
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 184,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  g.saturated = AdjustSaturation(g.balanced, s.saturation);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the choice does change the tone-mapped result",
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 186,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  return g;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposure 2 doubles the scene colour",
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 185,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  g.toneMapped = {ApplyToneChoice(s.curve, g.saturated.r), ApplyToneChoice(s.curve, g.saturated.g), ApplyToneChoice(s.curve, g.saturated.b)};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the tone-mapped stage is the chosen curve of the saturated stage",
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 191,
+   "function": "dino8::kernel::outscape::WithToneCurve(dino8::kernel::outscape::GradeSettings, dino8::kernel::outscape::ToneChoice)",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: choosing a curve keeps exposure, white balance and saturation settings",
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 190,
+   "function": "dino8::kernel::outscape::WithToneCurve(dino8::kernel::outscape::GradeSettings, dino8::kernel::outscape::ToneChoice)",
+   "original": "  s.curve = c;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: choosing a curve keeps exposure, white balance and saturation settings",
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::WithToneCurve(dino8::kernel::outscape::GradeSettings, dino8::kernel::outscape::ToneChoice)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 102.2,
+  "per_mutant_wall": 12.8,
+  "per_mutant_worker_mean": 25.5,
+  "build_mean": 25.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 182,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  g.exposed = {scene.r * s.exposureScale, scene.g * s.exposureScale, scene.b * s.exposureScale};",
+   "mutated": "  g.exposed = {scene.r * s.exposureScale, scene.g * s.exposureScale, scene.b / s.exposureScale};",
+   "build_seconds": 29.25,
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposure 2 doubles the scene colour",
+   "test_seconds": 0.02,
+   "seconds": 29.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 182,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  g.exposed = {scene.r * s.exposureScale, scene.g * s.exposureScale, scene.b * s.exposureScale};",
+   "mutated": "  ;",
+   "build_seconds": 29.87,
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposure 2 doubles the scene colour",
+   "test_seconds": 0.02,
+   "seconds": 29.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 183,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  g.balanced = ApplyWhiteBalance(g.exposed, s.kelvin, s.tint);",
+   "mutated": "  ;",
+   "build_seconds": 25.8,
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the choice does change the tone-mapped result",
+   "test_seconds": 0.02,
+   "seconds": 25.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 184,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  g.saturated = AdjustSaturation(g.balanced, s.saturation);",
+   "mutated": "  ;",
+   "build_seconds": 26.04,
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the choice does change the tone-mapped result",
+   "test_seconds": 0.02,
+   "seconds": 26.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 186,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return g;",
+   "mutated": "  return {};",
+   "build_seconds": 22.97,
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exposure 2 doubles the scene colour",
+   "test_seconds": 0.02,
+   "seconds": 23.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 185,
+   "function": "dino8::kernel::outscape::RunGrade(dino8::kernel::outscape::GradeSettings const&, dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  g.toneMapped = {ApplyToneChoice(s.curve, g.saturated.r), ApplyToneChoice(s.curve, g.saturated.g), ApplyToneChoice(s.curve, g.saturated.b)};",
+   "mutated": "  ;",
+   "build_seconds": 24.35,
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the tone-mapped stage is the chosen curve of the saturated stage",
+   "test_seconds": 0.02,
+   "seconds": 24.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 191,
+   "function": "dino8::kernel::outscape::WithToneCurve(dino8::kernel::outscape::GradeSettings, dino8::kernel::outscape::ToneChoice)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 21.8,
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: choosing a curve keeps exposure, white balance and saturation settings",
+   "test_seconds": 0.01,
+   "seconds": 21.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 190,
+   "function": "dino8::kernel::outscape::WithToneCurve(dino8::kernel::outscape::GradeSettings, dino8::kernel::outscape::ToneChoice)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.curve = c;",
+   "mutated": "  ;",
+   "build_seconds": 23.19,
+   "killed_by": "extra::Sq21OutscapeTheToneCurveChoiceChangesOnlyTheToneCurve",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: choosing a curve keeps exposure, white balance and saturation settings",
+   "test_seconds": 0.01,
+   "seconds": 23.22
+  }
+ ]
+}

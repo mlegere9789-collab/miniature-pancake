@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 89,
+"original": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txt\", 128, false),",
+"mutated": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txtX\", 128, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 89,
+"original": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txt\", 128, false),",
+"mutated": "ms::MkText(\"keynote_table.file_namex\", \"keynotes.txt\", 128, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 89,
+"original": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txt\", 128, false),",
+"mutated": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txt\", 129, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 89,
+"original": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txt\", 128, false),",
+"mutated": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txt\", 127, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 89,
+"original": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txt\", 128, false),",
+"mutated": "ms::MkText(\"keynote_table.file_name\", \"keynotes.txt\", 128, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

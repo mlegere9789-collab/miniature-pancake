@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 62,
+"original": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walk\", \"burley\", \"none\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walk\", \"burley\", \"none\"}, \"burley\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 62,
+"original": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walk\", \"burley\", \"none\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"shader.principled_bsdf.subsurface_methodx\", {\"random_walk\", \"burley\", \"none\"}, \"random_walk\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 62,
+"original": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walk\", \"burley\", \"none\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walkz\", \"burley\", \"none\"}, \"random_walk\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 62,
+"original": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walk\", \"burley\", \"none\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 62,
+"original": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walk\", \"burley\", \"none\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"shader.principled_bsdf.subsurface_method\", {\"random_walk\", \"burley\", \"none\", \"extra2\"}, \"random_walk\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

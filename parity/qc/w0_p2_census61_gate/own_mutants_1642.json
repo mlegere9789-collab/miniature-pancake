@@ -1,0 +1,51 @@
+[
+ {
+  "round": "dim_up",
+  "line": 59,
+  "original": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 3},",
+  "mutated": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 4},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 59,
+  "original": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 3},",
+  "mutated": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 59,
+  "original": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 3},",
+  "mutated": "{\"cuboidx\", \"P:origin L:lx L:ly L:lz\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 59,
+  "original": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 3},",
+  "mutated": "{\"cuboid\", \"R:origin L:lx L:ly L:lz\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "length_to_real",
+  "line": 59,
+  "original": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 3},",
+  "mutated": "{\"cuboid\", \"P:origin R:lx R:ly R:lz\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 59,
+  "original": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 3},",
+  "mutated": "{\"cuboid\", \"P:originx L:lxx L:lyx L:lzx\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 59,
+  "original": "{\"cuboid\", \"P:origin L:lx L:ly L:lz\", 3},",
+  "mutated": "{\"cuboid\", \"L:lx L:ly L:lz\", 3},",
+  "status": "killed"
+ }
+]

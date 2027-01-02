@@ -1,0 +1,97 @@
+{
+ "tests": [
+  "extra::Sq10UxLengthReadout"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_text.cpp"
+ ],
+ "commit": "b4bf396649cf305ea66fa5e2d16b25d18c5b620e",
+ "seed": "1",
+ "executed_line_count": 13,
+ "mutants_tried": 17,
+ "killed": 13,
+ "survived": 2,
+ "compile_failed": 2,
+ "kill_rate": 0.8667,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (decimals < 0) decimals = 0;",
+   "mutated": "  if (decimals < 1) decimals = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (decimals > 12) decimals = 12;",
+   "mutated": "  if (decimals > 11) decimals = 12;",
+   "operator": "literal-int",
+   "desc": "12 -> 11"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_text.cpp :: dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)": {
+   "killed": 8,
+   "survived": 2,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/ux_text.cpp :: dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "group": "text",
+ "survivors_note": "equivalent: the clamps of the decimals at 0 and 12 give the same count at the mutated bounds (1 and 11 are not special)"
+}

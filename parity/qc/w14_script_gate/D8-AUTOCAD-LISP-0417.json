@@ -1,0 +1,12 @@
+{
+ "row": "D8-AUTOCAD-LISP-0417",
+ "test": "extra::Sq16ScriptLisp0417IsClosed",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 0,
+ "killed": 0,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [],
+ "survivors": []
+}

@@ -1,0 +1,364 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0007",
+ "tests": [
+  "extra::Sq9DraftingTextDefaults"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 20,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   20
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 664,
+   "function": "dino8::kernel::cad2d::sv::TrueTypeTextFilled(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline bool TrueTypeTextFilled(const Store& s) { return s.Num(\"TEXTFILL\") != 0; }",
+   "mutated": "inline bool TrueTypeTextFilled(const Store& s) { return s.Num(\"TEXTFILL\") == 0; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 663,
+   "function": "dino8::kernel::cad2d::sv::NewTextHeight(dino8::kernel::cad2d::sv::Store const&, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "inline double NewTextHeight(const Store& s, double style_fixed_height) { return style_fixed_height > 0 ? style_fixed_height : s.Num(\"TEXTSIZE\"); }",
+   "mutated": "inline double NewTextHeight(const Store& s, double style_fixed_height) { return style_fixed_height >= 0 ? style_fixed_height : s.Num(\"TEXTSIZE\"); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 205,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.5",
+   "original": "      MkReal(\"TEXTSIZE\", 0.2).Metric(2.5).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"TEXTSIZE\", 0.2).Metric(-2.5).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 207,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"TEXTFILL\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"TEXTFILL\", 1).Min(0).Max(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 208,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "50 -> 51",
+   "original": "      MkInt(\"TEXTQLTY\", 50).Min(0).Max(100).Saved(),",
+   "mutated": "      MkInt(\"TEXTQLTY\", 51).Min(0).Max(100).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 664,
+   "function": "dino8::kernel::cad2d::sv::TrueTypeTextFilled(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline bool TrueTypeTextFilled(const Store& s) { return s.Num(\"TEXTFILL\") != 0; }",
+   "mutated": "inline bool TrueTypeTextFilled(const Store& s) { return s.Num(\"TEXTFILL\") != 1; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 663,
+   "function": "dino8::kernel::cad2d::sv::NewTextHeight(dino8::kernel::cad2d::sv::Store const&, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline double NewTextHeight(const Store& s, double style_fixed_height) { return style_fixed_height > 0 ? style_fixed_height : s.Num(\"TEXTSIZE\"); }",
+   "mutated": "inline double NewTextHeight(const Store& s, double style_fixed_height) { return style_fixed_height > 1 ? style_fixed_height : s.Num(\"TEXTSIZE\"); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 205,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-float",
+   "desc": "2.5 -> 5.0",
+   "original": "      MkReal(\"TEXTSIZE\", 0.2).Metric(2.5).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"TEXTSIZE\", 0.2).Metric(5.0).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 207,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"TEXTFILL\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"TEXTFILL\", -1).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 208,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 50",
+   "original": "      MkInt(\"TEXTQLTY\", 50).Min(0).Max(100).Saved(),",
+   "mutated": "      MkInt(\"TEXTQLTY\", -50).Min(0).Max(100).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 663,
+   "function": "dino8::kernel::cad2d::sv::NewTextHeight(dino8::kernel::cad2d::sv::Store const&, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "inline double NewTextHeight(const Store& s, double style_fixed_height) { return style_fixed_height > 0 ? style_fixed_height : s.Num(\"TEXTSIZE\"); }",
+   "mutated": "inline double NewTextHeight(const Store& s, double style_fixed_height) { return style_fixed_height < 0 ? style_fixed_height : s.Num(\"TEXTSIZE\"); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 205,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"TEXTSIZE\", 0.2).Metric(2.5).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"TEXTSIZE\", 0.2).Metric(2.5).MinExcl(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 207,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"TEXTFILL\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"TEXTFILL\", 2).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 208,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"TEXTQLTY\", 50).Min(0).Max(100).Saved(),",
+   "mutated": "      MkInt(\"TEXTQLTY\", 50).Min(1).Max(100).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 205,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.2",
+   "original": "      MkReal(\"TEXTSIZE\", 0.2).Metric(2.5).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"TEXTSIZE\", -0.2).Metric(2.5).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 207,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"TEXTFILL\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"TEXTFILL\", 0).Min(0).Max(1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 208,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "100 -> 101",
+   "original": "      MkInt(\"TEXTQLTY\", 50).Min(0).Max(100).Saved(),",
+   "mutated": "      MkInt(\"TEXTQLTY\", 50).Min(0).Max(101).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 205,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-float",
+   "desc": "0.2 -> 0.4",
+   "original": "      MkReal(\"TEXTSIZE\", 0.2).Metric(2.5).MinExcl(0).Saved(),",
+   "mutated": "      MkReal(\"TEXTSIZE\", 0.4).Metric(2.5).MinExcl(0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 207,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"TEXTFILL\", 1).Min(0).Max(1).Saved(),",
+   "mutated": "      MkInt(\"TEXTFILL\", 1).Min(0).Max(-1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 208,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "operator": "literal-int",
+   "desc": "50 -> 49",
+   "original": "      MkInt(\"TEXTQLTY\", 50).Min(0).Max(100).Saved(),",
+   "mutated": "      MkInt(\"TEXTQLTY\", 49).Min(0).Max(100).Saved(),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingTextDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return style_fixed_height > 0 ? style_fixed_height : s.Num(\"TEXTSIZE\"); }",
+   "new": "return style_fixed_height > 0 ? s.Num(\"TEXTSIZE\") : style_fixed_height; }",
+   "desc": "fixed height ignored",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a style without a fixed height gives the new text TEXTSIZE 0.2"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingTextDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"TEXTSIZE\", 0.2).Metric(2.5)",
+   "new": "MkReal(\"TEXTSIZE\", 0.2).Metric(0.2)",
+   "desc": "metric text height 0.2",
+   "status": "KILLED",
+   "first": [
+    "FAILED: TEXTSIZE: metric default 2.500000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingTextDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"TEXTQLTY\", 50).Min(0).Max(100).Saved(),",
+   "new": "MkInt(\"TEXTQLTY\", 50).Min(0).Max(1000).Saved(),",
+   "desc": "quality up to 1000",
+   "status": "KILLED",
+   "first": [
+    "FAILED: TEXTQLTY: 101.000000 above the range refused, value kept"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingTextDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"TEXTSTYLE\", \"Standard\").Saved(),",
+   "new": "MkText(\"TEXTSTYLE\", \"STANDARD\").Saved(),",
+   "desc": "default style STANDARD",
+   "status": "KILLED",
+   "first": [
+    "FAILED: TEXTSTYLE: imperial default text Standard"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingTextDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"TEXTFILL\") != 0; }",
+   "new": "return s.Num(\"TEXTFILL\") == 0; }",
+   "desc": "fill inverted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: TEXTFILL 1: TrueType text plots filled"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingTextDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"TEXTSTYLE\", \"Standard\").Saved(),",
+   "new": "MkText(\"TEXTSTYLE\", \"Standard\"),",
+   "desc": "TEXTSTYLE not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: the four text defaults are written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0007",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingTextDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"TEXTSIZE\", 0.2).Metric(2.5).MinExcl(0).Saved(),",
+   "new": "MkReal(\"TEXTSIZE\", 0.2).Metric(2.5).Min(0).Saved(),",
+   "desc": "zero height allowed",
+   "status": "KILLED",
+   "first": [
+    "FAILED: TEXTSIZE: zero and negative heights refused"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

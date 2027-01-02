@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 48,
+"original": "ms::MkWhole(\"block.visibility_sets_max\", 64, 1, 1000),",
+"mutated": "ms::MkWhole(\"block.visibility_sets_max\", 65, 1, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 48,
+"original": "ms::MkWhole(\"block.visibility_sets_max\", 64, 1, 1000),",
+"mutated": "ms::MkWhole(\"block.visibility_sets_maxx\", 64, 1, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 48,
+"original": "ms::MkWhole(\"block.visibility_sets_max\", 64, 1, 1000),",
+"mutated": "ms::MkWhole(\"block.visibility_sets_max\", 64, 2, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 48,
+"original": "ms::MkWhole(\"block.visibility_sets_max\", 64, 1, 1000),",
+"mutated": "ms::MkWhole(\"block.visibility_sets_max\", 64, 0, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 48,
+"original": "ms::MkWhole(\"block.visibility_sets_max\", 64, 1, 1000),",
+"mutated": "ms::MkWhole(\"block.visibility_sets_max\", 64, 1, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 48,
+"original": "ms::MkWhole(\"block.visibility_sets_max\", 64, 1, 1000),",
+"mutated": "ms::MkWhole(\"block.visibility_sets_max\", 64, 1, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

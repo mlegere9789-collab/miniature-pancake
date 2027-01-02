@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 575,
+  "old": "samples.size() < 2",
+  "new": "samples.size() < 3",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 576,
+  "old": "i + 1 < samples.size()",
+  "new": "i + 2 < samples.size()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 577,
+  "old": "<= 0.0",
+  "new": "< 0.0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 578,
+  "old": "if (!smooth ||",
+  "new": "if (smooth ||",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 578,
+  "old": "samples.size() == 2",
+  "new": "samples.size() == 3",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 578,
+  "old": "FromControlPoints(samples, 1)",
+  "new": "FromControlPoints(samples, 2)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 580,
+  "old": "std::min<int>(3,",
+  "new": "std::min<int>(2,",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 580,
+  "old": "size()) - 1",
+  "new": "size()) - 2",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 582,
+  "old": "!= Result::Ok",
+  "new": "== Result::Ok",
+  "result": "killed"
+ }
+]

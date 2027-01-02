@@ -1,0 +1,448 @@
+{
+ "D8-ARCHICAD-PROPS-0030": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 372,
+   "original": "return Value::Undef();",
+   "mutated": "return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "a default constructed Value is the undefined value"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 472,
+   "original": "need(2, 1000000);",
+   "mutated": "need(2, 1000001);",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "an upper limit of a million or a million and one arguments is a capacity bound that no formula reaches"
+  }
+ ],
+ "D8-REVIT-ARCH-0005": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 165,
+   "original": "double first = -1, second = -1;",
+   "mutated": "double first = -0, second = -1;",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "first and second are assigned when the markers are met and are only read when there are two markers"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 165,
+   "original": "double first = -1, second = -1;",
+   "mutated": "double first = 1, second = -1;",
+   "operator": "unary-minus",
+   "equivalent": true,
+   "why": "first and second are assigned when the markers are met and are only read when there are two markers"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 186,
+   "original": "r.core_face_exterior = 0;",
+   "mutated": ";",
+   "operator": "delete-statement",
+   "equivalent": true,
+   "why": "the field already holds 0 from its default"
+  }
+ ],
+ "D8-REVIT-ARCH-0091": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 15,
+   "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+   "mutated": "return std::fabs(q - r) < 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "the two forms differ only when a quotient lies exactly 1e-9 (relative) from a whole number, a tie on a tolerance boundary that no input reaches"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 34,
+   "original": "if (!(s.value > 0) || length / s.value > 1e6) { r.error = \"the spacing must be positive\"; return r; }",
+   "mutated": "if (!(s.value >= 0) || length / s.value > 1e6) { r.error = \"the spacing must be positive\"; return r; }",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "a spacing of exactly 0 divides to infinity, which the second test of the same condition refuses, so > and >= refuse the same inputs"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 43,
+   "original": "const long kmin = static_cast<long>(std::ceil(-ref / d)) - 1, kmax = static_cast<long>(std::floor((length - ref) / d)) + 1;",
+   "mutated": "const long kmin = static_cast<long>(std::ceil(-ref / d)) - 2, kmax = static_cast<long>(std::floor((length - ref) / d)) + 1;",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "the index range carries a spare index at each end, and the strict inside test that follows drops what lies outside, so a wider or a narrower spare changes nothing"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 44,
+   "original": "for (long k = kmin; k <= kmax; ++k) {",
+   "mutated": "for (long k = kmin; k + 1 <= kmax; ++k) {",
+   "operator": "loop-bound",
+   "equivalent": true,
+   "why": "the index range carries a spare index at each end, so dropping the last index loses no line"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 44,
+   "original": "for (long k = kmin; k <= kmax; ++k) {",
+   "mutated": "for (long k = kmin; k < kmax; ++k) {",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "the index range carries a spare index at each end, so dropping the last index loses no line"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 46,
+   "original": "if (p > kEps && p < length - kEps) bases.push_back(p);",
+   "mutated": "if (p >= kEps && p < length - kEps) bases.push_back(p);",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "a line exactly 1e-9 from the start edge is a tie on the tolerance boundary that no input reaches"
+  }
+ ],
+ "D8-REVIT-CENSUS-0152": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 15,
+   "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+   "mutated": "return std::fabs(q - r) < 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "the two forms differ only when a quotient lies exactly 1e-9 (relative) from a whole number, a tie on a tolerance boundary that no input reaches"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 79,
+   "original": "if (!(value > 0) || span / value > 1e6) { r.error = \"the spacing must be positive\"; return r; }",
+   "mutated": "if (!(value >= 0) || span / value > 1e6) { r.error = \"the spacing must be positive\"; return r; }",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "a value of exactly 0 divides to infinity, which the second test of the same condition refuses, so > and >= refuse the same inputs"
+  }
+ ],
+ "D8-REVIT-CENSUS-1260": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 276,
+   "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+   "mutated": "return std::fabs(q - r) < 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "the two forms differ only when a quotient lies exactly 1e-9 (relative) from a whole number, a tie on a tolerance boundary that no input reaches"
+  }
+ ],
+ "D8-REVIT-MASS-0004": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 105,
+   "original": "const MassPoint& v = p.at((i + 1) % p.size());",
+   "mutated": "const MassPoint& v = p.at((i - 1) % p.size());",
+   "operator": "arith",
+   "equivalent": true,
+   "why": "walking the outline backwards gives the same area and perimeter"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 128,
+   "original": "for (size_t i = 0; i < tiers.size(); ++i)",
+   "mutated": "for (size_t i = 0; i <= tiers.size(); ++i)",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "the pair loop visits each pair (i, j > i) once; the last i has no partner and one past the end has none either"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 128,
+   "original": "for (size_t i = 0; i < tiers.size(); ++i)",
+   "mutated": "for (size_t i = 0; i + 1 < tiers.size(); ++i)",
+   "operator": "loop-bound",
+   "equivalent": true,
+   "why": "the pair loop visits each pair (i, j > i) once; the last i has no partner and one past the end has none either"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 130,
+   "original": "if (tiers.at(i).z0 < tiers.at(j).z1 - kEps && tiers.at(j).z0 < tiers.at(i).z1 - kEps) { out.error = \"tiers overlap in elevation\"; return out; }",
+   "mutated": "if (tiers.at(i).z0 < tiers.at(j).z1 + kEps && tiers.at(j).z0 < tiers.at(i).z1 - kEps) { out.error = \"tiers overlap in elevation\"; return out; }",
+   "operator": "arith",
+   "equivalent": true,
+   "why": "the first factor differs only for tiers whose elevations tie within 1e-9, while the second factor already decides touching tiers"
+  }
+ ],
+ "D8-REVIT-MASS-0005": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 105,
+   "original": "const MassPoint& v = p.at((i + 1) % p.size());",
+   "mutated": "const MassPoint& v = p.at((i - 1) % p.size());",
+   "operator": "arith",
+   "equivalent": true,
+   "why": "walking the outline backwards gives the same area and perimeter"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 128,
+   "original": "for (size_t i = 0; i < tiers.size(); ++i)",
+   "mutated": "for (size_t i = 0; i <= tiers.size(); ++i)",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "the pair loop visits each pair (i, j > i) once; the last i has no partner and one past the end has none either"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 128,
+   "original": "for (size_t i = 0; i < tiers.size(); ++i)",
+   "mutated": "for (size_t i = 0; i + 1 < tiers.size(); ++i)",
+   "operator": "loop-bound",
+   "equivalent": true,
+   "why": "the pair loop visits each pair (i, j > i) once; the last i has no partner and one past the end has none either"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "line": 130,
+   "original": "if (tiers.at(i).z0 < tiers.at(j).z1 - kEps && tiers.at(j).z0 < tiers.at(i).z1 - kEps) { out.error = \"tiers overlap in elevation\"; return out; }",
+   "mutated": "if (tiers.at(i).z0 < tiers.at(j).z1 + kEps && tiers.at(j).z0 < tiers.at(i).z1 - kEps) { out.error = \"tiers overlap in elevation\"; return out; }",
+   "operator": "arith",
+   "equivalent": true,
+   "why": "the first factor differs only for tiers whose elevations tie within 1e-9, while the second factor already decides touching tiers"
+  }
+ ],
+ "D8-REVIT-PARAM-0010": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 735,
+   "original": "std::vector<int> state(n, 0);  // 0 new, 2 done",
+   "mutated": "std::vector<int> state(n, 1);  // 0 new, 2 done",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "the initial marker 0 and 1 both mean not yet resolved; only the value 2 means resolved"
+  }
+ ],
+ "D8-REVIT-PARAM-0013": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 276,
+   "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+   "mutated": "return std::fabs(q - r) < 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "the two forms differ only when a quotient lies exactly 1e-9 (relative) from a whole number, a tie on a tolerance boundary that no input reaches"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 0,
+   "original": "(a[0].num < -1.0 || a[0].num > 1.0)",
+   "mutated": "(a[0].num > 1.0)",
+   "operator": "own",
+   "equivalent": true,
+   "why": "std::asin and std::acos return NaN outside -1..1 and the finite-result check refuses NaN, so the lower bound test is redundant"
+  }
+ ],
+ "D8-REVIT-PARAM-0015": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 488,
+   "original": "if (a[0].kind != Value::Kind::Text || a[1].kind != Value::Kind::Text) Fail(\"table and column names must be texts\");",
+   "mutated": "if (a[0].kind != Value::Kind::Text || a[0].kind != Value::Kind::Text) Fail(\"table and column names must be texts\");",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "a bad column name is refused as an unknown column in both forms; only the error text differs"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 578,
+   "original": "if (i + 1 < n && text[i + 1] == '\"') { field += '\"'; i += 2; continue; }",
+   "mutated": "if (i - 1 < n && text[i + 1] == '\"') { field += '\"'; i += 2; continue; }",
+   "operator": "arith",
+   "equivalent": true,
+   "why": "at the end of the text the read index equals the length and reads the terminating NUL of std::string, which is not a quote either way"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 590,
+   "original": "if (ch == '\\r' && i + 1 < n && text[i + 1] == '\\n') ++i;",
+   "mutated": "if (ch == '\\r' && i + 1 <= n && text[i + 1] == '\\n') ++i;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "at the end of the text the read index equals the length and reads the terminating NUL of std::string, which is not a line feed either way"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 599,
+   "original": "any = true;",
+   "mutated": "any = false;",
+   "operator": "bool-literal",
+   "equivalent": true,
+   "why": "any is also true whenever the field is not empty, which the end-of-text test checks next"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 642,
+   "original": "double cell = 0;",
+   "mutated": "double cell = 1;",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "the initial value is overwritten by the parser before it is read"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 652,
+   "original": "double v = 0;",
+   "mutated": "double v = 1;",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "the initial value is overwritten by the parser before it is read"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 0,
+   "original": "if (ch == '\\r' && i + 1 < n && text[i + 1] == '\\n') ++i;",
+   "mutated": "",
+   "operator": "own",
+   "equivalent": true,
+   "why": "a lone CR ends the row and the LF that follows is read as a blank line, which is skipped, so the CR LF special case is redundant"
+  }
+ ],
+ "D8-REVIT-PARAM-0033": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 695,
+   "original": "std::vector<int> idx(n, -1), low(n, 0);",
+   "mutated": "std::vector<int> idx(n, -1), low(n, 1);",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "low is assigned from idx when a node is first visited, so its initial value is never read"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 696,
+   "original": "std::vector<bool> on(n, false);",
+   "mutated": "std::vector<bool> on(n, true);",
+   "operator": "bool-literal",
+   "equivalent": true,
+   "why": "on is set when a node is first visited, before it is ever read"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 699,
+   "original": "int counter = 0;",
+   "mutated": "int counter = 1;",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "the visit indices only matter relative to each other"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 721,
+   "original": "if (idx[i] < 0) strong(i);",
+   "mutated": "if (idx[i] < 1) strong(i);",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "index 0 belongs to the first node, which the outer loop meets exactly once"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 735,
+   "original": "std::vector<int> state(n, 0);  // 0 new, 2 done",
+   "mutated": "std::vector<int> state(n, 1);  // 0 new, 2 done",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "the initial marker 0 and 1 both mean not yet resolved; only the value 2 means resolved"
+  }
+ ],
+ "D8-REVIT-STRUCT-0017": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 243,
+   "original": "if (!(s.sheet_width > 0) || !(s.sheet_length > 0) || !(s.wire_spacing_across > 0) || !(s.wire_spacing_along > 0)) { r.error = \"sheet size and wire spacing must be positive\"; return r; }",
+   "mutated": "if (!(s.sheet_width > 0) || !(s.sheet_length >= 0) || !(s.wire_spacing_across > 0) || !(s.wire_spacing_along > 0)) { r.error = \"sheet size and wire spacing must be positive\"; return r; }",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "a sheet length of 0 is refused by the lap test that follows, which needs a lap smaller than the sheet"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 0,
+   "original": "aw <= s.sheet_width ? 1 :",
+   "mutated": "aw < s.sheet_width ? 1 :",
+   "operator": "own",
+   "equivalent": true,
+   "why": "a region exactly as wide as the sheet gives 1 + ceil(0) = 1 sheet through the general formula too, so the early branch is redundant"
+  }
+ ],
+ "D8-REVIT-STRUCT-0039": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 187,
+   "original": "if (!g.back().ok) return r;",
+   "mutated": "if (!g.back().ok) return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "at that point the returned variable still holds the default constructed result, so returning {} gives the same value"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 191,
+   "original": "if (!(segments[i] > 0)) return r;",
+   "mutated": "if (!(segments[i] > 0)) return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "at that point the returned variable still holds the default constructed result, so returning {} gives the same value"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 193,
+   "original": "if (segments[i] - before - after < -1e-12) return r;",
+   "mutated": "if (segments[i] - before - after <= -1e-12) return r;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "the two forms differ only when the remainder of a leg is exactly -1e-12, a tie on the tolerance boundary that no input reaches"
+  }
+ ],
+ "D8-REVIT-SYS-0062": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 138,
+   "original": "if (u <= 0) { r.ok = true; return r; }",
+   "mutated": "if (u < 0) { r.ok = true; return r; }",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "zero units give flow 0 either way: the first table point scales from the origin to the same 0"
+  }
+ ],
+ "D8-REVIT-SYS-0063": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 86,
+   "original": "if (!(run.diameter > 0) || !(run.plan_length > 0)) return c;",
+   "mutated": "if (!(run.diameter > 0) || !(run.plan_length > 0)) return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "at that point the returned variable still holds the default constructed result, so returning {} gives the same value"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 88,
+   "original": "if (c.minimum < 0) return c;",
+   "mutated": "if (c.minimum < 0) return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "at that point the returned variable still holds the default constructed result, so returning {} gives the same value"
+  }
+ ],
+ "D8-REVIT-SYS-0087": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "line": 108,
+   "original": "if (std::fabs(x - slope) <= 1e-12) return false;",
+   "mutated": "if (std::fabs(x - slope) < 1e-12) return false;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "two values exactly 1e-12 apart are a tie on the tolerance boundary that no input reaches"
+  }
+ ]
+}

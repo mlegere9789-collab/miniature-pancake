@@ -1,0 +1,1070 @@
+[
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "h.sizes_are_diameters ? 0.5 : 1.0",
+  "new": "1.0",
+  "note": "diameters not halved",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "h.clockwise ? -1.0 : 1.0",
+  "new": "1.0",
+  "note": "clockwise ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "turns > kMaxHelixTurns",
+  "new": "turns > kMaxHelixTurns + 1",
+  "note": "501 turns accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "r0 + (r1 - r0) * t",
+  "new": "r1",
+  "note": "radius not interpolated",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "(height * t) * w",
+  "new": "(std::fabs(height) * t) * w",
+  "note": "negative height goes up",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "kHelixSamplesPerTurn = 32",
+  "new": "kHelixSamplesPerTurn = 16",
+  "note": "16 samples per turn",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "2.0 * kPi * turns * t",
+  "new": "kPi * turns * t",
+  "note": "half the turns",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (h.has_axis_end) {",
+  "new": "if (false) {",
+  "note": "axis end ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "const V3 v = Cross(w, u);",
+  "new": "const V3 v = Cross(u, w);",
+  "note": "twist handedness reversed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (!(turns > 0) ||",
+  "new": "if (turns < 0 ||",
+  "note": "0 turns accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "r1 = k * h.top_size;",
+  "new": "r1 = k * h.base_size;",
+  "note": "top size ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "turns = std::fabs(height) / h.turn_height;",
+  "new": "turns = std::fabs(height) / h.turn_height + 1;",
+  "note": "one turn too many from a turn height",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (!(h.turn_height > 0)) return fail(\"the turn height must be positive\");",
+  "new": "",
+  "note": "turn height not checked",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-DRAW-0020",
+  "tests": [
+   "extra::Sq11DraftingSpiralAndHelix"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (!(r0 > 0) || !(r1 > 0))",
+  "new": "if (!(r0 > 0))",
+  "note": "top size 0 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "(c * sp.col_distance) * sp.ucs.x + (r * sp.row_distance) * sp.ucs.y",
+  "new": "(c * sp.col_distance) * sp.ucs.y + (r * sp.row_distance) * sp.ucs.x",
+  "note": "rows and columns swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "(l * sp.level_distance) * sp.ucs.z",
+  "new": "(l * sp.level_distance) * sp.ucs.y",
+  "note": "levels along Y",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "sp.angle_deg / sp.count : sp.angle_deg / (sp.count - 1)",
+  "new": "sp.angle_deg / (sp.count - 1) : sp.angle_deg / sp.count",
+  "note": "steps swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "std::fabs(std::fabs(sp.angle_deg) - 360.0) < 1e-9 ?",
+  "new": "false ?",
+  "note": "full circle not special",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "sp.rotate ? RotateAbout(p, sp.a, au, k * step) : p + shift",
+  "new": "RotateAbout(p, sp.a, au, k * step)",
+  "note": "rotate flag ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "const V3 ref = 0.5 * (lo + hi);",
+  "new": "const V3 ref = sel[0];",
+  "note": "reference is the first point",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "const V3 d = sp.b - sp.a;",
+  "new": "const V3 d = sp.a - sp.b;",
+  "note": "axis direction reversed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (sp.rows < 1 || sp.cols < 1 || sp.levels < 1)",
+  "new": "if (sp.rows < 1 || sp.cols < 1)",
+  "note": "levels 0 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "(l * sp.level_distance)",
+  "new": "((l + 1) * sp.level_distance)",
+  "note": "level offset by one",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (sp.count < 1)",
+  "new": "if (sp.count < 0)",
+  "note": "count 0 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (sp.angle_deg == 0) return fail(\"the angle is zero\");",
+  "new": "",
+  "note": "angle 0 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "item.push_back(sp.rotate ?",
+  "new": "item.push_back(!sp.rotate ?",
+  "note": "rotate inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-MODIFY-0042",
+  "tests": [
+   "extra::Sq11DraftingArray3d"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "  for (int l = 0; l < sp.levels; ++l)\n    for (int r = 0; r < sp.rows; ++r)\n      for (int c = 0; c < sp.cols; ++c) {",
+  "new": "  for (int c = 0; c < sp.cols; ++c)\n    for (int r = 0; r < sp.rows; ++r)\n      for (int l = 0; l < sp.levels; ++l) {",
+  "note": "copy order changed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "(cross > 0 ? 1.0 : -1.0) * std::tan(turn / 4.0)",
+  "new": "1.0 * std::tan(turn / 4.0)",
+  "note": "fillet always counter-clockwise",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "std::tan(turn / 4.0)",
+  "new": "std::tan(turn / 2.0)",
+  "note": "fillet bulge for twice the angle",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "} else if (gap_type == 1) {",
+  "new": "} else if (gap_type == 2) {",
+  "note": "fillet and chamfer swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "-d[i].y * side * dist",
+  "new": "d[i].y * side * dist",
+  "note": "offset to the wrong side",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "return d >= 0 ? d : through_point_distance;",
+  "new": "return d > 0 ? d : through_point_distance;",
+  "note": "OFFSETDIST 0 means through",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "!(dist >= 0)",
+  "new": "!(dist > 0)",
+  "note": "distance 0 refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "      if (dot < 0) return false;\n",
+  "new": "",
+  "note": "reversal accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "side = cr > 1e-12 ? 1 : (cr < -1e-12 ? -1 : 0);",
+  "new": "side = cr > 1e-12 ? -1 : (cr < -1e-12 ? 1 : 0);",
+  "note": "through-point side reversed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "      if (t < -1e-9 || t > len[j - 1] + 1e-9 || s < -1e-9 || s > len[j] + 1e-9) return false;\n",
+  "new": "",
+  "note": "too large a distance accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (side * cross > 0) {",
+  "new": "if (side * cross < 0) {",
+  "note": "inside and outside swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "r.push_back({b[ns - 1], 0.0});",
+  "new": "r.push_back({a[ns - 1], 0.0});",
+  "note": "last vertex not offset to its end",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "gap_type < 0 || gap_type > 2",
+  "new": "gap_type < 0 || gap_type > 3",
+  "note": "gap type 3 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "(side != 1 && side != -1)",
+  "new": "(side != 1)",
+  "note": "right side refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0012",
+  "tests": [
+   "extra::Sq11DraftingOffsetGapTypes"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "r.push_back({b[j - 1], 0.0});\n      continue;",
+  "new": "r.push_back({a[j], 0.0});\n      continue;",
+  "note": "collinear corner at the next start",
+  "status": "SURVIVED"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0008",
+  "tests": [
+   "extra::Sq11DraftingMirrtext"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (mirrtext != 0) {",
+  "new": "if (mirrtext == 0) {",
+  "note": "MIRRTEXT inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0008",
+  "tests": [
+   "extra::Sq11DraftingMirrtext"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "o.mirrored = !t.mirrored;",
+  "new": "o.mirrored = true;",
+  "note": "mirror flag only set",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0008",
+  "tests": [
+   "extra::Sq11DraftingMirrtext"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "a.x + c * dx + s * dy",
+  "new": "a.x + c * dx - s * dy",
+  "note": "reflection x term",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0008",
+  "tests": [
+   "extra::Sq11DraftingMirrtext"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "2.0 * phi * 180.0 / kPi - t.angle_deg",
+  "new": "2.0 * phi * 180.0 / kPi + t.angle_deg",
+  "note": "direction added",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0008",
+  "tests": [
+   "extra::Sq11DraftingMirrtext"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "  if (a < 0) a += 360.0;\n",
+  "new": "",
+  "note": "no wrap of negative angles",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0008",
+  "tests": [
+   "extra::Sq11DraftingMirrtext"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "a.y + s * dx - c * dy",
+  "new": "a.y + s * dx + c * dy",
+  "note": "reflection y term",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0008",
+  "tests": [
+   "extra::Sq11DraftingMirrtext"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "o.angle_deg = Wrap360(",
+  "new": "o.angle_deg = (",
+  "note": "angle not wrapped at all",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0005",
+  "tests": [
+   "extra::Sq11DraftingDimassoc"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "DimPart::Arrowhead, DimPart::Arrowhead, DimPart::Text};",
+  "new": "DimPart::Arrowhead, DimPart::Arrowhead};",
+  "note": "exploded dimension without the text",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0005",
+  "tests": [
+   "extra::Sq11DraftingDimassoc"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "d.associative = mode == 2;",
+  "new": "d.associative = mode >= 1;",
+  "note": "mode 1 associative",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0005",
+  "tests": [
+   "extra::Sq11DraftingDimassoc"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (d.associative && (d.i0 == index || d.i1 == index))",
+  "new": "if (d.associative)",
+  "note": "every point moves every dimension",
+  "status": "SURVIVED"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0005",
+  "tests": [
+   "extra::Sq11DraftingDimassoc"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (d.associative && (d.i0 == index || d.i1 == index))",
+  "new": "if (d.i0 == index || d.i1 == index)",
+  "note": "plain dimensions follow too",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0005",
+  "tests": [
+   "extra::Sq11DraftingDimassoc"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "d.i1 = i1;",
+  "new": "d.i1 = i0;",
+  "note": "second point tie lost",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0005",
+  "tests": [
+   "extra::Sq11DraftingDimassoc"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "std::fabs(doc.points[i1].x - doc.points[i0].x);\n  doc.dims.push_back(d);",
+  "new": "std::fabs(doc.points[i1].y - doc.points[i0].y);\n  doc.dims.push_back(d);",
+  "note": "measured along Y",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0005",
+  "tests": [
+   "extra::Sq11DraftingDimassoc"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "  if (mode == 0)\n",
+  "new": "  if (mode == 3)\n",
+  "note": "mode 0 not exploded",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SYSVAR-0005",
+  "tests": [
+   "extra::Sq11DraftingDimassoc"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "  doc.dims.push_back(d);\n",
+  "new": "",
+  "note": "dimension not stored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0487",
+  "tests": [
+   "extra::Sq11DraftingPolysides"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (sides == 0) sides =",
+  "new": "if (sides == 1) sides =",
+  "note": "0 sides does not use POLYSIDES",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0487",
+  "tests": [
+   "extra::Sq11DraftingPolysides"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "sides < 3 || sides > 1024",
+  "new": "sides < 2 || sides > 1024",
+  "note": "2 sides accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0487",
+  "tests": [
+   "extra::Sq11DraftingPolysides"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "sides < 3 || sides > 1024",
+  "new": "sides < 3 || sides > 1025",
+  "note": "1025 sides accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0487",
+  "tests": [
+   "extra::Sq11DraftingPolysides"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "radius / std::cos(kPi / sides)",
+  "new": "radius",
+  "note": "circumscribed radius not enlarged",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0487",
+  "tests": [
+   "extra::Sq11DraftingPolysides"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "(inscribed ? 0.0 : kPi / sides)",
+  "new": "0.0",
+  "note": "circumscribed start not half a step",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0487",
+  "tests": [
+   "extra::Sq11DraftingPolysides"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "a0 + k * step), centre.y",
+  "new": "a0 - k * step), centre.y",
+  "note": "clockwise polygon",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0487",
+  "tests": [
+   "extra::Sq11DraftingPolysides"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "!(radius > 0)",
+  "new": "!(radius >= 0)",
+  "note": "radius 0 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0487",
+  "tests": [
+   "extra::Sq11DraftingPolysides"
+  ],
+  "tu": "sq11_drafting_geom.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "start_deg * kPi / 180.0",
+  "new": "start_deg",
+  "note": "start angle in radians",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "u.y = RotateAbout(old.y, o, old.x, angle_deg); u.z = RotateAbout(old.z, o, old.x, angle_deg);",
+  "new": "u.y = RotateAbout(old.y, o, old.x, -angle_deg); u.z = RotateAbout(old.z, o, old.x, -angle_deg);",
+  "note": "X rotation reversed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "u.z = RotateAbout(old.z, o, old.y, angle_deg); u.x = RotateAbout(old.x, o, old.y, angle_deg);",
+  "new": "u.z = RotateAbout(old.z, o, old.y, -angle_deg); u.x = RotateAbout(old.x, o, old.y, -angle_deg);",
+  "note": "Y rotation reversed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "u.x = RotateAbout(old.x, o, old.z, angle_deg); u.y = RotateAbout(old.y, o, old.z, angle_deg);",
+  "new": "u.x = RotateAbout(old.x, o, old.z, -angle_deg); u.y = RotateAbout(old.y, o, old.z, -angle_deg);",
+  "note": "Z rotation reversed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "angle_deg = s.Num(\"UCSAXISANG\");",
+  "new": "angle_deg = 90;",
+  "note": "default fixed at 90",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "static_cast<char>(std::toupper(static_cast<unsigned char>(axis)))",
+  "new": "axis",
+  "note": "lower-case axis refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "else if (a == 'Z') {",
+  "new": "else if (a == 'Q') {",
+  "note": "Z axis missing",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (!std::isfinite(angle_deg)) return false;",
+  "new": "",
+  "note": "non-finite angle accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (a == 'X') { u.y",
+  "new": "if (a == 'Q') { u.y",
+  "note": "X axis missing",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0582",
+  "tests": [
+   "extra::Sq11DraftingUcsAxisAngle"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "else if (a == 'Y') {",
+  "new": "else if (a == 'Q') {",
+  "note": "Y axis missing",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "} else if (t[i] == 'G' && i + 1 == t.size()) {\n    deg = a * 360.0 / 400.0;",
+  "new": "} else if (t[i] == 'G' && i + 1 == t.size()) {\n    deg = a * 360.0 / 360.0;",
+  "note": "grads suffix as degrees",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "(toward_west ? base + deg : base - deg) : (toward_west ? base - deg : base + deg)",
+  "new": "(toward_west ? base - deg : base + deg) : (toward_west ? base - deg : base + deg)",
+  "note": "N..W as N..E",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "u.angdir == 1 ? -rel : rel",
+  "new": "rel",
+  "note": "ANGDIR ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "radians = u.angbase + (u.angdir",
+  "new": "radians = (u.angdir",
+  "note": "ANGBASE ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "} else if (t[i] == 'R' && i + 1 == t.size()) {\n    deg = a * 180.0 / kPi;",
+  "new": "} else if (t[i] == 'R' && i + 1 == t.size()) {\n    deg = a;",
+  "note": "radians suffix as degrees",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "deg += (std::signbit(a) ? -m : m) / 60.0;",
+  "new": "deg += (std::signbit(a) ? -m : m) / 100.0;",
+  "note": "minutes divided by 100",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "deg >= 0 && deg <= 90",
+  "new": "deg >= 0 && deg <= 91",
+  "note": "bearing 91 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "    else if (u.aunits == 3) deg = a * 180.0 / kPi;\n",
+  "new": "",
+  "note": "AUNITS 3 ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "std::atan2(cursor.y - base.y, cursor.x - base.x)",
+  "new": "std::atan2(cursor.x - base.x, cursor.y - base.y)",
+  "note": "drag angle axes swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (copy) return {pts, r};",
+  "new": "if (copy) return {r, pts};",
+  "note": "copy order reversed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "return new_deg - reference_deg;",
+  "new": "return reference_deg - new_deg;",
+  "note": "reference rotation reversed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "const double base = ns == 'N' ? 90.0 : 270.0;",
+  "new": "const double base = 90.0;",
+  "note": "S bearings as N",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "base.x + c * (p.x - base.x) - s * (p.y - base.y)",
+  "new": "base.x + c * (p.x - base.x) + s * (p.y - base.y)",
+  "note": "rotation sign in x",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (u.aunits == 2) deg = a * 360.0 / 400.0;",
+  "new": "if (u.aunits == 2) deg = a;",
+  "note": "AUNITS 2 plain number as degrees",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "deg += (std::signbit(a) ? -sec : sec) / 3600.0;",
+  "new": "deg += (std::signbit(a) ? -sec : sec) / 360.0;",
+  "note": "seconds divided by 360",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-0042",
+  "tests": [
+   "extra::Sq11DraftingAngleInputAndRotate"
+  ],
+  "tu": "sq11_drafting_angles.cpp",
+  "header": "cad2d_sq11_geom.h",
+  "old": "if (t.size() < 3 || (t.back() != 'E' && t.back() != 'W')) return false;",
+  "new": "if (t.size() < 2 || (t.back() != 'E' && t.back() != 'W')) return false;",
+  "note": "bearing without a number accepted",
+  "status": "SURVIVED"
+ }
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 55,
+"original": "ms::MkSwitch(\"view.scope_box_visible\", false),",
+"mutated": "ms::MkSwitch(\"view.scope_box_visible\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 55,
+"original": "ms::MkSwitch(\"view.scope_box_visible\", false),",
+"mutated": "ms::MkSwitch(\"view.scope_box_visiblex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

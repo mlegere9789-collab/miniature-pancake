@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 52,
+"original": "MkChoice(\"var.defaultlightingtype\", {\"legacy\", \"modern\"}, \"modern\"),",
+"mutated": "MkChoice(\"var.defaultlightingtype\", {\"legacy\", \"modern\"}, \"legacy\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 52,
+"original": "MkChoice(\"var.defaultlightingtype\", {\"legacy\", \"modern\"}, \"modern\"),",
+"mutated": "MkChoice(\"var.defaultlightingtypex\", {\"legacy\", \"modern\"}, \"modern\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 52,
+"original": "MkChoice(\"var.defaultlightingtype\", {\"legacy\", \"modern\"}, \"modern\"),",
+"mutated": "MkChoice(\"var.defaultlightingtype\", {\"legacyz\", \"modern\"}, \"modern\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 52,
+"original": "MkChoice(\"var.defaultlightingtype\", {\"legacy\", \"modern\"}, \"modern\"),",
+"mutated": "MkChoice(\"var.defaultlightingtype\", {\"modern\"}, \"modern\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

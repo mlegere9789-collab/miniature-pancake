@@ -1,0 +1,93 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeGreyscaleIsTheRec709LuminanceOfTheImage"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_tone.h"
+ ],
+ "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 1,
+ "baseline": {
+  "extra::Sq11OutscapeGreyscaleIsTheRec709LuminanceOfTheImage": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeGreyscaleIsTheRec709LuminanceOfTheImage"
+   ]
+  }
+ },
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 60,
+   "function": "dino8::kernel::outscape::GreyscaleDisplay(dino8::kernel::outscape::Rgb3 const&)",
+   "original": "  return {g, g, g};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: greyscale: pure red gives grey 0.49844 in every channel",
+   "killed_by": "extra::Sq11OutscapeGreyscaleIsTheRec709LuminanceOfTheImage"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_tone.h :: dino8::kernel::outscape::GreyscaleDisplay(dino8::kernel::outscape::Rgb3 const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 3.1,
+  "per_mutant_wall": 3.1,
+  "per_mutant_worker_mean": 3.1,
+  "build_mean": 3.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_tone.h",
+   "line": 60,
+   "function": "dino8::kernel::outscape::GreyscaleDisplay(dino8::kernel::outscape::Rgb3 const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {g, g, g};",
+   "mutated": "  return {};",
+   "build_seconds": 3.1,
+   "killed_by": "extra::Sq11OutscapeGreyscaleIsTheRec709LuminanceOfTheImage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: greyscale: pure red gives grey 0.49844 in every channel",
+   "test_seconds": 0.01,
+   "seconds": 3.12
+  }
+ ]
+}

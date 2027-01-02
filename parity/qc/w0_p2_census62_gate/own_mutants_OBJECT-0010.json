@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 32,
+"original": "{\"object.camera_add\", \"camera\", \"Camera\"},",
+"mutated": "{\"object.camera_add~\", \"camera\", \"Camera\"},",
+"status": "killed",
+"literal": "\"object.camera_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 32,
+"original": "{\"object.camera_add\", \"camera\", \"Camera\"},",
+"mutated": "{\"object.camera_add\", \"camera~\", \"Camera\"},",
+"status": "killed",
+"literal": "\"camera\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 32,
+"original": "{\"object.camera_add\", \"camera\", \"Camera\"},",
+"mutated": "{\"object.camera_add\", \"camera\", \"Camera~\"},",
+"status": "killed",
+"literal": "\"Camera\""
+}
+]

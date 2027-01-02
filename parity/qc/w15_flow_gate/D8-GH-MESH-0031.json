@@ -1,0 +1,566 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq24FlowConvexHull3DClosedFormSolids"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq24Flow.cpp:264-290"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp"
+ ],
+ "commit": "28ca5fec86c7fff485c3dfb0b6485ef49d7412d8",
+ "seed": "1",
+ "executed_line_count": 18,
+ "candidate_mutants": 28,
+ "baseline": {
+  "extra::Sq24FlowConvexHull3DClosedFormSolids": {
+   "seconds": 0.02,
+   "checks_ok": 48,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24FlowConvexHull3DClosedFormSolids"
+   ]
+  }
+ },
+ "mutants_tried": 17,
+ "killed": 13,
+ "survived": 3,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.8125,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 279,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const Point3d first = pts[0];",
+   "mutated": "        const Point3d first = pts[1];",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 280,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&) const",
+   "original": "        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) < first.DistanceTo(b); })->DistanceTo(first);",
+   "mutated": "        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) <= first.DistanceTo(b); })->DistanceTo(first);",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 281,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!(std::fabs(hull.Volume()) > 1e-9 * span * span * span)) { c.Fail(\"The points are flat, so no solid hull exists\"); return; }",
+   "mutated": "        if (!(std::fabs(hull.Volume()) > 1e-9 / span * span * span)) { c.Fail(\"The points are flat, so no solid hull exists\"); return; }",
+   "operator": "arith",
+   "desc": "* -> /"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 272,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Value& v : c.List(0)) {",
+   "mutated": "      for (const Value& v : c.List(1)) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: no error (Convex Hull 3D could not build the hull: dino8::kernel::ConvexHull: needs at least 4 points - fewer can't bound a nonzero 3D volume)",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 274,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!v.AsPoint(p) || !FinitePt(p)) { c.Fail(\"Every item must be a finite point\"); return; }",
+   "mutated": "        if (!v.AsPoint(p) || FinitePt(p)) { c.Fail(\"Every item must be a finite point\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: no error (Every item must be a finite point)",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 275,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        pts.push_back(p);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: no error (Convex Hull 3D could not build the hull: dino8::kernel::ConvexHull: needs at least 4 points - fewer can't bound a nonzero 3D volume)",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 274,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!v.AsPoint(p) || !FinitePt(p)) { c.Fail(\"Every item must be a finite point\"); return; }",
+   "mutated": "        if (!v.AsPoint(p) && !FinitePt(p)) { c.Fail(\"Every item must be a finite point\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D: an item that is not a point is flagged",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 280,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&) const",
+   "original": "        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) < first.DistanceTo(b); })->DistanceTo(first);",
+   "mutated": "        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) > first.DistanceTo(b); })->DistanceTo(first);",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D refuses tilted plane [solved]: flagged, no mesh",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 281,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!(std::fabs(hull.Volume()) > 1e-9 * span * span * span)) { c.Fail(\"The points are flat, so no solid hull exists\"); return; }",
+   "mutated": "        if (!(std::fabs(hull.Volume()) >= 1e-9 * span * span * span)) { c.Fail(\"The points are flat, so no solid hull exists\"); return; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D refuses one repeated point [solved]: flagged, no mesh",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 284,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (int i = 0; i < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));",
+   "mutated": "        for (int i = 0; i + 1 < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: Vertices are exactly the 8 corners",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 284,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (int i = 0; i < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));",
+   "mutated": "        for (int i = 1; i < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: Vertices are exactly the 8 corners",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 285,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        c.Out(0, Value::MeshV(hull));",
+   "mutated": "        c.Out(1, Value::MeshV(hull));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: 8 vertices and 12 triangles (got 0 and 0)",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 285,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        c.Out(0, Value::MeshV(hull));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: 8 vertices and 12 triangles (got 0 and 0)",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 286,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        c.OutList(1, verts);",
+   "mutated": "        c.OutList(-1, verts);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 286,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        c.OutList(1, verts);",
+   "mutated": "        c.OutList(0, verts);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: Vertices are exactly the 8 corners",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 288,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        c.Fail(std::string(\"Convex Hull 3D could not build the hull: \") + e.what());",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D refuses three points [solved]: flagged, no mesh",
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 288,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "        c.Fail(std::string(\"Convex Hull 3D could not build the hull: \") - e.what());",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:288:73: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp :: dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 12,
+   "survived": 2,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp :: dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 152.6,
+  "per_mutant_wall": 9.0,
+  "per_mutant_worker_mean": 17.5,
+  "build_mean": 17.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 272,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (const Value& v : c.List(0)) {",
+   "mutated": "      for (const Value& v : c.List(1)) {",
+   "build_seconds": 16.2,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: no error (Convex Hull 3D could not build the hull: dino8::kernel::ConvexHull: needs at least 4 points - fewer can't bound a nonzero 3D volume)",
+   "test_seconds": 0.03,
+   "seconds": 16.29
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 274,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!v.AsPoint(p) || !FinitePt(p)) { c.Fail(\"Every item must be a finite point\"); return; }",
+   "mutated": "        if (!v.AsPoint(p) || FinitePt(p)) { c.Fail(\"Every item must be a finite point\"); return; }",
+   "build_seconds": 16.62,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: no error (Every item must be a finite point)",
+   "test_seconds": 0.02,
+   "seconds": 16.72
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 275,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        pts.push_back(p);",
+   "mutated": "        ;",
+   "build_seconds": 16.14,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: no error (Convex Hull 3D could not build the hull: dino8::kernel::ConvexHull: needs at least 4 points - fewer can't bound a nonzero 3D volume)",
+   "test_seconds": 0.03,
+   "seconds": 16.2
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 274,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "        if (!v.AsPoint(p) || !FinitePt(p)) { c.Fail(\"Every item must be a finite point\"); return; }",
+   "mutated": "        if (!v.AsPoint(p) && !FinitePt(p)) { c.Fail(\"Every item must be a finite point\"); return; }",
+   "build_seconds": 18.37,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D: an item that is not a point is flagged",
+   "test_seconds": 0.03,
+   "seconds": 18.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 279,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        const Point3d first = pts[0];",
+   "mutated": "        const Point3d first = pts[1];",
+   "build_seconds": 20.12,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 20.19
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 280,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) < first.DistanceTo(b); })->DistanceTo(first);",
+   "mutated": "        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) > first.DistanceTo(b); })->DistanceTo(first);",
+   "build_seconds": 19.69,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D refuses tilted plane [solved]: flagged, no mesh",
+   "test_seconds": 0.02,
+   "seconds": 19.77
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 280,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) < first.DistanceTo(b); })->DistanceTo(first);",
+   "mutated": "        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) <= first.DistanceTo(b); })->DistanceTo(first);",
+   "build_seconds": 17.02,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 17.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 281,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        if (!(std::fabs(hull.Volume()) > 1e-9 * span * span * span)) { c.Fail(\"The points are flat, so no solid hull exists\"); return; }",
+   "mutated": "        if (!(std::fabs(hull.Volume()) > 1e-9 / span * span * span)) { c.Fail(\"The points are flat, so no solid hull exists\"); return; }",
+   "build_seconds": 16.7,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 16.83
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 281,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "        if (!(std::fabs(hull.Volume()) > 1e-9 * span * span * span)) { c.Fail(\"The points are flat, so no solid hull exists\"); return; }",
+   "mutated": "        if (!(std::fabs(hull.Volume()) >= 1e-9 * span * span * span)) { c.Fail(\"The points are flat, so no solid hull exists\"); return; }",
+   "build_seconds": 16.51,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D refuses one repeated point [solved]: flagged, no mesh",
+   "test_seconds": 0.02,
+   "seconds": 16.58
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 284,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "        for (int i = 0; i < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));",
+   "mutated": "        for (int i = 0; i + 1 < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));",
+   "build_seconds": 16.85,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: Vertices are exactly the 8 corners",
+   "test_seconds": 0.03,
+   "seconds": 16.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 284,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        for (int i = 0; i < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));",
+   "mutated": "        for (int i = 1; i < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));",
+   "build_seconds": 18.67,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: Vertices are exactly the 8 corners",
+   "test_seconds": 0.02,
+   "seconds": 18.72
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 285,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        c.Out(0, Value::MeshV(hull));",
+   "mutated": "        c.Out(1, Value::MeshV(hull));",
+   "build_seconds": 19.4,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: 8 vertices and 12 triangles (got 0 and 0)",
+   "test_seconds": 0.03,
+   "seconds": 19.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 285,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        c.Out(0, Value::MeshV(hull));",
+   "mutated": "        ;",
+   "build_seconds": 19.5,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: 8 vertices and 12 triangles (got 0 and 0)",
+   "test_seconds": 0.02,
+   "seconds": 19.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 286,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "        c.OutList(1, verts);",
+   "mutated": "        c.OutList(-1, verts);",
+   "build_seconds": 19.63,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 19.73
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 288,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        c.Fail(std::string(\"Convex Hull 3D could not build the hull: \") + e.what());",
+   "mutated": "        c.Fail(std::string(\"Convex Hull 3D could not build the hull: \") - e.what());",
+   "build_seconds": 7.34,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:288:73: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)",
+   "seconds": 7.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 286,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "        c.OutList(1, verts);",
+   "mutated": "        c.OutList(0, verts);",
+   "build_seconds": 19.09,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D cube [solved]: Vertices are exactly the 8 corners",
+   "test_seconds": 0.03,
+   "seconds": 19.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 288,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        c.Fail(std::string(\"Convex Hull 3D could not build the hull: \") + e.what());",
+   "mutated": "        ;",
+   "build_seconds": 17.59,
+   "killed_by": "extra::Sq24FlowConvexHull3DClosedFormSolids",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Convex Hull 3D refuses three points [solved]: flagged, no mesh",
+   "test_seconds": 0.02,
+   "seconds": 17.65
+  }
+ ]
+}

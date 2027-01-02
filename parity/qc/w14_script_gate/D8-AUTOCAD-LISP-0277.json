@@ -1,0 +1,76 @@
+{
+ "row": "D8-AUTOCAD-LISP-0277",
+ "test": "extra::Sq16ScriptLisp0277Snvalid",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1373,
+   "operator": "bool-literal",
+   "original": "  if (s.empty() || s.size() > 255) return false;",
+   "mutated": "  if (s.empty() || s.size() > 255) return true;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1375,
+   "operator": "relational",
+   "original": "  for (size_t k = 0; k < s.size(); ++k) {",
+   "mutated": "  for (size_t k = 0; k > s.size(); ++k) {",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1377,
+   "operator": "negation",
+   "original": "    if (c < 32 || c == 127) return false;",
+   "mutated": "    if (!(c < 32 || c == 127)) return false;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1378,
+   "operator": "bool-literal",
+   "original": "    if (bad.find(s[k]) != std::string::npos) return false;",
+   "mutated": "    if (bad.find(s[k]) != std::string::npos) return true;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1379,
+   "operator": "literal-int",
+   "original": "    if (s[k] == '|' && !(bar_ok && k != 0 && k + 1 != s.size())) return false;",
+   "mutated": "    if (s[k] == '|' && !(bar_ok && k != 0 && k + 0 != s.size())) return false;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1381,
+   "operator": "bool-literal",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1544,
+   "operator": "literal-int",
+   "original": "    NeedArgs(\"snvalid\", a, 1, 2);",
+   "mutated": "    NeedArgs(\"snvalid\", a, 1, 3);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1545,
+   "operator": "literal-int",
+   "original": "    const std::string& s = NeedStr(\"snvalid\", a[0]);",
+   "mutated": "    const std::string& s = NeedStr(\"snvalid\", a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1546,
+   "operator": "logical",
+   "original": "    const bool bar = a.size() == 2 && !IsNil(a[1]) && !(a[1].t == Value::T::Int && a[1].i == 0);",
+   "mutated": "    const bool bar = a.size() == 2 && !IsNil(a[1]) && !(a[1].t == Value::T::Int || a[1].i == 0);",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

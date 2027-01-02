@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 47,
+"original": "MkWhole(\"shader.bevel.samples\", 8, 2, 128),",
+"mutated": "MkWhole(\"shader.bevel.samples\", 9, 2, 128),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 47,
+"original": "MkWhole(\"shader.bevel.samples\", 8, 2, 128),",
+"mutated": "MkWhole(\"shader.bevel.samplesx\", 8, 2, 128),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 47,
+"original": "MkWhole(\"shader.bevel.samples\", 8, 2, 128),",
+"mutated": "MkWhole(\"shader.bevel.samples\", 8, 3, 128),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 47,
+"original": "MkWhole(\"shader.bevel.samples\", 8, 2, 128),",
+"mutated": "MkWhole(\"shader.bevel.samples\", 8, 1, 128),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 47,
+"original": "MkWhole(\"shader.bevel.samples\", 8, 2, 128),",
+"mutated": "MkWhole(\"shader.bevel.samples\", 8, 2, 129),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 47,
+"original": "MkWhole(\"shader.bevel.samples\", 8, 2, 128),",
+"mutated": "MkWhole(\"shader.bevel.samples\", 8, 2, 127),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

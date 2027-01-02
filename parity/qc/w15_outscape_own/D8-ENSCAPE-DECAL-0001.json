@@ -1,0 +1,54 @@
+{
+ "row": "D8-ENSCAPE-DECAL-0001",
+ "tests": [
+  "extra::Sq21OutscapeDecalProjectsAlongItsDirectionWithinABox"
+ ],
+ "mutants": [
+  {
+   "name": "d1_vsign",
+   "status": "killed",
+   "detail": "FAILED: wall point (1, 2) maps to (0, 0)"
+  },
+  {
+   "name": "d1_u_by_height",
+   "status": "killed",
+   "detail": "FAILED: a 4 x 1 decal maps x / 4 and z / 1"
+  },
+  {
+   "name": "d1_depth_ignored",
+   "status": "killed",
+   "detail": "FAILED: the far face is in, a hair beyond it is out"
+  },
+  {
+   "name": "d1_strict_width",
+   "status": "killed",
+   "detail": "FAILED: wall point (1, 2) maps to (0, 0)"
+  },
+  {
+   "name": "d1_depth_axis_up",
+   "status": "killed",
+   "detail": "FAILED: wall point (1, 2) maps to (0, 0)"
+  },
+  {
+   "name": "d1_no_depth_positive",
+   "status": "killed",
+   "detail": "FAILED: a depth of 0 never contains a point"
+  },
+  {
+   "name": "d1_height_by_width",
+   "status": "killed",
+   "detail": "FAILED: the 4 x 1 box is 4 wide and 1 high"
+  },
+  {
+   "name": "d1_no_finite_point",
+   "status": "killed",
+   "detail": "FAILED: a point that is not finite is outside"
+  },
+  {
+   "name": "d1_outside_uv_kept",
+   "status": "killed",
+   "detail": "FAILED: outside the box the coordinates stay 0"
+  }
+ ],
+ "justified_equivalent": {}
+}

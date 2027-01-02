@@ -1,0 +1,72 @@
+[
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "deviation sampled at the midpoint only",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "angle limit doubled",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "Min Length needs both halves short",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "Max Length 0 treated as a limit",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "negative Min Length accepted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "Tolerance 0 accepted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "Count is the point count",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "chord measured along x only",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "turn angle of a span with one missing tangent",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-CURVE-0093",
+  "test": "extra::Sq11FlowCurveToPolylineTolerances",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "25 halvings",
+  "result": "killed"
+ }
+]

@@ -1,0 +1,123 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_view.h"
+ ],
+ "commit": "23ea8fd4749073b96b0e24ba0467d37048ce32b0",
+ "seed": "2",
+ "executed_line_count": 1,
+ "candidate_mutants": 7,
+ "baseline": {
+  "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 1,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.5,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 137,
+   "function": "dino8::kernel::outscape::PanoramaSizeForHeight(int)",
+   "original": "inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }",
+   "mutated": "inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx >= 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 137,
+   "function": "dino8::kernel::outscape::PanoramaSizeForHeight(int)",
+   "original": "inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }",
+   "mutated": "inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx > 1 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: panorama size: 1 -> 2 x 1 and 2160 -> 4320 x 2160",
+   "killed_by": "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::PanoramaSizeForHeight(int)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 19.5,
+  "per_mutant_wall": 9.8,
+  "per_mutant_worker_mean": 9.8,
+  "build_mean": 9.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 137,
+   "function": "dino8::kernel::outscape::PanoramaSizeForHeight(int)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }",
+   "mutated": "inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx >= 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }",
+   "build_seconds": 10.24,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 10.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 137,
+   "function": "dino8::kernel::outscape::PanoramaSizeForHeight(int)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }",
+   "mutated": "inline PanoSize PanoramaSizeForHeight(int heightPx) { return heightPx > 1 ? PanoSize{2 * heightPx, heightPx} : PanoSize{}; }",
+   "build_seconds": 9.22,
+   "killed_by": "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: panorama size: 1 -> 2 x 1 and 2160 -> 4320 x 2160",
+   "test_seconds": 0.01,
+   "seconds": 9.24
+  }
+ ]
+}

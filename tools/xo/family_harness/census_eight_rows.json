@@ -1,0 +1,462 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+   },
+   {
+    "id": "c2",
+    "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+   },
+   {
+    "id": "c3",
+    "text": "the bounding box is the cube from minus to plus half the edge length"
+   },
+   {
+    "id": "c4",
+    "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 4 sizes and 4 refusals; expected values from the closed forms in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0522",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) MakeCubeMesh; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5851; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MakeCubeMesh",
+  "rest": "the interactive drawing of the cube with the pointer, its placement on the work plane and cursor, the alignment options and the typed values of the tool",
+  "split_id": "D8-BLENDER-SPLITB-5851",
+  "statement": "Add Cube (kernel MakeCubeMesh): a cube centred on the origin with the given edge length has 8 vertices, 12 edges and 6 quad faces, the area 6 s^2, the volume s^3 as a closed manifold, and corners at plus and minus half the edge length on every axis; an edge length that is not positive and finite is refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightAddCube",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area and volume, 1e-5 on positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+   },
+   {
+    "id": "c2",
+    "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+   },
+   {
+    "id": "c3",
+    "text": "the bounding box is the circle extent in x and y (the first vertex on the positive x axis) and plus and minus half the depth in z"
+   },
+   {
+    "id": "c4",
+    "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 9 shapes and 6 refusals; expected values from the closed forms in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0524",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) MakeCylinderMesh; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5852; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MakeCylinderMesh",
+  "rest": "the interactive drawing of the cylinder with the pointer, its placement on the work plane and cursor, the option of a different top radius and the typed values of the tool; the n-gon caps of cylinders with more than 4 sides (the kernel splits them into n - 2 triangles by its shared ear-clipping routine, which is not gated here)",
+  "split_id": "D8-BLENDER-SPLITB-5852",
+  "statement": "Add Cylinder (kernel MakeCylinderMesh with the three cap choices): a prism of n sides on a circle of the given radius, centred on the origin with its axis along z and the given depth, has 2n side vertices; with n-gon caps and 3 or 4 sides each cap is stored as one face (caps of more than 4 sides are not claimed), with triangle-fan caps a centre vertex is added to each cap, and without caps the tube is open; the area, the volume (n / 2 r^2 sin(2 pi / n) times the depth for the capped solids) and the bounding box equal the closed form; fewer than 3 sides and a radius or depth that is not positive are refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightAddCylinder",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area and volume, 1e-5 on positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+   },
+   {
+    "id": "c2",
+    "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+   },
+   {
+    "id": "c3",
+    "text": "every vertex lies on the sphere of the radius and the bounding box is symmetric about the origin"
+   },
+   {
+    "id": "c4",
+    "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 5 levels and 4 refusals; expected values from an independent subdivision in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0526",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) MakeIcoSphereMesh; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5853; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MakeIcoSphereMesh",
+  "rest": "the interactive drawing of the sphere with the pointer, its placement on the work plane and cursor, and the typed values of the tool",
+  "split_id": "D8-BLENDER-SPLITB-5853",
+  "statement": "Add Ico Sphere (kernel MakeIcoSphereMesh): subdivision level s of the icosahedron has 10 * 4^(s-1) + 2 vertices, 30 * 4^(s-1) edges and 20 * 4^(s-1) triangles, every vertex lies on the sphere of the given radius, and the area and volume of the closed triangle mesh equal the values of the subdivided icosahedron projected on that sphere; a level below 1 or above 8 and a radius that is not positive are refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightAddIcoSphere",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area and volume, 1e-5 on positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+   },
+   {
+    "id": "c2",
+    "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+   },
+   {
+    "id": "c3",
+    "text": "every vertex lies on the sphere of the radius, the poles give the full extent in z"
+   },
+   {
+    "id": "c4",
+    "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 6 shapes and 5 refusals; expected values from the ring formulas in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0525",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) MakeUvSphereMesh; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5854; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MakeUvSphereMesh",
+  "rest": "the interactive drawing of the sphere with the pointer, its placement on the work plane and cursor, and the typed values of the tool",
+  "split_id": "D8-BLENDER-SPLITB-5854",
+  "statement": "Add UV Sphere (kernel MakeUvSphereMesh): s segments and r rings give s (r - 1) + 2 vertices (two poles on the z axis and r - 1 rings of s points), s (2 r - 1) edges and s r faces (triangles at the poles, quads between rings), every vertex on the sphere of the given radius, and the area and volume of the closed polyhedron equal the values built from the ring formulas; fewer than 3 segments, fewer than 2 rings and a radius that is not positive and finite are refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightAddUvSphere",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area and volume, 1e-5 on positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+   },
+   {
+    "id": "c2",
+    "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+   },
+   {
+    "id": "c3",
+    "text": "the bounding box is the base circle extent and the height from 0 to the apex"
+   },
+   {
+    "id": "c4",
+    "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 6 shapes and 8 refusals; expected values from the closed forms in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0523",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) MakeConeMeshByCounts; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5855; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MakeConeMeshByCounts",
+  "rest": "the interactive drawing of the cone with the pointer, its placement on the work plane and cursor, the option of a top radius, and the typed values of the tool",
+  "split_id": "D8-BLENDER-SPLITB-5855",
+  "statement": "Add Cone (kernel MakeConeMeshByCounts): a cone with its base circle on z = 0 and its apex at the given height, built as rows of planar quads and a fan of triangles at the apex, with a triangle-fan cap on the base when asked, has radial * rows + 1 vertices (one more with the cap), radial * (rows - 1) quads and radial triangles (radial more for the cap); with the cap the volume is 1 / 3 times the base polygon area times the height; the area and bounding box equal the closed form; fewer than 1 row, fewer than 3 sides and a radius or height that is not positive and finite are refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightAddCone",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area and volume, 1e-5 on positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts, area, volume and closedness equal the closed form of the extruded prisms"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 11 extrusions on a cube, a tetrahedron and quad sheets and 2 refusals; expected values by construction in tools/xo/family_harness/gen_meshops.py helpers called from gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0527",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) ExtrudeFaceRegion; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5856; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ExtrudeFaceRegion",
+  "rest": "the interactive gizmo, dragging with the pointer, the axis and orientation of the move, constraints, the proportional options and selection after the extrude",
+  "split_id": "D8-BLENDER-SPLITB-5856",
+  "statement": "Extrude Region (kernel ExtrudeFaceRegion): each group of selected faces that touch along edges moves along its own normal by the distance (negative inward; faces that meet on an edge of three faces count as touching) and walls join it to the outline of the group, with no wall between two selected faces, so that vertex, edge and face counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightExtrudeRegion",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area, volume and positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts, area, volume and closedness equal the closed form of the separate prisms"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 7 extrusions on a cube, a tetrahedron and quad sheets and 2 refusals; expected values by construction in tools/xo/family_harness/gen_meshops.py helpers called from gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0530",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) ExtrudeIndividualFaces; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5857; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ExtrudeIndividualFaces",
+  "rest": "the interactive gizmo, dragging with the pointer, the move along normals as an option and the selection after the extrude",
+  "split_id": "D8-BLENDER-SPLITB-5857",
+  "statement": "Extrude Individual (kernel ExtrudeIndividualFaces): every listed face is extruded on its own along its unit normal by the distance and joined to its old outline by one wall quad per edge, also where two listed faces are neighbours (their walls then coincide), unlisted faces stay; counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction, an empty list changes nothing, and a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightExtrudeIndividual",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area, volume and positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts, area, volume and closedness equal the closed form of the surface of revolution"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "a zero axis, zero steps and a single profile point are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 11 spins of closed and open profiles and 6 refusals; expected values by rotation about the axis in tools/xo/family_harness/gen_meshops.py helpers called from gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0539",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) ScrewPolyline; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5858; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ScrewPolyline",
+  "rest": "the interactive gizmo, the axis taken from the view, the centre taken from the cursor, the duplicate and merge options and the selection after the spin",
+  "split_id": "D8-BLENDER-SPLITB-5858",
+  "statement": "Spin (kernel ScrewPolyline with one iteration): a profile polyline is copied steps + 1 times about an axis, each copy turned by angle / steps more than the one before, consecutive copies joined by quads, the first and last copy being one ring when the turn is one full turn within 1e-12 radian (either direction) and nothing else is repeated, with the closing quad row when the profile is closed; counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction, the length of the axis does not matter, and a zero axis, zero steps and a single profile point are refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightSpin",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area, volume and positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts, area, volume and closedness equal the closed form for the repeated and screwed turns"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "a zero step count and a zero axis are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 5 repeated or screwed spins and 2 refusals; expected values by rotation about the axis in tools/xo/family_harness/gen_meshops.py helpers called from gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0540",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) ScrewPolyline with iterations; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5859; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ScrewPolyline with iterations",
+  "rest": "the interactive gizmo, the number of duplicates typed in the tool, the axis taken from the view and the duplicate option that keeps the original",
+  "split_id": "D8-BLENDER-SPLITB-5859",
+  "statement": "Spin Duplicates (kernel ScrewPolyline with several iterations and a screw offset): the profile is turned by the angle for each iteration, the copies continuing from the end of the previous iteration (a quarter turn repeated four times reaches a full turn, but the last copy is then not merged with the first, which happens only for one iteration), and advances along the axis by the offset per iteration; counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction, and a zero step count or zero axis is refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightSpinDuplicates",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on area, volume and positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex positions equal the Laplacian averaging of the table for factors, round counts, axis flags and vertex lists"
+   },
+   {
+    "id": "c2",
+    "text": "a factor outside 0 to 1 and a negative round count are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 18 smoothings of a bumpy sheet, a cube and a tetrahedron and 5 refusals; expected positions by direct averaging in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0541",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) SmoothMeshVertices; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5860; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "SmoothMeshVertices",
+  "rest": "smoothing by brushing with the pointer, the strength falloff of a stroke, a stroke that follows the surface and symmetry of the stroke",
+  "split_id": "D8-BLENDER-SPLITB-5860",
+  "statement": "Smooth (kernel SmoothMeshVertices): for each round every vertex, or only the listed ones, moves to (1 - f) p + f m with m the mean position of the vertices it shares an edge with, the movement limited to the enabled axes and every round reading the positions of the previous round (a listed index outside the mesh is ignored); a vertex no face uses is dropped from the result and the others keep their order; a factor of 0 or zero rounds change nothing, and a factor outside 0 to 1 (also just above 1, or not a number) and a negative round count are refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightSmoothVertices",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex positions equal the closed form of the normal offset for plain, weighted and even-thickness moves"
+   },
+   {
+    "id": "c2",
+    "text": "a non-finite distance, a weight list of the wrong length and a non-finite weight are refused with an invalid-argument error"
+   },
+   {
+    "id": "c3",
+    "text": "the result carries no cached face or vertex normals of the input"
+   }
+  ],
+  "corpus": "table of 18 moves of a cube, a tetrahedron, a sheet and almost folded pairs and 6 refusals; expected positions by the normal construction in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0544",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) ShrinkFattenMesh; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5861; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ShrinkFattenMesh",
+  "rest": "the interactive gizmo, dragging with the pointer, the typed distance, the selection to which the tool applies and the display of the offset",
+  "split_id": "D8-BLENDER-SPLITB-5861",
+  "statement": "Shrink/Fatten (kernel ShrinkFattenMesh): every vertex moves along its vertex normal (the unit sum of the area-weighted normals of its faces) by the distance times its weight (1 without a weight list; a negative weight moves it the other way); with even thickness the step is divided by the mean cosine between the vertex normal and the unit normals of its faces (kept when that mean is below 1e-6), so that a cube grows to (a + 2 d)^3; vertices no face uses stay, the topology is unchanged, the cached normals of the input are not carried to the result, a face of zero area is left out of the average, and a distance that is not finite, a weight list of the wrong length and a weight that is not finite are refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightShrinkFatten",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex positions equal the vertex position plus the strength times the unit vertex normal of the symmetric solids and sheets of the table"
+   }
+  ],
+  "corpus": "table of 9 inflations of an icosahedron, a regular tetrahedron, an octahedron, flat and bent sheets; expected positions from the symmetry normals and the fan construction in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0593",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) InflateMesh; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5862; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "InflateMesh",
+  "rest": "the brush form with its radius, falloff and stroke, the accumulation over a stroke, the vertex normals of an asymmetric mesh and the masking of the region",
+  "split_id": "D8-BLENDER-SPLITB-5862",
+  "statement": "Inflate (kernel InflateMesh, the whole-mesh form): every vertex moves along its unit vertex normal by the strength, outward for a positive value and inward for a negative one, and nothing moves for 0; a quad counts as the two triangles cut along the diagonal from its first to its third corner, each adding its own cross product (twice its area times its normal) to its three corners; checked on bent quads and on solids and sheets whose vertex normals follow from symmetry whatever the weighting of the faces (a regular icosahedron, a regular tetrahedron, an octahedron, a flat sheet).",
+  "test": "extra::FamCensusEightInflate",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mask of every vertex equals the closed form for dents, crests, flat sheets and an unused vertex, for two gains"
+   }
+  ],
+  "corpus": "table of 11 sheets with dents and crests and an unused vertex; expected masks by direct evaluation in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-0010",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) MaskFromCavity; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5863; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MaskFromCavity",
+  "rest": "the operator's own options for the number of relaxing and pinching passes, its mask smoothing and the way the result is merged into an existing mask",
+  "split_id": "D8-BLENDER-SPLITB-5863",
+  "statement": "Create a mask from cavity (kernel MaskFromCavity, values of the mask): per vertex c = n . (mean of the vertices it shares an edge with - the vertex) with n the unit vertex normal (sum of the face cross products), and the mask is clamp(gain c, 0, 1): a vertex at the bottom of a dent is masked in proportion to its depth, a crest or a flat vertex gets 0, a vertex that no face uses gets 0, a quad adds the cross products of its fan from the first corner, and the gain scales the value.",
+  "test": "extra::FamCensusEightDirtyMask",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-6 on mask values"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mask equals the closed form at gain 2 (exactly 1), just below, with clamping at 1 and 0 and with cancelling normals"
+   },
+   {
+    "id": "c2",
+    "text": "a gain that is not positive and finite is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 5 gains and sheets and 4 refusals; expected masks by direct evaluation in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-1880",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) MaskFromCavity; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5864; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MaskFromCavity",
+  "rest": "the way the reference application limits a brush by this value, the factor and blur of its cavity curve, and its use while a stroke is running",
+  "split_id": "D8-BLENDER-SPLITB-5864",
+  "statement": "Auto-masking by cavity (kernel MaskFromCavity, clamp and gain): the value clamp(gain c, 0, 1) is exactly 1 where gain c is 1 and below 1 just under it, is clamped to 1 for a large gain and to 0 for a crest, is 0 where the vertex normals cancel, and a gain that is zero, negative, infinite or not a number is refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightAutoMaskCavity",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-6 on mask values"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mask of every vertex equals the breadth-first distance formula for sheets, a closed cube, an unused vertex and both modes"
+   },
+   {
+    "id": "c2",
+    "text": "a negative step count and a face-set list of the wrong length are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 12 masks on quad and triangle sheets, a cube and set lists and 2 refusals; expected values by breadth-first search in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-1878",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) MaskFromBoundary; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5865; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MaskFromBoundary",
+  "rest": "the way the reference application limits a brush by this value, its falloff with distance measured on the surface, the option of the face set boundary and its use while a stroke is running",
+  "split_id": "D8-BLENDER-SPLITB-5865",
+  "statement": "Auto-masking near boundary edges (kernel MaskFromBoundary): the boundary of a mesh is every edge used by exactly one face, or in face-set mode every edge whose faces carry different set ids; a vertex d edge steps from the nearest boundary vertex gets 1 - d / (steps + 1) for d up to steps and 0 beyond, a vertex that cannot be reached (unused) or a mesh without a boundary gets 0, an edge from a vertex to itself inside a face is ignored, and in mesh mode the set ids play no role; a negative step count and a face-set list of the wrong length in face-set mode are refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightAutoMaskBoundary",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-6 on mask values"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the id of every face equals the union-find numbering of the table for cubes, strips, interleaved pieces and an edge of three faces, in both modes"
+   },
+   {
+    "id": "c2",
+    "text": "a negative, infinite or not-a-number angle is refused with an invalid-argument error in both modes"
+   }
+  ],
+  "corpus": "table of 58 meshes with both modes and 4 refusals; expected ids by union-find in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-1873",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) InitFaceSets; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5866; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "InitFaceSets",
+  "rest": "painting, hiding and extracting face sets in sculpt mode, their colours and display, the operations that grow, shrink and edit them and their storage with the mesh",
+  "split_id": "D8-BLENDER-SPLITB-5866",
+  "statement": "Face sets (kernel InitFaceSets): every face gets a set id numbered 1, 2, ... in the order of the first face of each set; in loose-parts mode faces joined across edges used by exactly two faces share an id, in flat-regions mode only when their normals differ by at most the angle (an angle at the limit, or less than 1e-9 radian above it, joins, the comparison goes from face to neighbouring face along a chain, and an edge of three faces is never crossed); a mesh without faces gives no ids, and an angle that is negative or not finite is refused with an invalid-argument error in both modes.",
+  "test": "extra::FamCensusEightFaceSets",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "id lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the set of listed edges equals the dihedral-angle rule for cubes, folds, a tetrahedron, a flat sheet and an edge of three faces, on both sides of each limit"
+   },
+   {
+    "id": "c2",
+    "text": "a limit that is negative, infinite or not a number is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 29 meshes with limits on both sides of the dihedral angle and 3 refusals; expected edge sets by direct evaluation in tools/xo/family_harness/gen_census_eight.py",
+  "id": "D8-BLENDER-CENSUS-1946",
+  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) SharpMeshEdges; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5867; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "SharpMeshEdges",
+  "rest": "marking and clearing sharp edges by hand, their use as sharp in the shading and in the normal edit options, and their storage with the mesh",
+  "split_id": "D8-BLENDER-SPLITB-5867",
+  "statement": "Sharp edges by angle (kernel SharpMeshEdges): an edge used by exactly two faces is listed when the angle between the unit normals of those faces is larger than the limit (an edge exactly at the limit, or less than 1e-9 radian above it, is not listed; an angle of 0 lists every non-coplanar edge; two faces folded flat onto each other are listed for any limit below 180); boundary edges and edges of more than two faces are never listed; a limit that is negative or not finite is refused with an invalid-argument error.",
+  "test": "extra::FamCensusEightSharpEdges",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "edge lists exact"
+  }
+ }
+]

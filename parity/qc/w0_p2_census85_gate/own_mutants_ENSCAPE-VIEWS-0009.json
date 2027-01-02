@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 36,
+  "original": "ms::MkReal(\"view.time_of_day\", 12, 0, 24, false),",
+  "mutated": "ms::MkReal(\"view.time_of_dayx\", 12, 0, 24, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 36,
+  "original": "ms::MkReal(\"view.time_of_day\", 12, 0, 24, false),",
+  "mutated": "ms::MkReal(\"iew.time_of_day\", 12, 0, 24, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 36,
+  "original": "ms::MkReal(\"view.time_of_day\", 12, 0, 24, false),",
+  "mutated": "ms::MkReal(\"view.time_of_day\", 13, 0, 24, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 36,
+  "original": "ms::MkReal(\"view.time_of_day\", 12, 0, 24, false),",
+  "mutated": "ms::MkReal(\"view.time_of_day\", 12, 1, 24, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 36,
+  "original": "ms::MkReal(\"view.time_of_day\", 12, 0, 24, false),",
+  "mutated": "ms::MkReal(\"view.time_of_day\", 12, 0, 25, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 36,
+  "original": "ms::MkReal(\"view.time_of_day\", 12, 0, 24, false),",
+  "mutated": "ms::MkReal(\"view.time_of_day\", 12, 0, 24, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

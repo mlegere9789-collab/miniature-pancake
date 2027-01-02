@@ -1,0 +1,682 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/mesh_edit_sq13.cpp"
+ ],
+ "commit": "d8c25cd501ea2804952f1a6beae9728cc9be05d1",
+ "seed": "1",
+ "executed_line_count": 21,
+ "candidate_mutants": 34,
+ "baseline": {
+  "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+   ]
+  }
+ },
+ "mutants_tried": 19,
+ "killed": 17,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 235,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    if (fi < 0 || fi >= n) Bad(\"FlipQuadTessellation\", \"face index out of range\");",
+   "mutated": "    if (fi > 0 || fi >= n) Bad(\"FlipQuadTessellation\", \"face index out of range\");",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly threw an uncaught exception instead of completing (dino8::kernel::FlipQuadTessellation: face index out of range)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 235,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    if (fi < 0 || fi >= n) Bad(\"FlipQuadTessellation\", \"face index out of range\");",
+   "mutated": "    if (fi < 0 && fi >= n) Bad(\"FlipQuadTessellation\", \"face index out of range\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6: FAILED: a face out of range is refused",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 236,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    unique.insert(fi);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 240,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    if (!f.IsQuad()) continue;",
+   "mutated": "    if (f.IsQuad()) continue;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 240,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    if (!f.IsQuad()) continue;",
+   "mutated": "    if (!f.IsQuad()) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: faces 0, 1, 2 listed: both quads turn, the triangle between them stays",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 241,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    const int a = f.vi[0];",
+   "mutated": "    const int a = f.vi[1];",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 242,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    f.vi[0] = f.vi[1];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 242,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    f.vi[0] = f.vi[1];",
+   "mutated": "    f.vi[1] = f.vi[1];",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 243,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    f.vi[1] = f.vi[2];",
+   "mutated": "    f.vi[2] = f.vi[2];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 243,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    f.vi[1] = f.vi[2];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 244,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    f.vi[2] = f.vi[3];",
+   "mutated": "    f.vi[2] = f.vi[4];",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 244,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    f.vi[2] = f.vi[3];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 245,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    f.vi[3] = a;",
+   "mutated": "    f.vi[2] = a;",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 245,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    f.vi[3] = a;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 247,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "  out.raw().m_N.Destroy();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result carries no cached normals",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 248,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "  out.raw().m_FN.Destroy();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result carries no cached normals",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 249,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 18,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") + fn - \": \" + why);",
+   "message": "../src/dino8-kernel/src/mesh_edit_sq13.cpp:18:67: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [3]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 18,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") - fn + \": \" + why);",
+   "message": "../src/dino8-kernel/src/mesh_edit_sq13.cpp:18:62: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_edit_sq13.cpp :: dino8::kernel::(anonymous namespace)::Bad(char const*, char const*)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/mesh_edit_sq13.cpp :: dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)": {
+   "killed": 17,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 27.2,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 1.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 18,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(char const*, char const*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") + fn + \": \" + why);",
+   "mutated": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") + fn - \": \" + why);",
+   "build_seconds": 1.18,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit_sq13.cpp:18:67: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [3]\u2019)",
+   "seconds": 1.19
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 18,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(char const*, char const*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") + fn + \": \" + why);",
+   "mutated": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") - fn + \": \" + why);",
+   "build_seconds": 1.23,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit_sq13.cpp:18:62: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)",
+   "seconds": 1.25
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 235,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    if (fi < 0 || fi >= n) Bad(\"FlipQuadTessellation\", \"face index out of range\");",
+   "mutated": "    if (fi > 0 || fi >= n) Bad(\"FlipQuadTessellation\", \"face index out of range\");",
+   "build_seconds": 1.25,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly threw an uncaught exception instead of completing (dino8::kernel::FlipQuadTessellation: face index out of range)",
+   "test_seconds": 0.01,
+   "seconds": 1.27
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 235,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (fi < 0 || fi >= n) Bad(\"FlipQuadTessellation\", \"face index out of range\");",
+   "mutated": "    if (fi < 0 && fi >= n) Bad(\"FlipQuadTessellation\", \"face index out of range\");",
+   "build_seconds": 1.25,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6: FAILED: a face out of range is refused",
+   "test_seconds": 0.01,
+   "seconds": 1.28
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 236,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    unique.insert(fi);",
+   "mutated": "    ;",
+   "build_seconds": 1.19,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.2
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 240,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!f.IsQuad()) continue;",
+   "mutated": "    if (f.IsQuad()) continue;",
+   "build_seconds": 1.31,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.33
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 240,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (!f.IsQuad()) continue;",
+   "mutated": "    if (!f.IsQuad()) break;",
+   "build_seconds": 1.45,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: faces 0, 1, 2 listed: both quads turn, the triangle between them stays",
+   "test_seconds": 0.01,
+   "seconds": 1.47
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 241,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    const int a = f.vi[0];",
+   "mutated": "    const int a = f.vi[1];",
+   "build_seconds": 1.37,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.38
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 242,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    f.vi[0] = f.vi[1];",
+   "mutated": "    ;",
+   "build_seconds": 1.34,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.37
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 242,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    f.vi[0] = f.vi[1];",
+   "mutated": "    f.vi[1] = f.vi[1];",
+   "build_seconds": 1.69,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.72
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 243,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    f.vi[1] = f.vi[2];",
+   "mutated": "    f.vi[2] = f.vi[2];",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.57
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 243,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    f.vi[1] = f.vi[2];",
+   "mutated": "    ;",
+   "build_seconds": 1.78,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.82
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 244,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "    f.vi[2] = f.vi[3];",
+   "mutated": "    f.vi[2] = f.vi[4];",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.65
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 244,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    f.vi[2] = f.vi[3];",
+   "mutated": "    ;",
+   "build_seconds": 1.36,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.38
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 245,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "original": "    f.vi[3] = a;",
+   "mutated": "    f.vi[2] = a;",
+   "build_seconds": 1.56,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.58
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 245,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    f.vi[3] = a;",
+   "mutated": "    ;",
+   "build_seconds": 1.36,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)",
+   "test_seconds": 0.01,
+   "seconds": 1.38
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 247,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.raw().m_N.Destroy();",
+   "mutated": "  ;",
+   "build_seconds": 1.38,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result carries no cached normals",
+   "test_seconds": 0.01,
+   "seconds": 1.4
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 248,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.raw().m_FN.Destroy();",
+   "mutated": "  ;",
+   "build_seconds": 1.48,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the result carries no cached normals",
+   "test_seconds": 0.01,
+   "seconds": 1.49
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 249,
+   "function": "dino8::kernel::FlipQuadTessellation(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.43,
+   "killed_by": "extra::Sq13MeshFlipQuadTessellationMovesTheDiagonalOnly",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 1.45
+  }
+ ],
+ "own_mutants": [
+  {
+   "name": "flip-rotate-other-way",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: the quad (0 1 2 3) becomes (1 2 3 0)"
+   ],
+   "justification": null
+  },
+  {
+   "name": "flip-also-triangles-reverse",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: listing a triangle changes nothing"
+   ],
+   "justification": null
+  },
+  {
+   "name": "flip-no-dedup-list",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: a face listed three times in one call is turned once"
+   ],
+   "justification": null
+  },
+  {
+   "name": "flip-stops-at-triangle",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: faces 0, 1, 2 listed: both quads turn, the triangle between them stays"
+   ],
+   "justification": null
+  },
+  {
+   "name": "flip-keeps-face-normals",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: the result carries no cached normals"
+   ],
+   "justification": null
+  },
+  {
+   "name": "flip-keeps-vertex-normals",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: the result carries no cached normals"
+   ],
+   "justification": null
+  }
+ ],
+ "gate_summary": {
+  "valid_mutants": 17,
+  "killed": 17,
+  "survivors": 0,
+  "equivalent_survivors_justified": 0,
+  "raw_kill_rate": 1.0,
+  "adjusted_kill_rate": 1.0
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0229",
+ "tests": [
+  "extra::Sq23ScriptLisp0229Logand"
+ ],
+ "group_run": "grp_bits.json (tests extra::Sq23ScriptLisp0229Logand,extra::Sq23ScriptLisp0230Logior,extra::Sq23ScriptLisp0231Lsh,extra::Sq23ScriptLisp0176Gcd,extra::Sq23ScriptLisp0128Boole, lines ['Lisp.cpp:3596-3606,3609-3619,3621-3627,3630-3645'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "35495326a074c989ab90190962238acc22c045ee",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3596,
+   3601
+  ]
+ ],
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3597,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#194}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (a.empty()) return Int(0);",
+   "mutated": "      if (a.empty()) return Int(1);",
+   "build_seconds": 4.07,
+   "killed_by": "extra::Sq23ScriptLisp0229Logand",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0229 logand: (logand) -> integer 0   [got 1 (type 2)]",
+   "test_seconds": 0.03,
+   "seconds": 4.2
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3600,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#194}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Int(r);",
+   "mutated": "      return {};",
+   "build_seconds": 15.89,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3600:15: error: returning initializer list",
+   "seconds": 15.96
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3599,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#194}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      for (size_t k = 1; k < a.size(); ++k) r &= NeedInt(\"logand\", a[k]);",
+   "mutated": "      for (size_t k = 1; k <= a.size(); ++k) r &= NeedInt(\"logand\", a[k]);",
+   "build_seconds": 96.47,
+   "killed_by": "extra::Sq23ScriptLisp0229Logand",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0229 logand: (logand 5) -> integer 5   [got error: bad argument type: integerp:  in logand]",
+   "test_seconds": 0.02,
+   "seconds": 96.54
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3598,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#194}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      long long r = NeedInt(\"logand\", a[0]);",
+   "mutated": "      long long r = NeedInt(\"logand\", a[1]);",
+   "build_seconds": 99.11,
+   "killed_by": "extra::Sq23ScriptLisp0229Logand",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0229 logand: (logand 5) -> integer 5   [got error: bad argument type: integerp:  in logand]",
+   "test_seconds": 0.04,
+   "seconds": 99.57
+  }
+ ]
+}

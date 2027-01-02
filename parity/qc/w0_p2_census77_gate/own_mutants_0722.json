@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 40,
+"original": "MkChoice(\"motion_blur.shutter_curve\", {\"linear\", \"smooth\", \"sharp\", \"custom\"}, \"linear\"),",
+"mutated": "MkChoice(\"motion_blur.shutter_curve\", {\"linear\", \"smooth\", \"sharp\", \"custom\"}, \"smooth\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 40,
+"original": "MkChoice(\"motion_blur.shutter_curve\", {\"linear\", \"smooth\", \"sharp\", \"custom\"}, \"linear\"),",
+"mutated": "MkChoice(\"motion_blur.shutter_curvex\", {\"linear\", \"smooth\", \"sharp\", \"custom\"}, \"linear\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 40,
+"original": "MkChoice(\"motion_blur.shutter_curve\", {\"linear\", \"smooth\", \"sharp\", \"custom\"}, \"linear\"),",
+"mutated": "MkChoice(\"motion_blur.shutter_curve\", {\"linearz\", \"smooth\", \"sharp\", \"custom\"}, \"linear\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 40,
+"original": "MkChoice(\"motion_blur.shutter_curve\", {\"linear\", \"smooth\", \"sharp\", \"custom\"}, \"linear\"),",
+"mutated": "MkChoice(\"motion_blur.shutter_curve\", {\"linear\", \"smooth\", \"sharp\"}, \"linear\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

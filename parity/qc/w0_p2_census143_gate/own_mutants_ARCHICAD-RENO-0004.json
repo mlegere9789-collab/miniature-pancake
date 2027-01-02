@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 77,
+"original": "ms::MkChoice(\"reno.filter\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\", \"planned_status\"}, \"existing_plan\"),",
+"mutated": "ms::MkChoice(\"reno.filter\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\", \"planned_status\"}, \"demolition_plan\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 77,
+"original": "ms::MkChoice(\"reno.filter\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\", \"planned_status\"}, \"existing_plan\"),",
+"mutated": "ms::MkChoice(\"reno.filterx\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\", \"planned_status\"}, \"existing_plan\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 77,
+"original": "ms::MkChoice(\"reno.filter\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\", \"planned_status\"}, \"existing_plan\"),",
+"mutated": "ms::MkChoice(\"reno.filter\", {\"existing_planz\", \"demolition_plan\", \"after_demolition\", \"planned_status\"}, \"existing_plan\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 77,
+"original": "ms::MkChoice(\"reno.filter\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\", \"planned_status\"}, \"existing_plan\"),",
+"mutated": "ms::MkChoice(\"reno.filter\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\"}, \"existing_plan\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 77,
+"original": "ms::MkChoice(\"reno.filter\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\", \"planned_status\"}, \"existing_plan\"),",
+"mutated": "ms::MkChoice(\"reno.filter\", {\"existing_plan\", \"demolition_plan\", \"after_demolition\", \"planned_status\", \"zz\"}, \"existing_plan\"),",
+"status": "killed",
+"round": "word added"
+}
+]

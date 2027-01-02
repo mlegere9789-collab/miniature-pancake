@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 44,
+"original": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\"}, \"quaternion\"),",
+"mutated": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\"}, \"xyz\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 44,
+"original": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\"}, \"quaternion\"),",
+"mutated": "ms::MkChoice(\"pose.rotation_modex\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\"}, \"quaternion\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 44,
+"original": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\"}, \"quaternion\"),",
+"mutated": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternionz\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\"}, \"quaternion\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 44,
+"original": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\"}, \"quaternion\"),",
+"mutated": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\"}, \"quaternion\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 44,
+"original": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\"}, \"quaternion\"),",
+"mutated": "ms::MkChoice(\"pose.rotation_mode\", {\"quaternion\", \"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"axis_angle\", \"zz\"}, \"quaternion\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

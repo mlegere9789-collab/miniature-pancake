@@ -1,0 +1,854 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "images of 4 points across each of 3 axes and 8 points across a 30-degree off-origin axis equal the reflection of the closed form (conjugate in the axis direction)"
+   },
+   {
+    "id": "c2",
+    "text": "the end points, middle and an extension point of every axis map to themselves"
+   },
+   {
+    "id": "c3",
+    "text": "coincident axis points, an axis of length exactly 1e-9 and not-a-number input are refused"
+   }
+  ],
+  "corpus": "table of 40 cases for four axes with expected images from the complex-conjugate reflection, 4 refusals",
+  "id": "D8-REVIT-CENSUS-0870",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) MirrorAcrossLine with an existing line as the axis; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4901; comparison with the reference application's own results is not claimed.",
+  "op": "MirrorAcrossLine with an existing line as the axis",
+  "rest": "picking the line in a drawing, mirroring whole elements with their parameters and hosts, the copy-or-move choice and the undo step",
+  "split_id": "D8-REVIT-SPLITB-4901",
+  "statement": "Mirror about an existing line (kernel MirrorAcrossLine): the image of a point across the straight line through two axis points lies on the opposite side at the same distance along the same perpendicular (for four axes: horizontal, vertical, diagonal and a 30-degree line off the origin); a point on the axis, including beyond its end points, maps to itself; two coincident axis points, or an axis of 1e-9 or less, are refused.",
+  "test": "extra::FamRevitCensusBimMirrorPickAxis",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for three axes the image is identical whichever axis end is given first"
+   },
+   {
+    "id": "c2",
+    "text": "axes of length 5e3, 3, 1e-3 and 2e-9 give the closed-form image"
+   },
+   {
+    "id": "c3",
+    "text": "axis lengths 1e-9, 5e-10 and 0 are refused, 2e-9 is accepted, and an infinite axis end or point is refused"
+   }
+  ],
+  "corpus": "table of 16 cases: 3 axes in both orders, 4 axis lengths, 5 threshold and refusal cases",
+  "id": "D8-REVIT-CENSUS-0871",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) MirrorAcrossLine with two drawn points as the axis; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4902; comparison with the reference application's own results is not claimed.",
+  "op": "MirrorAcrossLine with two drawn points as the axis",
+  "rest": "drawing the axis with the pointer and its preview, mirroring whole elements, and the copy-or-move choice",
+  "split_id": "D8-REVIT-SPLITB-4902",
+  "statement": "Mirror about a drawn axis (kernel MirrorAcrossLine): the image does not depend on which of the two drawn axis points came first, nor on how far apart they are (axes of length 5e3, 3, 1e-3 and 2e-9 all give the closed-form image); an axis of 1e-9 or shorter, a non-finite axis end or a non-finite point is refused.",
+  "test": "extra::FamRevitCensusBimMirrorDrawAxis",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (1e-9 for the 2e-9 axis)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points (2,0) and (1,3) turned by seven angles equal the closed-form rotation"
+   },
+   {
+    "id": "c2",
+    "text": "three more points turned by 37 degrees keep their distance to the pivot and equal the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "an angle that is not a number or infinite is refused"
+   }
+  ],
+  "corpus": "table of 20 cases for angles 0 to 270 and a fractional angle, expected from complex multiplication by exp(i a)",
+  "id": "D8-REVIT-CENSUS-0877",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) RotateAbout with the pivot at the origin; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4903; comparison with the reference application's own results is not claimed.",
+  "op": "RotateAbout with the pivot at the origin",
+  "rest": "picking the pivot and the angle with the pointer, rotating whole elements and hosted content, copies and the undo step",
+  "split_id": "D8-REVIT-SPLITB-4903",
+  "statement": "Rotate about a point (kernel RotateAbout): a point turned by an angle in degrees about the origin is moved counter-clockwise for a positive angle (90, 180, 270, 30, -45, 0 and 135.5 degrees give the closed-form coordinates of cos and sin), keeps its distance to the pivot, and a non-finite angle is refused.",
+  "test": "extra::FamRevitCensusBimRotateAbout",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "two points turned 90 and 25 degrees about three pivots equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "a point placed on the pivot stays on it"
+   },
+   {
+    "id": "c3",
+    "text": "one point turned 60 degrees about three different pivots gives three results that equal the closed form"
+   }
+  ],
+  "corpus": "table of 17 cases with three pivots, expected from c + (p - c) exp(i a)",
+  "id": "D8-REVIT-CENSUS-0878",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) RotateAbout with a pivot that is not the origin; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4904; comparison with the reference application's own results is not claimed.",
+  "op": "RotateAbout with a pivot that is not the origin",
+  "rest": "dragging the pivot marker, the pointer prompts and the whole-element rotation",
+  "split_id": "D8-REVIT-SPLITB-4904",
+  "statement": "Rotate with a movable centre of rotation (kernel RotateAbout): for pivots (1,1), (-2,3.5) and (10,-4) the turned point is the pivot plus the rotated offset (90 and 25 degrees), the pivot itself does not move, and different pivots for the same point and angle give the closed-form different results.",
+  "test": "extra::FamRevitCensusBimRotatePivot",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with copy on, sets of 2, 3 and 1 points give originals followed by the closed-form turned copies about (1,1)"
+   },
+   {
+    "id": "c2",
+    "text": "with copy off, the same sets give only the turned points"
+   },
+   {
+    "id": "c3",
+    "text": "an empty set and a not-a-number angle are refused with copy on and off; a 360 degree copy repeats the originals; every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 11 cases for three point sets, copy on and off, 5 refusal and edge cases",
+  "id": "D8-REVIT-CENSUS-0879",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) RotateSet with and without keeping the originals; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4905; comparison with the reference application's own results is not claimed.",
+  "op": "RotateSet with and without keeping the originals",
+  "rest": "the copy check box, creating the copied elements with their parameters, and the undo step",
+  "split_id": "D8-REVIT-SPLITB-4905",
+  "statement": "Rotate with the copy option (kernel RotateSet): with copy on, the result lists the original points unchanged and in order, followed by their turned copies in the same order; with copy off only the turned points are returned; an empty set and a non-finite angle are refused for both settings. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimRotateCopy",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "typed angles 20, 380, -340, 740 and -700 degrees give the closed-form position of 20 degrees"
+   },
+   {
+    "id": "c2",
+    "text": "angles 30, -30, 90 and -90 turn in the direction of their sign"
+   },
+   {
+    "id": "c3",
+    "text": "a tenth and a thousandth of a degree, and 123456.789 degrees, agree with the closed form"
+   }
+  ],
+  "corpus": "table of 12 cases for typed angles; the large angle is reduced exactly modulo 360 in the oracle",
+  "id": "D8-REVIT-CENSUS-0880",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) RotateAbout with a typed angle; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4906; comparison with the reference application's own results is not claimed.",
+  "op": "RotateAbout with a typed angle",
+  "rest": "typing the angle into the options bar, its units and the preview",
+  "split_id": "D8-REVIT-SPLITB-4906",
+  "statement": "Rotate with a typed angle (kernel RotateAbout, degrees, counter-clockwise positive): angles that differ by whole turns (20, 380, -340, 740, -700) give the same position, a negative angle turns the other way (30 and -30, 90 and -90 give the mirrored results), and small and large typed angles (0.1, 0.001 and 123456.789 degrees) agree with the closed form.",
+  "test": "extra::FamRevitCensusBimRotateAngle",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (1e-8 for the 123456.789 degree case)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts 2, 3, 5, 7 (second item named) and 4 (last item named) give the closed-form positions"
+   },
+   {
+    "id": "c2",
+    "text": "counts 2 and 10000 give that many items for both anchors; counts 10001, 1, 0 and -3 are refused for both"
+   },
+   {
+    "id": "c3",
+    "text": "a target on the start and non-finite starts or targets are refused; every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 23 cases: 5 value sets, count limits for both anchors, 5 refusals",
+  "id": "D8-REVIT-CENSUS-0885",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) LinearArray item count; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4907; comparison with the reference application's own results is not claimed.",
+  "op": "LinearArray item count",
+  "rest": "the options-bar field, grouping and associating the copies, and the drawing of the previews",
+  "split_id": "D8-REVIT-SPLITB-4907",
+  "statement": "Array with a number of items (kernel LinearArray): the count includes the original, so 2, 3, 5 and 7 items put the original first and then equal steps; counts from 2 to 10000 are accepted and 0, 1, negative counts and counts above 10000 are refused, whichever item the target position names; a coincident or non-finite start or target is refused. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimArrayNumber",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts 2, 3 and 6 with the second item at (-2,1.5) equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "three more directions equal the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "target distances 2e-9 (accepted), 1e-9, 5e-10 and 0 (refused); every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 10 cases",
+  "id": "D8-REVIT-CENSUS-0886",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) LinearArray with the second item named; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4908; comparison with the reference application's own results is not claimed.",
+  "op": "LinearArray with the second item named",
+  "rest": "picking the second item with the pointer, and associating the group",
+  "split_id": "D8-REVIT-SPLITB-4908",
+  "statement": "Array placed by its second item (kernel LinearArray, second-item anchor): the target is where the second item goes, so every item is the original plus a whole number of times the vector start-to-target; directions along x, along y and negative in both give the closed-form positions; a target 1e-9 or less from the start is refused and 2e-9 is accepted. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimArrayMoveToSecond",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (1e-15 for the 2e-9 case)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts 2, 3, 4, 6 with the last item at (6,-3) equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "two-item case and a start away from the origin equal the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "count 1 and target distances 1e-9 and 0 are refused, 2e-9 is accepted; every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 10 cases",
+  "id": "D8-REVIT-CENSUS-0887",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) LinearArray with the last item named; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4909; comparison with the reference application's own results is not claimed.",
+  "op": "LinearArray with the last item named",
+  "rest": "picking the last item with the pointer, and associating the group",
+  "split_id": "D8-REVIT-SPLITB-4909",
+  "statement": "Array placed by its last item (kernel LinearArray, last-item anchor): the target is where the last item goes and the items in between divide the way start-to-target into equal steps (2, 3, 4 and 6 items; with 2 items the second is the last); a count of 1 is refused; a target 1e-9 or less from the start is refused and 2e-9 is accepted. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimArrayMoveToLast",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (1e-15 for the 2e-9 case)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "4 items over 90, 3 over 180 and 5 over -60 degrees equal the closed form with the last item at the full angle"
+   },
+   {
+    "id": "c2",
+    "text": "full-circle totals of 360 and -360 use step total/count, and 359.5 still uses the partial rule"
+   },
+   {
+    "id": "c3",
+    "text": "totals 360.001, -360.001, 0 and nan, count 1, an item at or 1e-9 from the centre are refused; 2e-9 from the centre is accepted"
+   },
+   {
+    "id": "c4",
+    "text": "counts 2 and 10000 are accepted and 10001 is refused, for a partial and a full turn; every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 23 cases, rotations by complex multiplication",
+  "id": "D8-REVIT-CENSUS-0888",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) RadialArray; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4910; comparison with the reference application's own results is not claimed.",
+  "op": "RadialArray",
+  "rest": "the pointer prompts for the centre and angle, grouping, and the previews",
+  "split_id": "D8-REVIT-SPLITB-4910",
+  "statement": "Radial array by total angle (kernel RadialArray, degrees, counter-clockwise positive): with a total of magnitude below 360 the first item stays and the last is the original turned by the total (step total/(count-1)); with a total of exactly 360 or -360 the items spread round the full circle (step total/count) so that none repeats; a total of 0, beyond 360 in magnitude or not a number, fewer than 2 or more than 10000 items, and an item within 1e-9 of the centre are refused. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimArrayAngle",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (1e-15 for the 2e-9 case)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "three points scaled by three factors about two origins equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "points placed on the origin stay where they are"
+   },
+   {
+    "id": "c3",
+    "text": "factors 0, -1, nan, infinity and -1e-9 are refused; every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 13 cases",
+  "id": "D8-REVIT-CENSUS-0890",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) ScalePoints about an origin; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4911; comparison with the reference application's own results is not claimed.",
+  "op": "ScalePoints about an origin",
+  "rest": "picking the origin and the size graphically, scaling grouped and hosted elements, and the options-bar choices",
+  "split_id": "D8-REVIT-SPLITB-4911",
+  "statement": "Scale (kernel ScalePoints): every point moves to origin + factor * (point - origin) for factors 0.5, 2 and 3.5 about the origin and about (1,-2); the origin itself stays; factors that are zero, negative, not a number or infinite are refused. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimScalePoints",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "factor 1 returns the exact input points (zero tolerance) for two origins"
+   },
+   {
+    "id": "c2",
+    "text": "the rectangle scaled by 1/3, 1e-9, 1e6 and 0.001 equals the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "factor 1e-12 is accepted and 0 and -1e-9 are refused; every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 9 cases",
+  "id": "D8-REVIT-CENSUS-0892",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) ScalePoints with a typed factor; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4912; comparison with the reference application's own results is not claimed.",
+  "op": "ScalePoints with a typed factor",
+  "rest": "the numeric field in the options bar, the graphical alternative, grouped elements",
+  "split_id": "D8-REVIT-SPLITB-4912",
+  "statement": "Scale by a typed factor (kernel ScalePoints): the factor 1 leaves every point where it is; a typed factor scales all distances from the origin by that factor (a 4 by 3 rectangle scaled by 1/3, 1e-9, 1e6 and 0.001 about its corner has side lengths 4f and 3f); the factor must be above zero: 1e-12 is accepted, 0 and -1e-9 are refused. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimScaleNumeric",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (0 for the identity factor)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "four segments offset 2.5 to the left and to the right equal the closed form (the unit left normal times the distance)"
+   },
+   {
+    "id": "c2",
+    "text": "distances 1e-12, 1e-6 and 1000 are accepted and 0, -1, -1e-12, nan and infinity refused"
+   },
+   {
+    "id": "c3",
+    "text": "sides 0, 2, -2 and 3 are refused, a zero-length and a 1e-9 segment are refused, a 2e-9 segment is accepted; every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 23 cases, normals by complex multiplication with i",
+  "id": "D8-REVIT-CENSUS-0868",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) OffsetSegments with a typed distance; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4913; comparison with the reference application's own results is not claimed.",
+  "op": "OffsetSegments with a typed distance",
+  "rest": "picking the segment or wall and the side with the pointer, offsetting a chain, and the drawing of the preview",
+  "split_id": "D8-REVIT-SPLITB-4913",
+  "statement": "Offset by a typed distance (kernel OffsetSegments, move mode): the segment moves parallel to itself by the distance, to its left looking from the first to the second end for side 1 and to its right for side -1 (four segments, both sides, distance 2.5); a distance must be finite and above 0 (1e-12, 1e-6 and 1000 accepted; 0, negative, nan and infinite refused); a side other than 1 and -1 and a segment of 1e-9 or less are refused. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimOffsetNumeric",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (1e-15 and 1e-9 for the extreme distances)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with copy on, three segments to the left and one to the right return original then offset, equal to the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "with copy off the same left offsets return only the moved segment"
+   },
+   {
+    "id": "c3",
+    "text": "with copy on, a zero distance, a side of 0 and a zero-length segment are refused with no result; every refusal leaves a pre-filled result list empty"
+   }
+  ],
+  "corpus": "table of 10 cases",
+  "id": "D8-REVIT-CENSUS-0869",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) OffsetSegments with the copy option; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4914; comparison with the reference application's own results is not claimed.",
+  "op": "OffsetSegments with the copy option",
+  "rest": "the options-bar check box, creating the copied elements, and the undo step",
+  "split_id": "D8-REVIT-SPLITB-4914",
+  "statement": "Offset with the copy option (kernel OffsetSegments): with copy on, the result lists the original segment unchanged and first, then the offset segment; with copy off only the offset segment; a refused request returns nothing for copy on as well. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimOffsetCopy",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "radius, start angle, end angle, sweep, length and the end point of five arcs equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "arcs crossing the angle cut and end points at 100 and 0.25 give the closed-form arc"
+   },
+   {
+    "id": "c3",
+    "text": "equal directions, a start or end at or 1e-9 from the centre and sweeps of exactly 1e-9 and of 1e-10 degrees are refused; 2e-9 from the centre and a 1e-8 degree sweep are accepted"
+   }
+  ],
+  "corpus": "table of 23 cases, angles by the complex phase and the modulo 360 rule",
+  "id": "D8-REVIT-CENSUS-0929",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) ArcFromCentreAndEnds; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4915; comparison with the reference application's own results is not claimed.",
+  "op": "ArcFromCentreAndEnds",
+  "rest": "the pointer prompts, the arc preview, the constraint to a work plane, and the arc as a sketch element with its handles",
+  "split_id": "D8-REVIT-SPLITB-4915",
+  "statement": "Centre-ends arc (kernel ArcFromCentreAndEnds): the arc runs counter-clockwise about the centre from the start point, its radius is the distance centre-start, the end point only gives the end direction (a far or a near end point on the same ray gives the same arc), the sweep is the counter-clockwise angle from start to end direction in (0, 360) degrees including across the cut of the angle range, the length is radius times sweep in radians; a start or end within 1e-9 of the centre, equal start and end directions, and a sweep of 1e-9 degrees or less are refused.",
+  "test": "extra::FamRevitCensusBimArcCentreEnds",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 on the values (1e-12 for the tiny sweep)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "centre, sweep, length and middle point of five chords and radii equal the closed form (sagitta and the half-angle atan2)"
+   },
+   {
+    "id": "c2",
+    "text": "the half circle for radius = chord/2 on both sides and a 1e6 radius equal the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "radius 2.9999 for chord 6, radius 0 or negative, bulge 0 or 2, coincident ends, a 1e-9 chord and non-finite radius are refused"
+   }
+  ],
+  "corpus": "table of 19 cases, expected from the sagitta and the half-angle atan2 in the oracle",
+  "id": "D8-REVIT-CENSUS-0928",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) ArcFromEndsAndRadius; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4916; comparison with the reference application's own results is not claimed.",
+  "op": "ArcFromEndsAndRadius",
+  "rest": "the pointer prompts, the choice among the four arcs that fit, and the sketch element behaviour",
+  "split_id": "D8-REVIT-SPLITB-4916",
+  "statement": "Start-end-radius arc (kernel ArcFromEndsAndRadius): the shorter arc of the given radius through both ends that bulges to the left (1) or right (-1) of the way from start to end; its centre lies on the other side of the chord, its sweep is 2 asin(chord/(2 radius)) in (0, 180] degrees, its length is radius times sweep in radians, and its middle point lies on the bulge side; a radius equal to half the chord gives a half circle; a smaller radius, a radius that is not finite and above zero, coincident ends (chord 1e-9 or less) and a bulge other than 1 and -1 are refused.",
+  "test": "extra::FamRevitCensusBimArcEndsRadius",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-9 on the values (1e-6 for the 1e6 radius)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corners of regular polygons with 3, 4, 5, 6 and 8 corners equal r (cos, sin) of the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "a shifted centre and first-corner directions 17, -90 and 450 degrees equal the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "radius 0, negative, nan, infinity and a nan or infinite direction are refused; every refusal leaves a pre-filled result list empty"
+   },
+   {
+    "id": "c4",
+    "text": "3 and 10000 corners are accepted (count, first and last corner) and 2, 10001, 0 and -4 refused"
+   }
+  ],
+  "corpus": "table of 20 cases, corners from the complex roots of unity",
+  "id": "D8-REVIT-CENSUS-0925",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) PolygonInscribed; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4917; comparison with the reference application's own results is not claimed.",
+  "op": "PolygonInscribed",
+  "rest": "the sketch prompts for the side count and the circle, the polygon as sketch lines with constraints, and the options bar",
+  "split_id": "D8-REVIT-SPLITB-4917",
+  "statement": "Inscribed polygon (kernel PolygonInscribed): the n corners of a regular polygon lie on the circle of the given radius about the centre, counter-clockwise from a first corner at a given direction in degrees (n = 3, 4, 5, 6 and 8 at 0 degrees, and a shifted centre with 17, -90 and 450 degree first corners give the closed-form coordinates); n from 3 to 10000 is accepted and 2, 0, negative and above 10000 refused; a radius that is not finite and above zero, and a non-finite angle, are refused. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimPolygonInscribed",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (1e-9 for the 10000-corner counts)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corners for 3, 4, 6 and 8 sides equal the crossings of neighbouring tangent lines of the circle"
+   },
+   {
+    "id": "c2",
+    "text": "a shifted centre with touch directions 17 and -90 degrees equals the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "radius 0, negative, nan, infinity and a nan or infinite direction are refused; every refusal leaves a pre-filled result list empty"
+   },
+   {
+    "id": "c4",
+    "text": "3 and 10000 sides are accepted (count, first and last corner) and 2, 10001, 0 and -4 refused"
+   }
+  ],
+  "corpus": "table of 18 cases, corners as tangent-line crossings solved by Cramer's rule",
+  "id": "D8-REVIT-CENSUS-0926",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) PolygonCircumscribed; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4918; comparison with the reference application's own results is not claimed.",
+  "op": "PolygonCircumscribed",
+  "rest": "the sketch prompts, the polygon as sketch lines tangent to the circle, and the options bar",
+  "split_id": "D8-REVIT-SPLITB-4918",
+  "statement": "Circumscribed polygon (kernel PolygonCircumscribed): the n sides of a regular polygon all touch the circle of the given radius, the first side at a given direction in degrees; the corners (found as the crossings of neighbouring tangent lines: n = 3, 4, 6 and 8, a shifted centre with 17 and -90 degree touch directions) lie at distance r / cos(pi/n), counter-clockwise, the first half a step before the first touch direction; n from 3 to 10000 is accepted and 2, 0, negative and above 10000 refused; a radius that is not finite and above zero and a non-finite direction are refused. A refused request leaves the result list empty even when it held points before.",
+  "test": "extra::FamRevitCensusBimPolygonCircumscribed",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-11 on the coordinates (1e-9 for the 10000-side counts)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corner point and both parameters of five line pairs equal the exact rational solution"
+   },
+   {
+    "id": "c2",
+    "text": "a shared end gives parameters 1 and 0, swapped order and a reversed first segment give the matching results"
+   },
+   {
+    "id": "c3",
+    "text": "parallel and identical lines, a 1e-9 segment, a sine of 1e-13 and non-finite input are refused; a sine of 1e-11 is solved"
+   }
+  ],
+  "corpus": "table of 23 cases solved exactly with fractions",
+  "id": "D8-REVIT-CENSUS-0881",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) CornerOfSegments; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4919; comparison with the reference application's own results is not claimed.",
+  "op": "CornerOfSegments",
+  "rest": "picking the two elements and the side to keep, the host constraints, and the change of the elements' geometry",
+  "split_id": "D8-REVIT-SPLITB-4919",
+  "statement": "Trim/extend to a corner (kernel CornerOfSegments): the corner is the crossing of the two infinite lines through the segments, reported with where it lies along each segment (0 at the first end, 1 at the second; inside 0..1 means that segment is trimmed, outside it must be extended, negative before the first end); parallel or identical lines (sine of the angle 1e-12 or less), segments of 1e-9 or less and non-finite ends are refused, and a line pair with sine 1e-11 is still solved.",
+  "test": "extra::FamRevitCensusBimTrimExtendCorner",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 on the point and parameters (1e-3 for the 1e11 corner)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ten lengths snapped to increments 1, 2.5, 0.01, 5 and 20 equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "ties go to the larger magnitude for positive and negative values and values just off a tie go to the nearer multiple"
+   },
+   {
+    "id": "c3",
+    "text": "an increment of 0, negative, nan or infinity and a nan or infinite value are refused"
+   }
+  ],
+  "corpus": "table of 26 cases, exact rational arithmetic on the doubles",
+  "id": "D8-REVIT-CENSUS-0950",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) SnapLength; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4920; comparison with the reference application's own results is not claimed.",
+  "op": "SnapLength",
+  "rest": "which increments the application offers, the interplay with other snaps and the on-screen readout",
+  "split_id": "D8-REVIT-SPLITB-4920",
+  "statement": "Length snap increments (kernel SnapLength): a typed or picked length snaps to the nearest multiple of the increment (3.2 and 3.7 to 1, -3.7, 6.3 to 2.5, 1234.5678 to 0.01, 7 to 20), a value half way between two multiples goes to the one of larger magnitude (0.25 to 0.5, -1.5 to 1, 2.5 to 1) and a value just below half goes down; an increment that is not finite and above zero, and a value that is not finite, are refused.",
+  "test": "extra::FamRevitCensusBimSnapLengthIncrement",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-9 (1e-12 for the tie cases)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "eight angles snapped to increments 15, 45, 5, 10, 90, 1 and 0.5 equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "wrap-around and tie cases (359 and 355 to 10, -5, -4, -30, 725, 360, 190, 170, -190) equal the closed form in [0, 360)"
+   },
+   {
+    "id": "c3",
+    "text": "increments 0, negative, 360.0001 and nan and a nan or infinite angle are refused; increment 360 is accepted"
+   }
+  ],
+  "corpus": "table of 25 cases, exact rational arithmetic on the doubles",
+  "id": "D8-REVIT-CENSUS-0951",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) SnapAngle; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4921; comparison with the reference application's own results is not claimed.",
+  "op": "SnapAngle",
+  "rest": "which angular increments the application offers and how they combine with the length increments",
+  "split_id": "D8-REVIT-SPLITB-4921",
+  "statement": "Angular snap increments (kernel SnapAngle, degrees): an angle snaps to the nearest multiple of the increment (42 and 47 to 15, 100 to 45, 123.4 to 0.5), ties go to the larger magnitude, and the result is brought into [0, 360) (359 to 10 gives 0, -5 to 10 gives 350, -30 to 15 gives 330, 725 to 15 gives 15); an increment of 360 is accepted and above 360, zero, negative or not finite is refused, and a non-finite angle is refused.",
+  "test": "extra::FamRevitCensusBimSnapAngleIncrement",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-9 on the angle"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "eleven length, distance, justification and offset combinations give the closed-form lines, tops and panel widths"
+   },
+   {
+    "id": "c2",
+    "text": "leaning lines (20 and -35 degrees), lines 2e-9 and 5e-10 and exactly 1e-9 from the ends, and a 12-panel layout equal the exact rational result"
+   },
+   {
+    "id": "c3",
+    "text": "999999 lines for a million panels is accepted, a million and one refused, distances 0, negative and nan refused, offsets of one distance repeat the pattern; every refusal carries an error message"
+   }
+  ],
+  "corpus": "table of 34 cases solved with exact fractions in the oracle",
+  "id": "D8-REVIT-CENSUS-0133",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) CurtainGridLines with the fixed-distance rule; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4922; comparison with the reference application's own results is not claimed.",
+  "op": "CurtainGridLines with the fixed-distance rule",
+  "rest": "the grid-line command with its pick options, the mullion generation at the lines, curtain panels and the interplay with the host wall",
+  "split_id": "D8-REVIT-SPLITB-4922",
+  "statement": "Curtain grid with a fixed distance (kernel CurtainGridLines, FixedDistance): grid lines sit at the pattern reference plus whole multiples of the distance, kept where they fall strictly more than 1e-9 inside the length (the reference is the offset from the start, the length minus the offset from the end, or the middle plus the offset); the lines lean by height times tan(angle); the panel widths between 0, the lines and the length follow; a distance that is zero, negative or not a number is refused, and a layout of more than a million panels (length / distance above 1e6) is refused while exactly a million is accepted. Every refusal carries a non-empty error message.",
+  "test": "extra::FamRevitCensusBimGridFixedDistance",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-9 on the positions (count cases exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "1, 2, 3, 4, 7 and 8 equal panels give the closed-form lines and panel widths"
+   },
+   {
+    "id": "c2",
+    "text": "counts 0, -2, 2.5, 0.9999999, nan and infinity are refused, a million is accepted and a million and one refused; every refusal carries an error message"
+   },
+   {
+    "id": "c3",
+    "text": "lean angles 45, -60 and 89.9 give base + height tan(angle); angles 90, -90, 95 and nan, lengths 0, -3, nan and infinity and heights -1, nan and infinity are refused; every refusal carries an error message"
+   }
+  ],
+  "corpus": "table of 29 cases",
+  "id": "D8-REVIT-CENSUS-0134",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) CurtainGridLines with the fixed-number rule; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4923; comparison with the reference application's own results is not claimed.",
+  "op": "CurtainGridLines with the fixed-number rule",
+  "rest": "the grid-line command with its pick options, the mullion generation at the lines, curtain panels and the interplay with the host wall",
+  "split_id": "D8-REVIT-SPLITB-4923",
+  "statement": "Curtain grid with a fixed number of divisions (kernel CurtainGridLines, FixedNumber): n equal panels (n a whole number from 1 to 1e6) put n-1 lines at length * k / n; 1 gives no interior line; 0, negative, fractional, not-a-number and infinite counts and more than a million are refused; the lines lean by height times tan(angle) for angles strictly between -90 and 90 degrees (89.9 accepted, 90, -90, 95 and nan refused); a length that is zero, negative or not finite and a height that is negative or not finite are refused while height 0 is accepted. Every refusal carries a non-empty error message.",
+  "test": "extra::FamRevitCensusBimGridFixedNumber",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-9 on the positions (1e-6 for the 89.9 degree lean)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ten length and spacing pairs, including 0.6 / 0.2 and 0.9 / 0.3, give the closed-form panels"
+   },
+   {
+    "id": "c2",
+    "text": "quotients just inside and just beyond the 1e-9 relative noise margin (near 1, 3 and 100) give the exact-rational panel counts"
+   },
+   {
+    "id": "c3",
+    "text": "a million panels are accepted and a million and one refused; spacings 0, -2 and nan are refused; a 30 degree lean gives the closed-form tops; every refusal carries an error message"
+   }
+  ],
+  "corpus": "table of 27 cases, panel counts from the exact rational quotient with the stated noise margin",
+  "id": "D8-REVIT-CENSUS-0135",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) CurtainGridLines with the maximum-spacing rule; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4924; comparison with the reference application's own results is not claimed.",
+  "op": "CurtainGridLines with the maximum-spacing rule",
+  "rest": "the grid-line command with its pick options, mullion generation, and how the layout reacts when the host wall is resized",
+  "split_id": "D8-REVIT-SPLITB-4924",
+  "statement": "Curtain grid with a maximum spacing (kernel CurtainGridLines, MaxSpacing): the fewest equal panels no wider than the spacing, so n = ceil(length / spacing) panels and n-1 lines at length * k / n (a spacing larger than the length gives one panel and no line); a quotient within 1e-9 (relative to max(1, quotient)) of a whole number counts as that number, so 0.6 / 0.2 gives 3 panels, quotient 3 + 2e-9 gives 3 and 3 + 4e-9 gives 4; a million panels are accepted, a million and one refused; spacings of 0, negative and nan are refused. Every refusal carries a non-empty error message.",
+  "test": "extra::FamRevitCensusBimGridMaxSpacing",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-9 on the positions (count cases exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "nine length and spacing pairs, including 0.9 / 0.3 and 0.6 / 0.2, give the closed-form panels"
+   },
+   {
+    "id": "c2",
+    "text": "quotients inside and beyond the 1e-9 noise margin near 1, 3 and 100 and a length below the spacing give the exact-rational panel counts"
+   },
+   {
+    "id": "c3",
+    "text": "spacings 0, -1 and nan, a million and one panels, length 0 and angle 90 are refused; a million panels are accepted; a 25 degree lean gives the closed-form tops; every refusal carries an error message"
+   }
+  ],
+  "corpus": "table of 34 cases",
+  "id": "D8-REVIT-CENSUS-0136",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) CurtainGridMinSpacing (over CurtainGridLines); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4925; comparison with the reference application's own results is not claimed.",
+  "op": "CurtainGridMinSpacing (over CurtainGridLines)",
+  "rest": "the grid-line command, the mullion generation, and the host wall",
+  "split_id": "D8-REVIT-SPLITB-4925",
+  "statement": "Curtain grid with a minimum spacing (kernel CurtainGridMinSpacing): the most equal panels each at least the spacing wide, n = floor(length / spacing) but never fewer than 1, n-1 lines at length * k / n; a quotient within 1e-9 (relative to max(1, quotient)) of a whole number counts as that number (3 + 2e-9 and 3 - 2e-9 give 3 panels, 3 - 4e-9 gives 2, 3 + 4e-9 gives 3); a length shorter than the spacing gives one panel; a spacing of 0, negative or nan, more than a million panels (also for a spacing so small that the quotient is infinite), a length of 0 and a lean angle of 90 degrees are refused. Every refusal carries a non-empty error message.",
+  "test": "extra::FamRevitCensusBimGridMinSpacing",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-9 on the positions (count cases exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "nine length and spacing pairs give the closed-form count, spacing and span"
+   },
+   {
+    "id": "c2",
+    "text": "array lengths 3 + 9e-10, 3 + 1.1e-9, 3 + 5e-9, 3 - 9e-10, 1 + 9e-10 and 1 + 1.1e-9 give the exact-rational bar counts"
+   },
+   {
+    "id": "c3",
+    "text": "spacing 0, negative and nan, negative lengths are refused and length 0 gives one bar"
+   }
+  ],
+  "corpus": "table of 21 cases, counts from the exact rational quotient",
+  "id": "D8-REVIT-CENSUS-0171",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) ComputeBarLayout with the maximum-spacing rule; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4926; comparison with the reference application's own results is not claimed.",
+  "op": "ComputeBarLayout with the maximum-spacing rule",
+  "rest": "the set-layout drop-down and its editing, bar sets on host elements, the drawing of the bars and the schedule of the bar set",
+  "split_id": "D8-REVIT-SPLITB-4926",
+  "statement": "Rebar set with a maximum spacing (kernel ComputeBarLayout, MaximumSpacing): the fewest bars whose equal centre-to-centre spacing does not exceed the limit, i.e. count = ceil(array length / spacing - 1e-9) + 1 with the actual spacing array length / (count - 1) and span (count - 1) * spacing (nine length and spacing pairs, including 0.9 / 0.3 and 0.6 / 0.2); the 1e-9 absolute noise margin is exact on both sides (3 + 9e-10 gives 4 bars, 3 + 1.1e-9 gives 5); a length of 0 gives one bar; a spacing that is zero, negative or nan and a negative length are refused.",
+  "test": "extra::FamRevitCensusBimRebarMaxSpacing",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-12 on spacing and span (count cases exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "eight length, diameter and gap combinations give the closed-form count, spacing and span"
+   },
+   {
+    "id": "c2",
+    "text": "array lengths 3 - 9e-10, 3 - 1.1e-9, 3 - 5e-9, 3 + 9e-10, 1 - 9e-10 and 1 - 1.1e-9 give the exact-rational bar counts"
+   },
+   {
+    "id": "c3",
+    "text": "pitch 0, negative or nan, negative length are refused, and a negative gap leaving a positive pitch is accepted"
+   }
+  ],
+  "corpus": "table of 21 cases, counts from the exact rational quotient",
+  "id": "D8-REVIT-CENSUS-0173",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) ComputeBarLayout with the minimum-clear-spacing rule; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4927; comparison with the reference application's own results is not claimed.",
+  "op": "ComputeBarLayout with the minimum-clear-spacing rule",
+  "rest": "the set-layout drop-down and its editing, bar sets on host elements, the drawing and schedule of the bar set",
+  "split_id": "D8-REVIT-SPLITB-4927",
+  "statement": "Rebar set with a minimum clear gap (kernel ComputeBarLayout, MinimumClearSpacing): the most bars that keep at least the gap between bar surfaces, i.e. count = floor(array length / (bar diameter + gap) + 1e-9) + 1 with the actual centre spacing array length / (count - 1) (eight diameter and gap combinations); the 1e-9 absolute noise margin is exact on both sides (3 - 9e-10 gives 4 bars, 3 - 1.1e-9 gives 3); a pitch (diameter plus gap) that is zero, negative or nan and a negative length are refused.",
+  "test": "extra::FamRevitCensusBimRebarMinClear",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-12 on spacing and span (count cases exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "all four action classes and all five duration classes are accepted"
+   },
+   {
+    "id": "c2",
+    "text": "wrong-case, trailing-space, unknown and empty action and duration names are refused, and the count of stored cases is only the accepted ones; empty and repeated case names (also across groups) and an unknown group are refused"
+   },
+   {
+    "id": "c3",
+    "text": "group types and relations outside the lists, empty and repeated group names are refused and leave the group count at the accepted ones"
+   }
+  ],
+  "corpus": "5 scenarios of ordered operations; expectations from a state machine written from the stated rules",
+  "id": "D8-REVIT-CENSUS-2164",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) LoadManager::AddGroup and AddCase; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4928; comparison with the reference application's own results is not claimed.",
+  "op": "LoadManager::AddGroup and AddCase",
+  "rest": "the load case dialogs, the analytical solver's handling of the cases, natures and the editing of cases in the project browser",
+  "split_id": "D8-REVIT-SPLITB-4928",
+  "statement": "Load cases in load groups (kernel LoadManager, action classes of the load standards): a case goes into an existing group, needs a name that is not empty and not used by any case in any group, an action class from {permanent, variable, accidental, seismic} and a duration class from {permanent, long, medium, short, instantaneous}, matched exactly and case-sensitively; a group needs a unique non-empty name, a type from {permanent, variable, accidental} and a relation from {standard, exclusive, together}; refused requests change nothing.",
+  "test": "extra::FamRevitCensusBimLoadCaseRules",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "exact (accepted or refused, counts)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each of the six natures is accepted"
+   },
+   {
+    "id": "c2",
+    "text": "Wind, live, dead, empty, snow load, ' snow' and seismic are refused and only the valid case is stored"
+   },
+   {
+    "id": "c3",
+    "text": "natures are accepted in two groups of different type, and a bogus nature in the second group is refused with the stored count unchanged"
+   }
+  ],
+  "corpus": "3 scenarios of ordered operations",
+  "id": "D8-REVIT-CENSUS-2166",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) LoadManager::AddCase load-type check; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4929; comparison with the reference application's own results is not claimed.",
+  "op": "LoadManager::AddCase load-type check",
+  "rest": "the nature drop-down in the dialogs, nature-dependent analysis, the standard's partial factors per nature and the project browser",
+  "split_id": "D8-REVIT-SPLITB-4929",
+  "statement": "Nature of a load case (kernel LoadManager, the load type of AddCase): the six natures selfweight, imposed, snow, wind, thermal and other are accepted, in any load group; any other text (a different case such as Wind, live, dead, an empty text, snow load, a padded text, seismic) is refused and the case is not stored.",
+  "test": "extra::FamRevitCensusBimLoadNatureRules",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "exact (accepted or refused, counts)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "valid combinations of one to three cases with factors 1.35, 1.5, 1, 0, -0.5, 1e300 and 1e-300 are accepted and stored in order"
+   },
+   {
+    "id": "c2",
+    "text": "an empty name, no factors, a repeated name, an unknown case, a repeated case, nan, infinite and minus-infinite factors are refused"
+   },
+   {
+    "id": "c3",
+    "text": "after refused requests the earlier combinations and factors are unchanged; combination names that differ in case or padding are different"
+   }
+  ],
+  "corpus": "6 scenarios of ordered operations",
+  "id": "D8-REVIT-CENSUS-2165",
+  "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) LoadManager::AddCombination; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4930; comparison with the reference application's own results is not claimed.",
+  "op": "LoadManager::AddCombination",
+  "rest": "combination dialogs, the standard's generated combination sets and their usage and state, the analysis of combinations and the XML exchange format",
+  "split_id": "D8-REVIT-SPLITB-4930",
+  "statement": "Load combinations (kernel LoadManager): a combination is a unique non-empty name with a non-empty list of existing load cases (from any group), each once, with a finite factor each (zero, negative and very large or small factors are fine); the combinations are kept in order with their factors; a combination with an empty name, no factors, a name already used (case-sensitive), an unknown case, a repeated case or a non-finite factor is refused and changes nothing.",
+  "test": "extra::FamRevitCensusBimLoadCombinationRules",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "exact (accepted or refused, counts and the stored factors)"
+  }
+ }
+]

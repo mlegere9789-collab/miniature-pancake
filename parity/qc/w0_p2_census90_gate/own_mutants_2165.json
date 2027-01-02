@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 56,
+"original": "MkSwitch(\"render.adaptive_subdivision\", false),",
+"mutated": "MkSwitch(\"render.adaptive_subdivision\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 56,
+"original": "MkSwitch(\"render.adaptive_subdivision\", false),",
+"mutated": "MkSwitch(\"render.adaptive_subdivisionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

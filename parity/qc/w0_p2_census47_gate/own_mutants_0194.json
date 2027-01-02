@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 75,
+"original": "ms::MkChoice(\"gridtool.marker\", {\"none\", \"circle\", \"square\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"gridtool.marker\", {\"none\", \"circle\", \"square\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 75,
+"original": "ms::MkChoice(\"gridtool.marker\", {\"none\", \"circle\", \"square\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"gridtool.markerx\", {\"none\", \"circle\", \"square\"}, \"circle\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 75,
+"original": "ms::MkChoice(\"gridtool.marker\", {\"none\", \"circle\", \"square\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"gridtool.marker\", {\"nonez\", \"circle\", \"square\"}, \"circle\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 75,
+"original": "ms::MkChoice(\"gridtool.marker\", {\"none\", \"circle\", \"square\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"gridtool.marker\", {\"none\", \"circle\"}, \"circle\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

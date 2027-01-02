@@ -1,0 +1,349 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq12ScriptLisp0342VlPosition",
+  "extra::Sq12ScriptLisp0350VlRemove",
+  "extra::Sq12ScriptLisp0352VlRemoveIfNot",
+  "extra::Sq12ScriptLisp0339VlMemberIf",
+  "extra::Sq12ScriptLisp0353VlSome",
+  "extra::Sq12ScriptLisp0321VlEvery",
+  "extra::Sq12ScriptLisp0354VlSort",
+  "extra::Sq12ScriptLisp0334VlListStar",
+  "extra::Sq12ScriptLisp0311VlCatchAllApply",
+  "extra::Sq12ScriptLisp0312VlCatchAllErrorMessage",
+  "extra::Sq12ScriptLisp0313VlCatchAllErrorP"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/script/Lisp.cpp:1490-1490,2284-2284,2901-2901"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "a377d7d64722b6be4b008866842143b4a97f7e7f",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq12ScriptLisp0342VlPosition": {
+   "seconds": 0.01,
+   "checks_ok": 29,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0342VlPosition"
+   ]
+  },
+  "extra::Sq12ScriptLisp0350VlRemove": {
+   "seconds": 0.0,
+   "checks_ok": 23,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0350VlRemove"
+   ]
+  },
+  "extra::Sq12ScriptLisp0352VlRemoveIfNot": {
+   "seconds": 0.0,
+   "checks_ok": 25,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0352VlRemoveIfNot"
+   ]
+  },
+  "extra::Sq12ScriptLisp0339VlMemberIf": {
+   "seconds": 0.0,
+   "checks_ok": 23,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0339VlMemberIf"
+   ]
+  },
+  "extra::Sq12ScriptLisp0353VlSome": {
+   "seconds": 0.0,
+   "checks_ok": 31,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0353VlSome"
+   ]
+  },
+  "extra::Sq12ScriptLisp0321VlEvery": {
+   "seconds": 0.0,
+   "checks_ok": 34,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0321VlEvery"
+   ]
+  },
+  "extra::Sq12ScriptLisp0354VlSort": {
+   "seconds": 0.0,
+   "checks_ok": 29,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0354VlSort"
+   ]
+  },
+  "extra::Sq12ScriptLisp0334VlListStar": {
+   "seconds": 0.0,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0334VlListStar"
+   ]
+  },
+  "extra::Sq12ScriptLisp0311VlCatchAllApply": {
+   "seconds": 0.0,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0311VlCatchAllApply"
+   ]
+  },
+  "extra::Sq12ScriptLisp0312VlCatchAllErrorMessage": {
+   "seconds": 0.0,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0312VlCatchAllErrorMessage"
+   ]
+  },
+  "extra::Sq12ScriptLisp0313VlCatchAllErrorP": {
+   "seconds": 0.0,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0313VlCatchAllErrorP"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 3,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.5,
+ "survivors": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1490,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    NeedArgs(\"vl-symbolp\", a, 1, 1);",
+   "mutated": "    NeedArgs(\"vl-symbolp\", a, 1, -1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1490,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    NeedArgs(\"vl-symbolp\", a, 1, 1);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2284,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#99}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a[0].t != Value::T::Error) Fail(\"bad argument type: vl-catch-all-apply-error: \" + Interp::Format(a[0], true) + \" in vl-catch-all-error-message\");",
+   "mutated": "      if (a[0].t != Value::T::Error) Fail(\"bad argument type: vl-catch-all-apply-error: \" + Interp::Format(a[0], false) + \" in vl-catch-all-error-message\");",
+   "operator": "bool-literal",
+   "desc": "true -> false"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2284,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#99}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a[0].t != Value::T::Error) Fail(\"bad argument type: vl-catch-all-apply-error: \" + Interp::Format(a[0], true) + \" in vl-catch-all-error-message\");",
+   "mutated": "      if (a[0].t != Value::T::Error) Fail(\"bad argument type: vl-catch-all-apply-error: \" + Interp::Format(a[1], true) + \" in vl-catch-all-error-message\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0312 vl-catch-all-error-message: (vl-catch-all-error-message 5) -> an error mentioning \"5 in vl-catch-all-error-message\"   [got error: bad argument type: vl-catch-all-apply-error: nil in vl-catch-all-error-message]",
+   "killed_by": "extra::Sq12ScriptLisp0312VlCatchAllErrorMessage"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2901,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#169}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-sort\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vl-sort\", a, 2, -2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0354 vl-sort: (vl-sort '(1 2) '< '<) -> an error mentioning \"too many arguments\"   [got (1 2) (type 6)]",
+   "killed_by": "extra::Sq12ScriptLisp0354VlSort"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2901,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#169}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-sort\", a, 2, 2);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0354 vl-sort: (vl-sort '(1 2)) -> an error mentioning \"too few arguments\"   [got error: bad function: ]",
+   "killed_by": "extra::Sq12ScriptLisp0354VlSort"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#99}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#169}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 65.8,
+  "per_mutant_wall": 11.0,
+  "per_mutant_worker_mean": 11.0,
+  "build_mean": 10.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1490,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    NeedArgs(\"vl-symbolp\", a, 1, 1);",
+   "mutated": "    NeedArgs(\"vl-symbolp\", a, 1, -1);",
+   "build_seconds": 12.88,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.06,
+   "seconds": 12.95
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1490,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    NeedArgs(\"vl-symbolp\", a, 1, 1);",
+   "mutated": "    ;",
+   "build_seconds": 10.39,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 10.44
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2284,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#99}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (a[0].t != Value::T::Error) Fail(\"bad argument type: vl-catch-all-apply-error: \" + Interp::Format(a[0], true) + \" in vl-catch-all-error-message\");",
+   "mutated": "      if (a[0].t != Value::T::Error) Fail(\"bad argument type: vl-catch-all-apply-error: \" + Interp::Format(a[1], true) + \" in vl-catch-all-error-message\");",
+   "build_seconds": 10.89,
+   "killed_by": "extra::Sq12ScriptLisp0312VlCatchAllErrorMessage",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0312 vl-catch-all-error-message: (vl-catch-all-error-message 5) -> an error mentioning \"5 in vl-catch-all-error-message\"   [got error: bad argument type: vl-catch-all-apply-error: nil in vl-catch-all-error-message]",
+   "test_seconds": 0.05,
+   "seconds": 10.94
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2284,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#99}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      if (a[0].t != Value::T::Error) Fail(\"bad argument type: vl-catch-all-apply-error: \" + Interp::Format(a[0], true) + \" in vl-catch-all-error-message\");",
+   "mutated": "      if (a[0].t != Value::T::Error) Fail(\"bad argument type: vl-catch-all-apply-error: \" + Interp::Format(a[0], false) + \" in vl-catch-all-error-message\");",
+   "build_seconds": 9.99,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 10.05
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2901,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#169}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      NeedArgs(\"vl-sort\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vl-sort\", a, 2, -2);",
+   "build_seconds": 9.88,
+   "killed_by": "extra::Sq12ScriptLisp0354VlSort",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0354 vl-sort: (vl-sort '(1 2) '< '<) -> an error mentioning \"too many arguments\"   [got (1 2) (type 6)]",
+   "test_seconds": 0.03,
+   "seconds": 9.92
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2901,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#169}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      NeedArgs(\"vl-sort\", a, 2, 2);",
+   "mutated": "      ;",
+   "build_seconds": 11.51,
+   "killed_by": "extra::Sq12ScriptLisp0354VlSort",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0354 vl-sort: (vl-sort '(1 2)) -> an error mentioning \"too few arguments\"   [got error: bad function: ]",
+   "test_seconds": 0.04,
+   "seconds": 11.55
+  }
+ ]
+}

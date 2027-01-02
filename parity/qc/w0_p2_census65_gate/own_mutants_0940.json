@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 69,
+"original": "MkSwitch(\"snap.midpoints\", true),",
+"mutated": "MkSwitch(\"snap.midpoints\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 69,
+"original": "MkSwitch(\"snap.midpoints\", true),",
+"mutated": "MkSwitch(\"snap.midpointsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

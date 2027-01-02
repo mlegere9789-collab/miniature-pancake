@@ -1,0 +1,10 @@
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "X axis from normal x Z", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "vertical limit 1e-3", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "vertical limit 1e-12", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "vertical fallback X is Y", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Y axis from x cross normal", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "normal not normalised", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "origin lost", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default origin moved", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default normal X", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}
+{"row": "D8-REVIT-CENSUS-1680", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "non-finite origin accepted", "result": "killed", "killed_by": "extra::Sq24FlowPlaneByOriginNormalFrame"}

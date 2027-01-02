@@ -1,0 +1,423 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "69eb60f7738a4d0881f7ff042b0cb5340f19605e",
+ "seed": "1",
+ "executed_line_count": 10,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit": {
+   "seconds": 0.02,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 11,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 401,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (!d.enabled) return 0.0;",
+   "mutated": "  if (!d.enabled) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 401,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (!d.enabled) return 0.0;",
+   "mutated": "  if (!d.enabled) return 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: off still gives no blur with the focus at infinity",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 402,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (!(objectDistance > d.focal)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: at infinity focus an object at or inside the focal length still has no image distance: NaN",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 402,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if ((objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: the blur at the near limit is the acceptable circle",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 403,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "mutated": "  if (d.focusInfinity) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the blur at the near limit is the acceptable circle",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 403,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "mutated": "  if (!(d.focusInfinity)) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the blur at the near limit is the acceptable circle",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 409,
+   "function": "dino8::kernel::outscape::DofNearLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * coc);",
+   "mutated": "  if (d.focusInfinity) return d.focal * d.focal * (d.fNumber * coc);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: focused at infinity the near limit is f^2 / (N c) = 10416.667 mm",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 409,
+   "function": "dino8::kernel::outscape::DofNearLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * coc);",
+   "mutated": "  if (!(d.focusInfinity)) return d.focal * d.focal / (d.fNumber * coc);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: focused at infinity the near limit is f^2 / (N c) = 10416.667 mm",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 410,
+   "function": "dino8::kernel::outscape::DofNearLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  return DepthOfFieldNear(d.focal, d.fNumber, coc, d.focusDistance);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a very large finite focus distance tends to the infinity result",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 414,
+   "function": "dino8::kernel::outscape::DofFarLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (d.focusInfinity) return std::numeric_limits<double>::infinity();",
+   "mutated": "  if (d.focusInfinity) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: and the far limit is infinite",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 414,
+   "function": "dino8::kernel::outscape::DofFarLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  if (d.focusInfinity) return std::numeric_limits<double>::infinity();",
+   "mutated": "  if (!(d.focusInfinity)) return std::numeric_limits<double>::infinity();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: and the far limit is infinite",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 415,
+   "function": "dino8::kernel::outscape::DofFarLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "original": "  return DepthOfFieldFar(d.focal, d.fNumber, coc, d.focusDistance);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: focus 5000 mm: limits 3389.371 and 9527.439 mm (got 3389.37 and 0)",
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DofNearLimit(dino8::kernel::outscape::DofSettings const&, double)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DofFarLimit(dino8::kernel::outscape::DofSettings const&, double)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 56.9,
+  "per_mutant_wall": 4.7,
+  "per_mutant_worker_mean": 9.4,
+  "build_mean": 9.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 401,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!d.enabled) return 0.0;",
+   "mutated": "  if (!d.enabled) return {};",
+   "build_seconds": 3.22,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 401,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!d.enabled) return 0.0;",
+   "mutated": "  if (!d.enabled) return 1.0;",
+   "build_seconds": 3.23,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: off still gives no blur with the focus at infinity",
+   "test_seconds": 0.01,
+   "seconds": 3.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 402,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (!(objectDistance > d.focal)) return {};",
+   "build_seconds": 3.03,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: at infinity focus an object at or inside the focal length still has no image distance: NaN",
+   "test_seconds": 0.01,
+   "seconds": 3.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 402,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if ((objectDistance > d.focal)) return std::numeric_limits<double>::quiet_NaN();",
+   "build_seconds": 3.4,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the blur at the near limit is the acceptable circle",
+   "test_seconds": 0.01,
+   "seconds": 3.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 403,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "mutated": "  if (d.focusInfinity) return {};",
+   "build_seconds": 3.0,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the blur at the near limit is the acceptable circle",
+   "test_seconds": 0.02,
+   "seconds": 3.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 403,
+   "function": "dino8::kernel::outscape::DofBlurDiameter(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "mutated": "  if (!(d.focusInfinity)) return d.focal * d.focal / (d.fNumber * objectDistance);",
+   "build_seconds": 3.44,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the blur at the near limit is the acceptable circle",
+   "test_seconds": 0.02,
+   "seconds": 3.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 409,
+   "function": "dino8::kernel::outscape::DofNearLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * coc);",
+   "mutated": "  if (d.focusInfinity) return d.focal * d.focal * (d.fNumber * coc);",
+   "build_seconds": 15.03,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: focused at infinity the near limit is f^2 / (N c) = 10416.667 mm",
+   "test_seconds": 0.02,
+   "seconds": 15.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 409,
+   "function": "dino8::kernel::outscape::DofNearLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (d.focusInfinity) return d.focal * d.focal / (d.fNumber * coc);",
+   "mutated": "  if (!(d.focusInfinity)) return d.focal * d.focal / (d.fNumber * coc);",
+   "build_seconds": 16.37,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: focused at infinity the near limit is f^2 / (N c) = 10416.667 mm",
+   "test_seconds": 0.02,
+   "seconds": 16.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 410,
+   "function": "dino8::kernel::outscape::DofNearLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return DepthOfFieldNear(d.focal, d.fNumber, coc, d.focusDistance);",
+   "mutated": "  return {};",
+   "build_seconds": 15.5,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a very large finite focus distance tends to the infinity result",
+   "test_seconds": 0.02,
+   "seconds": 15.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 414,
+   "function": "dino8::kernel::outscape::DofFarLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (d.focusInfinity) return std::numeric_limits<double>::infinity();",
+   "mutated": "  if (d.focusInfinity) return {};",
+   "build_seconds": 15.12,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: and the far limit is infinite",
+   "test_seconds": 0.02,
+   "seconds": 15.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 414,
+   "function": "dino8::kernel::outscape::DofFarLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (d.focusInfinity) return std::numeric_limits<double>::infinity();",
+   "mutated": "  if (!(d.focusInfinity)) return std::numeric_limits<double>::infinity();",
+   "build_seconds": 15.81,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: and the far limit is infinite",
+   "test_seconds": 0.02,
+   "seconds": 15.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 415,
+   "function": "dino8::kernel::outscape::DofFarLimit(dino8::kernel::outscape::DofSettings const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return DepthOfFieldFar(d.focal, d.fNumber, coc, d.focusDistance);",
+   "mutated": "  return {};",
+   "build_seconds": 15.57,
+   "killed_by": "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: focus 5000 mm: limits 3389.371 and 9527.439 mm (got 3389.37 and 0)",
+   "test_seconds": 0.02,
+   "seconds": 15.61
+  }
+ ]
+}

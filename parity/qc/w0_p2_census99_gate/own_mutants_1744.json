@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 51,
+"original": "MkSwitch(\"view.overlay.edit_sharp\", true),",
+"mutated": "MkSwitch(\"view.overlay.edit_sharp\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 51,
+"original": "MkSwitch(\"view.overlay.edit_sharp\", true),",
+"mutated": "MkSwitch(\"view.overlay.edit_sharpx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

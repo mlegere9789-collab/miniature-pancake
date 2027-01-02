@@ -1,0 +1,950 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8BimStrCalcUnitStrToNum",
+  "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim8_units.h"
+ ],
+ "commit": "8c77bc0962fc931036cb96ac93b3b2f696274962",
+ "seed": "2",
+ "executed_line_count": 82,
+ "candidate_mutants": 161,
+ "baseline": {
+  "extra::Sq8BimStrCalcUnitStrToNum": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimStrCalcUnitStrToNum"
+   ]
+  },
+  "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges"
+   ]
+  }
+ },
+ "mutants_tried": 29,
+ "killed": 23,
+ "survived": 1,
+ "compile_failed": 5,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9583,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 174,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 72,
+   "function": "dino8::kernel::bim8::UnitTable()",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 77,
+   "function": "dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (id == u.id) return &u;",
+   "mutated": "    if (!(id == u.id)) return &u;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 93,
+   "function": "dino8::kernel::bim8::FormatValid(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "original": "  return u && u->q == q && f.decimals >= 0 && f.decimals <= 8 && f.rounding >= 0.0 && std::isfinite(f.rounding);",
+   "mutated": "  return u && u->q == q && f.decimals >= 0 && f.decimals <= 8 && f.rounding >= 1.0 && std::isfinite(f.rounding);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 99,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "original": "  std::snprintf(b, sizeof b, \"%.*f\", decimals, v);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 102,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "original": "  if (all_zero && !s.empty() && s[0] == '-') s.erase(0, 1);",
+   "mutated": "  if (!(all_zero && !s.empty() && s[0] == '-')) s.erase(0, 1);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 105,
+   "function": "dino8::kernel::bim8::detail::RoundHalfAway(double)",
+   "original": "inline double RoundHalfAway(double v) { return v < 0 ? -std::floor(-v + 0.5) : std::floor(v + 0.5); }",
+   "mutated": "inline double RoundHalfAway(double v) { return v < 0 ? -std::floor(-v + -0.5) : std::floor(v + 0.5); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: rounding increment 5 mm rounds half away from zero in both directions",
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 114,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "    else if (f.unit == \"degrees\") v = std::atan(si) * 180.0 / 3.14159265358979323846;",
+   "mutated": "    else if (f.unit != \"degrees\") v = std::atan(si) * 180.0 / 3.14159265358979323846;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a ratio slope keeps its 1: and a level one reads level",
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 115,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "    else if (f.unit == \"ratio\") v = si == 0.0 ? 0.0 : 1.0 / si;",
+   "mutated": "    else if (f.unit == \"ratio\") v = si == 0.0 ? 0.0 : -1.0 / si;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a ratio slope keeps its 1: and a level one reads level",
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 121,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 139,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  if (q == Quantity::Slope && f.unit == \"rise12\") return sign + n + \":12\";",
+   "mutated": "  if (q == Quantity::Slope || f.unit == \"rise12\") return sign + n + \":12\";",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: calculation text without symbols: length, slope, currency, angle, a value that rounds to zero",
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 142,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  return sign + n + (u->spaced ? \" \" : \"\") + u->symbol;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: working and dimension units do not enter the calculation text",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 168,
+   "function": "dino8::kernel::bim8::UnitSettings::All()",
+   "original": "    return a;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 172,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "original": "    if (!FormatValid(q, f)) return false;",
+   "mutated": "    if (FormatValid(q, f)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 237,
+   "function": "dino8::kernel::bim8::StrCalcUnit[abi:cxx11](dino8::kernel::bim8::UnitSettings const&, dino8::kernel::bim8::Quantity, double)",
+   "original": "  f.symbol = false;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 238,
+   "function": "dino8::kernel::bim8::StrCalcUnit[abi:cxx11](dino8::kernel::bim8::UnitSettings const&, dino8::kernel::bim8::Quantity, double)",
+   "original": "  return FormatValue(q, si, f);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 245,
+   "function": "dino8::kernel::bim8::StrToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  while (*s == ' ') ++s;",
+   "mutated": "  while (*s != ' ') ++s;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: strtonum: 25, -3.5, 1e2 and 0.25 are numbers",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 249,
+   "function": "dino8::kernel::bim8::StrToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  while (*end == ' ') ++end;",
+   "mutated": "  while (*end != ' ') ++end;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: strtonum: 25, -3.5, 1e2 and 0.25 are numbers",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 250,
+   "function": "dino8::kernel::bim8::StrToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  if (*end != '\\0') return false;",
+   "mutated": "  if (*end == '\\0') return false;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: strtonum: 25, -3.5, 1e2 and 0.25 are numbers",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 117,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  } else if (u) {",
+   "mutated": "  } else if (!(u)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 128,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  if (!u || u->q != q) return std::string();",
+   "mutated": "  if (u || u->q != q) return std::string();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 173,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "original": "    fmt_[q] = f;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 101,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "original": "  const bool all_zero = s.find_first_not_of(\"-0.\") == std::string::npos;  // \"-0.00\" is shown as \"0.00\"",
+   "mutated": "  const bool all_zero = s.find_first_not_of(\"-0.\") != std::string::npos;  // \"-0.00\" is shown as \"0.00\"",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: calculation text without symbols: length, slope, currency, angle, a value that rounds to zero",
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 140,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  if (!f.symbol || std::string(u->symbol).empty()) return sign - n;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:140:64: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 150,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Volume: f.unit = \"m3\"; f.decimals = 2; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:150:59: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 152,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Slope: f.unit = \"percent\"; f.decimals = 2; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:152:63: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 153,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Currency: f.unit = \"usd\"; f.decimals = 2; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:153:62: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 155,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Layout: f.unit = \"lmm\"; f.decimals = 0; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:155:60: error: continue statement not within a loop"
+  }
+ ],
+ "by_operator": {
+  "return-default": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 4
+  },
+  "bool-literal": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::UnitTable()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::FormatValid(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::detail::RoundHalfAway(double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 4
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::UnitSettings::All()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::StrCalcUnit[abi:cxx11](dino8::kernel::bim8::UnitSettings const&, dino8::kernel::bim8::Quantity, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::StrToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 161.3,
+  "per_mutant_wall": 5.6,
+  "per_mutant_worker_mean": 5.6,
+  "build_mean": 5.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 72,
+   "function": "dino8::kernel::bim8::UnitTable()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "build_seconds": 1.23,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 1.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 77,
+   "function": "dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (id == u.id) return &u;",
+   "mutated": "    if (!(id == u.id)) return &u;",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 93,
+   "function": "dino8::kernel::bim8::FormatValid(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return u && u->q == q && f.decimals >= 0 && f.decimals <= 8 && f.rounding >= 0.0 && std::isfinite(f.rounding);",
+   "mutated": "  return u && u->q == q && f.decimals >= 0 && f.decimals <= 8 && f.rounding >= 1.0 && std::isfinite(f.rounding);",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.02,
+   "seconds": 1.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 99,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(b, sizeof b, \"%.*f\", decimals, v);",
+   "mutated": "  ;",
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 1.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 102,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (all_zero && !s.empty() && s[0] == '-') s.erase(0, 1);",
+   "mutated": "  if (!(all_zero && !s.empty() && s[0] == '-')) s.erase(0, 1);",
+   "build_seconds": 1.86,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.02,
+   "seconds": 1.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 1.74,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 1.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 105,
+   "function": "dino8::kernel::bim8::detail::RoundHalfAway(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "inline double RoundHalfAway(double v) { return v < 0 ? -std::floor(-v + 0.5) : std::floor(v + 0.5); }",
+   "mutated": "inline double RoundHalfAway(double v) { return v < 0 ? -std::floor(-v + -0.5) : std::floor(v + 0.5); }",
+   "build_seconds": 16.42,
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: rounding increment 5 mm rounds half away from zero in both directions",
+   "test_seconds": 0.04,
+   "seconds": 16.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 114,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    else if (f.unit == \"degrees\") v = std::atan(si) * 180.0 / 3.14159265358979323846;",
+   "mutated": "    else if (f.unit != \"degrees\") v = std::atan(si) * 180.0 / 3.14159265358979323846;",
+   "build_seconds": 18.22,
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a ratio slope keeps its 1: and a level one reads level",
+   "test_seconds": 0.01,
+   "seconds": 18.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 115,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "    else if (f.unit == \"ratio\") v = si == 0.0 ? 0.0 : 1.0 / si;",
+   "mutated": "    else if (f.unit == \"ratio\") v = si == 0.0 ? 0.0 : -1.0 / si;",
+   "build_seconds": 1.25,
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a ratio slope keeps its 1: and a level one reads level",
+   "test_seconds": 0.02,
+   "seconds": 1.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 121,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "build_seconds": 1.07,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.02,
+   "seconds": 1.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 139,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (q == Quantity::Slope && f.unit == \"rise12\") return sign + n + \":12\";",
+   "mutated": "  if (q == Quantity::Slope || f.unit == \"rise12\") return sign + n + \":12\";",
+   "build_seconds": 14.27,
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: calculation text without symbols: length, slope, currency, angle, a value that rounds to zero",
+   "test_seconds": 0.02,
+   "seconds": 14.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 140,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (!f.symbol || std::string(u->symbol).empty()) return sign + n;",
+   "mutated": "  if (!f.symbol || std::string(u->symbol).empty()) return sign - n;",
+   "build_seconds": 2.95,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:140:64: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 142,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return sign + n + (u->spaced ? \" \" : \"\") + u->symbol;",
+   "mutated": "  return {};",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: working and dimension units do not enter the calculation text",
+   "test_seconds": 0.01,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 150,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Volume: f.unit = \"m3\"; f.decimals = 2; break;",
+   "mutated": "    case Quantity::Volume: f.unit = \"m3\"; f.decimals = 2; continue;",
+   "build_seconds": 3.37,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:150:59: error: continue statement not within a loop",
+   "seconds": 3.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 152,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Slope: f.unit = \"percent\"; f.decimals = 2; break;",
+   "mutated": "    case Quantity::Slope: f.unit = \"percent\"; f.decimals = 2; continue;",
+   "build_seconds": 2.67,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:152:63: error: continue statement not within a loop",
+   "seconds": 2.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 153,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Currency: f.unit = \"usd\"; f.decimals = 2; break;",
+   "mutated": "    case Quantity::Currency: f.unit = \"usd\"; f.decimals = 2; continue;",
+   "build_seconds": 4.27,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:153:62: error: continue statement not within a loop",
+   "seconds": 4.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 168,
+   "function": "dino8::kernel::bim8::UnitSettings::All()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return a;",
+   "mutated": "    return {};",
+   "build_seconds": 1.79,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 1.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 172,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!FormatValid(q, f)) return false;",
+   "mutated": "    if (FormatValid(q, f)) return false;",
+   "build_seconds": 1.5,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 1.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 174,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 1.61,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 237,
+   "function": "dino8::kernel::bim8::StrCalcUnit[abi:cxx11](dino8::kernel::bim8::UnitSettings const&, dino8::kernel::bim8::Quantity, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  f.symbol = false;",
+   "mutated": "  ;",
+   "build_seconds": 15.9,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 15.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 238,
+   "function": "dino8::kernel::bim8::StrCalcUnit[abi:cxx11](dino8::kernel::bim8::UnitSettings const&, dino8::kernel::bim8::Quantity, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return FormatValue(q, si, f);",
+   "mutated": "  return {};",
+   "build_seconds": 18.33,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 18.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 245,
+   "function": "dino8::kernel::bim8::StrToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  while (*s == ' ') ++s;",
+   "mutated": "  while (*s != ' ') ++s;",
+   "build_seconds": 15.31,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strtonum: 25, -3.5, 1e2 and 0.25 are numbers",
+   "test_seconds": 0.01,
+   "seconds": 15.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 249,
+   "function": "dino8::kernel::bim8::StrToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  while (*end == ' ') ++end;",
+   "mutated": "  while (*end != ' ') ++end;",
+   "build_seconds": 11.16,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strtonum: 25, -3.5, 1e2 and 0.25 are numbers",
+   "test_seconds": 0.01,
+   "seconds": 11.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 250,
+   "function": "dino8::kernel::bim8::StrToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (*end != '\\0') return false;",
+   "mutated": "  if (*end == '\\0') return false;",
+   "build_seconds": 11.65,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strtonum: 25, -3.5, 1e2 and 0.25 are numbers",
+   "test_seconds": 0.01,
+   "seconds": 11.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 117,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  } else if (u) {",
+   "mutated": "  } else if (!(u)) {",
+   "build_seconds": 1.14,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 1.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 128,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!u || u->q != q) return std::string();",
+   "mutated": "  if (u || u->q != q) return std::string();",
+   "build_seconds": 1.14,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 1.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 155,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Layout: f.unit = \"lmm\"; f.decimals = 0; break;",
+   "mutated": "    case Quantity::Layout: f.unit = \"lmm\"; f.decimals = 0; continue;",
+   "build_seconds": 1.97,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:155:60: error: continue statement not within a loop",
+   "seconds": 1.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 173,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    fmt_[q] = f;",
+   "mutated": "    ;",
+   "build_seconds": 1.38,
+   "killed_by": "extra::Sq8BimStrCalcUnitStrToNum",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strcalcunit: 25 mm in calculation millimetres is the text 25",
+   "test_seconds": 0.01,
+   "seconds": 1.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 101,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  const bool all_zero = s.find_first_not_of(\"-0.\") == std::string::npos;  // \"-0.00\" is shown as \"0.00\"",
+   "mutated": "  const bool all_zero = s.find_first_not_of(\"-0.\") != std::string::npos;  // \"-0.00\" is shown as \"0.00\"",
+   "build_seconds": 1.45,
+   "killed_by": "extra::Sq22R4BimStrCalcUnitRoundingAndStrToNumEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: calculation text without symbols: length, slope, currency, angle, a value that rounds to zero",
+   "test_seconds": 0.02,
+   "seconds": 1.49
+  }
+ ]
+}

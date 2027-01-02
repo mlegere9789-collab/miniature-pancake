@@ -1,0 +1,840 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23ScriptLisp0410GetFirstDeriv",
+  "extra::Sq23ScriptLisp0415GetSecondDeriv",
+  "extra::Sq23ScriptLisp0403GetArea",
+  "extra::Sq23ScriptLisp0419IsPlanar"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:2908-3060"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "9b48149867e381c06ebc1097a31099bb760c15f4",
+ "seed": "2",
+ "executed_line_count": 125,
+ "candidate_mutants": 636,
+ "baseline": {
+  "extra::Sq23ScriptLisp0410GetFirstDeriv": {
+   "seconds": 0.01,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ScriptLisp0410GetFirstDeriv"
+   ]
+  },
+  "extra::Sq23ScriptLisp0415GetSecondDeriv": {
+   "seconds": 0.01,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ScriptLisp0415GetSecondDeriv"
+   ]
+  },
+  "extra::Sq23ScriptLisp0403GetArea": {
+   "seconds": 0.06,
+   "checks_ok": 23,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ScriptLisp0403GetArea"
+   ]
+  },
+  "extra::Sq23ScriptLisp0419IsPlanar": {
+   "seconds": 0.01,
+   "checks_ok": 29,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ScriptLisp0419IsPlanar"
+   ]
+  }
+ },
+ "mutants_tried": 25,
+ "killed": 16,
+ "survived": 8,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.6667,
+ "survivors": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2951,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const",
+   "original": "        if (!in.host.curve_op(id, \"pointat\", {t}, o).empty() || o.size() != 3) { ok = false; return P3{0, 0, 0}; }",
+   "mutated": "        if (!in.host.curve_op(id, \"pointat\", {t}, o).empty() && o.size() != 3) { ok = false; return P3{0, 0, 0}; }",
+   "operator": "logical",
+   "desc": "|| -> &&"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3008,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const double nl = 2 * area;",
+   "mutated": "      const double nl = 1 * area;",
+   "operator": "literal-int",
+   "desc": "2 -> 1"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3025,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      for (int k = 0; k <= n; ++k) {",
+   "mutated": "      for (int k = 0; k + 1 <= n; ++k) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3032,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&)#1}::operator()(std::array<double, 3ul> const&) const",
+   "original": "      auto len = [](const P3& u) { return std::sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]); };",
+   "mutated": "      auto len = [](const P3& u) { return std::sqrt(u[0] * u[0] + u[2] * u[1] + u[2] * u[2]); };",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3034,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      size_t far = 0;",
+   "mutated": "      size_t far = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3035,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      for (size_t k = 0; k < pts.size(); ++k) {",
+   "mutated": "      for (size_t k = 0; k + 1 < pts.size(); ++k) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3044,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      P3 normal{0, 0, 0};",
+   "mutated": "      P3 normal{0, 0, 1};",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2947,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!(p >= t0 && p <= t1) || !(h > 0)) return Nil();",
+   "mutated": "      if (!(p >= t0 && p <= t1) || !(h >= 0)) return Nil();",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2917,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      bool ok = true;",
+   "mutated": "      bool ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 0) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got nil (type 0)]",
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2920,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const",
+   "original": "        if (!in.host.curve_op(id, \"pointat\", {t}, o).empty() || o.size() != 3) { ok = false; return P3{0, 0, 0}; }",
+   "mutated": "        if (!in.host.curve_op(id, \"pointat\", {t}, o).empty() || o.size() != -3) { ok = false; return P3{0, 0, 0}; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 0) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got nil (type 0)]",
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2924,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (p - h >= t0 && p + h <= t1) {",
+   "mutated": "      if (!(p - h >= t0 && p + h <= t1)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 0) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got nil (type 0)]",
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2928,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        const P3 f0 = at(p), f1 = at(p + h), f2 = at(p + 2 * h);",
+   "mutated": "        const P3 f0 = at(p), f1 = at(p + h), f2 = at(p + 1 * h);",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 0) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got (0.6 -0.6 0.9) (type 6)]",
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2932,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        for (int k = 0; k < 3; ++k) d[k] = (3 * f0[k] - 4 * f1[k] + f2[k]) / (2 * h);",
+   "mutated": "        for (int k = 1; k < 3; ++k) d[k] = (3 * f0[k] - 4 * f1[k] + f2[k]) / (2 * h);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 9.9999999989999999) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got (0.0 -0.4 0.6) (type 6)]",
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2941,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const long long id = NeedEntId(\"vlax-curve-getSecondDeriv\", a[0]);",
+   "mutated": "      const long long id = NeedEntId(\"vlax-curve-getSecondDeriv\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 1 0) -> (0.000000 0.000000 0.000000 ) +-0.000001   [got nil (type 0)]",
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2952,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const",
+   "original": "        return P3{o[0], o[1], o[2]};",
+   "mutated": "        return P3{o[0], o[1], o[1]};",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 2 0.0001) -> (-2.000000 -0.000200 0.000000 ) +-0.000001   [got (-2.0 -0.0002 -0.0002) (type 6)]",
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2959,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        for (int k = 0; k < 5; ++k) {",
+   "mutated": "        for (int k = 0; k + 1 < 5; ++k) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 1 0.02) -> (0.000000 0.000000 0.000000 ) +-0.000001   [got (846.666667 1653.333333 2520.0) (type 6)]",
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2960,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "          const P3 f = at(p + (k - 2) * h);",
+   "mutated": "          const P3 f = at(p + (k - 1) * h);",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 1 9.9800000000000004) -> (0.000000 0.000000 0.000000 ) +-0.000001   [got nil (type 0)]",
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2961,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "          for (int c = 0; c < 3; ++c) d[c] += kMid[k] * f[c];",
+   "mutated": "          for (int c = 1; c < 3; ++c) d[c] += kMid[k] * f[c];",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 2 0.5) -> (-1.755165 -0.958851 0.000000 ) +-0.000001   [got (0.0 -0.958851 0.0) (type 6)]",
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2979,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const long long id = NeedEntId(\"vlax-curve-getArea\", a[0]);",
+   "mutated": "      const long long id = NeedEntId(\"vlax-curve-getArea\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0403 vlax-curve-getArea: (vlax-curve-getArea 2) -> real 12.566371 +-0.000013   [got error: bad argument type: ename or VLA entity: nil in vlax-curve-getArea]",
+   "killed_by": "extra::Sq23ScriptLisp0403GetArea"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2991,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        if (k == 0) first = q;",
+   "mutated": "        if (k != 0) first = q;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0403 vlax-curve-getArea: (vlax-curve-getArea 2) -> real 12.566371 +-0.000013   [got 0.0 (type 3)]",
+   "killed_by": "extra::Sq23ScriptLisp0403GetArea"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3006,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      double extent = 0;",
+   "mutated": "      double extent = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0403 vlax-curve-getArea: (vlax-curve-getArea 15) -> nil   [got 0.000003 (type 3)]",
+   "killed_by": "extra::Sq23ScriptLisp0403GetArea"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3028,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        pts.push_back(P3{o[0], o[1], o[2]});",
+   "mutated": "        pts.push_back(P3{o[0], o[2], o[2]});",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0419 vlax-curve-isPlanar: (vlax-curve-isPlanar 3) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq23ScriptLisp0419IsPlanar"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3030,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&, std::array<double, 3ul> const&)#1}::operator()(std::array<double, 3ul> const&, std::array<double, 3ul> const&) const",
+   "original": "      auto sub = [](const P3& u, const P3& v) { return P3{u[0] - v[0], u[1] - v[1], u[2] - v[2]}; };",
+   "mutated": "      auto sub = [](const P3& u, const P3& v) { return P3{u[1] - v[0], u[1] - v[1], u[2] - v[2]}; };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0419 vlax-curve-isPlanar: (vlax-curve-isPlanar 18) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq23ScriptLisp0419IsPlanar"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3031,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&, std::array<double, 3ul> const&)#2}::operator()(std::array<double, 3ul> const&, std::array<double, 3ul> const&) const",
+   "original": "      auto cross = [](const P3& u, const P3& v) { return P3{u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]}; };",
+   "mutated": "      auto cross = [](const P3& u, const P3& v) { return P3{u[1] / v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]}; };",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0419 vlax-curve-isPlanar: (vlax-curve-isPlanar 3) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq23ScriptLisp0419IsPlanar"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2921,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "        return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2921:17: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 10,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 1,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&, std::array<double, 3ul> const&)#1}::operator()(std::array<double, 3ul> const&, std::array<double, 3ul> const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&, std::array<double, 3ul> const&)#2}::operator()(std::array<double, 3ul> const&, std::array<double, 3ul> const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&)#1}::operator()(std::array<double, 3ul> const&) const": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 1273.0,
+  "per_mutant_wall": 50.9,
+  "per_mutant_worker_mean": 50.9,
+  "build_mean": 50.8,
+  "test_mean": 0.1,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2917,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      bool ok = true;",
+   "mutated": "      bool ok = false;",
+   "build_seconds": 3.09,
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 0) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 3.16
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2920,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "        if (!in.host.curve_op(id, \"pointat\", {t}, o).empty() || o.size() != 3) { ok = false; return P3{0, 0, 0}; }",
+   "mutated": "        if (!in.host.curve_op(id, \"pointat\", {t}, o).empty() || o.size() != -3) { ok = false; return P3{0, 0, 0}; }",
+   "build_seconds": 72.56,
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 0) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 72.62
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2921,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "        return P3{o[0], o[1], o[2]};",
+   "mutated": "        return {};",
+   "build_seconds": 12.27,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2921:17: error: returning initializer list",
+   "seconds": 12.3
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2924,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (p - h >= t0 && p + h <= t1) {",
+   "mutated": "      if (!(p - h >= t0 && p + h <= t1)) {",
+   "build_seconds": 69.03,
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 0) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 69.09
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2928,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "        const P3 f0 = at(p), f1 = at(p + h), f2 = at(p + 2 * h);",
+   "mutated": "        const P3 f0 = at(p), f1 = at(p + h), f2 = at(p + 1 * h);",
+   "build_seconds": 68.08,
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 0) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got (0.6 -0.6 0.9) (type 6)]",
+   "test_seconds": 0.02,
+   "seconds": 68.13
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2932,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#138}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        for (int k = 0; k < 3; ++k) d[k] = (3 * f0[k] - 4 * f1[k] + f2[k]) / (2 * h);",
+   "mutated": "        for (int k = 1; k < 3; ++k) d[k] = (3 * f0[k] - 4 * f1[k] + f2[k]) / (2 * h);",
+   "build_seconds": 71.5,
+   "killed_by": "extra::Sq23ScriptLisp0410GetFirstDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0410 vlax-curve-getFirstDeriv: (vlax-curve-getFirstDeriv 1 9.9999999989999999) -> (0.400000 -0.400000 0.600000 ) +-0.000000   [got (0.0 -0.4 0.6) (type 6)]",
+   "test_seconds": 0.02,
+   "seconds": 71.54
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2941,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const long long id = NeedEntId(\"vlax-curve-getSecondDeriv\", a[0]);",
+   "mutated": "      const long long id = NeedEntId(\"vlax-curve-getSecondDeriv\", a[1]);",
+   "build_seconds": 2.48,
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 1 0) -> (0.000000 0.000000 0.000000 ) +-0.000001   [got nil (type 0)]",
+   "test_seconds": 0.04,
+   "seconds": 2.55
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2951,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "        if (!in.host.curve_op(id, \"pointat\", {t}, o).empty() || o.size() != 3) { ok = false; return P3{0, 0, 0}; }",
+   "mutated": "        if (!in.host.curve_op(id, \"pointat\", {t}, o).empty() && o.size() != 3) { ok = false; return P3{0, 0, 0}; }",
+   "build_seconds": 78.77,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.15,
+   "seconds": 79.04
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2952,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(double)#1}::operator()(double) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "        return P3{o[0], o[1], o[2]};",
+   "mutated": "        return P3{o[0], o[1], o[1]};",
+   "build_seconds": 73.42,
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 2 0.0001) -> (-2.000000 -0.000200 0.000000 ) +-0.000001   [got (-2.0 -0.0002 -0.0002) (type 6)]",
+   "test_seconds": 0.02,
+   "seconds": 73.46
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2959,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "        for (int k = 0; k < 5; ++k) {",
+   "mutated": "        for (int k = 0; k + 1 < 5; ++k) {",
+   "build_seconds": 67.02,
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 1 0.02) -> (0.000000 0.000000 0.000000 ) +-0.000001   [got (846.666667 1653.333333 2520.0) (type 6)]",
+   "test_seconds": 0.03,
+   "seconds": 67.08
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2960,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "          const P3 f = at(p + (k - 2) * h);",
+   "mutated": "          const P3 f = at(p + (k - 1) * h);",
+   "build_seconds": 65.31,
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 1 9.9800000000000004) -> (0.000000 0.000000 0.000000 ) +-0.000001   [got nil (type 0)]",
+   "test_seconds": 0.04,
+   "seconds": 65.44
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2961,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "          for (int c = 0; c < 3; ++c) d[c] += kMid[k] * f[c];",
+   "mutated": "          for (int c = 1; c < 3; ++c) d[c] += kMid[k] * f[c];",
+   "build_seconds": 65.27,
+   "killed_by": "extra::Sq23ScriptLisp0415GetSecondDeriv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0415 vlax-curve-getSecondDeriv: (vlax-curve-getSecondDeriv 2 0.5) -> (-1.755165 -0.958851 0.000000 ) +-0.000001   [got (0.0 -0.958851 0.0) (type 6)]",
+   "test_seconds": 0.02,
+   "seconds": 65.32
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2979,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const long long id = NeedEntId(\"vlax-curve-getArea\", a[0]);",
+   "mutated": "      const long long id = NeedEntId(\"vlax-curve-getArea\", a[1]);",
+   "build_seconds": 2.52,
+   "killed_by": "extra::Sq23ScriptLisp0403GetArea",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0403 vlax-curve-getArea: (vlax-curve-getArea 2) -> real 12.566371 +-0.000013   [got error: bad argument type: ename or VLA entity: nil in vlax-curve-getArea]",
+   "test_seconds": 0.04,
+   "seconds": 2.59
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2991,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "        if (k == 0) first = q;",
+   "mutated": "        if (k != 0) first = q;",
+   "build_seconds": 69.06,
+   "killed_by": "extra::Sq23ScriptLisp0403GetArea",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0403 vlax-curve-getArea: (vlax-curve-getArea 2) -> real 12.566371 +-0.000013   [got 0.0 (type 3)]",
+   "test_seconds": 0.13,
+   "seconds": 69.23
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3006,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double extent = 0;",
+   "mutated": "      double extent = 1;",
+   "build_seconds": 2.81,
+   "killed_by": "extra::Sq23ScriptLisp0403GetArea",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0403 vlax-curve-getArea: (vlax-curve-getArea 15) -> nil   [got 0.000003 (type 3)]",
+   "test_seconds": 0.14,
+   "seconds": 3.14
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3008,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "      const double nl = 2 * area;",
+   "mutated": "      const double nl = 1 * area;",
+   "build_seconds": 2.52,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.11,
+   "seconds": 2.65
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3025,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
+   "original": "      for (int k = 0; k <= n; ++k) {",
+   "mutated": "      for (int k = 0; k + 1 <= n; ++k) {",
+   "build_seconds": 82.95,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.12,
+   "seconds": 83.1
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3028,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "        pts.push_back(P3{o[0], o[1], o[2]});",
+   "mutated": "        pts.push_back(P3{o[0], o[2], o[2]});",
+   "build_seconds": 78.64,
+   "killed_by": "extra::Sq23ScriptLisp0419IsPlanar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0419 vlax-curve-isPlanar: (vlax-curve-isPlanar 3) -> nil   [got T (type 1)]",
+   "test_seconds": 0.16,
+   "seconds": 78.84
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3030,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&, std::array<double, 3ul> const&)#1}::operator()(std::array<double, 3ul> const&, std::array<double, 3ul> const&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      auto sub = [](const P3& u, const P3& v) { return P3{u[0] - v[0], u[1] - v[1], u[2] - v[2]}; };",
+   "mutated": "      auto sub = [](const P3& u, const P3& v) { return P3{u[1] - v[0], u[1] - v[1], u[2] - v[2]}; };",
+   "build_seconds": 76.99,
+   "killed_by": "extra::Sq23ScriptLisp0419IsPlanar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0419 vlax-curve-isPlanar: (vlax-curve-isPlanar 18) -> T   [got nil (type 0)]",
+   "test_seconds": 0.16,
+   "seconds": 77.18
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3031,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&, std::array<double, 3ul> const&)#2}::operator()(std::array<double, 3ul> const&, std::array<double, 3ul> const&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      auto cross = [](const P3& u, const P3& v) { return P3{u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]}; };",
+   "mutated": "      auto cross = [](const P3& u, const P3& v) { return P3{u[1] / v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]}; };",
+   "build_seconds": 74.88,
+   "killed_by": "extra::Sq23ScriptLisp0419IsPlanar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0419 vlax-curve-isPlanar: (vlax-curve-isPlanar 3) -> nil   [got T (type 1)]",
+   "test_seconds": 0.12,
+   "seconds": 75.02
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3032,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const::{lambda(std::array<double, 3ul> const&)#1}::operator()(std::array<double, 3ul> const&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      auto len = [](const P3& u) { return std::sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]); };",
+   "mutated": "      auto len = [](const P3& u) { return std::sqrt(u[0] * u[0] + u[2] * u[1] + u[2] * u[2]); };",
+   "build_seconds": 73.4,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.17,
+   "seconds": 73.64
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3034,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      size_t far = 0;",
+   "mutated": "      size_t far = 1;",
+   "build_seconds": 3.31,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.11,
+   "seconds": 3.48
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3035,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "      for (size_t k = 0; k < pts.size(); ++k) {",
+   "mutated": "      for (size_t k = 0; k + 1 < pts.size(); ++k) {",
+   "build_seconds": 76.31,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.17,
+   "seconds": 76.52
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3044,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#141}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      P3 normal{0, 0, 0};",
+   "mutated": "      P3 normal{0, 0, 1};",
+   "build_seconds": 3.24,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.16,
+   "seconds": 3.44
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2947,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      if (!(p >= t0 && p <= t1) || !(h > 0)) return Nil();",
+   "mutated": "      if (!(p >= t0 && p <= t1) || !(h >= 0)) return Nil();",
+   "build_seconds": 74.23,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.17,
+   "seconds": 74.45
+  }
+ ]
+}

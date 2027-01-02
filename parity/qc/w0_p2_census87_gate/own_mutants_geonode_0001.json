@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 23,
+"original": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"point\"),",
+"mutated": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"edge\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 23,
+"original": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"point\"),",
+"mutated": "MkChoice(\"geonode.accumulate_field.domainx\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"point\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 23,
+"original": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"point\"),",
+"mutated": "MkChoice(\"geonode.accumulate_field.domain\", {\"pointz\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"point\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 23,
+"original": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"point\"),",
+"mutated": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\"}, \"point\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 23,
+"original": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"point\"),",
+"mutated": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\", \"extra2\"}, \"point\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

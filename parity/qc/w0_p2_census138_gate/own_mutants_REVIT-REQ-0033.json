@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 61,
+"original": "ms::MkSwitch(\"parameter.family_only_warnings\", false),",
+"mutated": "ms::MkSwitch(\"parameter.family_only_warnings\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 61,
+"original": "ms::MkSwitch(\"parameter.family_only_warnings\", false),",
+"mutated": "ms::MkSwitch(\"parameter.family_only_warningsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,79 @@
+{
+ "row": "D8-ENSCAPE-CAMERA-0017",
+ "tests": "Sq26OutscapeClipPlanesBracketTheSceneBox",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+ "own_mutants": 10,
+ "own_killed": 10,
+ "results": [
+  {
+   "desc": "depth not divided by the direction length",
+   "old": "const double a0 = lo[0] * dir[0] / len, b0 = hi[0] * dir[0] / len;",
+   "new": "const double a0 = lo[0] * dir[0], b0 = hi[0] * dir[0];",
+   "status": "killed",
+   "by": "FAILED: a direction of length 3 gives the same distances"
+  },
+  {
+   "desc": "near uses the farthest corner",
+   "old": "out.nearDist = std::max(dmin, minNear);",
+   "new": "out.nearDist = std::max(dmax, minNear);",
+   "status": "killed",
+   "by": "FAILED: the box [2,5] x [-1,1]^2 seen along +x gives near 2 and far 5"
+  },
+  {
+   "desc": "far uses the nearest corner",
+   "old": "out.farDist = std::max(dmax, out.nearDist);",
+   "new": "out.farDist = std::max(dmin, out.nearDist);",
+   "status": "killed",
+   "by": "FAILED: the box [2,5] x [-1,1]^2 seen along +x gives near 2 and far 5"
+  },
+  {
+   "desc": "minNear ignored",
+   "old": "out.nearDist = std::max(dmin, minNear);",
+   "new": "out.nearDist = dmin;",
+   "status": "killed",
+   "by": "FAILED: a box around the camera gets the default minNear 0.01 and its far corner at 4"
+  },
+  {
+   "desc": "box touching the camera plane accepted",
+   "old": "out.ok = dmax > 0.0;",
+   "new": "out.ok = dmax >= 0.0;",
+   "status": "killed",
+   "by": "FAILED: a box wholly behind the camera, or touching the camera plane from behind, is refused"
+  },
+  {
+   "desc": "swapped corners accepted",
+   "old": "|| lo[0] > hi[0] || lo[1] > hi[1] || lo[2] > hi[2]) return out;",
+   "new": ") return out;",
+   "status": "killed",
+   "by": "FAILED: a zero direction, swapped corners and a minNear of 0 or below are refused"
+  },
+  {
+   "desc": "corner select ignores z",
+   "old": "const double a2 = lo[2] * dir[2] / len, b2 = hi[2] * dir[2] / len;",
+   "new": "const double a2 = 0.0, b2 = 0.0;",
+   "status": "killed",
+   "by": "FAILED: every grid point of the box at a depth of 0.05 or more lies between near and far, and the farthest corner is the"
+  },
+  {
+   "desc": "z extent dropped from the maximum",
+   "old": "+ std::max(a2, b2);",
+   "new": ";",
+   "status": "killed",
+   "by": "FAILED: every grid point of the box at a depth of 0.05 or more lies between near and far, and the farthest corner is the"
+  },
+  {
+   "desc": "camera position ignored",
+   "old": "const double base = -(p[0] * dir[0] + p[1] * dir[1] + p[2] * dir[2]) / len;",
+   "new": "const double base = -(p[1] * dir[1] + p[2] * dir[2]) / len;",
+   "status": "killed",
+   "by": "FAILED: a camera at x = 10 looking along -x sees the box between 5 and 8"
+  },
+  {
+   "desc": "minNear 0 accepted",
+   "old": "!(minNear > 0.0)",
+   "new": "false",
+   "status": "killed",
+   "by": "FAILED: a zero direction, swapped corners and a minNear of 0 or below are refused"
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+ ],
+ "control": null,
+ "lines": [
+  "tessellation_refine.cpp:162-165,646-646,673-681"
+ ],
+ "files": [
+  "dino8-kernel/src/tessellation_refine.cpp"
+ ],
+ "commit": "799a0d5500b51fa050987d23c206869d402eb618",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 42,
+ "baseline": {
+  "extra::Sq17MeshMinInitialGridGivesTheCellCount": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 10,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 1,
+ "crash_killed": 1,
+ "kill_rate": 0.9091,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 162,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "original": "  if (o.min_divisions < 1 || o.max_levels < 0 || o.max_triangles < 0 || o.samples < 2) {",
+   "mutated": "  if (o.min_divisions < 1 || o.max_levels < 0 || o.max_triangles < 0 || o.samples < 3) {",
+   "operator": "literal-int",
+   "desc": "2 -> 3"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 162,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "original": "  if (o.min_divisions < 1 || o.max_levels < 0 || o.max_triangles < 0 || o.samples < 2) {",
+   "mutated": "  if (o.min_divisions < 1 || o.max_levels < 0 || o.max_triangles < 0 || o.samples > 2) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17MeshMinInitialGridGivesTheCellCount threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: min_divisions >= 1, max_levels >= 0, max_triangles >= 0 and samples >= 2 are required)",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 646,
+   "function": "dino8::kernel::(anonymous namespace)::PlanSpans(dino8::kernel::NurbsSurface const&, int, int, bool)",
+   "original": "    plan.counts.push_back(min_divisions);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 675,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "original": "  for (size_t i = 0; i + 1 < p.bounds.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i + 1 < p.bounds.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 1 on a square: 0 faces, 0 vertices, columns evenly spaced",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 675,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "original": "  for (size_t i = 0; i + 1 < p.bounds.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 <= p.bounds.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 21s",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 676,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "original": "    const double a = p.bounds[i], b = p.bounds[i + 1];",
+   "mutated": "    const double a = p.bounds[i], b = p.bounds[i + 2];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 2 on a square: 2 faces, 4 vertices, columns evenly spaced",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 676,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "original": "    const double a = p.bounds[i], b = p.bounds[i + 1];",
+   "mutated": "    const double a = p.bounds[i], b = p.bounds[i - 1];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 2 on a square: 2 faces, 4 vertices, columns evenly spaced",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 678,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "original": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) / n);",
+   "mutated": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) * n);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 2 on a square: 8 faces, 9 vertices, columns evenly spaced",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 678,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "original": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) / n);",
+   "mutated": "    for (int k = 0; k < n; ++k) out.push_back(k == 1 ? a : a + (b - a) * static_cast<double>(k) / n);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 2 on a square: 2 faces, 4 vertices, columns evenly spaced",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 680,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "original": "  out.push_back(p.bounds.back());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 1 on a square: 0 faces, 0 vertices, columns evenly spaced",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 681,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 1 on a square: 0 faces, 0 vertices, columns evenly spaced",
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::PlanSpans(dino8::kernel::NurbsSurface const&, int, int, bool)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 41.2,
+  "per_mutant_wall": 3.7,
+  "per_mutant_worker_mean": 3.7,
+  "build_mean": 1.8,
+  "test_mean": 1.9,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 162,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "  if (o.min_divisions < 1 || o.max_levels < 0 || o.max_triangles < 0 || o.samples < 2) {",
+   "mutated": "  if (o.min_divisions < 1 || o.max_levels < 0 || o.max_triangles < 0 || o.samples < 3) {",
+   "build_seconds": 2.08,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.11
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 162,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  if (o.min_divisions < 1 || o.max_levels < 0 || o.max_triangles < 0 || o.samples < 2) {",
+   "mutated": "  if (o.min_divisions < 1 || o.max_levels < 0 || o.max_triangles < 0 || o.samples > 2) {",
+   "build_seconds": 1.9,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17MeshMinInitialGridGivesTheCellCount threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: min_divisions >= 1, max_levels >= 0, max_triangles >= 0 and samples >= 2 are required)",
+   "test_seconds": 0.01,
+   "seconds": 1.92
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 646,
+   "function": "dino8::kernel::(anonymous namespace)::PlanSpans(dino8::kernel::NurbsSurface const&, int, int, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    plan.counts.push_back(min_divisions);",
+   "mutated": "    ;",
+   "build_seconds": 1.92,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 675,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (size_t i = 0; i + 1 < p.bounds.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i + 1 < p.bounds.size(); ++i) {",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 1 on a square: 0 faces, 0 vertices, columns evenly spaced",
+   "test_seconds": 0.01,
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 675,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (size_t i = 0; i + 1 < p.bounds.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 <= p.bounds.size(); ++i) {",
+   "build_seconds": 2.0,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 21s",
+   "test_seconds": 20.6,
+   "seconds": 22.6
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 676,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    const double a = p.bounds[i], b = p.bounds[i + 1];",
+   "mutated": "    const double a = p.bounds[i], b = p.bounds[i + 2];",
+   "build_seconds": 1.39,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 2 on a square: 2 faces, 4 vertices, columns evenly spaced",
+   "test_seconds": 0.01,
+   "seconds": 1.42
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 676,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    const double a = p.bounds[i], b = p.bounds[i + 1];",
+   "mutated": "    const double a = p.bounds[i], b = p.bounds[i - 1];",
+   "build_seconds": 1.68,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 2 on a square: 2 faces, 4 vertices, columns evenly spaced",
+   "test_seconds": 0.01,
+   "seconds": 1.71
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 678,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) / n);",
+   "mutated": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) * n);",
+   "build_seconds": 2.11,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 2 on a square: 8 faces, 9 vertices, columns evenly spaced",
+   "test_seconds": 0.01,
+   "seconds": 2.15
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 678,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (int k = 0; k < n; ++k) out.push_back(k == 0 ? a : a + (b - a) * static_cast<double>(k) / n);",
+   "mutated": "    for (int k = 0; k < n; ++k) out.push_back(k == 1 ? a : a + (b - a) * static_cast<double>(k) / n);",
+   "build_seconds": 1.94,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 2 on a square: 2 faces, 4 vertices, columns evenly spaced",
+   "test_seconds": 0.01,
+   "seconds": 1.97
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 680,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.push_back(p.bounds.back());",
+   "mutated": "  ;",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 1 on a square: 0 faces, 0 vertices, columns evenly spaced",
+   "test_seconds": 0.01,
+   "seconds": 1.89
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 681,
+   "function": "dino8::kernel::(anonymous namespace)::Values(dino8::kernel::(anonymous namespace)::SpanPlan const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq17MeshMinInitialGridGivesTheCellCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: min_divisions 1 on a square: 0 faces, 0 vertices, columns evenly spaced",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  }
+ ]
+}

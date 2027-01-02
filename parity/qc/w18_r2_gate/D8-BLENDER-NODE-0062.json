@@ -1,0 +1,499 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesDuplicateNodesCopiesValues",
+  "extra::Sq18R2DuplicateNodesOffsetsFollowTheAxes"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowGraph.cpp:901-925"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowGraph.cpp"
+ ],
+ "commit": "62aaa22049dedad5a62e0f20ac03d0b1878984bf",
+ "seed": "2",
+ "executed_line_count": 16,
+ "candidate_mutants": 19,
+ "baseline": {
+  "extra::Sq6NodesDuplicateNodesCopiesValues": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesDuplicateNodesCopiesValues"
+   ]
+  },
+  "extra::Sq18R2DuplicateNodesOffsetsFollowTheAxes": {
+   "seconds": 0.01,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R2DuplicateNodesOffsetsFollowTheAxes"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 11,
+ "survived": 1,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 912,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  if (!FromJson(text, err, true, dx, dy, &made) || made.size() != use.size()) {",
+   "mutated": "  if (!FromJson(text, err, true, dx, dy, &made) && made.size() != use.size()) {",
+   "operator": "logical",
+   "desc": "|| -> &&"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 904,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (!Find(id)) { error = \"Duplicate Nodes: no node #\" + std::to_string(id); return false; }",
+   "mutated": "    if (Find(id)) { error = \"Duplicate Nodes: no node #\" + std::to_string(id); return false; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 905,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (std::find(use.begin(), use.end(), id) == use.end()) use.push_back(id);",
+   "mutated": "    if (std::find(use.begin(), use.end(), id) != use.end()) use.push_back(id);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 905,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (std::find(use.begin(), use.end(), id) == use.end()) use.push_back(id);",
+   "mutated": "    if (!(std::find(use.begin(), use.end(), id) == use.end())) use.push_back(id);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 907,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  if (use.empty()) { error = \"Duplicate Nodes: nothing is selected\"; return false; }",
+   "mutated": "  if (use.empty()) { error = \"Duplicate Nodes: nothing is selected\"; return true; }",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty selection is refused with a message",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 907,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  if (use.empty()) { error = \"Duplicate Nodes: nothing is selected\"; return false; }",
+   "mutated": "  if (!(use.empty())) { error = \"Duplicate Nodes: nothing is selected\"; return false; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 909,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  Snapshot();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: one undo step is available",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 912,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  if (!FromJson(text, err, true, dx, dy, &made) || made.size() != use.size()) {",
+   "mutated": "  if (!FromJson(text, err, false, dx, dy, &made) || made.size() != use.size()) {",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: two new nodes exist (5 in all)",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 917,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  for (NodeId id : use) if (Node* n = Find(id)) n->selected = false;",
+   "mutated": "  for (NodeId id : use) if (Node* n = Find(id)) n->selected = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: the copies become the selection, the sources are deselected",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 918,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  for (NodeId id : made) if (Node* n = Find(id)) n->selected = true;",
+   "mutated": "  for (NodeId id : made) if (Node* n = Find(id)) n->selected = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: the copies become the selection, the sources are deselected",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 919,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  if (created) *created = made;",
+   "mutated": "  if (!(created)) *created = made;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: two new nodes exist (5 in all)",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 920,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 904,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    if (!Find(id)) { error = \"Duplicate Nodes: no node #\" - std::to_string(id); return false; }",
+   "message": "../src/dino8-app/src/flow/FlowGraph.cpp:904:59: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [27]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 917,
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "  for (NodeId id : use) if (!(Node* n = Find(id))) n->selected = false;",
+   "message": "../src/dino8-app/src/flow/FlowGraph.cpp:917:35: error: expected primary-expression before \u2018*\u2019 token"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 918,
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "  for (NodeId id : made) if (!(Node* n = Find(id))) n->selected = true;",
+   "message": "../src/dino8-app/src/flow/FlowGraph.cpp:918:36: error: expected primary-expression before \u2018*\u2019 token"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 3
+  }
+ },
+ "seconds": {
+  "wall_total": 129.1,
+  "per_mutant_wall": 8.6,
+  "per_mutant_worker_mean": 8.6,
+  "build_mean": 8.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 904,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!Find(id)) { error = \"Duplicate Nodes: no node #\" + std::to_string(id); return false; }",
+   "mutated": "    if (Find(id)) { error = \"Duplicate Nodes: no node #\" + std::to_string(id); return false; }",
+   "build_seconds": 10.05,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "test_seconds": 0.01,
+   "seconds": 10.1
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 904,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (!Find(id)) { error = \"Duplicate Nodes: no node #\" + std::to_string(id); return false; }",
+   "mutated": "    if (!Find(id)) { error = \"Duplicate Nodes: no node #\" - std::to_string(id); return false; }",
+   "build_seconds": 2.46,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowGraph.cpp:904:59: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [27]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.47
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 905,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (std::find(use.begin(), use.end(), id) == use.end()) use.push_back(id);",
+   "mutated": "    if (std::find(use.begin(), use.end(), id) != use.end()) use.push_back(id);",
+   "build_seconds": 9.61,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "test_seconds": 0.02,
+   "seconds": 9.65
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 905,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (std::find(use.begin(), use.end(), id) == use.end()) use.push_back(id);",
+   "mutated": "    if (!(std::find(use.begin(), use.end(), id) == use.end())) use.push_back(id);",
+   "build_seconds": 9.67,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "test_seconds": 0.01,
+   "seconds": 9.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 907,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (use.empty()) { error = \"Duplicate Nodes: nothing is selected\"; return false; }",
+   "mutated": "  if (use.empty()) { error = \"Duplicate Nodes: nothing is selected\"; return true; }",
+   "build_seconds": 9.82,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an empty selection is refused with a message",
+   "test_seconds": 0.01,
+   "seconds": 9.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 907,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (use.empty()) { error = \"Duplicate Nodes: nothing is selected\"; return false; }",
+   "mutated": "  if (!(use.empty())) { error = \"Duplicate Nodes: nothing is selected\"; return false; }",
+   "build_seconds": 9.87,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "test_seconds": 0.01,
+   "seconds": 9.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 909,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  Snapshot();",
+   "mutated": "  ;",
+   "build_seconds": 10.32,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: one undo step is available",
+   "test_seconds": 0.01,
+   "seconds": 10.35
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 912,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  if (!FromJson(text, err, true, dx, dy, &made) || made.size() != use.size()) {",
+   "mutated": "  if (!FromJson(text, err, false, dx, dy, &made) || made.size() != use.size()) {",
+   "build_seconds": 10.21,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two new nodes exist (5 in all)",
+   "test_seconds": 0.01,
+   "seconds": 10.25
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 912,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!FromJson(text, err, true, dx, dy, &made) || made.size() != use.size()) {",
+   "mutated": "  if (!FromJson(text, err, true, dx, dy, &made) && made.size() != use.size()) {",
+   "build_seconds": 10.07,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 10.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 917,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  for (NodeId id : use) if (Node* n = Find(id)) n->selected = false;",
+   "mutated": "  for (NodeId id : use) if (Node* n = Find(id)) n->selected = true;",
+   "build_seconds": 10.02,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the copies become the selection, the sources are deselected",
+   "test_seconds": 0.01,
+   "seconds": 10.06
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 917,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (NodeId id : use) if (Node* n = Find(id)) n->selected = false;",
+   "mutated": "  for (NodeId id : use) if (!(Node* n = Find(id))) n->selected = false;",
+   "build_seconds": 2.87,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowGraph.cpp:917:35: error: expected primary-expression before \u2018*\u2019 token",
+   "seconds": 2.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 918,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (NodeId id : made) if (Node* n = Find(id)) n->selected = true;",
+   "mutated": "  for (NodeId id : made) if (!(Node* n = Find(id))) n->selected = true;",
+   "build_seconds": 2.75,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowGraph.cpp:918:36: error: expected primary-expression before \u2018*\u2019 token",
+   "seconds": 2.78
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 918,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  for (NodeId id : made) if (Node* n = Find(id)) n->selected = true;",
+   "mutated": "  for (NodeId id : made) if (Node* n = Find(id)) n->selected = false;",
+   "build_seconds": 10.14,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the copies become the selection, the sources are deselected",
+   "test_seconds": 0.02,
+   "seconds": 10.17
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 919,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (created) *created = made;",
+   "mutated": "  if (!(created)) *created = made;",
+   "build_seconds": 10.63,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two new nodes exist (5 in all)",
+   "test_seconds": 0.02,
+   "seconds": 10.67
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 920,
+   "function": "dino8::flow::Graph::DuplicateNodes(std::vector<unsigned int, std::allocator<unsigned int> > const&, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 10.07,
+   "killed_by": "extra::Sq6NodesDuplicateNodesCopiesValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Duplicate Nodes succeeds:",
+   "test_seconds": 0.01,
+   "seconds": 10.1
+  }
+ ]
+}

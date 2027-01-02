@@ -1,0 +1,9 @@
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "zero accepted", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "values up to 1 refused", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "base 2", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "log1p", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "negated", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "offset by 1e-9", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default 2", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "palette tab Polynomials", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}
+{"row": "D8-GH-MATHS-0118", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "input port renamed", "result": "killed", "killed_by": "extra::Sq24FlowNaturalLogarithmClosedForms"}

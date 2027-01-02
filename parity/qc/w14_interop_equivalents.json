@@ -1,0 +1,248 @@
+{
+ "dxf": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 47,
+   "original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\r' || s[b - 1] == '\\n')) --b;",
+   "mutated": "while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\r' || s[b - 1] == '\\n')) --b;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "for a blank-only string the mutant steps over the same blanks and still returns the empty text"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 74,
+   "original": "uint32_t minimum = 0;",
+   "mutated": "uint32_t minimum = 1;",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "dead initial value: every path that reads it has assigned it first"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 276,
+   "original": "if (!ParseInt(codeLine, -1000000, 1000000, code)) return Fail(error, \"group code is not an integer: \" + codeLine);",
+   "mutated": "if (!ParseInt(codeLine, -1000000, 999999, code)) return Fail(error, \"group code is not an integer: \" + codeLine);",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "a code line of exactly 1000000 is refused by the range check on the next line either way"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 312,
+   "original": "if (!need(8)) return Fail(error, \"truncated value\");",
+   "mutated": "if (!need(7)) return Fail(error, \"truncated value\");",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "a double cut after 7 bytes is read with the NUL after it as the 8th byte and the file is refused at the following group (EOF) either way"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 375,
+   "original": "return std::string();",
+   "mutated": "return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "the same empty string"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 513,
+   "original": "return nullptr;",
+   "mutated": "return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "the same null pointer"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 520,
+   "original": "return nullptr;",
+   "mutated": "return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "the same null pointer"
+  }
+ ],
+ "bcf": [
+  {
+   "file": "dino8-kernel/src/bcf.cpp",
+   "line": 167,
+   "original": "i_ = e + 3;",
+   "mutated": "i_ = e + 4;",
+   "operator": "literal-int",
+   "equivalent": false,
+   "killed_after_gate": true,
+   "why": "killed after the gate run by the added test of a comment immediately followed by markup (quick-harness mutant fails 2 checks, restored source passes)"
+  },
+  {
+   "file": "dino8-kernel/src/bcf.cpp",
+   "line": 380,
+   "original": "while (b > a && (text[b - 1] == ' ' || text[b - 1] == '\\t' || text[b - 1] == '\\r' || text[b - 1] == '\\n')) --b;",
+   "mutated": "while (b > a && (text[b - 1] == ' ' || text[b - 1] == '\\t' || text[b - 2] == '\\r' || text[b - 1] == '\\n')) --b;",
+   "operator": "literal-int",
+   "equivalent": false,
+   "killed_after_gate": true,
+   "why": "killed after the gate run by the added test of a number with a trailing carriage return (quick-harness mutant fails 1 check, restored source passes)"
+  },
+  {
+   "file": "dino8-kernel/src/zip_pkg.cpp",
+   "line": 37,
+   "original": "return static_cast<uint32_t>(crc32(crc32(0L, Z_NULL, 0), reinterpret_cast<const Bytef*>(data.data()), static_cast<uInt>(data.size())));",
+   "mutated": "return static_cast<uint32_t>(crc32(crc32(0L, Z_NULL, 1), reinterpret_cast<const Bytef*>(data.data()), static_cast<uInt>(data.size())));",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "crc32 with a null buffer ignores the length and returns the initial value"
+  },
+  {
+   "file": "dino8-kernel/src/bcf.cpp",
+   "line": 105,
+   "original": "return nullptr;",
+   "mutated": "return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "the same null pointer"
+  }
+ ],
+ "an": [
+  {
+   "file": "dino8-kernel/src/analysis_export.cpp",
+   "line": 56,
+   "original": "if (cells > 500000000ull) return Fail(error, \"grid too large\");",
+   "mutated": "if (cells > 499999999ull) return Fail(error, \"grid too large\");",
+   "operator": "literal-int",
+   "equivalent": true,
+   "why": "the limit lies at 5e8 cells, a grid that large cannot be built in a test"
+  }
+ ],
+ "im": [
+  {
+   "file": "dino8-kernel/src/ifc_merge.cpp",
+   "line": 31,
+   "original": "taken.insert(candidate);",
+   "mutated": ";",
+   "operator": "delete-statement",
+   "equivalent": true,
+   "why": "the recipe is injective (the index and the original are part of the seed), so a new id can never be a candidate of a later element"
+  }
+ ],
+ "ip": [
+  {
+   "file": "dino8-kernel/src/ifc_package.cpp",
+   "line": 32,
+   "original": "while (a < b && IsSpace(text[a])) ++a;",
+   "mutated": "while (a <= b && IsSpace(text[a])) ++a;",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "text[size()] is NUL and not white space, so the loop stops at the end either way"
+  }
+ ],
+ "el": [
+  {
+   "file": "dino8-kernel/src/edit_lock.cpp",
+   "line": 169,
+   "original": "return ReleaseResult::Released;",
+   "mutated": "return {};",
+   "operator": "return-default",
+   "equivalent": true,
+   "why": "the value-initialised enum is its first enumerator, Released"
+  },
+  {
+   "file": "dino8-kernel/src/edit_lock.cpp",
+   "line": 191,
+   "original": "std::snprintf(buf, sizeof(buf), \"%04lld-%02lld-%02lldT%02lld:%02lld:%02lldZ\", y, m, d, rem / 3600, (rem % 3600) / 60, rem % 60);",
+   "mutated": "std::snprintf(buf, sizeof(buf), \"%04lld-%02lld-%02lldT%02lld:%02lld:%02lldZ\", y, m, d, rem / 3600, (rem % 3600) / 60, rem % -60);",
+   "operator": "unary-minus",
+   "equivalent": true,
+   "why": "for a non-negative remainder x % -60 equals x % 60"
+  }
+ ],
+ "vec": [
+  {
+   "file": "dino8-kernel/src/vector_export.cpp",
+   "line": 32,
+   "original": "case '&': out += \"&amp;\"; break;",
+   "mutated": "case '&': out += \"&amp;\"; continue;",
+   "operator": "break-continue",
+   "equivalent": true,
+   "why": "nothing follows the switch in the loop body, so continue and break act the same"
+  },
+  {
+   "file": "dino8-kernel/src/vector_export.cpp",
+   "line": 33,
+   "original": "case '<': out += \"&lt;\"; break;",
+   "mutated": "case '<': out += \"&lt;\"; continue;",
+   "operator": "break-continue",
+   "equivalent": true,
+   "why": "nothing follows the switch in the loop body, so continue and break act the same"
+  },
+  {
+   "file": "dino8-kernel/src/vector_export.cpp",
+   "line": 34,
+   "original": "case '>': out += \"&gt;\"; break;",
+   "mutated": "case '>': out += \"&gt;\"; continue;",
+   "operator": "break-continue",
+   "equivalent": true,
+   "why": "nothing follows the switch in the loop body, so continue and break act the same"
+  },
+  {
+   "file": "dino8-kernel/src/vector_export.cpp",
+   "line": 35,
+   "original": "case '\"': out += \"&quot;\"; break;",
+   "mutated": "case '\"': out += \"&quot;\"; continue;",
+   "operator": "break-continue",
+   "equivalent": true,
+   "why": "nothing follows the switch in the loop body, so continue and break act the same"
+  }
+ ],
+ "nm": [
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 18,
+   "original": "if (c >= 'a' && c <= 'z') return f.lower;",
+   "mutated": "if (c >= 'a' && c < 'z') return f.lower;",
+   "operator": "relational",
+   "equivalent": false,
+   "killed_after_gate": true,
+   "why": "killed after the gate run by the added test of a lower-case field with the letter z (quick-harness mutant fails 1 check, restored source passes)"
+  },
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 25,
+   "original": "if (s.size() < width) s.insert(0, width - s.size(), '0');",
+   "mutated": "if (s.size() <= width) s.insert(0, width - s.size(), '0');",
+   "operator": "relational",
+   "equivalent": true,
+   "why": "when the sizes are equal the insert adds zero characters"
+  },
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 84,
+   "original": "if (!ValidateStandard(s, error)) return false;",
+   "mutated": "if (!ValidateStandard(s, error)) return true;",
+   "operator": "bool-literal",
+   "equivalent": false,
+   "killed_after_gate": true,
+   "why": "killed after the gate run by the added test of ParseName on an invalid standard (quick-harness mutant fails 1 check, restored source passes)"
+  },
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 147,
+   "original": "std::sort(dirs.begin(), dirs.end());",
+   "mutated": ";",
+   "operator": "delete-statement",
+   "equivalent": false,
+   "killed_after_gate": true,
+   "why": "killed after the gate run by the added test of the report order of folders (quick-harness mutant fails 1 check, restored source passes)"
+  },
+  {
+   "file": "dino8-kernel/src/file_naming.cpp",
+   "line": 177,
+   "original": "present.insert(target);",
+   "mutated": ";",
+   "operator": "delete-statement",
+   "equivalent": true,
+   "why": "every target carries a distinct counter value and the field is injective, so a later target can never equal an earlier one"
+  }
+ ]
+}

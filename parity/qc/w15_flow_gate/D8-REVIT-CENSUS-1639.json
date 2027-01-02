@@ -1,0 +1,626 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq26Flow2.cpp:22-29,59-81"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq26Flow2.cpp"
+ ],
+ "commit": "0a662fa4541689ae0a216129bda73d1656d11f89",
+ "seed": "1",
+ "executed_line_count": 20,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::Sq26FlowSolidFacesOfBoxAndCylinder": {
+   "seconds": 0.03,
+   "checks_ok": 19,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+   ]
+  }
+ },
+ "mutants_tried": 19,
+ "killed": 16,
+ "survived": 2,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 3,
+ "kill_rate": 0.8889,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 24,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "original": "  std::unique_ptr<ON_Brep> one(b.raw().DuplicateFace(fi, true));",
+   "mutated": "  std::unique_ptr<ON_Brep> one(b.raw().DuplicateFace(fi, false));",
+   "operator": "bool-literal",
+   "desc": "true -> false"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 25,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "original": "  if (!one) return false;",
+   "mutated": "  if (!one) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 25,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "original": "  if (!one) return false;",
+   "mutated": "  if (one) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 26,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "original": "  out.raw() = *one;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: each face is a one-face brep, flat, in the brep's face order",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 27,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 66,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).brep) { c.Fail(\"Solid.Faces needs a brep\"); return; }",
+   "mutated": "      if (c.In(0).brep) { c.Fail(\"Solid.Faces needs a brep\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 66,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).brep) { c.Fail(\"Solid.Faces needs a brep\"); return; }",
+   "mutated": "      if (!c.In(1).brep) { c.Fail(\"Solid.Faces needs a brep\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 67,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const kernel::Brep& b = *c.In(0).brep;",
+   "mutated": "      const kernel::Brep& b = *c.In(1).brep;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 69,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (n == 0) { c.Fail(\"The brep has no faces\"); return; }",
+   "mutated": "      if (n == 1) { c.Fail(\"The brep has no faces\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces: a one-face brep has one face",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 69,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (n == 0) { c.Fail(\"The brep has no faces\"); return; }",
+   "mutated": "      if (n != 0) { c.Fail(\"The brep has no faces\"); return; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 71,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) {",
+   "mutated": "      for (int i = 0; i > n; ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 71,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 0; i < n; ++i) {",
+   "mutated": "      for (int i = 0; i + 1 < n; ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 73,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!FaceBrep(b, i, f)) { c.Fail(\"Face \" + std::to_string(i) + \" could not be extracted\"); return; }",
+   "mutated": "        if (FaceBrep(b, i, f)) { c.Fail(\"Face \" + std::to_string(i) + \" could not be extracted\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 74,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        faces.push_back(Value::BrepV(std::move(f)));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 76,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(0, faces);",
+   "mutated": "      c.OutList(1, faces);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 76,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(0, faces);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 77,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Integer(n));",
+   "mutated": "      c.Out(2, Value::Integer(n));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 77,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Integer(n));",
+   "mutated": "      c.Out(-1, Value::Integer(n));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 73,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "        if (!FaceBrep(b, i, f)) { c.Fail(\"Face \" - std::to_string(i) + \" could not be extracted\"); return; }",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow2.cpp:73:50: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [6]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "bool-literal": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq26Flow2.cpp :: dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)": {
+   "killed": 3,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow2.cpp :: dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 224.4,
+  "per_mutant_wall": 11.8,
+  "per_mutant_worker_mean": 11.8,
+  "build_mean": 11.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 24,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  std::unique_ptr<ON_Brep> one(b.raw().DuplicateFace(fi, true));",
+   "mutated": "  std::unique_ptr<ON_Brep> one(b.raw().DuplicateFace(fi, false));",
+   "build_seconds": 12.65,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 12.73
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 25,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!one) return false;",
+   "mutated": "  if (!one) return true;",
+   "build_seconds": 16.03,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 16.1
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 25,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!one) return false;",
+   "mutated": "  if (one) return false;",
+   "build_seconds": 14.03,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.03,
+   "seconds": 14.1
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 26,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.raw() = *one;",
+   "mutated": "  ;",
+   "build_seconds": 14.77,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: each face is a one-face brep, flat, in the brep's face order",
+   "test_seconds": 0.03,
+   "seconds": 14.83
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 27,
+   "function": "dino8::flow::(anonymous namespace)::FaceBrep(dino8::kernel::Brep const&, int, dino8::kernel::Brep&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 13.01,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.02,
+   "seconds": 13.05
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 66,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).brep) { c.Fail(\"Solid.Faces needs a brep\"); return; }",
+   "mutated": "      if (c.In(0).brep) { c.Fail(\"Solid.Faces needs a brep\"); return; }",
+   "build_seconds": 12.66,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.02,
+   "seconds": 12.71
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 66,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).brep) { c.Fail(\"Solid.Faces needs a brep\"); return; }",
+   "mutated": "      if (!c.In(1).brep) { c.Fail(\"Solid.Faces needs a brep\"); return; }",
+   "build_seconds": 12.3,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.03,
+   "seconds": 12.43
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 67,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const kernel::Brep& b = *c.In(0).brep;",
+   "mutated": "      const kernel::Brep& b = *c.In(1).brep;",
+   "build_seconds": 13.23,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 13.27
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 69,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (n == 0) { c.Fail(\"The brep has no faces\"); return; }",
+   "mutated": "      if (n == 1) { c.Fail(\"The brep has no faces\"); return; }",
+   "build_seconds": 11.65,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces: a one-face brep has one face",
+   "test_seconds": 0.02,
+   "seconds": 11.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 69,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (n == 0) { c.Fail(\"The brep has no faces\"); return; }",
+   "mutated": "      if (n != 0) { c.Fail(\"The brep has no faces\"); return; }",
+   "build_seconds": 10.51,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.04,
+   "seconds": 10.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 71,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      for (int i = 0; i < n; ++i) {",
+   "mutated": "      for (int i = 0; i > n; ++i) {",
+   "build_seconds": 10.75,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.02,
+   "seconds": 10.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 71,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "      for (int i = 0; i < n; ++i) {",
+   "mutated": "      for (int i = 0; i + 1 < n; ++i) {",
+   "build_seconds": 11.62,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.01,
+   "seconds": 11.66
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 73,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!FaceBrep(b, i, f)) { c.Fail(\"Face \" + std::to_string(i) + \" could not be extracted\"); return; }",
+   "mutated": "        if (FaceBrep(b, i, f)) { c.Fail(\"Face \" + std::to_string(i) + \" could not be extracted\"); return; }",
+   "build_seconds": 10.69,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.02,
+   "seconds": 10.78
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 73,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        if (!FaceBrep(b, i, f)) { c.Fail(\"Face \" + std::to_string(i) + \" could not be extracted\"); return; }",
+   "mutated": "        if (!FaceBrep(b, i, f)) { c.Fail(\"Face \" - std::to_string(i) + \" could not be extracted\"); return; }",
+   "build_seconds": 3.93,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq26Flow2.cpp:73:50: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [6]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 3.97
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 74,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        faces.push_back(Value::BrepV(std::move(f)));",
+   "mutated": "        ;",
+   "build_seconds": 13.41,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.02,
+   "seconds": 13.48
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 76,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.OutList(0, faces);",
+   "mutated": "      c.OutList(1, faces);",
+   "build_seconds": 11.59,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.03,
+   "seconds": 11.65
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 76,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.OutList(0, faces);",
+   "mutated": "      ;",
+   "build_seconds": 10.91,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.02,
+   "seconds": 10.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 77,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      c.Out(1, Value::Integer(n));",
+   "mutated": "      c.Out(2, Value::Integer(n));",
+   "build_seconds": 10.83,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Solid.Faces of a box [solved]: 6 faces, Count 6",
+   "test_seconds": 0.02,
+   "seconds": 10.87
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp",
+   "line": 77,
+   "function": "dino8::flow::RegisterSq26FlowNodes2()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(1, Value::Integer(n));",
+   "mutated": "      c.Out(-1, Value::Integer(n));",
+   "build_seconds": 8.54,
+   "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 8.62
+  }
+ ]
+}

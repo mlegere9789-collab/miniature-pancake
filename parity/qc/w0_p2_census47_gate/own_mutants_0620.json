@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 44,
+"original": "ms::MkText(\"view.layer_combination\", \"All\", 40, false),",
+"mutated": "ms::MkText(\"view.layer_combination\", \"AllX\", 40, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 44,
+"original": "ms::MkText(\"view.layer_combination\", \"All\", 40, false),",
+"mutated": "ms::MkText(\"view.layer_combinationx\", \"All\", 40, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 44,
+"original": "ms::MkText(\"view.layer_combination\", \"All\", 40, false),",
+"mutated": "ms::MkText(\"view.layer_combination\", \"All\", 41, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 44,
+"original": "ms::MkText(\"view.layer_combination\", \"All\", 40, false),",
+"mutated": "ms::MkText(\"view.layer_combination\", \"All\", 39, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 44,
+"original": "ms::MkText(\"view.layer_combination\", \"All\", 40, false),",
+"mutated": "ms::MkText(\"view.layer_combination\", \"All\", 40, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

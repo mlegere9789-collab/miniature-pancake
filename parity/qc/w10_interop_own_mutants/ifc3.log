@@ -1,0 +1,52 @@
+KILLED class-2x3-empty-source-dollar-b | D8-REVIT-IFC-0001 | FAILED: schema: an unlisted system has '' Source and Edition in IFC2x3, where they are mandatory (x5)
+KILLED class-source-edition-swapped | D8-ARCHICAD-CENSUS-0274 | FAILED: classification: Uniclass carries Name, Source NBS and Edition 2015 (c4)
+KILLED class-order-reversed | D8-ARCHICAD-CENSUS-0274 | FAILED: classification: Uniclass carries Name, Source NBS and Edition 2015 (c4)
+KILLED class-unused-system-written | D8-ARCHICAD-CENSUS-0274 | FAILED: classification: three systems written - Uniclass, OmniClass, Local - and not the listed but unused one
+KILLED class-duplicate-on-element | D8-ARCHICAD-CENSUS-0274 | FAILED: classification: W1 and W2 share one reference and one association listing exactly W1 then W2 (c2, c7)
+KILLED class-ref-name-always-string | D8-ARCHICAD-CENSUS-0274 | FAILED: classification: a reference given no title has an unset Name
+KILLED style-cache-bypassed | D8-ARCHICAD-CENSUS-0276 | FAILED: style: W1 and W2 share a style, S1 and B1 each have their own - three styles, colours and renderings (
+KILLED style-no-upper-clamp | D8-ARCHICAD-CENSUS-0276 | FAILED: B1: Red, Green, Blue equal the element's (clamped to 0..1) components (s3, s6)
+KILLED style-negative-not-clamped | D8-ARCHICAD-CENSUS-0276 | FAILED: B1: Red, Green, Blue equal the element's (clamped to 0..1) components (s3, s6)
+KILLED style-reflectance-flat | D8-ARCHICAD-CENSUS-0276 | FAILED: W1: the other rendering attributes are unset and ReflectanceMethod is NOTDEFINED (s4)
+KILLED style-uncoloured-styled | D8-ARCHICAD-CENSUS-0276 | FAILED: style: four coloured elements give four styled items, the uncoloured one none (s1, s5)
+KILLED style-item-is-shape | D8-ARCHICAD-CENSUS-0276 | FAILED: W1: the body solid is the Item of exactly one styled item (s1)
+KILLED override-footing-in-2x3 | D8-REVIT-CENSUS-2412 | FAILED: override: IfcFooting is not offered in IFC2x3, IfcMember is (o6)
+KILLED override-unsupported-silent | D8-REVIT-CENSUS-2412 | FAILED: override: exactly the two unsupported overrides are reported, each naming element and class (o3)
+SURVIVED override-2x3-tail-always | D8-REVIT-CENSUS-2412 | 
+KILLED override-member-removed | D8-REVIT-CENSUS-2412 | FAILED: S2: written as IFCMEMBER (o1, o2, o3)
+KILLED visible-hidden-count-off | D8-REVIT-CENSUS-2393 | FAILED: visible: the report says '3 hidden elements left out' (v6)
+KILLED visible-keeps-classified | D8-REVIT-CENSUS-2393 | FAILED: visible: only W1 and S1 remain: W2, C1, B1 are gone (v2, v8)
+KILLED visible-keeps-coloured | D8-REVIT-CENSUS-2393 | FAILED: visible: only W1 and S1 remain: W2, C1, B1 are gone (v2, v8)
+KILLED visible-keeps-with-psets | D8-REVIT-CENSUS-2393 | FAILED: visible: only W1 and S1 remain: W2, C1, B1 are gone (v2, v8)
+KILLED schema-name-2x3 | D8-REVIT-IFC-0001 | FAILED: IFC2x3: the header has FILE_DESCRIPTION, FILE_NAME (name with a doubled apostrophe, author with \X2\ e
+KILLED schema-default-view-2x3 | D8-REVIT-IFC-0001 | FAILED: IFC2x3: the header has FILE_DESCRIPTION, FILE_NAME (name with a doubled apostrophe, author with \X2\ e
+KILLED schema-author-list | D8-REVIT-IFC-0001 | FAILED: IFC4: the header has FILE_DESCRIPTION, FILE_NAME (name with a doubled apostrophe, author with \X2\ esc
+SURVIVED schema-guid-first-char-bits | D8-REVIT-IFC-0001 | 
+KILLED schema-element-not-relative | D8-REVIT-IFC-0001 | FAILED: IFC4: wall W at (10,20,1.5) above its storey (5 - 3.5), axis +z, direction +x, placed in L2 (f5)
+KILLED schema-axis-not-normalised | D8-REVIT-IFC-0001 | FAILED: IFC4: slab S at (1,2,0): axis (0,0,-2) written as (0,0,-1), direction +y (f5)
+KILLED schema-profile-dims-swapped | D8-REVIT-IFC-0001 | FAILED: IFC4: W: rectangle profile x_dim by y_dim and extrusion depth as given (f6)
+KILLED schema-wall-width-from-x | D8-REVIT-IFC-0001 | FAILED: IFC4: W: quantity set Qto_WallBaseQuantities with the closed-form values in order (f7)
+KILLED schema-real-nonfinite-unguarded | D8-REVIT-IFC-0001 | FAILED: IFC4: no nan or inf literal is written for the non-finite input (f3)
+KILLED schema-string-backslash-single | D8-REVIT-IFC-0001 | FAILED: IFC4: the project name P'1 \ e-acute decodes to what was given (f2)
+SKIP schema-storey-elevation-unwritten old text occurs 0 times
+KILLED preset-key-prefix | D8-REVIT-IFC-0029 | FAILED: presets: an unknown or empty key is refused and the model stays as it was (p4)
+KILLED preset-design-view-name | D8-REVIT-IFC-0029 | FAILED: ifc4-design-transfer: schema, view definition and label are as listed (p1, p6)
+KILLED preset-2x3-view-name | D8-REVIT-IFC-0029 | FAILED: ifc2x3-coordination-v2: schema, view definition and label are as listed (p1, p6)
+KILLED split-tol-zero | D8-ARCHICAD-CENSUS-0271 | FAILED: split: a column ending 5e-7 above an elevation is not cut (k4)
+KILLED split-last-piece-long | D8-ARCHICAD-CENSUS-0271 | FAILED: Col [3/3]: bottom 6, depth 3, in storey L3 (k1, k2)
+SKIP split-downward-allowed old text occurs 0 times
+KILLED split-piece-loses-fields | D8-ARCHICAD-CENSUS-0271 | FAILED: Col [1/3]: dimensions, property sets, colour and class are the element's (k3)
+SURVIVED split-cuts-listed-unsorted | D8-ARCHICAD-CENSUS-0271 | 
+KILLED setup-unknown-key-ignored | D8-REVIT-CENSUS-1087 | FAILED: setup: unknown key is refused, the setup stays and the message names line 3 (t4)
+KILLED setup-empty-name-ok | D8-REVIT-CENSUS-1087 | FAILED: setup: empty name is refused, the setup stays and the message names line 2 (t4)
+KILLED setup-header-prefix | D8-REVIT-CENSUS-1087 | FAILED: setup: wrong first line is refused, the setup stays and the message names line 1 (t4)
+KILLED setup-name-trimmed | D8-REVIT-CENSUS-1087 | FAILED: setup: a name and a view with leading and trailing spaces survive the text form unchanged (t2)
+KILLED setup-line-number-off | D8-REVIT-CENSUS-1087 | FAILED: setup: unknown key is refused, the setup stays and the message names line 3 (t4)
+KILLED map-type-label-real | D8-REVIT-CENSUS-2405 | FAILED: mapping: 'Fire rating' is a label of FireRating, 'Load' a real of LoadKN (m1)
+KILLED map-unknown-kind-ok | D8-REVIT-CENSUS-2405 | FAILED: mapping: an unknown kind is refused, the output stays and the message names line 1 (m9)
+KILLED map-line-number-off | D8-REVIT-CENSUS-2405 | FAILED: mapping: a property before any set is refused, the output stays and the message names line 1 (m9)
+SURVIVED map-star-needs-alone | D8-REVIT-CENSUS-2405 | 
+KILLED map-last-set-empty-ok | D8-REVIT-CENSUS-2405 | FAILED: mapping: a set without a property at the end is refused, the output stays and the message names line 3
+KILLED sw-quantities-not-for-slab | D8-REVIT-SPLIT-8001 | FAILED: setup: base_quantities=false: no quantity set and no quantity for any of the four elements, 2 relation
+KILLED sw-psets-only-first-set | D8-REVIT-SPLIT-8001 | FAILED: setup: property_sets=false: no property set or property, the four quantity sets and their relations st
+summary 45 killed of 51

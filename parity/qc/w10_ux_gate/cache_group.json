@@ -1,0 +1,123 @@
+{
+ "tests": [
+  "extra::Sq10UxFrameCacheLimit"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_limits.cpp"
+ ],
+ "commit": "b4bf396649cf305ea66fa5e2d16b25d18c5b620e",
+ "seed": "1",
+ "executed_line_count": 46,
+ "mutants_tried": 39,
+ "killed": 38,
+ "survived": 1,
+ "compile_failed": 0,
+ "kill_rate": 0.9744,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_limits.cpp",
+   "line": 62,
+   "function": "dino8::kernel::ux::FrameBytes(int, int, int, int)",
+   "original": "  if (width < 1 || height < 1 || channels < 1 || bytes_per_channel < 1) return 0;",
+   "mutated": "  if (width < 0 || height < 1 || channels < 1 || bytes_per_channel < 1) return 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameBytes(int, int, int, int)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FramesThatFit(unsigned long, unsigned long)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameCache::Usage() const": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameCache::Trim()": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameCache::Put(int, unsigned long)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameCache::Get(int)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameCache::Contains(int) const": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameCache::Evict(int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameCache::SetLimit(unsigned long)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::FrameCache::FramesOldestFirst() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "group": "cache",
+ "survivors_note": "equivalent: a width of 0 gives 0 bytes through the product as well"
+}

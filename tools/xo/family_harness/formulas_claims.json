@@ -1,0 +1,96 @@
+{
+ "file": "two files, see the groups",
+ "note": "Claimed code: the formula engine (lexer, parser, evaluator, the function branches named below) and the unit display and reading functions named in the units group, each gated with every mutant the tool generates for the listed lines (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them. Every formula row relies on all three formula groups (the lexer and parser read every formula, the evaluator and Eval run every formula), so its gate files are those three.",
+ "tests_run": "all 16 formula-row tests plus the three registered tests of the already credited rounddown, sqrt and exp rows (their branches share lines with the claimed ones) against the formula groups; the 6 unit-row tests against the units group",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_formulas_gate/lexparse.json",
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "lines": "16,21-27,29-248",
+   "what": "the constant kPi, Fail, Lower, the lexer (UnitScale, Lex: numbers with decimal point, exponent and unit suffix, names, texts with doubled quotes, the operators) and the parser (Parser, all precedence levels, calls, brackets, ParseText)",
+   "rows": [
+    "D8-REVIT-CENSUS-1255",
+    "D8-REVIT-CENSUS-1256",
+    "D8-REVIT-CENSUS-1257",
+    "D8-REVIT-CENSUS-1258",
+    "D8-REVIT-CENSUS-1259",
+    "D8-REVIT-CENSUS-1262",
+    "D8-REVIT-CENSUS-1263",
+    "D8-REVIT-CENSUS-1265",
+    "D8-REVIT-CENSUS-1266",
+    "D8-REVIT-CENSUS-1267",
+    "D8-REVIT-CENSUS-1268",
+    "D8-REVIT-CENSUS-1269",
+    "D8-REVIT-CENSUS-1270",
+    "D8-REVIT-CENSUS-1271",
+    "D8-REVIT-CENSUS-1272",
+    "D8-REVIT-CENSUS-1273"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_formulas_gate/eval.json",
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "lines": "251-346",
+   "what": "Ctx, MakeNum, NeedNum, NeedBool, Snap, Mul, Div, Power, Compare and RoundDigits: the dimension algebra of + - * / ^, the comparison rules, the finite-number check, the noise margin and the three rounding directions",
+   "excluded": "lines 348-355 (RoundMultiple, used by mround only)",
+   "rows": [
+    "D8-REVIT-CENSUS-1255",
+    "D8-REVIT-CENSUS-1256",
+    "D8-REVIT-CENSUS-1257",
+    "D8-REVIT-CENSUS-1258",
+    "D8-REVIT-CENSUS-1259",
+    "D8-REVIT-CENSUS-1262",
+    "D8-REVIT-CENSUS-1263",
+    "D8-REVIT-CENSUS-1265",
+    "D8-REVIT-CENSUS-1266",
+    "D8-REVIT-CENSUS-1267",
+    "D8-REVIT-CENSUS-1268",
+    "D8-REVIT-CENSUS-1269",
+    "D8-REVIT-CENSUS-1270",
+    "D8-REVIT-CENSUS-1271",
+    "D8-REVIT-CENSUS-1272",
+    "D8-REVIT-CENSUS-1273"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_formulas_gate/calls.json",
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "lines": "357-424,458-470,497,500-533,545-564,659-669",
+   "what": "CallFunction up to and including round/roundup/rounddown (if, sin, cos, tan, asin, acos, atan, sqrt, abs, exp, ln, log, pow, power, round family), and, or, not and the unknown-function refusal; Eval (constants pi, true, false, variables, unary minus, binary operators, calls); the Value constructors; Evaluate",
+   "excluded": "lines 368-376 (ifs, inside the range but no row claims it and no test runs it, so the tool made no mutant there); 425-457 (mround, mod, sum avg min max); 471-496 (xor, isundefined, contains, size_lookup); 535-543 (CollectNames); 566-657 (LookupTable); 671 on (FormulaIdentifiers, ResolveParameters)",
+   "rows": [
+    "D8-REVIT-CENSUS-1255",
+    "D8-REVIT-CENSUS-1256",
+    "D8-REVIT-CENSUS-1257",
+    "D8-REVIT-CENSUS-1258",
+    "D8-REVIT-CENSUS-1259",
+    "D8-REVIT-CENSUS-1262",
+    "D8-REVIT-CENSUS-1263",
+    "D8-REVIT-CENSUS-1265",
+    "D8-REVIT-CENSUS-1266",
+    "D8-REVIT-CENSUS-1267",
+    "D8-REVIT-CENSUS-1268",
+    "D8-REVIT-CENSUS-1269",
+    "D8-REVIT-CENSUS-1270",
+    "D8-REVIT-CENSUS-1271",
+    "D8-REVIT-CENSUS-1272",
+    "D8-REVIT-CENSUS-1273"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_formulas_gate/units.json",
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "lines": "36-66,68-70,75-79,91-95,97-105,109-143,145-153,156-159,163-200",
+   "what": "the unit table of length, area, volume, angle, slope-less and currency units (conversion factors, symbols, prefix and spacing flags, the sheet-length ids read by length text), FindUnit, FormatValid, the number formatter (Fixed, RoundHalfAway), DisplayValue, FormatValue, DefaultFormat and UnitSettings (constructor, Set, Get, Show, Parse)",
+   "excluded": "line 67 (the plain-number unit), lines 81-89 (the Format member defaults, every test sets all fields), lines 154-155 (default formats of the plain-number and sheet-length quantities), ProjectUnits, DisciplineUnits, StrCalcUnit and StrToNum (no row of this batch claims them)",
+   "rows": [
+    "D8-REVIT-CENSUS-1015",
+    "D8-REVIT-CENSUS-1016",
+    "D8-REVIT-CENSUS-1017",
+    "D8-REVIT-CENSUS-1018",
+    "D8-REVIT-CENSUS-1019",
+    "D8-REVIT-CENSUS-1020"
+   ]
+  }
+ ]
+}

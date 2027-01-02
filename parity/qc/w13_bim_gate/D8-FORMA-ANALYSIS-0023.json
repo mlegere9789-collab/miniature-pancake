@@ -1,0 +1,201 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13PhotovoltaicYield"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "8bc8bf8bb09b92f48dcedbc49efb897f1df563c8",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 49,
+ "baseline": {
+  "extra::Sq13PhotovoltaicYield": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13PhotovoltaicYield"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 899,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "  if (!(efficiency >= 0 && efficiency <= 1) || !(systemLoss >= 0 && systemLoss <= 1)) return -1.0;",
+   "mutated": "  if (!(efficiency >= 0 && efficiency <= 1) || !(systemLoss >= 0 && systemLoss >= 1)) return -1.0;",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: roof and facade give 26660 kWh/a",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 899,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "  if (!(efficiency >= 0 && efficiency <= 1) || !(systemLoss >= 0 && systemLoss <= 1)) return -1.0;",
+   "mutated": "  if (!(efficiency >= 0 && efficiency <= 1) || !(systemLoss >= 1 && systemLoss <= 1)) return -1.0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: roof and facade give 26660 kWh/a",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 900,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "  double e = 0;",
+   "mutated": "  double e = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: roof and facade give 26660 kWh/a",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 902,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "    if (p.area < 0 || p.irradiation < 0) return -1.0;",
+   "mutated": "    if (p.area < 0 || p.irradiation < 1) return -1.0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: areas under 1 m2, a zero area and a zero irradiation are accepted",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 902,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "    if (p.area < 0 || p.irradiation < 0) return -1.0;",
+   "mutated": "    if (!(p.area < 0 || p.irradiation < 0)) return -1.0;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: roof and facade give 26660 kWh/a",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 903,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "    e += p.area * p.irradiation;",
+   "mutated": "    e += p.area / p.irradiation;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: roof and facade give 26660 kWh/a",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 903,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "    e += p.area * p.irradiation;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: roof and facade give 26660 kWh/a",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 905,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "  return e * efficiency * (1.0 - systemLoss);",
+   "mutated": "  return e * efficiency * (2.0 - systemLoss);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: roof and facade give 26660 kWh/a",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 905,
+   "function": "dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)",
+   "original": "  return e * efficiency * (1.0 - systemLoss);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: pv yield: roof and facade give 26660 kWh/a",
+   "killed_by": "extra::Sq13PhotovoltaicYield"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::PvYield(std::vector<dino8::kernel::sq13bim::PvSurface, std::allocator<dino8::kernel::sq13bim::PvSurface> > const&, double, double)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 42.4,
+  "per_mutant_wall": 4.7,
+  "per_mutant_worker_mean": 4.7,
+  "build_mean": 4.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

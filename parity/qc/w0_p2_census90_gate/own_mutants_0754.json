@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 30,
+"original": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"direct\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 30,
+"original": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.pass_filterx\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 30,
+"original": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.pass_filter\", {\"combinedz\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 30,
+"original": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\"}, \"combined\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 30,
+"original": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\", \"auto\"}, \"combined\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 30,
+"original": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.pass_filter\", {\"none\", \"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 30,
+"original": "MkChoice(\"render.bake.pass_filter\", {\"combined\", \"direct\", \"indirect\", \"color\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.pass_filter\", {\"color\", \"direct\", \"indirect\", \"combined\"}, \"combined\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 41,
+"original": "ms::MkChoice(\"render.lighting_scheme\", {\"sun\", \"artificial\", \"both\"}, \"sun\"),",
+"mutated": "ms::MkChoice(\"render.lighting_scheme\", {\"sun\", \"artificial\", \"both\"}, \"artificial\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 41,
+"original": "ms::MkChoice(\"render.lighting_scheme\", {\"sun\", \"artificial\", \"both\"}, \"sun\"),",
+"mutated": "ms::MkChoice(\"render.lighting_schemex\", {\"sun\", \"artificial\", \"both\"}, \"sun\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 41,
+"original": "ms::MkChoice(\"render.lighting_scheme\", {\"sun\", \"artificial\", \"both\"}, \"sun\"),",
+"mutated": "ms::MkChoice(\"render.lighting_scheme\", {\"sunz\", \"artificial\", \"both\"}, \"sun\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 41,
+"original": "ms::MkChoice(\"render.lighting_scheme\", {\"sun\", \"artificial\", \"both\"}, \"sun\"),",
+"mutated": "ms::MkChoice(\"render.lighting_scheme\", {\"sun\", \"artificial\"}, \"sun\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 41,
+"original": "ms::MkChoice(\"render.lighting_scheme\", {\"sun\", \"artificial\", \"both\"}, \"sun\"),",
+"mutated": "ms::MkChoice(\"render.lighting_scheme\", {\"sun\", \"artificial\", \"both\", \"zz\"}, \"sun\"),",
+"status": "killed",
+"round": "word added"
+}
+]

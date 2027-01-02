@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 64,
+"original": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0\", \"g1\", \"g2\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0\", \"g1\", \"g2\"}, \"g0\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 64,
+"original": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0\", \"g1\", \"g2\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"solid3d.blend_continuityx\", {\"g0\", \"g1\", \"g2\"}, \"g1\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 64,
+"original": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0\", \"g1\", \"g2\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0z\", \"g1\", \"g2\"}, \"g1\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 64,
+"original": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0\", \"g1\", \"g2\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0\", \"g1\"}, \"g1\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 64,
+"original": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0\", \"g1\", \"g2\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"solid3d.blend_continuity\", {\"g0\", \"g1\", \"g2\", \"zz\"}, \"g1\"),",
+"status": "killed",
+"round": "word added"
+}
+]

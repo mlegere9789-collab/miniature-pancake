@@ -1,0 +1,220 @@
+{
+"src": "/tmp/claude-0/s/182825443961/scratchpad/w/sq10-interop/dino8-kernel/src/ifc_writer.cpp",
+"objs": [
+"/tmp/claude-0/s/182825443961/scratchpad/build/sq10-dev/sq10_interop_ifc_tests.cpp.o",
+"/tmp/claude-0/s/182825443961/scratchpad/build/sq10-dev/sq10_interop_ifc_setup_tests.cpp.o"
+],
+"filter": "",
+"mutants": [
+{
+"id": "class-ref-not-shared",
+"old": "return r.ref.system == cr.system && r.ref.identification == cr.identification; });",
+"new": "return r.ref.system == cr.system && r.ref.identification == cr.identification && r.elements[0] == el; });",
+"row": "D8-ARCHICAD-CENSUS-0274",
+"filter": "extra::Sq10InteropIfcClassificationReferences"
+},
+{
+"id": "class-2x3-empty-source-dollar",
+"old": "source.empty() ? (v23 ? \"''\" : \"$\") : IfcString(source)",
+"new": "source.empty() ? \"$\" : IfcString(source)",
+"row": "D8-ARCHICAD-CENSUS-0274",
+"filter": "extra::Sq10InteropIfcClassificationReferences"
+},
+{
+"id": "style-side-positive",
+"old": "IFCSURFACESTYLE($,.BOTH.,(",
+"new": "IFCSURFACESTYLE($,.POSITIVE.,(",
+"row": "D8-ARCHICAD-CENSUS-0276",
+"filter": "extra::Sq10InteropIfcSurfaceStyleColours"
+},
+{
+"id": "style-no-transparency-clamp",
+"old": "\"IFCSURFACESTYLERENDERING(\" + Ref(col) + \",\" + Clamp01Real(e.transparency)",
+"new": "\"IFCSURFACESTYLERENDERING(\" + Ref(col) + \",\" + IfcReal(e.transparency)",
+"row": "D8-ARCHICAD-CENSUS-0276",
+"filter": "extra::Sq10InteropIfcSurfaceStyleColours"
+},
+{
+"id": "style-key-ignores-transparency",
+"old": "+ \",\" + Clamp01Real(e.colour_b) + \",\" + Clamp01Real(e.transparency);",
+"new": "+ \",\" + Clamp01Real(e.colour_b);",
+"row": "D8-ARCHICAD-CENSUS-0276",
+"filter": "extra::Sq10InteropIfcSurfaceStyleColours"
+},
+{
+"id": "override-case-sensitive",
+"old": "  for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));\n  return s;",
+"new": "  return s;",
+"row": "D8-REVIT-CENSUS-2412",
+"filter": "extra::Sq10InteropIfcClassOverride"
+},
+{
+"id": "override-tail-notdefined",
+"old": ": \",$\";\n      else if (v23) tail",
+"new": ": \",.NOTDEFINED.\";\n      else if (v23) tail",
+"row": "D8-REVIT-CENSUS-2412",
+"filter": "extra::Sq10InteropIfcClassOverride"
+},
+{
+"id": "override-qto-name-kept",
+"old": "IfcString(ov ? \"BaseQuantities\" : QtoName(e.kind))",
+"new": "IfcString(QtoName(e.kind))",
+"row": "D8-REVIT-CENSUS-2412",
+"filter": "extra::Sq10InteropIfcClassOverride"
+},
+{
+"id": "visible-ignores-option",
+"old": "if (m.visible_only && !e.visible) {",
+"new": "if (!e.visible) {",
+"row": "D8-REVIT-CENSUS-2393",
+"filter": "extra::Sq10InteropIfcVisibleOnly"
+},
+{
+"id": "visible-guid-shift",
+"old": "\"|\" + std::to_string(ei++);\n      if (m.visible_only && !e.visible) {\n        ++hidden;\n        continue;\n      }",
+"new": "\"|\" + std::to_string(ei);\n      if (m.visible_only && !e.visible) {\n        ++hidden;\n        continue;\n      }\n      ++ei;",
+"row": "D8-REVIT-CENSUS-2393",
+"filter": "extra::Sq10InteropIfcVisibleOnly"
+},
+{
+"id": "schema-2x3-slab-no-predefined",
+"old": "e.kind == IfcElementKind::Slab ? \",.FLOOR.\" : \"\"",
+"new": "\"\"",
+"row": "D8-REVIT-IFC-0001",
+"filter": "extra::Sq10InteropIfcSchemaChoiceLayouts"
+},
+{
+"id": "schema-2x3-quantity-formula",
+"old": "(v23 ? \"\" : \",$\") + \")\"));",
+"new": "\",$)\"));",
+"row": "D8-REVIT-IFC-0001",
+"filter": "extra::Sq10InteropIfcSchemaChoiceLayouts"
+},
+{
+"id": "schema-2x3-changeaction",
+"old": ",$,.ADDED.,$,$,$,0)",
+"new": ",$,.NOCHANGE.,$,$,$,0)",
+"row": "D8-REVIT-IFC-0001",
+"filter": "extra::Sq10InteropIfcSchemaChoiceLayouts"
+},
+{
+"id": "schema-2x3-no-oh-on-storey",
+"old": "IFCBUILDINGSTOREY('\" + IfcGuid(seed + \"|storey|\" + std::to_string(storey_index)) + \"',\" + oh",
+"new": "IFCBUILDINGSTOREY('\" + IfcGuid(seed + \"|storey|\" + std::to_string(storey_index)) + \"',$\"",
+"row": "D8-REVIT-IFC-0001",
+"filter": "extra::Sq10InteropIfcSchemaChoiceLayouts"
+},
+{
+"id": "split-owner-strict",
+"old": "if (in[k].elevation <= z + kTol) best = k;",
+"new": "if (in[k].elevation < z - kTol) best = k;",
+"row": "D8-ARCHICAD-CENSUS-0271",
+"filter": "extra::Sq10InteropIfcSplitAtStoreys"
+},
+{
+"id": "split-name-zero-based",
+"old": "e.name + \" [\" + std::to_string(k + 1) + \"/\"",
+"new": "e.name + \" [\" + std::to_string(k) + \"/\"",
+"row": "D8-ARCHICAD-CENSUS-0271",
+"filter": "extra::Sq10InteropIfcSplitAtStoreys"
+},
+{
+"id": "split-slab-cut",
+"old": "(e.kind == IfcElementKind::Wall || e.kind == IfcElementKind::Column)",
+"new": "(e.kind != IfcElementKind::Beam)",
+"row": "D8-ARCHICAD-CENSUS-0271",
+"filter": "extra::Sq10InteropIfcSplitAtStoreys"
+},
+{
+"id": "split-order-ignored",
+"old": "std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) { return in[a].elevation < in[b].elevation; });",
+"new": "",
+"row": "D8-ARCHICAD-CENSUS-0271",
+"filter": "extra::Sq10InteropIfcSplitAtStoreys"
+},
+{
+"id": "preset-refview-schema",
+"old": "{\"ifc4-reference-view\", \"IFC4 Reference View\", IfcSchema::Ifc4,",
+"new": "{\"ifc4-reference-view\", \"IFC4 Reference View\", IfcSchema::Ifc2x3,",
+"row": "D8-REVIT-IFC-0029",
+"filter": "extra::Sq10InteropIfcExportPresets"
+},
+{
+"id": "preset-apply-keeps-view",
+"old": "    model.view_definition = p.view_definition;\n    return true;",
+"new": "    return true;",
+"row": "D8-REVIT-IFC-0029",
+"filter": "extra::Sq10InteropIfcExportPresets"
+},
+{
+"id": "setup-text-schema",
+"old": "(s.schema == IfcSchema::Ifc2x3 ? \"IFC2X3\" : \"IFC4\")",
+"new": "(s.schema == IfcSchema::Ifc2x3 ? \"IFC23\" : \"IFC4\")",
+"row": "D8-REVIT-CENSUS-1087",
+"filter": "extra::Sq10InteropIfcExportSetup"
+},
+{
+"id": "setup-apply-missing-switch",
+"old": "  m.write_property_sets = s.property_sets;\n",
+"new": "",
+"row": "D8-REVIT-CENSUS-1087",
+"filter": "extra::Sq10InteropIfcExportSetup"
+},
+{
+"id": "setup-duplicate-allowed",
+"old": "if (std::find(seen.begin(), seen.end(), key) != seen.end()) return fail(ln + \"'\" + key + \"' is given twice\");",
+"new": "",
+"row": "D8-REVIT-CENSUS-1087",
+"filter": "extra::Sq10InteropIfcExportSetup"
+},
+{
+"id": "setup-bool-lenient",
+"old": "if (v == \"true\") out = true;\n  else if (v == \"false\") out = false;",
+"new": "if (v == \"true\" || v == \"1\" || v == \"yes\") out = true;\n  else if (v == \"false\") out = false;",
+"row": "D8-REVIT-CENSUS-1087",
+"filter": "extra::Sq10InteropIfcExportSetup"
+},
+{
+"id": "map-real-trailing-junk",
+"old": " || *end != '\\0' || !std::isfinite(v)",
+"new": " || !std::isfinite(v)",
+"row": "D8-REVIT-CENSUS-2405",
+"filter": "extra::Sq10InteropIfcPropertyMapping"
+},
+{
+"id": "map-kind-filter-off",
+"old": "if (!s.kinds.empty() && std::find(s.kinds.begin(), s.kinds.end(), e.kind) == s.kinds.end()) continue;",
+"new": "",
+"row": "D8-REVIT-CENSUS-2405",
+"filter": "extra::Sq10InteropIfcPropertyMapping"
+},
+{
+"id": "map-empty-set-added",
+"old": "if (!ps.properties.empty()) e.property_sets.push_back(ps);",
+"new": "e.property_sets.push_back(ps);",
+"row": "D8-REVIT-CENSUS-2405",
+"filter": "extra::Sq10InteropIfcPropertyMapping"
+},
+{
+"id": "map-existing-sets-behind",
+"old": "if (!ps.properties.empty()) e.property_sets.push_back(ps);",
+"new": "if (!ps.properties.empty()) e.property_sets.insert(e.property_sets.begin(), ps);",
+"row": "D8-REVIT-CENSUS-2405",
+"filter": "extra::Sq10InteropIfcPropertyMapping"
+},
+{
+"id": "quantities-switch-ignored",
+"old": "if (m.write_quantities) {",
+"new": "if (true) {",
+"row": "D8-REVIT-SPLIT-8001",
+"filter": "extra::Sq10InteropIfcExportSetup"
+},
+{
+"id": "psets-switch-ignored",
+"old": "if (!m.write_property_sets) break;",
+"new": "",
+"row": "D8-REVIT-SPLIT-8001",
+"filter": "extra::Sq10InteropIfcExportSetup"
+}
+]
+}

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 73,
+"original": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"mutated": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\"}, \"matcap\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 73,
+"original": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"mutated": "MkChoice(\"view.shading.lightx\", {\"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 73,
+"original": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"mutated": "MkChoice(\"view.shading.light\", {\"studioz\", \"matcap\", \"flat\"}, \"studio\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 73,
+"original": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"mutated": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\"}, \"studio\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 73,
+"original": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"mutated": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\", \"auto\"}, \"studio\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 73,
+"original": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"mutated": "MkChoice(\"view.shading.light\", {\"none\", \"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 73,
+"original": "MkChoice(\"view.shading.light\", {\"studio\", \"matcap\", \"flat\"}, \"studio\"),",
+"mutated": "MkChoice(\"view.shading.light\", {\"flat\", \"matcap\", \"studio\"}, \"studio\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

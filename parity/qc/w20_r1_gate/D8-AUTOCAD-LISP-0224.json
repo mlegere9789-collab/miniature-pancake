@@ -1,0 +1,128 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0224Length"
+ ],
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "lines": [
+  "Lisp.cpp:2228-2228"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 1,
+ "candidate_mutants": 7,
+ "baseline": {
+  "extra::Sq8ScriptLisp0224Length": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0224Length"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2228,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#46}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"length\"] = [](Interp&, List& a) { NeedArgs(\"length\", a, 1, 1); return Int(static_cast<long long>(NeedList(\"length\", a[0]).size())); };",
+   "mutated": "    t[\"length\"] = [](Interp&, List& a) { NeedArgs(\"length\", a, 1, 1); return Int(static_cast<long long>(NeedList(\"length\", a[1]).size())); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0224 length: (length '(a b c d)) -> integer 4   [got 0 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0224Length"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2228,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#46}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"length\"] = [](Interp&, List& a) { NeedArgs(\"length\", a, 1, 1); return Int(static_cast<long long>(NeedList(\"length\", a[0]).size())); };",
+   "mutated": "    t[\"length\"] = [](Interp&, List& a) { NeedArgs(\"length\", a, -1, 1); return Int(static_cast<long long>(NeedList(\"length\", a[0]).size())); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0224 length: (length '(a b c d)) -> integer 4   [got error: too few arguments to length]",
+   "killed_by": "extra::Sq8ScriptLisp0224Length"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#46}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 60.3,
+  "per_mutant_wall": 30.1,
+  "per_mutant_worker_mean": 30.1,
+  "build_mean": 30.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2228,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#46}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    t[\"length\"] = [](Interp&, List& a) { NeedArgs(\"length\", a, 1, 1); return Int(static_cast<long long>(NeedList(\"length\", a[0]).size())); };",
+   "mutated": "    t[\"length\"] = [](Interp&, List& a) { NeedArgs(\"length\", a, 1, 1); return Int(static_cast<long long>(NeedList(\"length\", a[1]).size())); };",
+   "build_seconds": 31.05,
+   "killed_by": "extra::Sq8ScriptLisp0224Length",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0224 length: (length '(a b c d)) -> integer 4   [got 0 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 31.09
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2228,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#46}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    t[\"length\"] = [](Interp&, List& a) { NeedArgs(\"length\", a, 1, 1); return Int(static_cast<long long>(NeedList(\"length\", a[0]).size())); };",
+   "mutated": "    t[\"length\"] = [](Interp&, List& a) { NeedArgs(\"length\", a, -1, 1); return Int(static_cast<long long>(NeedList(\"length\", a[0]).size())); };",
+   "build_seconds": 29.13,
+   "killed_by": "extra::Sq8ScriptLisp0224Length",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0224 length: (length '(a b c d)) -> integer 4   [got error: too few arguments to length]",
+   "test_seconds": 0.02,
+   "seconds": 29.17
+  }
+ ]
+}

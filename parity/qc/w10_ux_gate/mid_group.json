@@ -1,0 +1,121 @@
+{
+ "tests": [
+  "extra::Sq10UxSnapMidpoint"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "commit": "5837d2a14f80639990cef93860bae98975344a69",
+ "seed": "1",
+ "executed_line_count": 30,
+ "mutants_tried": 28,
+ "killed": 25,
+ "survived": 3,
+ "compile_failed": 0,
+ "kill_rate": 0.8929,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Best(dino8::kernel::ux::SnapKind, std::vector<dino8::kernel::ux::(anonymous namespace)::Cand, std::allocator<dino8::kernel::ux::(anonymous namespace)::Cand> > const&, double)",
+   "original": "  if (best == nullptr) return std::nullopt;",
+   "mutated": "  if (best == nullptr) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 186,
+   "function": "dino8::kernel::ux::SnapToMidpoints(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, double)",
+   "original": "        if (piece.Trim(seg.t0, seg.t1) != Result::Ok) continue;",
+   "mutated": "        if (piece.Trim(seg.t0, seg.t1) != Result::Ok) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 187,
+   "function": "dino8::kernel::ux::SnapToMidpoints(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, double)",
+   "original": "        p = piece.PointAt(piece.ParameterAtArcLength(0.5 * piece.LengthToTolerance(1e-10), 1e-10));",
+   "mutated": "        p = piece.PointAt(piece.ParameterAtArcLength(0.5 * piece.LengthToTolerance(1e-10), 1e-7));",
+   "operator": "literal-tolerance",
+   "desc": "1e-10 -> 1e-7"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::Dist(ON_3dPoint, ON_3dPoint)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::Best(dino8::kernel::ux::SnapKind, std::vector<dino8::kernel::ux::(anonymous namespace)::Cand, std::allocator<dino8::kernel::ux::(anonymous namespace)::Cand> > const&, double)": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::SnapToMidpoints(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, double)": {
+   "killed": 12,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "group": "mid",
+ "survivors_note": "equivalent: return {} equals std::nullopt; the failure branch of Trim is never taken; the arc-length solver tolerance 1e-7 against 1e-10 moves the point by less than the 1e-9 the test can resolve"
+}

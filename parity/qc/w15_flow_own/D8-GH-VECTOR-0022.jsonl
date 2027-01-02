@@ -1,0 +1,4 @@
+{"row": "D8-GH-VECTOR-0022", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "distance too long", "result": "killed", "killed_by": "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints"}
+{"row": "D8-GH-VECTOR-0022", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "taxicab distance", "result": "killed", "killed_by": "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints"}
+{"row": "D8-GH-VECTOR-0022", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "height counted by half", "result": "killed", "killed_by": "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints"}
+{"row": "D8-GH-VECTOR-0022", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "distance is an Integer port", "result": "killed", "killed_by": "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints"}

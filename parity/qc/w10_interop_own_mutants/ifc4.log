@@ -1,0 +1,6 @@
+KILLED override-2x3-tail-always | D8-REVIT-CENSUS-2412 | FAILED: override: in IFC2x3 IfcFooting is refused like an unknown class: both elements stay IfcWall and both a
+KILLED schema-storey-elevation-unwritten | D8-REVIT-IFC-0001 | FAILED: IFC4: storeys L1 at elevation 0 and L2 at 3.5 (f8)
+SURVIVED split-downward-allowed | D8-ARCHICAD-CENSUS-0271 | 
+KILLED split-cuts-listed-unsorted | D8-ARCHICAD-CENSUS-0271 | FAILED: split: with two storeys at the same elevation 3 the column 0..9 is cut into three pieces, not four (k1
+KILLED map-star-needs-alone | D8-REVIT-CENSUS-2405 | FAILED: mapping: * together with another kind is refused, the output stays and the message names line 1 (m9)
+summary 4 killed of 5

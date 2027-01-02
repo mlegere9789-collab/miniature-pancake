@@ -1,0 +1,54 @@
+{
+ "row": "D8-ENSCAPE-DECAL-0003",
+ "tests": [
+  "extra::Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox"
+ ],
+ "mutants": [
+  {
+   "name": "d3_half_depth_full",
+   "status": "killed",
+   "detail": "FAILED: the surface point at -66 degrees is not covered"
+  },
+  {
+   "name": "d3_u_from_dir",
+   "status": "killed",
+   "detail": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)"
+  },
+  {
+   "name": "d3_centre_ignored",
+   "status": "killed",
+   "detail": "FAILED: the surface point at -53 degrees is covered"
+  },
+  {
+   "name": "d3_v_flip",
+   "status": "killed",
+   "detail": "FAILED: the image point at -53 degrees follows the surface (u = sin(phi)/2 + 1/2, v = 1/4)"
+  },
+  {
+   "name": "d3_strict_width",
+   "status": "killed",
+   "detail": "FAILED: a 1 wide decal covers the cylinder points with |x| <= 0.5 including the face itself (u = 1 there)"
+  },
+  {
+   "name": "d3_depth_axis_up",
+   "status": "killed",
+   "detail": "FAILED: the surface point at -53 degrees is covered"
+  },
+  {
+   "name": "d3_no_depth_positive",
+   "status": "killed",
+   "detail": "FAILED: not even the centre of a box with an unusable size (0) is covered"
+  },
+  {
+   "name": "d3_height_by_width",
+   "status": "killed",
+   "detail": "FAILED: along the axis the image runs from the top (v = 0) to the bottom (v = 1) and ends at the box"
+  },
+  {
+   "name": "d3_no_finite_point",
+   "status": "killed",
+   "detail": "FAILED: a surface point that is not finite is not covered"
+  }
+ ],
+ "justified_equivalent": {}
+}

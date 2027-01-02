@@ -1,0 +1,10 @@
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "planarity threshold raised to 1e-3", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "planarity threshold lowered to 1e-9", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "centre measured from B instead of A", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "right-hand side of u not halved", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "radius from a wrong norm", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Centre output returns point A", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "solid built with a larger radius", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "non-finite input accepted", "result": "survived", "killed_by": null}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "no pivoting", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}
+{"row": "D8-GH-SURFACE-0043", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Radius output is the diameter", "result": "killed", "killed_by": "extra::Sq24FlowSphere4PtThroughFourPoints"}

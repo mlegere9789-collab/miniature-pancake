@@ -1,0 +1,317 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 43,
+  "original": "{\"mm2\", Quantity::Area, 1e-6, \"mm2\", false, true},",
+  "mutated": "{\"mm2\", Quantity::Area, (1e-6) * 1.001, \"mm2\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 43,
+  "original": "{\"mm2\", Quantity::Area, 1e-6, \"mm2\", false, true},",
+  "mutated": "{\"mm2\", Quantity::Area, 1e-6, \"mm2x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 43,
+  "original": "{\"mm2\", Quantity::Area, 1e-6, \"mm2\", false, true},",
+  "mutated": "{\"mm2\", Quantity::Area, 1e-6, \"mm2\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 43,
+  "original": "{\"mm2\", Quantity::Area, 1e-6, \"mm2\", false, true},",
+  "mutated": "{\"mm2\", Quantity::Area, 1e-6, \"mm2\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 43,
+  "original": "{\"mm2\", Quantity::Area, 1e-6, \"mm2\", false, true},",
+  "mutated": "{\"mm2\", Quantity::Volume, 1e-6, \"mm2\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 44,
+  "original": "{\"cm2\", Quantity::Area, 1e-4, \"cm2\", false, true},",
+  "mutated": "{\"cm2\", Quantity::Area, (1e-4) * 1.001, \"cm2\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 44,
+  "original": "{\"cm2\", Quantity::Area, 1e-4, \"cm2\", false, true},",
+  "mutated": "{\"cm2\", Quantity::Area, 1e-4, \"cm2x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 44,
+  "original": "{\"cm2\", Quantity::Area, 1e-4, \"cm2\", false, true},",
+  "mutated": "{\"cm2\", Quantity::Area, 1e-4, \"cm2\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 44,
+  "original": "{\"cm2\", Quantity::Area, 1e-4, \"cm2\", false, true},",
+  "mutated": "{\"cm2\", Quantity::Area, 1e-4, \"cm2\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 44,
+  "original": "{\"cm2\", Quantity::Area, 1e-4, \"cm2\", false, true},",
+  "mutated": "{\"cm2\", Quantity::Volume, 1e-4, \"cm2\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 45,
+  "original": "{\"m2\", Quantity::Area, 1.0, \"m2\", false, true},",
+  "mutated": "{\"m2\", Quantity::Area, (1.0) * 1.001, \"m2\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 45,
+  "original": "{\"m2\", Quantity::Area, 1.0, \"m2\", false, true},",
+  "mutated": "{\"m2\", Quantity::Area, 1.0, \"m2x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 45,
+  "original": "{\"m2\", Quantity::Area, 1.0, \"m2\", false, true},",
+  "mutated": "{\"m2\", Quantity::Area, 1.0, \"m2\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 45,
+  "original": "{\"m2\", Quantity::Area, 1.0, \"m2\", false, true},",
+  "mutated": "{\"m2\", Quantity::Area, 1.0, \"m2\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 45,
+  "original": "{\"m2\", Quantity::Area, 1.0, \"m2\", false, true},",
+  "mutated": "{\"m2\", Quantity::Volume, 1.0, \"m2\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 46,
+  "original": "{\"ha\", Quantity::Area, 1e4, \"ha\", false, true},",
+  "mutated": "{\"ha\", Quantity::Area, (1e4) * 1.001, \"ha\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 46,
+  "original": "{\"ha\", Quantity::Area, 1e4, \"ha\", false, true},",
+  "mutated": "{\"ha\", Quantity::Area, 1e4, \"hax\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 46,
+  "original": "{\"ha\", Quantity::Area, 1e4, \"ha\", false, true},",
+  "mutated": "{\"ha\", Quantity::Area, 1e4, \"ha\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 46,
+  "original": "{\"ha\", Quantity::Area, 1e4, \"ha\", false, true},",
+  "mutated": "{\"ha\", Quantity::Area, 1e4, \"ha\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 46,
+  "original": "{\"ha\", Quantity::Area, 1e4, \"ha\", false, true},",
+  "mutated": "{\"ha\", Quantity::Volume, 1e4, \"ha\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 47,
+  "original": "{\"in2\", Quantity::Area, 0.0254 * 0.0254, \"in2\", false, true},",
+  "mutated": "{\"in2\", Quantity::Area, (0.0254 * 0.0254) * 1.001, \"in2\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 47,
+  "original": "{\"in2\", Quantity::Area, 0.0254 * 0.0254, \"in2\", false, true},",
+  "mutated": "{\"in2\", Quantity::Area, 0.0254 * 0.0254, \"in2x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 47,
+  "original": "{\"in2\", Quantity::Area, 0.0254 * 0.0254, \"in2\", false, true},",
+  "mutated": "{\"in2\", Quantity::Area, 0.0254 * 0.0254, \"in2\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 47,
+  "original": "{\"in2\", Quantity::Area, 0.0254 * 0.0254, \"in2\", false, true},",
+  "mutated": "{\"in2\", Quantity::Area, 0.0254 * 0.0254, \"in2\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 47,
+  "original": "{\"in2\", Quantity::Area, 0.0254 * 0.0254, \"in2\", false, true},",
+  "mutated": "{\"in2\", Quantity::Volume, 0.0254 * 0.0254, \"in2\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 48,
+  "original": "{\"ft2\", Quantity::Area, 0.3048 * 0.3048, \"ft2\", false, true},",
+  "mutated": "{\"ft2\", Quantity::Area, (0.3048 * 0.3048) * 1.001, \"ft2\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 48,
+  "original": "{\"ft2\", Quantity::Area, 0.3048 * 0.3048, \"ft2\", false, true},",
+  "mutated": "{\"ft2\", Quantity::Area, 0.3048 * 0.3048, \"ft2x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 48,
+  "original": "{\"ft2\", Quantity::Area, 0.3048 * 0.3048, \"ft2\", false, true},",
+  "mutated": "{\"ft2\", Quantity::Area, 0.3048 * 0.3048, \"ft2\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 48,
+  "original": "{\"ft2\", Quantity::Area, 0.3048 * 0.3048, \"ft2\", false, true},",
+  "mutated": "{\"ft2\", Quantity::Area, 0.3048 * 0.3048, \"ft2\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 48,
+  "original": "{\"ft2\", Quantity::Area, 0.3048 * 0.3048, \"ft2\", false, true},",
+  "mutated": "{\"ft2\", Quantity::Volume, 0.3048 * 0.3048, \"ft2\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 49,
+  "original": "{\"yd2\", Quantity::Area, 0.9144 * 0.9144, \"yd2\", false, true},",
+  "mutated": "{\"yd2\", Quantity::Area, (0.9144 * 0.9144) * 1.001, \"yd2\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 49,
+  "original": "{\"yd2\", Quantity::Area, 0.9144 * 0.9144, \"yd2\", false, true},",
+  "mutated": "{\"yd2\", Quantity::Area, 0.9144 * 0.9144, \"yd2x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 49,
+  "original": "{\"yd2\", Quantity::Area, 0.9144 * 0.9144, \"yd2\", false, true},",
+  "mutated": "{\"yd2\", Quantity::Area, 0.9144 * 0.9144, \"yd2\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 49,
+  "original": "{\"yd2\", Quantity::Area, 0.9144 * 0.9144, \"yd2\", false, true},",
+  "mutated": "{\"yd2\", Quantity::Area, 0.9144 * 0.9144, \"yd2\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Area",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 49,
+  "original": "{\"yd2\", Quantity::Area, 0.9144 * 0.9144, \"yd2\", false, true},",
+  "mutated": "{\"yd2\", Quantity::Volume, 0.9144 * 0.9144, \"yd2\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Area",
+  "status": "killed"
+ }
+]

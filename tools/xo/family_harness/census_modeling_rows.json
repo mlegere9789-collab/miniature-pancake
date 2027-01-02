@@ -1,0 +1,734 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the weight at distances from 0 to exactly the radius equals the closed form (1 - (3 s^2 - 2 s^3) with s = d / r) for radii 1 and 2.5"
+   },
+   {
+    "id": "c2",
+    "text": "the weight is 0 for distances beyond the radius"
+   },
+   {
+    "id": "c3",
+    "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 20 cases for radii 1 and 2.5 (7 distances up to the radius, 3 beyond) and 8 refusals, expected values from the closed form in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1827",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) FalloffWeight with the smooth curve; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4701; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "FalloffWeight with the smooth curve",
+  "rest": "how the reference application names, previews and selects the curve in its editing options, its extra shapes and the way the distance to the selection is measured on its geometry",
+  "split_id": "D8-BLENDER-SPLITB-4701",
+  "statement": "Proportional-editing falloff curve Smooth (kernel FalloffWeight with that curve): for an influence radius r > 0 and a distance d from the selection, the weight is 1 - (3 s^2 - 2 s^3) with s = d / r (the smooth step, 1 at the selection and 0 at the radius, with zero slope at both); beyond the radius the weight is 0; a negative distance and a radius that is zero or negative are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingFalloffSmooth",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on the weight"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the weight at distances from 0 to exactly the radius equals the closed form (sqrt(1 - s^2) with s = d / r) for radii 1 and 2.5"
+   },
+   {
+    "id": "c2",
+    "text": "the weight is 0 for distances beyond the radius"
+   },
+   {
+    "id": "c3",
+    "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 20 cases for radii 1 and 2.5 (7 distances up to the radius, 3 beyond) and 8 refusals, expected values from the closed form in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1828",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) FalloffWeight with the sphere curve; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4702; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "FalloffWeight with the sphere curve",
+  "rest": "how the reference application names, previews and selects the curve in its editing options, its extra shapes and the way the distance to the selection is measured on its geometry",
+  "split_id": "D8-BLENDER-SPLITB-4702",
+  "statement": "Proportional-editing falloff curve Sphere (kernel FalloffWeight with that curve): for an influence radius r > 0 and a distance d from the selection, the weight is sqrt(1 - s^2) with s = d / r (a quarter circle, 1 at the selection and 0 at the radius); beyond the radius the weight is 0; a negative distance and a radius that is zero or negative are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingFalloffSphere",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on the weight"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the weight at distances from 0 to exactly the radius equals the closed form (sqrt(1 - s) with s = d / r) for radii 1 and 2.5"
+   },
+   {
+    "id": "c2",
+    "text": "the weight is 0 for distances beyond the radius"
+   },
+   {
+    "id": "c3",
+    "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 20 cases for radii 1 and 2.5 (7 distances up to the radius, 3 beyond) and 8 refusals, expected values from the closed form in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1829",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) FalloffWeight with the root curve; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4703; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "FalloffWeight with the root curve",
+  "rest": "how the reference application names, previews and selects the curve in its editing options, its extra shapes and the way the distance to the selection is measured on its geometry",
+  "split_id": "D8-BLENDER-SPLITB-4703",
+  "statement": "Proportional-editing falloff curve Root (kernel FalloffWeight with that curve): for an influence radius r > 0 and a distance d from the selection, the weight is sqrt(1 - s) with s = d / r; beyond the radius the weight is 0; a negative distance and a radius that is zero or negative are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingFalloffRoot",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on the weight"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the weight at distances from 0 to exactly the radius equals the closed form ((1 - s)^2 with s = d / r) for radii 1 and 2.5"
+   },
+   {
+    "id": "c2",
+    "text": "the weight is 0 for distances beyond the radius"
+   },
+   {
+    "id": "c3",
+    "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 20 cases for radii 1 and 2.5 (7 distances up to the radius, 3 beyond) and 8 refusals, expected values from the closed form in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1831",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) FalloffWeight with the sharp curve; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4704; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "FalloffWeight with the sharp curve",
+  "rest": "how the reference application names, previews and selects the curve in its editing options, its extra shapes and the way the distance to the selection is measured on its geometry",
+  "split_id": "D8-BLENDER-SPLITB-4704",
+  "statement": "Proportional-editing falloff curve Sharp (kernel FalloffWeight with that curve): for an influence radius r > 0 and a distance d from the selection, the weight is (1 - s)^2 with s = d / r; beyond the radius the weight is 0; a negative distance and a radius that is zero or negative are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingFalloffSharp",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on the weight"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the weight at distances from 0 to exactly the radius equals the closed form (1 - s with s = d / r) for radii 1 and 2.5"
+   },
+   {
+    "id": "c2",
+    "text": "the weight is 0 for distances beyond the radius"
+   },
+   {
+    "id": "c3",
+    "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 20 cases for radii 1 and 2.5 (7 distances up to the radius, 3 beyond) and 8 refusals, expected values from the closed form in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1832",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) FalloffWeight with the linear curve; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4705; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "FalloffWeight with the linear curve",
+  "rest": "how the reference application names, previews and selects the curve in its editing options, its extra shapes and the way the distance to the selection is measured on its geometry",
+  "split_id": "D8-BLENDER-SPLITB-4705",
+  "statement": "Proportional-editing falloff curve Linear (kernel FalloffWeight with that curve): for an influence radius r > 0 and a distance d from the selection, the weight is 1 - d / r; beyond the radius the weight is 0; a negative distance and a radius that is zero or negative are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingFalloffLinear",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on the weight"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the weight at distances from 0 to exactly the radius equals the closed form (1 up to and including the radius) for radii 1 and 2.5"
+   },
+   {
+    "id": "c2",
+    "text": "the weight is 0 for distances beyond the radius"
+   },
+   {
+    "id": "c3",
+    "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 20 cases for radii 1 and 2.5 (7 distances up to the radius, 3 beyond) and 8 refusals, expected values from the closed form in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1833",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) FalloffWeight with the constant curve; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4706; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "FalloffWeight with the constant curve",
+  "rest": "how the reference application names, previews and selects the curve in its editing options, its extra shapes and the way the distance to the selection is measured on its geometry",
+  "split_id": "D8-BLENDER-SPLITB-4706",
+  "statement": "Proportional-editing falloff curve Constant (kernel FalloffWeight with that curve): for an influence radius r > 0 and a distance d from the selection, the weight is 1 for every distance up to and including the radius; beyond the radius the weight is 0; a negative distance and a radius that is zero or negative are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingFalloffConstant",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on the weight"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every vertex position equals the selected offset times the weight of the nearest selected vertex (straight distance), for linear, smooth, sharp, constant, root and sphere curves"
+   },
+   {
+    "id": "c2",
+    "text": "the vertex count and the corner lists of every face are unchanged and cached vertex and face normals of the input are not kept"
+   },
+   {
+    "id": "c3",
+    "text": "a radius that is zero, negative, infinite or not a number, an offset with a non-finite component and a selected vertex out of range are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 15 cases on a 5 x 2 vertex quad strip with a separate triangle, on a small detour mesh and on a quad with two coincident vertices joined by an edge of length zero, and 13 refusals; expected values by a Dijkstra search or direct distances in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1823",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) ProportionalMove; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4707; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ProportionalMove",
+  "rest": "how the reference application shows and adjusts the influence circle, its screen-space and locked-geometry variants, and its random and inverse-square curves",
+  "split_id": "D8-BLENDER-SPLITB-4707",
+  "statement": "Proportional move (kernel ProportionalMove, straight distance): the selected vertices move by the offset and every other vertex by the offset times the falloff weight of the straight-line distance from the vertex to the nearest selected vertex, within the influence radius; faces and vertex count are kept and normals stored on the mesh are dropped from the result; a radius that is not finite and positive, an offset that is not finite and a selected vertex outside the mesh are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingProportionalStraight",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on vertex coordinates (positions are stored as 32-bit floats)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every vertex position equals the selected offset times the weight of the nearest selected vertex (path length along edges), for linear, smooth, sharp, constant, root and sphere curves"
+   },
+   {
+    "id": "c2",
+    "text": "the vertex count and the corner lists of every face are unchanged and cached vertex and face normals of the input are not kept"
+   },
+   {
+    "id": "c3",
+    "text": "a radius that is zero, negative, infinite or not a number, an offset with a non-finite component and a selected vertex out of range are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 15 cases on a 5 x 2 vertex quad strip with a separate triangle, on a small detour mesh and on a quad with two coincident vertices joined by an edge of length zero, and 13 refusals; expected values by a Dijkstra search or direct distances in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1824",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) ProportionalMove; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4708; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ProportionalMove",
+  "rest": "how the reference application shows and adjusts the influence circle, its screen-space and locked-geometry variants, and its random and inverse-square curves",
+  "split_id": "D8-BLENDER-SPLITB-4708",
+  "statement": "Proportional move (kernel ProportionalMove, connected_only): the selected vertices move by the offset and every other vertex by the offset times the falloff weight of the length of the shortest path along mesh edges from the vertex to the nearest selected vertex, so a vertex that no chain of edges joins to the selection does not move, within the influence radius; faces and vertex count are kept and normals stored on the mesh are dropped from the result; a radius that is not finite and positive, an offset that is not finite and a selected vertex outside the mesh are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingProportionalConnected",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on vertex coordinates (positions are stored as 32-bit floats)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "clearing the location gives the product of the rotation and the positive scale with no translation"
+   },
+   {
+    "id": "c2",
+    "text": "clearing the rotation gives the translation times the scale only"
+   },
+   {
+    "id": "c3",
+    "text": "clearing the scale gives the translation times the rotation only"
+   },
+   {
+    "id": "c4",
+    "text": "a sheared matrix, a matrix with a non-affine last row and a matrix with a zero scale are refused with an invalid-argument error, with a tolerance of 1e-9: just above it (1.001e-9 and 2e-9) they are refused and a scale of that length is accepted; exactly at it a shear or last-row entry is accepted and a scale is refused"
+   }
+  ],
+  "corpus": "table of 21 accepted matrices of positive scale, each cleared three ways (4 products of turns about z, (1,1,0), y and none with scales uniform, anisotropic and unit; 4 products off by 1e-12 in the last row; 6 with a shear or last-row entry of exactly 1e-9; 1 with a scale of 1e-6; 6 with a scale of 1.001e-9 or 2e-9 on one axis of a rotated product), and 32 refused matrices each tried three ways (11 shears, projective entries and last diagonal entries between 1e-6 and 1 off the identity, 14 of 1.001e-9 or 2e-9 off it, 3 zero scales, 3 scales of exactly 1e-9 and 1 of 1e-12), expected matrices built in Python from Rodrigues rotations; no mirrored matrix is in the table",
+  "id": "D8-BLENDER-CENSUS-1850",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) ClearLocation, ClearRotation and ClearScale; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4709; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ClearLocation, ClearRotation and ClearScale",
+  "rest": "matrices with a negative scale or negative determinant (mirrors), where the split into rotation and scale is a convention of the kernel that no case pins, the reference application's treatment of parented objects and delta transforms, and applying the cleared values to object data",
+  "split_id": "D8-BLENDER-SPLITB-4709",
+  "statement": "Clear Transform on a local matrix that is a translation times a rotation times a positive scale (kernel ClearLocation, ClearRotation, ClearScale): clearing the location leaves rotation and scale, clearing the rotation leaves location and scale, clearing the scale leaves location and rotation; the check uses an absolute tolerance of 1e-9 (the kernel's convention): a matrix with a shear (two normalised columns whose dot product exceeds 1e-9 in size), a last row that differs from (0, 0, 0, 1) by more than 1e-9 in any entry, or a column of length 1e-9 or less (a zero scale) is refused with an invalid-argument error, while a shear or last-row entry of exactly 1e-9 is accepted; matrices with a negative scale (mirrors) are not claimed.",
+  "test": "extra::FamCensusModelingClearTransform",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-9 on every matrix entry"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the centre equals the midpoint of the per-axis minimum and maximum, also where it differs from the mean"
+   },
+   {
+    "id": "c2",
+    "text": "an empty point set is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 6 point sets (one point, two, skewed, square plus a far point, negative, duplicated) and the empty set, expected centres from min/max in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1809",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) BoundsCenter; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4710; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "BoundsCenter",
+  "rest": "how the reference application picks the point set (selected objects, elements or the active one), its other pivot modes and how the pivot is drawn",
+  "split_id": "D8-BLENDER-SPLITB-4710",
+  "statement": "Pivot at the bounds centre (kernel BoundsCenter): the pivot of a set of points is the centre of their axis-aligned bounding box, the midpoint of the smallest and largest coordinate on each axis; an empty set is refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingPivotBounds",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the centre equals the exact mean of the coordinates, also where it differs from the bounds centre"
+   },
+   {
+    "id": "c2",
+    "text": "an empty point set is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 6 point sets (one point, two, skewed, square plus a far point, negative, duplicated) and the empty set, expected means by exact rational arithmetic in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1812",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) MedianCenter; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4711; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MedianCenter",
+  "rest": "how the reference application picks the point set, its other pivot modes and how the pivot is drawn",
+  "split_id": "D8-BLENDER-SPLITB-4711",
+  "statement": "Pivot at the median point (kernel MedianCenter): the pivot of a set of points is their arithmetic mean on each axis, so duplicated points count each time; an empty set is refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingPivotMedian",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every coordinate equals the nearest multiple of the spacing, with half-way values going up, for positive and negative values"
+   },
+   {
+    "id": "c2",
+    "text": "a zero or negative spacing is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 7 points on spacings 1, 0.25, 2.5, 4 and 10 including half-way and just-below-half-way values, and 4 refusals, expected values by exact rational arithmetic (fractions) in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1858",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) SnapToGrid; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4712; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "SnapToGrid",
+  "rest": "which point is moved (the 3D cursor, a selection or an object), the grid shown in the viewport and its subdivision levels",
+  "split_id": "D8-BLENDER-SPLITB-4712",
+  "statement": "Move to grid (kernel SnapToGrid): each coordinate of a point goes to the nearest multiple of the spacing, an exactly half-way value to the larger multiple; a spacing that is zero or negative is refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingCursorToGrid",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with offsets kept, every point is translated by the target minus the pivot"
+   },
+   {
+    "id": "c2",
+    "text": "without keeping offsets, every point equals the target"
+   }
+  ],
+  "corpus": "table of 3 point sets in each of the two modes, expected points by vector arithmetic in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1855",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) MoveSelectionTo; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4713; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MoveSelectionTo",
+  "rest": "how the reference application chooses the pivot of a selection of objects or elements, undo and the cursor itself",
+  "split_id": "D8-BLENDER-SPLITB-4713",
+  "statement": "Selection to cursor (kernel MoveSelectionTo): moving a set of points to a target either translates the whole set so that its pivot lands on the target and the points keep their distances to each other, or puts every point on the target.",
+  "test": "extra::FamCensusModelingSelectionToCursor",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the constrained move equals the delta's projection on the chosen axis column of the frame, and equals the delta with no constraint"
+   }
+  ],
+  "corpus": "table of 3 frames (global, turned about z 30 degrees, turned about (1,2,2) 40 degrees) x 4 constraints (none, X, Y, Z) x 3 moves, expected vectors by dot products in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1846",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) ConstrainMove; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4714; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ConstrainMove",
+  "rest": "how the reference application picks the axis from a key press or a gizmo handle, its display of the constraint line and the pixel-to-distance mapping of the drag",
+  "split_id": "D8-BLENDER-SPLITB-4714",
+  "statement": "Limit a move to one axis (kernel ConstrainMove with X, Y or Z): the move keeps only its component along the chosen axis of the frame, in the global frame, for the global frame and rotated frames, and with no constraint it is unchanged.",
+  "test": "extra::FamCensusModelingAxisConstraint",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on vector components"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the constrained move equals the sum of the delta's projections on the two plane axis columns of the frame"
+   }
+  ],
+  "corpus": "table of 3 frames (global, turned about z 30 degrees, turned about (1,2,2) 40 degrees) x 3 planes x 3 moves, expected vectors by dot products in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1847",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) ConstrainMove; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4715; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ConstrainMove",
+  "rest": "how the reference application picks the plane from a key press or a gizmo handle and the drawing of the constraint plane",
+  "split_id": "D8-BLENDER-SPLITB-4715",
+  "statement": "Limit a move to a plane (kernel ConstrainMove with XY, XZ or YZ): the move keeps its components along the two axes of the plane of the frame and loses the one along the third, so it equals the delta minus its component along the plane normal, for the global frame and rotated frames.",
+  "test": "extra::FamCensusModelingPlaneConstraint",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on vector components"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the move equals the typed value times the chosen axis column of the frame"
+   },
+   {
+    "id": "c2",
+    "text": "a request without a single axis is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 3 frames x 3 axes x 3 values and 4 refusals, expected vectors by scaling the frame column in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1845",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) NumericMove; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4716; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "NumericMove",
+  "rest": "how the reference application parses typed text, units, several typed values at once and the on-screen readout",
+  "split_id": "D8-BLENDER-SPLITB-4716",
+  "statement": "Type a value during a move (kernel NumericMove): a typed distance along one constrained axis moves by that distance along the axis column of the frame, negative values the other way, 0 not at all; a typed value without a single axis (no constraint or a plane) is refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingTypedMove",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on vector components"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the constrained move equals the delta with the unconstrained coordinates zeroed, for all seven constraint choices"
+   }
+  ],
+  "corpus": "table of 7 constraint choices x 3 moves in the global frame, expected vectors by zeroing coordinates in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1815",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) ConstrainMove with the identity frame; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4717; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ConstrainMove with the identity frame",
+  "rest": "how the reference application selects the world frame from its orientation menu, the gizmo drawing and the other frame kinds",
+  "split_id": "D8-BLENDER-SPLITB-4717",
+  "statement": "World axes for a transform (kernel ConstrainMove with the identity frame): constraining a move to X, Y or Z keeps that one global coordinate, constraining to XY, XZ or YZ zeroes the third, and with no constraint the move is unchanged.",
+  "test": "extra::FamCensusModelingWorldAxes",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on vector components"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for each rotation matrix the constrained move equals the sum of the delta's projections on the kept columns of that matrix"
+   }
+  ],
+  "corpus": "table of 2 rotated frames (about z 30 degrees, about (1,2,2) 40 degrees) x 7 constraint choices x 3 moves, expected vectors by dot products in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1816",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) ConstrainMove with an object's rotation frame; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4718; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ConstrainMove with an object's rotation frame",
+  "rest": "how the reference application derives the rotation of an object from its Euler, quaternion or axis-angle settings and its parents, and the other frame kinds",
+  "split_id": "D8-BLENDER-SPLITB-4718",
+  "statement": "Object axes for a transform (kernel ConstrainMove given the rotation matrix of the object): the move is projected on the object's own X, Y and Z axes, which are the columns of its rotation matrix, so a move along an object axis is kept and one across it is lost, for all seven constraint choices.",
+  "test": "extra::FamCensusModelingObjectAxes",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on vector components"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for each parent rotation matrix the constrained move equals the sum of the delta's projections on the kept columns of that matrix"
+   }
+  ],
+  "corpus": "table of 2 parent rotations (quarter turn about y, 40 degrees about (1,2,2)) x 7 constraint choices x 3 moves, expected vectors by dot products in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1821",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) ConstrainMove with a parent's rotation frame; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4719; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "ConstrainMove with a parent's rotation frame",
+  "rest": "how the reference application finds the parent of an object, the fall-back for an object without a parent, and frames that carry scale or shear",
+  "split_id": "D8-BLENDER-SPLITB-4719",
+  "statement": "Parent axes for a transform (kernel ConstrainMove given the world rotation matrix of the parent): the move is projected on the parent's X, Y and Z axes, the columns of the parent's rotation matrix, for a parent turned a quarter turn about y and a parent turned about (1,2,2).",
+  "test": "extra::FamCensusModelingParentAxes",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on vector components"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the new position equals the point plus the unit direction to the centre times the distance, and a point on the centre is unchanged"
+   }
+  ],
+  "corpus": "table of 9 cases (toward, away, 3-4-5 diagonal, past the centre, zero, off-origin centre, point on the centre, a gap of 1e-298 that moves and a gap of exactly 1e-300 that stays, the kernel convention), expected points by vector arithmetic in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-0545",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) PushPull; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4720; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "PushPull",
+  "rest": "how the reference application drives the tool with the mouse, its handling of several selected elements at once, normal-based offsets and undo",
+  "split_id": "D8-BLENDER-SPLITB-4720",
+  "statement": "Push/pull toward or from a centre (kernel PushPull): a point moves along the line to the centre by the distance, toward it for a positive value, away for a negative one, past it when the distance exceeds the gap, and not at all for 0; a point whose gap to the centre is at most 1e-300 stays (the kernel convention: no direction is defined that close, and a gap of 1e-298 does move), so a point on the centre stays.",
+  "test": "extra::FamCensusModelingPushPull",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the slid positions equal the vertices moved the factor fraction toward the chosen rail ends, with and without clamping"
+   },
+   {
+    "id": "c2",
+    "text": "rail lists of the wrong size and a non-finite factor are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 9 slides on a 3-vertex loop with rails of different lengths and directions in all three coordinates, and 4 refusals, expected positions by linear interpolation in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-0543",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) SlideEdgeLoop; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4721; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "SlideEdgeLoop",
+  "rest": "how the reference application finds the rails of a selected edge loop on real topology, its even and flipped options and correction of surrounding faces",
+  "split_id": "D8-BLENDER-SPLITB-4721",
+  "statement": "Slide a loop of edges along its rails (kernel SlideEdgeLoop): a factor f >= 0 moves each vertex the fraction f of its own rail toward its positive rail end, a negative factor the fraction |f| toward its negative end (rails of different length give different distances), clamped to [-1, 1] when asked, running past the rail end when not; lists of different sizes and a factor that is not finite are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingSlideEdges",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on coordinates"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals n cos(a) + (t x n) sin(a) for the unit tangent t and the unit normal n made perpendicular to it"
+   },
+   {
+    "id": "c2",
+    "text": "a normal parallel to the tangent and a zero normal are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 7 turns (quarter, half, negative, zero, tilted tangent, normal with a tangent part, full turn) and 2 refusals, expected normals from Rodrigues' formula in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-0552",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) TiltNormal; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4722; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "TiltNormal",
+  "rest": "how the reference application stores and interpolates tilt along a curve, its mouse-driven angle input and its display of the frame",
+  "split_id": "D8-BLENDER-SPLITB-4722",
+  "statement": "Change the tilt of a curve point (kernel TiltNormal): the unit normal of the point turns about the unit tangent by the tilt angle, right-handed about the tangent, after removing any component of the given normal along the tangent; a normal parallel to the tangent or of zero length is refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingCurveTilt",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on components"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the listed faces of each set id equal the faces carrying that id in ascending order, an unused id gives an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "with thickness 0 the extracted mesh has the face, vertex and edge counts, total area, vertex positions in the original vertex order and face corner lists of the chosen faces, each face once however often it is listed and with no unused vertex"
+   },
+   {
+    "id": "c3",
+    "text": "an empty list, a face index out of range and a negative, infinite or not-a-number thickness are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "10 set-id cases, 8 extractions with thickness 0 from a quad grid, a triangle strip and a cube, and 6 refusals; expected values by counting in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-0003",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) FacesInSet and ExtractFaces; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4723; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "FacesInSet and ExtractFaces",
+  "rest": "the reference application's face-set storage and display, the new object it creates with its name, transform and materials, deletion of the original faces and the thickened-solid option (extraction with a thickness above 0, which the table does not run)",
+  "split_id": "D8-BLENDER-SPLITB-4723",
+  "statement": "Extract a face set to a new mesh (kernel FacesInSet then ExtractFaces): the faces whose set id equals the chosen id are listed in ascending order, and extracting a list of faces with thickness 0 gives a new mesh of exactly those faces (each once, in ascending order, with its corners in the original order) and the vertices they use (kept in the order of the original vertices), so its face, vertex and edge counts, total area, vertex positions and face corner lists equal the closed-form construction, and vertices that no chosen face uses are not in it; an empty list, a face out of range and a negative or non-finite thickness are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingFaceSetExtract",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on areas and positions; counts and lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the returned faces equal the indices carrying the chosen id in ascending order, and an unused id or an empty id list gives no faces"
+   }
+  ],
+  "corpus": "table of 10 cases (six faces in three sets, an unused id, zero and negative ids, one face, no faces, all faces), expected lists by scanning in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1877",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) FacesInSet; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4724; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "FacesInSet",
+  "rest": "how the reference application paints, hides and stores face sets and how a brush is limited to the set under its first dab",
+  "split_id": "D8-BLENDER-SPLITB-4724",
+  "statement": "Restrict to a face set (kernel FacesInSet): given one set id per face, the faces of a chosen set are the indices of the entries equal to it, in ascending order, also for set id 0 and negative ids; an id that no face has gives an empty list.",
+  "test": "extra::FamCensusModelingRestrictToFaceSet",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "index lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the faces equal the breadth-first reachable set over shared edges, sorted ascending"
+   },
+   {
+    "id": "c2",
+    "text": "a seed past the end and a negative seed are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 6 seeds on a mesh with a 2 x 2 grid, a quad touching one corner vertex, two triangles on one edge and an island, and 2 refusals; expected sets by breadth-first search in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1876",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) LinkedFaces; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4725; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "LinkedFaces",
+  "rest": "how the reference application uses the area under the brush as the seed, its option to flood by vertices instead of edges and its display",
+  "split_id": "D8-BLENDER-SPLITB-4725",
+  "statement": "Restrict to the connected area (kernel LinkedFaces): from a seed face the area is every face reachable across shared edges, including faces that share an edge with three faces, and excludes a face that only touches the area at a vertex and a separate island; a seed outside the mesh is refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingRestrictToConnected",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "index lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex, edge and face counts, the total area, the vertex positions in result order and the face corner lists equal the union-find split of the input, also with an unused vertex in front"
+   },
+   {
+    "id": "c2",
+    "text": "a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 10 rips on a 3 x 3 quad grid and a cube and 2 refusals; expected values by flood fill around each vertex, with the numbering rule of the statement, in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-0548",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) SplitOffFaces; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4726; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "SplitOffFaces",
+  "rest": "which side of the rip the cursor decides, the reference application's rip fill and merge options, selection after the rip and moving the ripped vertices",
+  "split_id": "D8-BLENDER-SPLITB-4726",
+  "statement": "Rip a region of faces (kernel SplitOffFaces): the edges between a listed face and an unlisted face are split, so every vertex is copied once per group of incident faces still joined through unsplit edges; nothing moves, so the face count and total area stay and the vertex and edge counts, vertex positions in result order and face corner lists equal the closed-form split (the group of faces with the lowest face index keeps the vertex, further groups get new vertices numbered after the original ones, vertex by vertex, and vertices no face uses are dropped); listing no face or all faces changes nothing; a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingRipRegion",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on area and positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex, edge and face counts, the total area, the vertex positions in result order and the face corner lists equal the union-find split of the input, also with an unused vertex in front"
+   }
+  ],
+  "corpus": "table of 11 edge lists on a 3 x 3 quad grid and a cube, expected values by flood fill around each vertex, with the numbering rule of the statement, in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-0549",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) SplitMeshEdges; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4727; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "SplitMeshEdges",
+  "rest": "how the reference application picks the edges and the side at the cursor, its fill option, a rip that starts at a vertex and selection after the rip",
+  "split_id": "D8-BLENDER-SPLITB-4727",
+  "statement": "Rip along edges (kernel SplitMeshEdges): each vertex is copied once per group of incident faces that stay joined through the edges not listed, so a single inner edge changes nothing, a chain of edges across the mesh separates it, an edge from the border into the inside copies the border vertex, an edge that is not in the mesh is ignored and the order of an edge's two vertices does not matter; positions are kept, the face count and total area stay, and the numbering of the copies is as for Rip a region.",
+  "test": "extra::FamCensusModelingRipEdge",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on area and positions; counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the counterparts equal the nearest vertex to the mirror image within the threshold, replacing or extending the selection, for exact and near partners and at the threshold"
+   },
+   {
+    "id": "c2",
+    "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 26 cases on a vertex set with exact and near partners, including both sides of the threshold, a counterpart at the end of the list and a doubled counterpart, and 5 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1839",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) MirroredVertices on axis 0; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4728; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MirroredVertices on axis 0",
+  "rest": "how the reference application applies the mirror to edits and strokes as they happen, its topology-based pairing, bisect and clipping options and vertex-group name mirroring",
+  "split_id": "D8-BLENDER-SPLITB-4728",
+  "statement": "Mirror along X (kernel MirroredVertices with axis 0): for each selected vertex the counterpart is the vertex nearest to its mirror image in the plane through the origin normal to the X axis, found only within the threshold (a distance equal to the threshold counts); a vertex on the plane is its own counterpart, a vertex without one contributes nothing, and with extend the selected vertices are kept as well; the result is sorted without duplicates; a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingMirrorX",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "index lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the counterparts equal the nearest vertex to the mirror image within the threshold, replacing or extending the selection, for exact and near partners and at the threshold"
+   },
+   {
+    "id": "c2",
+    "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 26 cases on a vertex set with exact and near partners, including both sides of the threshold, a counterpart at the end of the list and a doubled counterpart, and 5 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1840",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) MirroredVertices on axis 1; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4729; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MirroredVertices on axis 1",
+  "rest": "how the reference application applies the mirror to edits and strokes as they happen, its topology-based pairing, bisect and clipping options and vertex-group name mirroring",
+  "split_id": "D8-BLENDER-SPLITB-4729",
+  "statement": "Mirror along Y (kernel MirroredVertices with axis 1): for each selected vertex the counterpart is the vertex nearest to its mirror image in the plane through the origin normal to the Y axis, found only within the threshold (a distance equal to the threshold counts); a vertex on the plane is its own counterpart, a vertex without one contributes nothing, and with extend the selected vertices are kept as well; the result is sorted without duplicates; a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingMirrorY",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "index lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the counterparts equal the nearest vertex to the mirror image within the threshold, replacing or extending the selection, for exact and near partners and at the threshold"
+   },
+   {
+    "id": "c2",
+    "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "table of 26 cases on a vertex set with exact and near partners, including both sides of the threshold, a counterpart at the end of the list and a doubled counterpart, and 5 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
+  "id": "D8-BLENDER-CENSUS-1841",
+  "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) MirroredVertices on axis 2; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4730; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
+  "op": "MirroredVertices on axis 2",
+  "rest": "how the reference application applies the mirror to edits and strokes as they happen, its topology-based pairing, bisect and clipping options and vertex-group name mirroring",
+  "split_id": "D8-BLENDER-SPLITB-4730",
+  "statement": "Mirror along Z (kernel MirroredVertices with axis 2): for each selected vertex the counterpart is the vertex nearest to its mirror image in the plane through the origin normal to the Z axis, found only within the threshold (a distance equal to the threshold counts); a vertex on the plane is its own counterpart, a vertex without one contributes nothing, and with extend the selected vertices are kept as well; the result is sorted without duplicates; a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error.",
+  "test": "extra::FamCensusModelingMirrorZ",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "index lists exact"
+  }
+ }
+]

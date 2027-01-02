@@ -1,0 +1,324 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "262bf9eccda56eb99d64dd7570beaecf707881d5",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 22,
+ "baseline": {
+  "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder": {
+   "seconds": 0.02,
+   "checks_ok": 19,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::Clamp01OrZero(double)",
+   "original": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 1.0); }",
+   "mutated": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 2.0); }",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: alpha and opacity above 1 count as 1: the decal itself, not an extrapolation",
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::Clamp01OrZero(double)",
+   "original": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 1.0); }",
+   "mutated": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), -1.0); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  const double k = Clamp01OrZero(imageAlpha) * Clamp01OrZero(opacity);",
+   "mutated": "  const double k = Clamp01OrZero(imageAlpha) / Clamp01OrZero(opacity);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: a layer's opacity counts: red at opacity 0.5 over the surface gives (0.6, 0.2, 0.3)",
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g - surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g - surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "mutated": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g + surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 84,
+   "function": "dino8::kernel::outscape::ApplyDecals(dino8::kernel::outscape::Rgb3 const&, std::vector<dino8::kernel::outscape::DecalLayer, std::allocator<dino8::kernel::outscape::DecalLayer> >)::{lambda(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&)#1}::operator()(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&) const",
+   "original": "  std::stable_sort(layers.begin(), layers.end(), [](const DecalLayer& a, const DecalLayer& b) { return a.order != b.order ? a.order < b.order : a.id < b.id; });",
+   "mutated": "  std::stable_sort(layers.begin(), layers.end(), [](const DecalLayer& a, const DecalLayer& b) { return a.order == b.order ? a.order < b.order : a.id < b.id; });",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: with the keys swapped red is on top: (0.575, 0.15, 0.35)",
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 84,
+   "function": "dino8::kernel::outscape::ApplyDecals(dino8::kernel::outscape::Rgb3 const&, std::vector<dino8::kernel::outscape::DecalLayer, std::allocator<dino8::kernel::outscape::DecalLayer> >)::{lambda(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&)#1}::operator()(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&) const",
+   "original": "  std::stable_sort(layers.begin(), layers.end(), [](const DecalLayer& a, const DecalLayer& b) { return a.order != b.order ? a.order < b.order : a.id < b.id; });",
+   "mutated": "  std::stable_sort(layers.begin(), layers.end(), [](const DecalLayer& a, const DecalLayer& b) { return a.order != b.order ? a.order > b.order : a.id < b.id; });",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApplyDecals(dino8::kernel::outscape::Rgb3 const&, std::vector<dino8::kernel::outscape::DecalLayer, std::allocator<dino8::kernel::outscape::DecalLayer> >)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::Clamp01OrZero(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::ApplyDecals(dino8::kernel::outscape::Rgb3 const&, std::vector<dino8::kernel::outscape::DecalLayer, std::allocator<dino8::kernel::outscape::DecalLayer> >)::{lambda(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&)#1}::operator()(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::ApplyDecals(dino8::kernel::outscape::Rgb3 const&, std::vector<dino8::kernel::outscape::DecalLayer, std::allocator<dino8::kernel::outscape::DecalLayer> >)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 67.8,
+  "per_mutant_wall": 8.5,
+  "per_mutant_worker_mean": 16.4,
+  "build_mean": 16.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::Clamp01OrZero(double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 1.0); }",
+   "mutated": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 2.0); }",
+   "build_seconds": 15.83,
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: alpha and opacity above 1 count as 1: the decal itself, not an extrapolation",
+   "test_seconds": 0.01,
+   "seconds": 15.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::Clamp01OrZero(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), 1.0); }",
+   "mutated": "inline double Clamp01OrZero(double v) { return std::isnan(v) ? 0.0 : std::min(std::max(v, 0.0), -1.0); }",
+   "build_seconds": 16.08,
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "test_seconds": 0.02,
+   "seconds": 16.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double k = Clamp01OrZero(imageAlpha) * Clamp01OrZero(opacity);",
+   "mutated": "  const double k = Clamp01OrZero(imageAlpha) / Clamp01OrZero(opacity);",
+   "build_seconds": 13.64,
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a layer's opacity counts: red at opacity 0.5 over the surface gives (0.6, 0.2, 0.3)",
+   "test_seconds": 0.01,
+   "seconds": 13.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g - surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "mutated": "  return {};",
+   "build_seconds": 13.98,
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "test_seconds": 0.01,
+   "seconds": 14.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::DecalComposite(dino8::kernel::outscape::Rgb3 const&, dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g - surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "mutated": "  return {surface.r + (decal.r - surface.r) * k, surface.g + (decal.g + surface.g) * k, surface.b + (decal.b - surface.b) * k};",
+   "build_seconds": 13.67,
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "test_seconds": 0.01,
+   "seconds": 13.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 84,
+   "function": "dino8::kernel::outscape::ApplyDecals(dino8::kernel::outscape::Rgb3 const&, std::vector<dino8::kernel::outscape::DecalLayer, std::allocator<dino8::kernel::outscape::DecalLayer> >)::{lambda(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&)#1}::operator()(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  std::stable_sort(layers.begin(), layers.end(), [](const DecalLayer& a, const DecalLayer& b) { return a.order != b.order ? a.order < b.order : a.id < b.id; });",
+   "mutated": "  std::stable_sort(layers.begin(), layers.end(), [](const DecalLayer& a, const DecalLayer& b) { return a.order == b.order ? a.order < b.order : a.id < b.id; });",
+   "build_seconds": 18.81,
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: with the keys swapped red is on top: (0.575, 0.15, 0.35)",
+   "test_seconds": 0.02,
+   "seconds": 18.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 84,
+   "function": "dino8::kernel::outscape::ApplyDecals(dino8::kernel::outscape::Rgb3 const&, std::vector<dino8::kernel::outscape::DecalLayer, std::allocator<dino8::kernel::outscape::DecalLayer> >)::{lambda(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&)#1}::operator()(dino8::kernel::outscape::DecalLayer const&, dino8::kernel::outscape::DecalLayer const&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  std::stable_sort(layers.begin(), layers.end(), [](const DecalLayer& a, const DecalLayer& b) { return a.order != b.order ? a.order < b.order : a.id < b.id; });",
+   "mutated": "  std::stable_sort(layers.begin(), layers.end(), [](const DecalLayer& a, const DecalLayer& b) { return a.order != b.order ? a.order > b.order : a.id < b.id; });",
+   "build_seconds": 19.94,
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "test_seconds": 0.01,
+   "seconds": 19.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApplyDecals(dino8::kernel::outscape::Rgb3 const&, std::vector<dino8::kernel::outscape::DecalLayer, std::allocator<dino8::kernel::outscape::DecalLayer> >)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 18.78,
+   "killed_by": "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: red then blue gives (0.45, 0.15, 0.475)",
+   "test_seconds": 0.01,
+   "seconds": 18.84
+  }
+ ]
+}

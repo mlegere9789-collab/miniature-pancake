@@ -1,0 +1,290 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0029",
+ "tests": [
+  "extra::Sq9DraftingFieldUpdateAndDisplay"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 16,
+  "killed_first_pass": 16,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   16,
+   16
+  ],
+  "own": [
+   5,
+   5
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 657,
+   "function": "dino8::kernel::cad2d::sv::FieldsUpdateOn(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::FieldEvent)",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline bool FieldsUpdateOn(const Store& s, FieldEvent e) { return (static_cast<int>(s.Num(\"FIELDEVAL\")) & static_cast<int>(e)) != 0; }",
+   "mutated": "inline bool FieldsUpdateOn(const Store& s, FieldEvent e) { return (static_cast<int>(s.Num(\"FIELDEVAL\")) & static_cast<int>(e)) != 1; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 659,
+   "function": "dino8::kernel::cad2d::sv::FieldBackgroundDrawn(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline bool FieldBackgroundDrawn(const Store& s, bool plotting) { return s.Num(\"FIELDDISPLAY\") != 0 && !plotting; }",
+   "mutated": "inline bool FieldBackgroundDrawn(const Store& s, bool plotting) { return s.Num(\"FIELDDISPLAY\") != 1 && !plotting; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 203,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(0),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "31 -> 30",
+   "original": "      MkInt(\"FIELDEVAL\", 31).Min(0).Max(31),",
+   "mutated": "      MkInt(\"FIELDEVAL\", 31).Min(0).Max(30),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 657,
+   "function": "dino8::kernel::cad2d::sv::FieldsUpdateOn(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::FieldEvent)",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline bool FieldsUpdateOn(const Store& s, FieldEvent e) { return (static_cast<int>(s.Num(\"FIELDEVAL\")) & static_cast<int>(e)) != 0; }",
+   "mutated": "inline bool FieldsUpdateOn(const Store& s, FieldEvent e) { return (static_cast<int>(s.Num(\"FIELDEVAL\")) & static_cast<int>(e)) == 0; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 659,
+   "function": "dino8::kernel::cad2d::sv::FieldBackgroundDrawn(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline bool FieldBackgroundDrawn(const Store& s, bool plotting) { return s.Num(\"FIELDDISPLAY\") != 0 && !plotting; }",
+   "mutated": "inline bool FieldBackgroundDrawn(const Store& s, bool plotting) { return s.Num(\"FIELDDISPLAY\") == 0 && !plotting; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 203,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(-1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 31",
+   "original": "      MkInt(\"FIELDEVAL\", 31).Min(0).Max(31),",
+   "mutated": "      MkInt(\"FIELDEVAL\", -31).Min(0).Max(31),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 659,
+   "function": "dino8::kernel::cad2d::sv::FieldBackgroundDrawn(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "inline bool FieldBackgroundDrawn(const Store& s, bool plotting) { return s.Num(\"FIELDDISPLAY\") != 0 && !plotting; }",
+   "mutated": "inline bool FieldBackgroundDrawn(const Store& s, bool plotting) { return s.Num(\"FIELDDISPLAY\") != 0 && plotting; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 203,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(2),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 31",
+   "original": "      MkInt(\"FIELDEVAL\", 31).Min(0).Max(31),",
+   "mutated": "      MkInt(\"FIELDEVAL\", 31).Min(0).Max(-31),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 659,
+   "function": "dino8::kernel::cad2d::sv::FieldBackgroundDrawn(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "inline bool FieldBackgroundDrawn(const Store& s, bool plotting) { return s.Num(\"FIELDDISPLAY\") != 0 && !plotting; }",
+   "mutated": "inline bool FieldBackgroundDrawn(const Store& s, bool plotting) { return s.Num(\"FIELDDISPLAY\") != 0 || !plotting; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 203,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"FIELDDISPLAY\", 1).Min(1).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "31 -> 32",
+   "original": "      MkInt(\"FIELDEVAL\", 31).Min(0).Max(31),",
+   "mutated": "      MkInt(\"FIELDEVAL\", 32).Min(0).Max(31),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "31 -> 30",
+   "original": "      MkInt(\"FIELDEVAL\", 31).Min(0).Max(31),",
+   "mutated": "      MkInt(\"FIELDEVAL\", 30).Min(0).Max(31),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 203,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"FIELDDISPLAY\", 0).Min(0).Max(1),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingFieldUpdateAndDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "enum class FieldEvent { Open = 1, Save = 2, Plot = 4,",
+   "new": "enum class FieldEvent { Open = 1, Save = 4, Plot = 2,",
+   "desc": "save and plot swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: FIELDEVAL 2: every event follows its bit"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingFieldUpdateAndDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"FIELDDISPLAY\") != 0 && !plotting;",
+   "new": "return s.Num(\"FIELDDISPLAY\") != 0;",
+   "desc": "background plotted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: FIELDDISPLAY 1: grey background on the screen, not when plotting"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingFieldUpdateAndDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"FIELDEVAL\", 31).Min(0).Max(31),",
+   "new": "MkInt(\"FIELDEVAL\", 15).Min(0).Max(31),",
+   "desc": "FIELDEVAL default 15",
+   "status": "KILLED",
+   "first": [
+    "FAILED: FIELDEVAL: imperial default 31.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingFieldUpdateAndDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"FIELDDISPLAY\", 1).Min(0).Max(1),",
+   "new": "MkInt(\"FIELDDISPLAY\", 0).Min(0).Max(1),",
+   "desc": "FIELDDISPLAY default 0",
+   "status": "KILLED",
+   "first": [
+    "FAILED: FIELDDISPLAY: imperial default 1.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0029",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingFieldUpdateAndDisplay",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "ETransmit = 8, Regeneration = 16 };",
+   "new": "ETransmit = 16, Regeneration = 8 };",
+   "desc": "transmit and regeneration swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: FIELDEVAL 8: every event follows its bit"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

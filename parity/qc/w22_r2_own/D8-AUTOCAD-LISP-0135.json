@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"close\", a, 1, 1);",
+  "new": "      NeedArgs(\"close\", a, 0, 1);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"close\", a, 1, 1);",
+  "new": "      NeedArgs(\"close\", a, 1, 2);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0135 close: (close z z) -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+  "new": "      if (!(a[0].t != Value::T::File || !in.files_.count(a[0].i))) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0135 close: (close w) -> nil   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_close_598421821282/drawing/w.txt\"> in close]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+  "new": "      if (a[0].t == Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0135 close: (close w) -> nil   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_close_643387590364/drawing/w.txt\"> in close]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      in.files_.erase(a[0].i);   // closing the stdio stream flushes what was written",
+  "new": "      ;",
+  "why": "statement deleted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0135: after close the 100 written lines (10000 bytes) are on disk"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      in.files_.erase(a[0].i);   // closing the stdio stream flushes what was written\n      return Nil();",
+  "new": "      in.files_.erase(a[0].i);   // closing the stdio stream flushes what was written\n      return True();",
+  "why": "nil result becomes T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0135 close: (close w) -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "in.files_.erase(a[0].i);",
+  "new": "in.files_.erase(a[0].i + 1);",
+  "why": "closes another descriptor",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0135: after close the 100 written lines (10000 bytes) are on disk"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "why": "closed descriptor can be closed again (membership test dropped)",
+  "old": "      NeedArgs(\"close\", a, 1, 1);\n      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail",
+  "new": "      NeedArgs(\"close\", a, 1, 1);\n      if (a[0].t != Value::T::File) Fail",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0135 close: (close w) -> an error   [got nil (type 0)]"
+ }
+]

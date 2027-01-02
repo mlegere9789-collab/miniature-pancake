@@ -1,0 +1,118 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0364",
+ "tests": [
+  "extra::Sq23ScriptLisp0364VlStringTranslate"
+ ],
+ "group_run": "grp_str.json (tests extra::Sq23ScriptLisp0357VlStringElt,extra::Sq23ScriptLisp0359VlStringMismatch,extra::Sq23ScriptLisp0364VlStringTranslate,extra::Sq23ScriptLisp0366VlSymbolName,extra::Sq23ScriptLisp0538StrEqual,extra::Sq23ScriptLisp0320VlDocSet,extra::Sq23ScriptLisp0546KeyState, lines ['Lisp.cpp:3696-3741,3757-3772,1516-1522'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "35495326a074c989ab90190962238acc22c045ee",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3724,
+   3734
+  ]
+ ],
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3725,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#206}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      NeedArgs(\"vl-string-translate\", a, 3, 3);",
+   "mutated": "      ;",
+   "build_seconds": 99.26,
+   "killed_by": "extra::Sq23ScriptLisp0364VlStringTranslate",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.06,
+   "seconds": 99.42
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3727,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#206}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const std::vector<uint32_t> to = Utf8Decode(NeedStr(\"vl-string-translate\", a[1]));",
+   "mutated": "      const std::vector<uint32_t> to = Utf8Decode(NeedStr(\"vl-string-translate\", a[2]));",
+   "build_seconds": 88.37,
+   "killed_by": "extra::Sq23ScriptLisp0364VlStringTranslate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0364 vl-string-translate: (vl-string-translate \"abc\" \"xyz\" \"aabbcc\") -> string \"xxyyzz\"   [got \"aaaabb\" (type 4)]",
+   "test_seconds": 0.07,
+   "seconds": 88.5
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3726,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#206}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::vector<uint32_t> from = Utf8Decode(NeedStr(\"vl-string-translate\", a[0]));",
+   "mutated": "      const std::vector<uint32_t> from = Utf8Decode(NeedStr(\"vl-string-translate\", a[1]));",
+   "build_seconds": 101.62,
+   "killed_by": "extra::Sq23ScriptLisp0364VlStringTranslate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0364 vl-string-translate: (vl-string-translate \"abc\" \"xyz\" \"aabbcc\") -> string \"xxyyzz\"   [got \"aabbcc\" (type 4)]",
+   "test_seconds": 0.08,
+   "seconds": 101.82
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3733,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#206}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Str(Utf8Encode(s, 0, s.size()));",
+   "mutated": "      return {};",
+   "build_seconds": 15.54,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3733:15: error: returning initializer list",
+   "seconds": 15.64
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3731,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#206}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "        if (at != from.end() && static_cast<size_t>(at - from.begin()) < to.size()) c = to[static_cast<size_t>(at - from.begin())];",
+   "mutated": "        if (at != from.end() && static_cast<size_t>(at - from.begin()) < to.size()) c = to[static_cast<size_t>(at + from.begin())];",
+   "build_seconds": 15.94,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3731:115: error: no match for \u2018operator+\u2019 (operand types are \u2018const __gnu_cxx::__normal_iterator<const unsigned int*, std::vector<unsigned int> >\u2019 and \u2018std::vector<unsigned int>::const_iterator\u2019)",
+   "seconds": 16.07
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3728,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#206}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      std::vector<uint32_t> s = Utf8Decode(NeedStr(\"vl-string-translate\", a[2]));",
+   "mutated": "      std::vector<uint32_t> s = Utf8Decode(NeedStr(\"vl-string-translate\", a[3]));",
+   "build_seconds": 88.63,
+   "killed_by": "extra::Sq23ScriptLisp0364VlStringTranslate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0364 vl-string-translate: (vl-string-translate \"abc\" \"xyz\" \"aabbcc\") -> string \"xxyyzz\"   [got error: bad argument type: stringp: nil in vl-string-translate]",
+   "test_seconds": 0.08,
+   "seconds": 88.74
+  }
+ ]
+}

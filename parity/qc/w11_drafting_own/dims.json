@@ -1,0 +1,698 @@
+[
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const bool keep_feet = mode == 1 || mode == 2;",
+  "new": "const bool keep_feet = mode == 1 || mode == 3;",
+  "note": "DIMZIN 2 and 3 swapped for feet",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const bool keep_inches = mode == 1 || mode == 3;",
+  "new": "const bool keep_inches = mode == 1 || mode == 2;",
+  "note": "DIMZIN 2 and 3 swapped for inches",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const bool zero_feet = feet == \"0\";",
+  "new": "const bool zero_feet = feet == \"1\";",
+  "note": "zero feet test wrong",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (drop_feet && drop_inches) return \"0\";",
+  "new": "if (drop_feet && drop_inches) return \"\";",
+  "note": "nothing left is empty",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const int mode = zin & 3;",
+  "new": "const int mode = zin & 7;",
+  "note": "bit 4 changes the feet-inches rule",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (drop_feet) return sign + inches + \"\\\"\";",
+  "new": "if (drop_feet) return inches + \"\\\"\";",
+  "note": "sign lost when feet dropped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (drop_inches) return sign + feet + \"'\";",
+  "new": "if (drop_inches) return feet + \"'\";",
+  "note": "sign lost when inches dropped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, s.dimfrac)",
+  "new": "dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimzin, s.dimfrac)",
+  "note": "alternate text uses DIMZIN",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (unit_code == 3 || unit_code == 4) t = SuppressFeetInchesZeros(t, zin);",
+  "new": "if (unit_code == 4) t = SuppressFeetInchesZeros(t, zin);",
+  "note": "engineering text not suppressed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (unit_code == 3 || unit_code == 4) t = SuppressFeetInchesZeros(t, zin);",
+  "new": "if (unit_code == 3) t = SuppressFeetInchesZeros(t, zin);",
+  "note": "architectural text not suppressed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac)",
+  "new": "dimdetail::Number(v, s.dimlunit, s.dimdec, 0, s.dimfrac)",
+  "note": "primary DIMZIN ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const bool drop_inches = zero_inches && !keep_inches;",
+  "new": "const bool drop_inches = !keep_inches;",
+  "note": "inches dropped even with an inch part",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SPLIT-7502",
+  "tests": [
+   "extra::Sq11DraftingDimZinFeetInches"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const bool drop_feet = zero_feet && !keep_feet;",
+  "new": "const bool drop_feet = !keep_feet;",
+  "note": "feet dropped even when not zero",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (unit_code == 2) {",
+  "new": "if (unit_code == 3) {",
+  "note": "decimal path for engineering",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "u.lunits = unit_code;",
+  "new": "u.lunits = 2;",
+  "note": "format always decimal",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "u.luprec = dec;",
+  "new": "u.luprec = dec + 1;",
+  "note": "precision one too high",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "measured * s.dimlfac",
+  "new": "measured",
+  "note": "DIMLFAC ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "case 1: return Fmt(\"%.*E\", value, p);",
+  "new": "case 1: return Fmt(\"%.*e\", value, p);",
+  "note": "scientific with lower-case e",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "if (inch >= 12.0) { ++feet; inch -= 12.0; }",
+  "new": "if (inch > 12.0) { ++feet; inch -= 12.0; }",
+  "note": "engineering carry at 12 inches missing",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "const long long den = 1LL << p;\n      const long long n = std::llround(a * static_cast<double>(den));\n      const long long whole_in = n / den;",
+  "new": "const long long den = 1LL << (p + 1);\n      const long long n = std::llround(a * static_cast<double>(den));\n      const long long whole_in = n / den;",
+  "note": "architectural denominator doubled",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "const long long feet = whole_in / 12, inch = whole_in % 12;",
+  "new": "const long long feet = whole_in / 10, inch = whole_in % 10;",
+  "note": "ten inches to the foot",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "const double sc = Pow10(p);",
+  "new": "const double sc = Pow10(p + 1);",
+  "note": "engineering rounds to one more decimal",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "(input ? \"\" : \"-\") + in + \"\\\"\"",
+  "new": "(input ? \"\" : \" \") + in + \"\\\"\"",
+  "note": "engineering separator",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "if (whole == 0) return sign + fr;",
+  "new": "if (whole == 0) return sign + \"0 \" + fr;",
+  "note": "fractional zero whole shown",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "if (fr.empty()) return sign + std::to_string(whole);",
+  "new": "if (fr.empty()) return sign + std::to_string(whole) + \" \";",
+  "note": "fractional no fraction trailing space",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "const std::string sign = neg ? \"-\" : \"\";",
+  "new": "const std::string sign = \"\";",
+  "note": "negative sign dropped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "cad2d_units_calc.h",
+  "old": "if (std::strtod(s.c_str(), nullptr) == 0) s = Fmt(\"%.*f\", 0.0, p);",
+  "new": "",
+  "note": "negative zero shown",
+  "status": "SURVIVED"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0303",
+  "tests": [
+   "extra::Sq11DraftingDimlunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() && s[0] == '-') s.erase(0, 1);",
+  "new": "",
+  "note": "negative zero in decimal dims",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (!s.dimalt) return std::string();",
+  "new": "",
+  "note": "alternate text always shown",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "measured * s.dimaltf",
+  "new": "measured",
+  "note": "DIMALTF ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, s.dimfrac)",
+  "new": "dimdetail::Number(v, s.dimlunit, s.dimaltd, s.dimaltz, s.dimfrac)",
+  "note": "alternate uses the primary format",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, s.dimfrac)",
+  "new": "dimdetail::Number(v, s.dimaltu, s.dimdec, s.dimaltz, s.dimfrac)",
+  "note": "alternate uses the primary decimals",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "s.dimaltu >= 1 && s.dimaltu <= 5",
+  "new": "s.dimaltu >= 1 && s.dimaltu <= 6",
+  "note": "DIMALTU 6 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "s.dimaltu >= 1 && s.dimaltu <= 5",
+  "new": "s.dimaltu >= 0 && s.dimaltu <= 5",
+  "note": "DIMALTU 0 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "return s.altprefix + dimdetail::Number",
+  "new": "return s.prefix + dimdetail::Number",
+  "note": "alternate prefix wrong",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "dimdetail::RoundToMultiple(measured * s.dimaltf, s.dimaltrnd)",
+  "new": "dimdetail::RoundToMultiple(measured * s.dimaltf, s.dimrnd)",
+  "note": "alternate rounding from the primary",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "return p + (s.alt_below ? \"\\n\" : \" \") + AlternateText(s, measured);",
+  "new": "return p + (s.alt_below ? \" \" : \"\\n\") + AlternateText(s, measured);",
+  "note": "below and after swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0277",
+  "tests": [
+   "extra::Sq11DraftingDimaltuFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "  if (!s.dimalt) return p;\n",
+  "new": "",
+  "note": "dimensionText always appends",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "a * 400.0 / 360.0",
+  "new": "a * 360.0 / 400.0",
+  "note": "gradians inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "a * 3.14159265358979323846 / 180.0",
+  "new": "a * 180.0 / 3.14159265358979323846",
+  "note": "radians inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "std::llround(a * 60.0)",
+  "new": "std::llround(a * 100.0)",
+  "note": "minutes from 100ths",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const long long tm = std::llround(a * 60.0);\n        std::snprintf(b, sizeof b, \"%lld\\xC2\\xB0%lld'\", tm / 60, tm % 60);",
+  "new": "const long long tm = std::llround(a * 60.0);\n        std::snprintf(b, sizeof b, \"%lld\\xC2\\xB0%lld'\", tm / 60, tm % 59);",
+  "note": "minutes remainder mod 59",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const int q = p <= 4 ? 0 : p - 4;",
+  "new": "const int q = p <= 4 ? 0 : p - 3;",
+  "note": "one extra decimal of seconds",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "case 2:\n      std::snprintf(b, sizeof b, \"%.*f\", s.dimadec, a * 400.0 / 360.0);\n      return sign + b + \"g\";",
+  "new": "case 2:\n      std::snprintf(b, sizeof b, \"%.*f\", s.dimadec, a * 400.0 / 360.0);\n      return sign + b + \"r\";",
+  "note": "gradian letter",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "return sign + b + \"r\";\n    default:",
+  "new": "return sign + b + \"g\";\n    default:",
+  "note": "radian letter",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "case 0:\n      std::snprintf(b, sizeof b, \"%.*f\", s.dimadec, a);",
+  "new": "case 0:\n      std::snprintf(b, sizeof b, \"%.*f\", s.dimadec + 1, a);",
+  "note": "decimal degrees one decimal more",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "s.dimaunit >= 0 && s.dimaunit <= 3",
+  "new": "s.dimaunit >= 0 && s.dimaunit <= 4",
+  "note": "DIMAUNIT 4 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0284",
+  "tests": [
+   "extra::Sq11DraftingDimaunitFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "const std::string sign = degrees < 0 ? \"-\" : \"\";",
+  "new": "const std::string sign = \"\";",
+  "note": "angle sign dropped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "(dimfrac == 0 ? \"/\" : \"#\")",
+  "new": "(dimfrac == 0 ? \"#\" : \"/\")",
+  "note": "bar types swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "\"\\\\S\" + text.substr(a, slash - a)",
+  "new": "\"\\\\s\" + text.substr(a, slash - a)",
+  "note": "stack code letter",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (dimfrac == 2) return text;",
+  "new": "if (dimfrac == 1) return text;",
+  "note": "diagonal not stacked",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "s.dimfrac >= 0 && s.dimfrac <= 2",
+  "new": "s.dimfrac >= 0 && s.dimfrac <= 3",
+  "note": "DIMFRAC 3 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (unit_code == 4 || unit_code == 5) t = StackFraction(t, frac);",
+  "new": "if (unit_code == 4) t = StackFraction(t, frac);",
+  "note": "fractional units not stacked",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "if (unit_code == 4 || unit_code == 5) t = StackFraction(t, frac);",
+  "new": "if (unit_code == 5) t = StackFraction(t, frac);",
+  "note": "architectural not stacked",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "return text.substr(0, a) + \"\\\\S\"",
+  "new": "return text.substr(0, a) + \" \\\\S\"",
+  "note": "blank before the code",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "+ \";\" + text.substr(b);",
+  "new": "+ text.substr(b);",
+  "note": "closing semicolon missing",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, s.dimfrac)",
+  "new": "dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, 2)",
+  "note": "alternate text not stacked",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0295",
+  "tests": [
+   "extra::Sq11DraftingDimfracFormats"
+  ],
+  "tu": "sq11_drafting_dims.cpp",
+  "header": "bim8_dimtext.h",
+  "old": "dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac)",
+  "new": "dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, 2)",
+  "note": "primary text not stacked",
+  "status": "killed"
+ }
+]

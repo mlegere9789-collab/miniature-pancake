@@ -1,0 +1,334 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+  "extra::Sq18R1TextureKindsApplyToEveryChannel"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 6,
+ "candidate_mutants": 34,
+ "baseline": {
+  "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+   ]
+  },
+  "extra::Sq18R1TextureKindsApplyToEveryChannel": {
+   "seconds": 0.01,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R1TextureKindsApplyToEveryChannel"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 179,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "original": "  const double c = std::min(255, std::max(0, code)) / 255.0;",
+   "mutated": "  const double c = std::min(255, std::max(0, code)) / 510.0;",
+   "operator": "literal-float",
+   "desc": "255.0 -> 510.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 179,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "original": "  const double c = std::min(255, std::max(0, code)) / 255.0;",
+   "mutated": "  const double c = std::min(255, std::max(0, code)) * 255.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 180,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "original": "  if (kind == TextureKind::Data) return c;",
+   "mutated": "  if (kind != TextureKind::Data) return c;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 180,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "original": "  if (kind == TextureKind::Data) return c;",
+   "mutated": "  if (!(kind == TextureKind::Data)) return c;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 181,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "original": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "mutated": "  return c <= 0.0809 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "operator": "literal-float",
+   "desc": "0.04045 -> 0.0809",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: code 11 is just past the linear toe and uses the power branch",
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 181,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "original": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "mutated": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / -1.055, 2.4);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.055",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 184,
+   "function": "dino8::kernel::outscape::DecodeTexel(int, int, int, int, dino8::kernel::outscape::TextureKind)",
+   "original": "  return {TexelChannelToShading(r, kind), TexelChannelToShading(g, kind), TexelChannelToShading(b, kind), std::min(255, std::max(0, a)) / 255.0};",
+   "mutated": "  return {TexelChannelToShading(r, kind), TexelChannelToShading(g, kind), TexelChannelToShading(b, kind), std::min(254, std::max(0, a)) / 255.0};",
+   "operator": "literal-int",
+   "desc": "255 -> 254",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: out-of-range codes (alpha too) clamp to 0 and 255",
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 184,
+   "function": "dino8::kernel::outscape::DecodeTexel(int, int, int, int, dino8::kernel::outscape::TextureKind)",
+   "original": "  return {TexelChannelToShading(r, kind), TexelChannelToShading(g, kind), TexelChannelToShading(b, kind), std::min(255, std::max(0, a)) / 255.0};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::DecodeTexel(int, int, int, int, dino8::kernel::outscape::TextureKind)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 355.8,
+  "per_mutant_wall": 44.5,
+  "per_mutant_worker_mean": 44.5,
+  "build_mean": 44.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 179,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "operator": "literal-float",
+   "desc": "255.0 -> 510.0",
+   "original": "  const double c = std::min(255, std::max(0, code)) / 255.0;",
+   "mutated": "  const double c = std::min(255, std::max(0, code)) / 510.0;",
+   "build_seconds": 47.51,
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "test_seconds": 0.01,
+   "seconds": 47.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 179,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double c = std::min(255, std::max(0, code)) / 255.0;",
+   "mutated": "  const double c = std::min(255, std::max(0, code)) * 255.0;",
+   "build_seconds": 45.88,
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "test_seconds": 0.01,
+   "seconds": 45.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 180,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (kind == TextureKind::Data) return c;",
+   "mutated": "  if (kind != TextureKind::Data) return c;",
+   "build_seconds": 43.98,
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "test_seconds": 0.01,
+   "seconds": 44.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 180,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (kind == TextureKind::Data) return c;",
+   "mutated": "  if (!(kind == TextureKind::Data)) return c;",
+   "build_seconds": 39.64,
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "test_seconds": 0.01,
+   "seconds": 39.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 181,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "operator": "literal-float",
+   "desc": "0.04045 -> 0.0809",
+   "original": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "mutated": "  return c <= 0.0809 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "build_seconds": 45.19,
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: code 11 is just past the linear toe and uses the power branch",
+   "test_seconds": 0.01,
+   "seconds": 45.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 181,
+   "function": "dino8::kernel::outscape::TexelChannelToShading(int, dino8::kernel::outscape::TextureKind)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.055",
+   "original": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "mutated": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / -1.055, 2.4);",
+   "build_seconds": 46.52,
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "test_seconds": 0.02,
+   "seconds": 46.55
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 184,
+   "function": "dino8::kernel::outscape::DecodeTexel(int, int, int, int, dino8::kernel::outscape::TextureKind)",
+   "operator": "literal-int",
+   "desc": "255 -> 254",
+   "original": "  return {TexelChannelToShading(r, kind), TexelChannelToShading(g, kind), TexelChannelToShading(b, kind), std::min(255, std::max(0, a)) / 255.0};",
+   "mutated": "  return {TexelChannelToShading(r, kind), TexelChannelToShading(g, kind), TexelChannelToShading(b, kind), std::min(254, std::max(0, a)) / 255.0};",
+   "build_seconds": 44.13,
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: out-of-range codes (alpha too) clamp to 0 and 255",
+   "test_seconds": 0.01,
+   "seconds": 44.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 184,
+   "function": "dino8::kernel::outscape::DecodeTexel(int, int, int, int, dino8::kernel::outscape::TextureKind)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {TexelChannelToShading(r, kind), TexelChannelToShading(g, kind), TexelChannelToShading(b, kind), std::min(255, std::max(0, a)) / 255.0};",
+   "mutated": "  return {};",
+   "build_seconds": 42.72,
+   "killed_by": "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580",
+   "test_seconds": 0.01,
+   "seconds": 42.77
+  }
+ ]
+}

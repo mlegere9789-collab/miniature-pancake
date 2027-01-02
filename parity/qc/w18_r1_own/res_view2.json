@@ -1,0 +1,1238 @@
+{
+ "D8-ENSCAPE-CAMERA-0016#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: a non-positive height or aspect (or NaN) is refused with 0"
+    ]
+   ]
+  },
+  "old": "if (heightPx <= 0 || !(aspect > 0.0)",
+  "new": "if (heightPx < 0 || !(aspect > 0.0)",
+  "why": "zero height accepted",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0016#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: a non-positive height or aspect (or NaN) is refused with 0"
+    ]
+   ]
+  },
+  "old": "|| !(aspect > 0.0) ||",
+  "new": "|| !(aspect >= 0.0) ||",
+  "why": "zero aspect accepted",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0016#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: a non-positive height or aspect (or NaN) is refused with 0"
+    ]
+   ]
+  },
+  "old": "|| !std::isfinite(aspect)) return 0;",
+  "new": ") return 0;",
+  "why": "infinite aspect accepted",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0016#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: a free ratio 2.39 gives 2390, 4.5 rounds half up to 5, at least one pixel"
+    ]
+   ]
+  },
+  "old": "std::floor(aspect * heightPx + 0.5)",
+  "new": "std::floor(aspect * heightPx)",
+  "why": "truncation instead of rounding",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0016#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: a free ratio 2.39 gives 2390, 4.5 rounds half up to 5, at least one pixel"
+    ]
+   ]
+  },
+  "old": "std::floor(aspect * heightPx + 0.5)",
+  "new": "std::floor(aspect * heightPx + 0.49)",
+  "why": "rounding threshold 0.51",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0016#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: 1:1 keeps the height, 21:9 at 1080 is 2520 and at 1000 rounds 2333.33 to 2333, 4:3 at 1000 rounds 1333.33 to 1333"
+    ]
+   ]
+  },
+  "old": "std::floor(aspect * heightPx + 0.5)",
+  "new": "std::ceil(aspect * heightPx)",
+  "why": "round up",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0016#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: a free ratio 2.39 gives 2390, 4.5 rounds half up to 5, at least one pixel"
+    ]
+   ]
+  },
+  "old": "return w < 1.0 ? 1 : static_cast<int>(w);",
+  "new": "return w < 1.0 ? 0 : static_cast<int>(w);",
+  "why": "no minimum of one pixel",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0016#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: 1:1 keeps the height, 21:9 at 1080 is 2520 and at 1000 rounds 2333.33 to 2333, 4:3 at 1000 rounds 1333.33 to 1333"
+    ]
+   ]
+  },
+  "old": "case AspectPreset::k21x9: return 21.0 / 9.0;",
+  "new": "case AspectPreset::k21x9: return 21.0 / 10.0;",
+  "why": "21:9 as 21:10",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0016#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000"
+    ]
+   ]
+  },
+  "old": "case AspectPreset::k5x4: return 5.0 / 4.0;",
+  "new": "case AspectPreset::k5x4: return 4.0 / 5.0;",
+  "why": "5:4 inverted",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0016#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000"
+    ]
+   ]
+  },
+  "old": "case AspectPreset::k16x9: return 16.0 / 9.0;",
+  "new": "case AspectPreset::k16x9: return 16.0 / 10.0;",
+  "why": "16:9 as 16:10",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0016#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000"
+    ]
+   ]
+  },
+  "old": "case AspectPreset::k3x2: return 3.0 / 2.0;",
+  "new": "case AspectPreset::k3x2: return 2.0 / 3.0;",
+  "why": "3:2 inverted",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0016#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000"
+    ]
+   ]
+  },
+  "old": "case AspectPreset::k4x3: return 4.0 / 3.0;",
+  "new": "case AspectPreset::k4x3: return 3.0 / 4.0;",
+  "why": "4:3 inverted",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0016#13": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: 1:1 keeps the height, 21:9 at 1080 is 2520 and at 1000 rounds 2333.33 to 2333, 4:3 at 1000 rounds 1333.33 to 1333"
+    ]
+   ]
+  },
+  "old": "case AspectPreset::k1x1: return 1.0;",
+  "new": "case AspectPreset::k1x1: return 2.0;",
+  "why": "1:1 as 2:1",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0016#14": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: the aspect of a size is width over height (and 0 for a zero height)"
+    ]
+   ]
+  },
+  "old": "return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0;",
+  "new": "return heightPx >= 0 ? static_cast<double>(widthPx) / heightPx : 0.0;",
+  "why": "zero height not refused",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0016#15": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0016",
+  "kills": {
+   "extra::Sq8OutscapeAspectPresetsAndPixelSize": [
+    true,
+    [
+     "FAILED: aspect: a height of one pixel is valid (width 2 for aspect 2, at least 1 for 0.4)"
+    ]
+   ]
+  },
+  "old": "static_cast<double>(widthPx) / heightPx : 0.0;",
+  "new": "static_cast<double>(heightPx) / widthPx : 0.0;",
+  "why": "aspect inverted",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0006#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: a 3-unit segment is 300 px long (horizontally and vertically) at every depth"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = x / c.widthUnits;",
+  "why": "ortho x scale",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0006#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: a 3-unit segment is 300 px long (horizontally and vertically) at every depth"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits * c.aspect * 0.5);",
+  "why": "ortho height multiplied by aspect",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0006#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: a 3-unit segment is 300 px long (horizontally and vertically) at every depth"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits * 0.5);",
+  "why": "aspect ignored",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0006#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    false,
+    []
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.inFront = true;\n  out.x = x / (c.widthUnits",
+  "new": "out.inFront = z > 0.0;\n  out.x = x / (c.widthUnits",
+  "why": "behind the camera not projected",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0006#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: (5, 2.5) is the top-right corner of a 10 x 5 unit view"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = x / (c.widthUnits * 0.5) + z * 0.001;",
+  "why": "x depends on depth",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0006#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: (5, 2.5) is the top-right corner of a 10 x 5 unit view"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits / c.aspect * 0.5) + z * 0.001;",
+  "why": "y depends on depth",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0006#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: width 10 units over 1000 px is 100 px per unit"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    false,
+    []
+   ]
+  },
+  "old": "return widthPx / c.widthUnits;",
+  "new": "return c.widthUnits / widthPx;",
+  "why": "pixels per unit inverted",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0006#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: a 3-unit segment is 300 px long (horizontally and vertically) at every depth"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    false,
+    []
+   ]
+  },
+  "old": "*px = (n.x + 1.0) * 0.5 * widthPx;",
+  "new": "*px = (n.x + 1.0) * widthPx;",
+  "why": "pixel x without half",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0006#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: a 3-unit segment is 300 px long (horizontally and vertically) at every depth"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    false,
+    []
+   ]
+  },
+  "old": "*py = (1.0 - n.y) * 0.5 * heightPx;",
+  "new": "*py = (1.0 + n.y) * 0.5 * heightPx;",
+  "why": "pixel y not flipped",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0006#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: a 3-unit segment is 300 px long (horizontally and vertically) at every depth"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = -x / (c.widthUnits * 0.5);",
+  "why": "x mirrored",
+  "sec": 0.6
+ },
+ "D8-ENSCAPE-CAMERA-0006#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0006",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicEqualLengthsAtAnyDistance": [
+    true,
+    [
+     "FAILED: ortho: a 3-unit segment is 300 px long (horizontally and vertically) at every depth"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = -y / (c.widthUnits / c.aspect * 0.5);",
+  "why": "y mirrored",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-VIEWS-0005#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = x / c.widthUnits;",
+  "why": "ortho x scale",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-VIEWS-0005#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits * c.aspect * 0.5);",
+  "why": "ortho height multiplied by aspect",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-VIEWS-0005#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits * 0.5);",
+  "why": "aspect ignored",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-VIEWS-0005#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    false,
+    []
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.inFront = true;\n  out.x = x / (c.widthUnits",
+  "new": "out.inFront = z > 0.0;\n  out.x = x / (c.widthUnits",
+  "why": "behind the camera not projected",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-VIEWS-0005#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the opposite corner (20, -12.5) is pixel (2000, 1250) at any height"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = x / (c.widthUnits * 0.5) + z * 0.001;",
+  "why": "x depends on depth",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-VIEWS-0005#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the opposite corner (20, -12.5) is pixel (2000, 1250) at any height"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = y / (c.widthUnits / c.aspect * 0.5) + z * 0.001;",
+  "why": "y depends on depth",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-VIEWS-0005#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: 2000 px over 40 m is 50 px per metre"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    false,
+    []
+   ]
+  },
+  "old": "return widthPx / c.widthUnits;",
+  "new": "return c.widthUnits / widthPx;",
+  "why": "pixels per unit inverted",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-VIEWS-0005#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the opposite corner (20, -12.5) is pixel (2000, 1250) at any height"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    false,
+    []
+   ]
+  },
+  "old": "*px = (n.x + 1.0) * 0.5 * widthPx;",
+  "new": "*px = (n.x + 1.0) * widthPx;",
+  "why": "pixel x without half",
+  "sec": 0.6
+ },
+ "D8-ENSCAPE-VIEWS-0005#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    false,
+    []
+   ]
+  },
+  "old": "*py = (1.0 - n.y) * 0.5 * heightPx;",
+  "new": "*py = (1.0 + n.y) * 0.5 * heightPx;",
+  "why": "pixel y not flipped",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-VIEWS-0005#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.x = x / (c.widthUnits * 0.5);",
+  "new": "out.x = -x / (c.widthUnits * 0.5);",
+  "why": "x mirrored",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-VIEWS-0005#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-VIEWS-0005",
+  "kills": {
+   "extra::Sq8OutscapeOrthographicPlanConstantPixelSize": [
+    true,
+    [
+     "FAILED: plan: the plan corner (-20, 12.5) is pixel (0, 0)"
+    ]
+   ],
+   "extra::Sq18R1OrthographicProjectionIsDefinedAtEveryDepth": [
+    true,
+    [
+     "FAILED: ortho: the point (2, 1) projects to (0.4, 0.4) and is in front at every depth, behind the camera included"
+    ]
+   ]
+  },
+  "old": "out.y = y / (c.widthUnits / c.aspect * 0.5);",
+  "new": "out.y = -y / (c.widthUnits / c.aspect * 0.5);",
+  "why": "y mirrored",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-PANO-0003#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: the last column looks 157.5 degrees to the right of the view direction"
+    ]
+   ]
+  },
+  "old": "const double lon = ((px + 0.5) / widthPx - 0.5) * 2.0 * kPi;",
+  "new": "const double lon = (px / (double)widthPx - 0.5) * 2.0 * kPi;",
+  "why": "pixel corner (longitude)",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-PANO-0003#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: the last column looks 157.5 degrees to the right of the view direction"
+    ]
+   ]
+  },
+  "old": "return {std::sin(lon) * std::cos(lat), std::sin(lat),",
+  "new": "return {-std::sin(lon) * std::cos(lat), std::sin(lat),",
+  "why": "longitude to the left",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-PANO-0003#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    true,
+    [
+     "FAILED: seam: last and first column are as far apart (41.4096 deg at 22.5 deg latitude) as interior neighbours"
+    ]
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: the last column looks 157.5 degrees to the right of the view direction"
+    ]
+   ]
+  },
+  "old": "- 0.5) * 2.0 * kPi;\n  const double lat",
+  "new": "- 0.5) * kPi;\n  const double lat",
+  "why": "half the longitude range",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-PANO-0003#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    true,
+    [
+     "FAILED: seam: directions just either side of the back point land at the opposite edges, symmetrically"
+    ]
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: +x is longitude +90 degrees (x = 6 of 8)"
+    ]
+   ]
+  },
+  "old": "const double lon = std::atan2(d.x, d.z);",
+  "new": "const double lon = std::atan2(d.z, d.x);",
+  "why": "longitude from the wrong axes",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-PANO-0003#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: (1, 1, 0) is longitude 90, latitude 45 degrees"
+    ]
+   ]
+  },
+  "old": "const double lat = std::asin(d.y / len);",
+  "new": "const double lat = std::asin(d.y);",
+  "why": "direction not normalised",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-PANO-0003#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: +x is longitude +90 degrees (x = 6 of 8)"
+    ]
+   ]
+  },
+  "old": "*px = (lon / (2.0 * kPi) + 0.5) * widthPx;",
+  "new": "*px = (lon / kPi + 0.5) * widthPx;",
+  "why": "inverse spans 180 degrees",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-PANO-0003#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: straight up is the top edge and straight down the bottom edge"
+    ]
+   ]
+  },
+  "old": "*py = (0.5 - lat / kPi) * heightPx;",
+  "new": "*py = (0.5 + lat / kPi) * heightPx;",
+  "why": "inverse latitude flipped",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-PANO-0003#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: +x is longitude +90 degrees (x = 6 of 8)"
+    ]
+   ]
+  },
+  "old": "*px = (lon / (2.0 * kPi) + 0.5) * widthPx;",
+  "new": "*px = (0.5 - lon / (2.0 * kPi)) * widthPx;",
+  "why": "inverse longitude mirrored",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-PANO-0003#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: the view direction is the image centre"
+    ]
+   ]
+  },
+  "old": "const double len = std::sqrt(d.x * d.x + d.y * d.y + d.z * d.z);",
+  "new": "const double len = std::sqrt(d.x * d.x + d.y * d.y);",
+  "why": "length without z",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-PANO-0003#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0003",
+  "kills": {
+   "extra::Sq8OutscapePanoramaSeamIsContinuous": [
+    true,
+    [
+     "FAILED: seam: last and first column are as far apart (41.4096 deg at 22.5 deg latitude) as interior neighbours"
+    ]
+   ],
+   "extra::Sq18R1SeamDirectionsAndTheirPixelsAreAbsolute": [
+    true,
+    [
+     "FAILED: seam: the last column looks 157.5 degrees to the right of the view direction"
+    ]
+   ]
+  },
+  "old": "const double lon = ((px + 0.5) / widthPx - 0.5) * 2.0 * kPi;",
+  "new": "const double lon = ((px + 0.5) / (widthPx - 1) - 0.5) * 2.0 * kPi;",
+  "why": "W - 1 denominator (seam gap)",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0005#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0005",
+  "kills": {
+   "extra::Sq8OutscapeVerticalFovFromAspect": [
+    false,
+    []
+   ],
+   "extra::Sq18R1FrameEdgesCarryTheLensShiftOffsetAndKeepTheAngles": [
+    true,
+    [
+     "FAILED: frame edges: the right-edge direction of a shifted camera lands at (1.2, -0.1)"
+    ]
+   ]
+  },
+  "old": "double nx = (x / z) / th + 2.0 * c.shiftX;",
+  "new": "double nx = (x / z) / th + -2.0 * c.shiftX;",
+  "why": "shift x sign",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0005#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0005",
+  "kills": {
+   "extra::Sq8OutscapeVerticalFovFromAspect": [
+    false,
+    []
+   ],
+   "extra::Sq18R1FrameEdgesCarryTheLensShiftOffsetAndKeepTheAngles": [
+    true,
+    [
+     "FAILED: frame edges: the right-edge direction of a shifted camera lands at (1.2, -0.1)"
+    ]
+   ]
+  },
+  "old": "double ny = (y / z) / tv + 2.0 * c.shiftY;",
+  "new": "double ny = (y / z) / tv + -2.0 * c.shiftY;",
+  "why": "shift y sign",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0007#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0007",
+  "kills": {
+   "extra::Sq8OutscapePerspectiveCorrectionKeepsVerticalsVertical": [
+    false,
+    []
+   ],
+   "extra::Sq18R1CorrectedViewKeepsElevationOrderAndHorizontalPosition": [
+    true,
+    [
+     "FAILED: perspective correction: the same direction at 0.5 m is projected to the same place"
+    ]
+   ]
+  },
+  "old": "if (!(z > 0.0)) return out;",
+  "new": "if (!(z > 1.0)) return out;",
+  "why": "points nearer than 1 not projected",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0007#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0007",
+  "kills": {
+   "extra::Sq8OutscapePerspectiveCorrectionKeepsVerticalsVertical": [
+    false,
+    []
+   ],
+   "extra::Sq18R1CorrectedViewKeepsElevationOrderAndHorizontalPosition": [
+    true,
+    [
+     "FAILED: perspective correction: the 40 degree elevation point lands above the centre at (0.5, 0.84467)"
+    ]
+   ]
+  },
+  "old": "out.inFront = true;\n  const double th",
+  "new": "out.inFront = false;\n  const double th",
+  "why": "never in front",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0007#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0007",
+  "kills": {
+   "extra::Sq8OutscapePerspectiveCorrectionKeepsVerticalsVertical": [
+    false,
+    []
+   ],
+   "extra::Sq18R1CorrectedViewKeepsElevationOrderAndHorizontalPosition": [
+    true,
+    [
+     "FAILED: perspective correction: the 40 degree elevation point lands above the centre at (0.5, 0.84467)"
+    ]
+   ]
+  },
+  "old": "out.y = ry;",
+  "new": "",
+  "why": "y lost",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0007#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0007",
+  "kills": {
+   "extra::Sq8OutscapePerspectiveCorrectionKeepsVerticalsVertical": [
+    false,
+    []
+   ],
+   "extra::Sq18R1CorrectedViewKeepsElevationOrderAndHorizontalPosition": [
+    true,
+    [
+     "FAILED: perspective correction: the 40 degree elevation point lands above the centre at (0.5, 0.84467)"
+    ]
+   ]
+  },
+  "old": "double nx = (x / z) / th + 2.0 * c.shiftX;",
+  "new": "double nx = (x / z) / th + -2.0 * c.shiftX;",
+  "why": "shift x sign",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0008#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0008",
+  "kills": {
+   "extra::Sq8OutscapeLensShiftMovesImageCentre": [
+    false,
+    []
+   ],
+   "extra::Sq18R1ShiftAtTheFrameEdgeAnglesHoldsAtEveryDepth": [
+    true,
+    [
+     "FAILED: lens shift: the top-edge direction lands 90 px above the frame at every depth (ndc y 1.2)"
+    ]
+   ]
+  },
+  "old": "if (!(z > 0.0)) return out;",
+  "new": "if (!(z > 1.0)) return out;",
+  "why": "points nearer than 1 not projected",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0008#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0008",
+  "kills": {
+   "extra::Sq8OutscapeLensShiftMovesImageCentre": [
+    false,
+    []
+   ],
+   "extra::Sq18R1ShiftAtTheFrameEdgeAnglesHoldsAtEveryDepth": [
+    true,
+    [
+     "FAILED: lens shift: the left-edge direction lands 400 px left of the frame at every depth, and the points are in front"
+    ]
+   ]
+  },
+  "old": "out.inFront = true;\n  const double th",
+  "new": "out.inFront = false;\n  const double th",
+  "why": "never in front",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0008#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0008",
+  "kills": {
+   "extra::Sq8OutscapeLensShiftMovesImageCentre": [
+    false,
+    []
+   ],
+   "extra::Sq18R1ShiftAtTheFrameEdgeAnglesHoldsAtEveryDepth": [
+    true,
+    [
+     "FAILED: lens shift: the top-edge direction lands 90 px above the frame at every depth (ndc y 1.2)"
+    ]
+   ]
+  },
+  "old": "const double tv = th / c.aspect;",
+  "new": "const double tv = th * c.aspect;",
+  "why": "vertical angle by multiplying the aspect",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0008#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0008",
+  "kills": {
+   "extra::Sq8OutscapeLensShiftMovesImageCentre": [
+    false,
+    []
+   ],
+   "extra::Sq18R1ShiftAtTheFrameEdgeAnglesHoldsAtEveryDepth": [
+    true,
+    [
+     "FAILED: lens shift: the top-edge direction lands 90 px above the frame at every depth (ndc y 1.2)"
+    ]
+   ]
+  },
+  "old": "double ny = (y / z) / tv + 2.0 * c.shiftY;",
+  "new": "double ny = (y / z) * tv + 2.0 * c.shiftY;",
+  "why": "y scaled by tv",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0013#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "kills": {
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre": [
+    false,
+    []
+   ],
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre": [
+    true,
+    [
+     "FAILED: roll: a point 0.5 m in front is in front of a rolled camera"
+    ]
+   ]
+  },
+  "old": "if (!(z > 0.0)) return out;",
+  "new": "if (!(z > 1.0)) return out;",
+  "why": "points nearer than 1 not projected",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0013#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "kills": {
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre": [
+    false,
+    []
+   ],
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre": [
+    true,
+    [
+     "FAILED: roll: a point 160 px right of the centre goes 160 px above it after 90 degrees"
+    ]
+   ]
+  },
+  "old": "out.inFront = true;\n  const double th",
+  "new": "out.inFront = false;\n  const double th",
+  "why": "never in front",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0013#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "kills": {
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre": [
+    false,
+    []
+   ],
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre": [
+    true,
+    [
+     "FAILED: roll: a point 160 px right of the centre goes 160 px above it after 90 degrees"
+    ]
+   ]
+  },
+  "old": "double nx = (x / z) / th + 2.0 * c.shiftX;",
+  "new": "double nx = (x / z) / th + -2.0 * c.shiftX;",
+  "why": "shift x sign (rolled with the shift)",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0013#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "kills": {
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre": [
+    false,
+    []
+   ],
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre": [
+    true,
+    [
+     "FAILED: roll: a point 90 px above the centre goes 90 px left of it after 90 degrees"
+    ]
+   ]
+  },
+  "old": "double ny = (y / z) / tv + 2.0 * c.shiftY;",
+  "new": "double ny = (y / z) / tv + -2.0 * c.shiftY;",
+  "why": "shift y sign (rolled with the shift)",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0013#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "kills": {
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre": [
+    true,
+    [
+     "FAILED: roll: a point off both axes follows the rotation matrix (30 deg) and a point on the vertical axis moves to the left at 90 deg"
+    ]
+   ],
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre": [
+    true,
+    [
+     "FAILED: roll: a point 90 px above the centre goes 90 px left of it after 90 degrees"
+    ]
+   ]
+  },
+  "old": "const double rx = px * cs - py * sn, ry = px * sn + py * cs;",
+  "new": "const double rx = px * cs + py * sn, ry = px * sn + py * cs;",
+  "why": "roll sign x",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0013#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0013",
+  "kills": {
+   "extra::Sq8OutscapeRollRotatesImageAboutCentre": [
+    true,
+    [
+     "FAILED: roll: a point off both axes follows the rotation matrix (30 deg) and a point on the vertical axis moves to the left at 90 deg"
+    ]
+   ],
+   "extra::Sq18R1RollTurnsTheShiftedImageAboutTheFrameCentre": [
+    false,
+    []
+   ]
+  },
+  "old": "const double rx = px * cs - py * sn, ry = px * sn + py * cs;",
+  "new": "const double rx = px * cs - py * sn, ry = px * sn - py * cs;",
+  "why": "roll sign y",
+  "sec": 1.0
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "batch_id": "p2-census23",
+ "branch": "w0-p2-census23",
+ "scope_note": "These credits cover 6 residual SPLIT rows (a roof slope arrow given by a slope value, floor sloped planes over a boundary, a concave foundation boundary offset by mitre, static-regain duct sizing, a ramp railing, and curve blends between lines and Bezier curves) whose feature the kernel has as a small function, each rewritten into a measurable clause set and pinned by tables from independent Python oracles (closed forms and exact rational arithmetic); none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "four files, see the groups",
+  "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates (max per line 12) for the listed lines; the survivors are labelled in tools/xo/family_harness/censustwentythree_survivor_labels.json. Relied-on helpers are inside the ranges (SlopePlane::HeightAt in sq17_bim_arch.h line 40; NurbsCurve::FromControlPoints construction, ControlPointCount and ControlPointAt for the blend). Not claimed and so not gated: the argument refusals of FromControlPoints (curve.cpp 1366-1388) and the index range check of ControlPointAt (curve.cpp 1756-1760), which the blend never reaches because the hosts and the blend output are always valid.",
+  "tests_run": "all 6 tests of the family against every group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census23_gate/sq17.json",
+    "file": "dino8-kernel/src/sq17_bim_arch.cpp and dino8-kernel/include/dino8/kernel/sq17_bim_arch.h",
+    "lines": "sq17_bim_arch.cpp 9-11,37-123; sq17_bim_arch.h 40",
+    "what": "kPi and Rad (lines 9-11), SlopePlane::Gradient, AngleDeg, AreaFactor, SlopeFromArrowSlope, SlopeFromArrow, SlopeFromVertexHeights, SlopeFromAxisPitch, SlopeFromEdgeAngle, PolygonPlanArea, PolygonSurfaceArea, and SlopePlane::HeightAt (header line 40, used by the vertex-height read-back and every height-at-query)",
+    "rows": [
+     "D8-REVIT-SPLIT-0028",
+     "D8-REVIT-SPLIT-0005"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census23_gate/bim4.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+    "lines": "274-296,548-553",
+    "what": "OffsetPolygonInward, StaticRegainDownstreamVelocity, StaticRegain",
+    "rows": [
+     "D8-REVIT-SPLIT-0064",
+     "D8-REVIT-SPLIT-0066"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census23_gate/bim3.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+    "lines": "24,227-270,295-307,528",
+    "what": "kPi (line 24), PostStations, BalustersPerBay, BalusterGap, PlanRailing, TopRailElevation, DiameterForVelocity (line 528)",
+    "rows": [
+     "D8-REVIT-SPLIT-0014",
+     "D8-REVIT-SPLIT-0066"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census23_gate/blend.json",
+    "file": "dino8-kernel/src/curve.cpp",
+    "lines": "1381-1382,1389-1405,1595-1714,1718,1761-1763",
+    "what": "EvaluateBlendEnd and NurbsCurve::BlendCurves, with the helpers they rely on: the construction part of FromControlPoints (order, cv count, Create, SetCV, knots), ControlPointCount and the read of ControlPointAt",
+    "rows": [
+     "D8-RHINO-SPLIT-0002"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-SPLIT-0028",
+   "tests": [
+    "extra::FamCensusTwentyThreeRoofSlopeArrowBySlope"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "height, plane coefficients, gradient, angle and area factor from a slope on arrows along both axes in both senses and oblique, for rising, falling, flat and steep slopes"
+    },
+    {
+     "id": "c2",
+     "text": "the head-height form gives the plane of the same slope: head height equal to the tail height plus slope times arrow length (ten arrows)"
+    },
+    {
+     "id": "c3",
+     "text": "the surface area of a footprint polygon on the plane is the plan area times sqrt(1 + slope^2): rectangle, L shape, triangle and a clockwise listing at four slopes"
+    },
+    {
+     "id": "c4",
+     "text": "an arrow of zero length is refused by the slope form"
+    },
+    {
+     "id": "c5",
+     "text": "the head-height form refuses a zero-length arrow as well, and accepts an arrow 1e-3 long (heights 3 and 3.001)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census23_gate/sq17.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8401"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0005",
+   "tests": [
+    "extra::FamCensusTwentyThreeFloorSlopePlanes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the plane through the heights at the vertices of a boundary, with every vertex height read back from it (rectangle, five-vertex polygon, tilted in one direction, a triangle, a plane with a collinear third vertex, vertices in all quadrants)"
+    },
+    {
+     "id": "c2",
+     "text": "a vertex off the plane by 0.0009 passes a tolerance of 0.001 and one off by 0.0011 (above or below) refuses the plane; the fourth vertex is checked as well as the first three"
+    },
+    {
+     "id": "c3",
+     "text": "fewer than three vertices or vertices all collinear in plan are refused; a bend of 2e-12 (determinant above 1e-12) is accepted and 5e-13 refused"
+    },
+    {
+     "id": "c4",
+     "text": "axis pitch plane: height on the axis, rise per perpendicular distance tan(pitch) on the left of the axis, for axes along both directions of both axes and oblique, rising, falling, flat and steep"
+    },
+    {
+     "id": "c5",
+     "text": "axis pitch refusals: a pitch of 90, -90 or more, and an axis of zero length (89.9 is accepted in the previous clause)"
+    },
+    {
+     "id": "c6",
+     "text": "edge angle plane: the plane through the edge at its height rising at the angle toward the interior point's side, whichever way the edge is listed"
+    },
+    {
+     "id": "c7",
+     "text": "an interior point on the edge line is refused (also when the point lies beyond the edge's ends), a zero-length edge is refused, a 90 degree angle is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census23_gate/sq17.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8402"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0064",
+   "tests": [
+    "extra::FamCensusTwentyThreeFoundationBoundaryOffset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "L-shaped boundary (one reflex corner) offset inward and outward by 0.25 and 0.5 and by a different distance on each edge"
+    },
+    {
+     "id": "c2",
+     "text": "T-shaped boundary (two reflex corners) and a pentagon offset uniformly and per edge"
+    },
+    {
+     "id": "c3",
+     "text": "the 3-4-5 triangle offset inward by d is similar to it with inradius 1 - d: vertex values for d = 0.25, 0.5 and an outward -0.5; and a rectangle offset uniformly stays a rectangle of the reduced size"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: two vertices, a distance list shorter or longer than the vertex list, an edge of length 5e-13 (and 5e-12 accepted), neighbouring edges parallel (collinear vertex, a bend of 5e-13 refused and 2e-12 accepted)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census23_gate/bim4.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8403"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0066",
+   "tests": [
+    "extra::FamCensusTwentyThreeStaticRegainSizing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "downstream velocity, the regain between the velocities (equal to the friction loss paid) and the round duct diameter for the flow, eight combinations including R = 1 and a loss of zero"
+    },
+    {
+     "id": "c2",
+     "text": "losses the regain cannot pay: 50 Pa at R 0.75 (negative velocity squared), a loss that makes the velocity squared exactly zero (refused: V 4, density 2, R 0.5, 8 Pa) against 7.5 Pa (velocity 1, accepted) and 44.9 Pa at R 0.75 (accepted)"
+    },
+    {
+     "id": "c3",
+     "text": "regain factor and density limits: R = 0 (with a loss of 5 Pa, a negative loss of -5 Pa and no loss), 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1, R = 1e-6 and R = 0.01 with no loss or a negative loss are accepted, and R = 1e-6 with 5 Pa is refused because the regain cannot pay that loss"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census23_gate/bim4.json",
+    "parity/qc/w0_p2_census23_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8404"
+   ]
+  },
+  {
+   "id": "D8-RHINO-SPLIT-0002",
+   "tests": [
+    "extra::FamCensusTwentyThreeBlendCurves"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "two lines, continuity 1 to 4, from the end of the first (parameter 1) to the start of the second (parameter 0), with the sense flags clear; the blend of degree 3, 5, 7 and 9, that is 2g + 1"
+    },
+    {
+     "id": "c2",
+     "text": "lines and quadratic Bezier curves at their ends: line to quadratic, quadratic to line and quadratic to quadratic at continuity 1, 2 and 3"
+    },
+    {
+     "id": "c3",
+     "text": "quartic and quintic Bezier hosts against cubic and line hosts at continuity 1 to 4"
+    },
+    {
+     "id": "c4",
+     "text": "the sense flags: reverse on the first, on the second and on both change only the odd-order derivatives (lines, a cubic pair and a quartic against a quintic at continuity 1 to 4)"
+    },
+    {
+     "id": "c5",
+     "text": "interior parameters of a host: a cubic at 0.4 and 0.75, a quartic at 0.5, a quintic at 0.3 and 0.9, against another host at its end, continuity 1 to 4"
+    },
+    {
+     "id": "c6",
+     "text": "refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10, a gap of exactly 1e-9 at scale 1 refused and 1.001e-9 accepted); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census23_gate/blend.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-8401"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0014",
+   "tests": [
+    "extra::FamCensusTwentyThreeRampRailing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one ramp run: the length is the true hypotenuse, equal bays no longer than the spacing and balusters in each bay (spacings 1.2, 1.5, 2 and 5, widths 0.02 and 0.04, clear limits 0.1 and 0.11)"
+    },
+    {
+     "id": "c2",
+     "text": "a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)"
+    },
+    {
+     "id": "c3",
+     "text": "nothing to plan: an empty path or one vertex has length 0 and no posts; a spacing of 0 or below gives no posts (the length is still the path length); a zero-length segment adds none"
+    },
+    {
+     "id": "c4",
+     "text": "top rail following the host: stations before the start, at the start, inside runs, at vertices, in the middle of the profile and beyond its end (three profiles, rail height 1.0)"
+    },
+    {
+     "id": "c5",
+     "text": "the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of exactly 1e-12 or of 5e-10 is interpolated"
+    },
+    {
+     "id": "c6",
+     "text": "a railing that does not follow its host stays at the starting elevation plus the height at every station"
+    },
+    {
+     "id": "c7",
+     "text": "editing the host's slope moves the rail with it: heights at the same stations for slopes 0.05, 1/12, 0.125 and a falling -0.04"
+    },
+    {
+     "id": "c8",
+     "text": "an empty host profile gives the rail height alone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census23_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8405"
+   ]
+  }
+ ]
+}

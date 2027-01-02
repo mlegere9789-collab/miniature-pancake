@@ -1,0 +1,295 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 9137). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "family": {
+   "tried": 1263,
+   "killed": 1220,
+   "survived": 41,
+   "compile_failed": 2,
+   "kill_rate": 0.9675,
+   "seed": "9137"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+   "line": 90,
+   "original": "  for (std::size_t i = 0; i < w.size(); ++i)",
+   "mutated": "  for (std::size_t i = 0; i <= w.size(); ++i)",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-GH-CENSUS-0205 [conductivity and density both bad names conductiv/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = std::__cxx11::basic_string<char>; _Alloc = std::allocator<std::__cxx11::basi",
+   "group": "family",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+   "line": 173,
+   "original": "  for (std::size_t i = 0; i < corners; ++i) {",
+   "mutated": "  for (std::size_t i = 0; i <= corners; ++i) {",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-GH-CENSUS-01/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long unsigned int]: Assertion '__n < this->",
+   "group": "family",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+   "line": 186,
+   "original": "  for (int k = 0; k < 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+   "mutated": "  for (int k = 0; k <= 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-GH-CENSUS-0231 [too many numbers] message: got <a quad needs 12 numbers>, want <a quad n/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_refere",
+   "group": "family",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+   "line": 186,
+   "original": "  for (int k = 0; k < 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+   "mutated": "  for (int k = 0; k < 4; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+   "operator": "literal-int",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-GH-CENSUS-0231 [too many numbers] message: got <a quad needs 12 numbers>, want <a quad n/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_refere",
+   "group": "family",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+   "line": 206,
+   "original": "    for (int i = 0; i < 4; ++i) m[i][k] = (quad[3 * i + k] + quad[3 * ((i + 1) % 4) + k]) / 2;",
+   "mutated": "    for (int i = 0; i <= 4; ++i) m[i][k] = (quad[3 * i + k] + quad[3 * ((i + 1) % 4) + k]) / 2;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-GH-CENSUS-0216 [height and count bad names height] the result is left unchange/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = cons",
+   "group": "family",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+   "line": 226,
+   "original": "    for (int i = 0; i < 3; ++i) m[i][k] = (tri[3 * i + k] + tri[3 * ((i + 1) % 3) + k]) / 2;",
+   "mutated": "    for (int i = 0; i <= 3; ++i) m[i][k] = (tri[3 * i + k] + tri[3 * ((i + 1) % 3) + k]) / 2;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-GH-CENSUS-01/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long unsigned int]: Assertion '__n < this->",
+   "group": "family",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 13,
+   "mutants": 1,
+   "reason": "DayOfYear adds 1 to the day number of every date; AnalysisPeriodSteps uses only the difference b - a of two day numbers (and 365 - a + 1 + b, in which the two shifts cancel), so the shift changes no result"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 40,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 47,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 53,
+   "mutants": 1,
+   "reason": "the constant 274277 only matters at the days where 4*J + 274277 is an exact multiple 146097*k, which happens only for k = 1 mod 4, and there ((k-1)*3)/4 equals (k*3)/4; checked by an exhaustive loop over every day number from before the Julian year 1 to past the year 9999: no difference between the constants 274277 and 274276"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 55,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 57,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 58,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 60,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 69,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 80,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 93,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 111,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 121,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 138,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 149,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 165,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 177,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 191,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 196,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 206,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 214,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 218,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 226,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 232,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 239,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 248,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 272,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 293,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 311,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 321,
+   "mutants": 1,
+   "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 347,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 355,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 376,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 396,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "gh_censusonehundredtwentynine.cpp",
+   "line": 408,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' (or a return of an empty text) into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  }
+ ],
+ "outside_claim": [],
+ "not_pinned": []
+}

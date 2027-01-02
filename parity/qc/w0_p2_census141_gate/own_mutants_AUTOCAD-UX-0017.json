@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 56,
+"original": "ms::MkChoice(\"assist.mode\", {\"off\", \"request\", \"suggest\"}, \"request\"),",
+"mutated": "ms::MkChoice(\"assist.mode\", {\"off\", \"request\", \"suggest\"}, \"off\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 56,
+"original": "ms::MkChoice(\"assist.mode\", {\"off\", \"request\", \"suggest\"}, \"request\"),",
+"mutated": "ms::MkChoice(\"assist.modex\", {\"off\", \"request\", \"suggest\"}, \"request\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 56,
+"original": "ms::MkChoice(\"assist.mode\", {\"off\", \"request\", \"suggest\"}, \"request\"),",
+"mutated": "ms::MkChoice(\"assist.mode\", {\"offz\", \"request\", \"suggest\"}, \"request\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 56,
+"original": "ms::MkChoice(\"assist.mode\", {\"off\", \"request\", \"suggest\"}, \"request\"),",
+"mutated": "ms::MkChoice(\"assist.mode\", {\"off\", \"request\"}, \"request\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 56,
+"original": "ms::MkChoice(\"assist.mode\", {\"off\", \"request\", \"suggest\"}, \"request\"),",
+"mutated": "ms::MkChoice(\"assist.mode\", {\"off\", \"request\", \"suggest\", \"zz\"}, \"request\"),",
+"status": "killed",
+"round": "word added"
+}
+]

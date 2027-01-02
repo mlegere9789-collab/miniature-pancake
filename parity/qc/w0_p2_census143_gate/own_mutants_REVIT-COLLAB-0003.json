@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 33,
+"original": "ms::MkSwitch(\"worksets.grey_others\", true),",
+"mutated": "ms::MkSwitch(\"worksets.grey_others\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 33,
+"original": "ms::MkSwitch(\"worksets.grey_others\", true),",
+"mutated": "ms::MkSwitch(\"worksets.grey_othersx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

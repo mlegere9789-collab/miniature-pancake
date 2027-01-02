@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 26,
+"original": "MkSwitch(\"animation.allow_negative_frames\", false),",
+"mutated": "MkSwitch(\"animation.allow_negative_frames\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 26,
+"original": "MkSwitch(\"animation.allow_negative_frames\", false),",
+"mutated": "MkSwitch(\"animation.allow_negative_framesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

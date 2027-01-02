@@ -1,0 +1,20 @@
+{
+ "row": "D8-AUTOCAD-LISP-0305",
+ "test": "extra::Sq16ScriptLisp0305Ver",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2094,
+   "operator": "literal-int",
+   "original": "    t[\"ver\"] = [](Interp&, List& a) { NeedArgs(\"ver\", a, 0, 0); return Str(\"Dino 8 AutoLISP 1.0 (en)\"); };",
+   "mutated": "    t[\"ver\"] = [](Interp&, List& a) { NeedArgs(\"ver\", a, 1, 0); return Str(\"Dino 8 AutoLISP 1.0 (en)\"); };",
+   "gate": "sq16_g6.json"
+  }
+ ],
+ "survivors": []
+}

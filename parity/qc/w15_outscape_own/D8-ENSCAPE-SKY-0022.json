@@ -1,0 +1,65 @@
+{
+ "row": "D8-ENSCAPE-SKY-0022",
+ "tests": [
+  "extra::Sq21OutscapeEnvironmentImageLightsDiffusePatchesFromAllAround",
+  "extra::Sq21OutscapeEnvironmentImageRotatesAboutTheVerticalAxisAndScalesInBrightness"
+ ],
+ "mutants": [
+  {
+   "name": "s22_no_cos_lat",
+   "status": "killed",
+   "detail": "FAILED: a white patch under uniform radiance 1 reads 1 for normal (0, 0, 1) (got 2.0002)"
+  },
+  {
+   "name": "s22_no_cos",
+   "status": "killed",
+   "detail": "FAILED: a white patch under uniform radiance 1 reads 1 for normal (0, 0, 1) (got 2.0002)"
+  },
+  {
+   "name": "s22_back_faces",
+   "status": "killed",
+   "detail": "FAILED: a white patch under uniform radiance 1 reads 1 for normal (0, 0, 1) (got -8.26846e-17)"
+  },
+  {
+   "name": "s22_albedo",
+   "status": "killed",
+   "detail": "FAILED: brightness 2 gives 2, albedo 0.5 gives 0.5"
+  },
+  {
+   "name": "s22_no_pi",
+   "status": "killed",
+   "detail": "FAILED: a white patch under uniform radiance 1 reads 1 for normal (0, 0, 1) (got 3.14285)"
+  },
+  {
+   "name": "s22_brightness",
+   "status": "killed",
+   "detail": "FAILED: brightness 2 gives 2, albedo 0.5 gives 0.5"
+  },
+  {
+   "name": "s22_yaw",
+   "status": "killed",
+   "detail": "FAILED: turned by 90 degrees the lit half is x < 0"
+  },
+  {
+   "name": "s22_yaw_neg",
+   "status": "killed",
+   "detail": "FAILED: turned by 90 degrees the lit half is x < 0"
+  },
+  {
+   "name": "s22_green_from_red",
+   "status": "killed",
+   "detail": "FAILED: a red sky lights red"
+  },
+  {
+   "name": "s22_blue",
+   "status": "killed",
+   "detail": "FAILED: a white patch under uniform radiance 1 reads 1 for normal (0, 0, 1) (got 1.0004)"
+  },
+  {
+   "name": "s22_lat_pole",
+   "status": "killed",
+   "detail": "FAILED: a white patch under uniform radiance 1 reads 1 for normal (0, 0, 1) (got 0.961551)"
+  }
+ ],
+ "justified_equivalent": {}
+}

@@ -1,0 +1,49 @@
+{
+ "row": "D8-ENSCAPE-WATER-0003",
+ "tests": [
+  "extra::Sq15OutscapeRippleStrengthScalesTheNormalTiltAndZeroIsAFlatMirror"
+ ],
+ "mutants": [
+  {
+   "name": "WATER-0003_clamp_hi",
+   "status": "killed",
+   "detail": "FAILED: a strength above 4 counts as 4"
+  },
+  {
+   "name": "WATER-0003_x_sign",
+   "status": "killed",
+   "detail": "FAILED: normal at strength 1"
+  },
+  {
+   "name": "WATER-0003_inv",
+   "status": "killed",
+   "detail": "FAILED: normal at strength 1"
+  },
+  {
+   "name": "WATER-0003_q_ignored",
+   "status": "killed",
+   "detail": "FAILED: normal at strength 2"
+  },
+  {
+   "name": "WATER-0003_y_cos",
+   "status": "killed",
+   "detail": "FAILED: normal at strength 1"
+  },
+  {
+   "name": "WATER-0003_neg_q",
+   "status": "killed",
+   "detail": "FAILED: a negative or unknown strength counts as 0"
+  },
+  {
+   "name": "WATER-0003_nan_q",
+   "status": "killed",
+   "detail": "FAILED: a negative or unknown strength counts as 0"
+  },
+  {
+   "name": "WATER-0003_flat_early",
+   "status": "killed",
+   "detail": "FAILED: a larger strength tilts the normal farther at 0.25"
+  }
+ ],
+ "justified_equivalent": {}
+}

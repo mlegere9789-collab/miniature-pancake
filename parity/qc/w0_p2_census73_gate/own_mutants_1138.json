@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 54,
+"original": "MkChoice(\"input.tablet_api\", {\"native\", \"ink\", \"auto\"}, \"auto\"),",
+"mutated": "MkChoice(\"input.tablet_api\", {\"native\", \"ink\", \"auto\"}, \"native\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 54,
+"original": "MkChoice(\"input.tablet_api\", {\"native\", \"ink\", \"auto\"}, \"auto\"),",
+"mutated": "MkChoice(\"input.tablet_apix\", {\"native\", \"ink\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 54,
+"original": "MkChoice(\"input.tablet_api\", {\"native\", \"ink\", \"auto\"}, \"auto\"),",
+"mutated": "MkChoice(\"input.tablet_api\", {\"nativez\", \"ink\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 54,
+"original": "MkChoice(\"input.tablet_api\", {\"native\", \"ink\", \"auto\"}, \"auto\"),",
+"mutated": "MkChoice(\"input.tablet_api\", {\"ink\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

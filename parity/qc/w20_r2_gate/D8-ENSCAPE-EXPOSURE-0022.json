@@ -1,0 +1,435 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+  "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 10,
+ "candidate_mutants": 33,
+ "baseline": {
+  "extra::Sq8OutscapeOutputEncodingDisplayOrLinear": {
+   "seconds": 0.02,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+   ]
+  },
+  "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 9,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.75,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 212,
+   "function": "dino8::kernel::outscape::SanitizeScene(double)",
+   "original": "  if (std::isnan(v) || v < 0.0) return 0.0;",
+   "mutated": "  if (std::isnan(v) || v <= 0.0) return 0.0;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 213,
+   "function": "dino8::kernel::outscape::SanitizeScene(double)",
+   "original": "  return v > 1e30 ? 1e30 : v;",
+   "mutated": "  return v >= 1e30 ? 1e30 : v;",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 216,
+   "function": "dino8::kernel::outscape::SanitizeDisplay(double)",
+   "original": "inline double SanitizeDisplay(double v) { return std::isnan(v) ? 0.0 : std::min(1.0, std::max(0.0, v)); }",
+   "mutated": "inline double SanitizeDisplay(double v) { return std::isnan(v) ? 0.0 : std::min(2.0, std::max(0.0, v)); }",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 212,
+   "function": "dino8::kernel::outscape::SanitizeScene(double)",
+   "original": "  if (std::isnan(v) || v < 0.0) return 0.0;",
+   "mutated": "  if (std::isnan(v) || v < 1.0) return 0.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 213,
+   "function": "dino8::kernel::outscape::SanitizeScene(double)",
+   "original": "  return v > 1e30 ? 1e30 : v;",
+   "mutated": "  return v > -1e30 ? 1e30 : v;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1e30",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 216,
+   "function": "dino8::kernel::outscape::SanitizeDisplay(double)",
+   "original": "inline double SanitizeDisplay(double v) { return std::isnan(v) ? 0.0 : std::min(1.0, std::max(0.0, v)); }",
+   "mutated": "inline double SanitizeDisplay(double v) { return std::isnan(v) ? 0.0 : std::min(-1.0, std::max(0.0, v)); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 217,
+   "function": "dino8::kernel::outscape::ApplyToneCurve(dino8::kernel::outscape::ToneCurve, double)",
+   "original": "inline double ApplyToneCurve(ToneCurve c, double x) { return c == ToneCurve::Reinhard ? ToneReinhard(x) : ToneAcesFit(x); }",
+   "mutated": "inline double ApplyToneCurve(ToneCurve c, double x) { return c != ToneCurve::Reinhard ? ToneReinhard(x) : ToneAcesFit(x); }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 222,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "original": "  const double exposed = SanitizeScene(SanitizeScene(sceneLinear) * exposureScale);",
+   "mutated": "  const double exposed = SanitizeScene(SanitizeScene(sceneLinear) / exposureScale);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 223,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "original": "  if (enc == OutputEncoding::LinearScene) return exposed;",
+   "mutated": "  if (enc == OutputEncoding::LinearScene) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: linear mode keeps the exposed scene value, unclamped (8 x 0.25 = 2)",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 223,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "original": "  if (enc == OutputEncoding::LinearScene) return exposed;",
+   "mutated": "  if (enc != OutputEncoding::LinearScene) return exposed;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 225,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "original": "  return tone >= 1.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));  // white stays exactly 1 (the curve gives 0.99999999999999989 at 1)",
+   "mutated": "  return tone >= 0.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));  // white stays exactly 1 (the curve gives 0.99999999999999989 at 1)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 225,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "original": "  return tone >= 1.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));  // white stays exactly 1 (the curve gives 0.99999999999999989 at 1)",
+   "mutated": "  return {};  // white stays exactly 1 (the curve gives 0.99999999999999989 at 1)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::SanitizeScene(double)": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::SanitizeDisplay(double)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::ApplyToneCurve(dino8::kernel::outscape::ToneCurve, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 183.6,
+  "per_mutant_wall": 15.3,
+  "per_mutant_worker_mean": 15.3,
+  "build_mean": 15.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 212,
+   "function": "dino8::kernel::outscape::SanitizeScene(double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (std::isnan(v) || v < 0.0) return 0.0;",
+   "mutated": "  if (std::isnan(v) || v <= 0.0) return 0.0;",
+   "build_seconds": 15.49,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 15.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 212,
+   "function": "dino8::kernel::outscape::SanitizeScene(double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (std::isnan(v) || v < 0.0) return 0.0;",
+   "mutated": "  if (std::isnan(v) || v < 1.0) return 0.0;",
+   "build_seconds": 14.6,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "test_seconds": 0.01,
+   "seconds": 14.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 213,
+   "function": "dino8::kernel::outscape::SanitizeScene(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1e30",
+   "original": "  return v > 1e30 ? 1e30 : v;",
+   "mutated": "  return v > -1e30 ? 1e30 : v;",
+   "build_seconds": 15.5,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "test_seconds": 0.01,
+   "seconds": 15.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 213,
+   "function": "dino8::kernel::outscape::SanitizeScene(double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  return v > 1e30 ? 1e30 : v;",
+   "mutated": "  return v >= 1e30 ? 1e30 : v;",
+   "build_seconds": 16.67,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 16.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 216,
+   "function": "dino8::kernel::outscape::SanitizeDisplay(double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "inline double SanitizeDisplay(double v) { return std::isnan(v) ? 0.0 : std::min(1.0, std::max(0.0, v)); }",
+   "mutated": "inline double SanitizeDisplay(double v) { return std::isnan(v) ? 0.0 : std::min(2.0, std::max(0.0, v)); }",
+   "build_seconds": 15.97,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 16.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 216,
+   "function": "dino8::kernel::outscape::SanitizeDisplay(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "inline double SanitizeDisplay(double v) { return std::isnan(v) ? 0.0 : std::min(1.0, std::max(0.0, v)); }",
+   "mutated": "inline double SanitizeDisplay(double v) { return std::isnan(v) ? 0.0 : std::min(-1.0, std::max(0.0, v)); }",
+   "build_seconds": 16.5,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "test_seconds": 0.01,
+   "seconds": 16.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 217,
+   "function": "dino8::kernel::outscape::ApplyToneCurve(dino8::kernel::outscape::ToneCurve, double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "inline double ApplyToneCurve(ToneCurve c, double x) { return c == ToneCurve::Reinhard ? ToneReinhard(x) : ToneAcesFit(x); }",
+   "mutated": "inline double ApplyToneCurve(ToneCurve c, double x) { return c != ToneCurve::Reinhard ? ToneReinhard(x) : ToneAcesFit(x); }",
+   "build_seconds": 17.69,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "test_seconds": 0.01,
+   "seconds": 17.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 222,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double exposed = SanitizeScene(SanitizeScene(sceneLinear) * exposureScale);",
+   "mutated": "  const double exposed = SanitizeScene(SanitizeScene(sceneLinear) / exposureScale);",
+   "build_seconds": 14.98,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "test_seconds": 0.01,
+   "seconds": 15.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 223,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (enc == OutputEncoding::LinearScene) return exposed;",
+   "mutated": "  if (enc == OutputEncoding::LinearScene) return {};",
+   "build_seconds": 15.58,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: linear mode keeps the exposed scene value, unclamped (8 x 0.25 = 2)",
+   "test_seconds": 0.01,
+   "seconds": 15.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 223,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (enc == OutputEncoding::LinearScene) return exposed;",
+   "mutated": "  if (enc != OutputEncoding::LinearScene) return exposed;",
+   "build_seconds": 14.48,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "test_seconds": 0.01,
+   "seconds": 14.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 225,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return tone >= 1.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));  // white stays exactly 1 (the curve gives 0.99999999999999989 at 1)",
+   "mutated": "  return tone >= 0.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));  // white stays exactly 1 (the curve gives 0.99999999999999989 at 1)",
+   "build_seconds": 14.77,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "test_seconds": 0.01,
+   "seconds": 14.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 225,
+   "function": "dino8::kernel::outscape::EncodeOutputChannel(dino8::kernel::outscape::OutputEncoding, dino8::kernel::outscape::ToneCurve, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return tone >= 1.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));  // white stays exactly 1 (the curve gives 0.99999999999999989 at 1)",
+   "mutated": "  return {};  // white stays exactly 1 (the curve gives 0.99999999999999989 at 1)",
+   "build_seconds": 10.98,
+   "killed_by": "extra::Sq8OutscapeOutputEncodingDisplayOrLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first",
+   "test_seconds": 0.01,
+   "seconds": 11.02
+  }
+ ]
+}

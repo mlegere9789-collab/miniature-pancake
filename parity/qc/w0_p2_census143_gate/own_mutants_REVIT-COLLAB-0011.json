@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"detach.worksets\", {\"keep\", \"discard\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"detach.worksets\", {\"keep\", \"discard\"}, \"discard\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"detach.worksets\", {\"keep\", \"discard\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"detach.worksetsx\", {\"keep\", \"discard\"}, \"keep\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"detach.worksets\", {\"keep\", \"discard\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"detach.worksets\", {\"keepz\", \"discard\"}, \"keep\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"detach.worksets\", {\"keep\", \"discard\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"detach.worksets\", {\"keep\"}, \"keep\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"detach.worksets\", {\"keep\", \"discard\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"detach.worksets\", {\"keep\", \"discard\", \"zz\"}, \"keep\"),",
+"status": "killed",
+"round": "word added"
+}
+]

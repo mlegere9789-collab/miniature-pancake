@@ -1,0 +1,67 @@
+{
+ "row": "D8-AUTOCAD-CENSUS-0570",
+ "group_run": "draw_group.json",
+ "tests": [
+  "extra::Sq23DonutClosedWidePolylines",
+  "extra::Sq23TracewidIsTheDefaultTraceWidth",
+  "extra::Sq23AnnotationSizeFollowsTheViewScale"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h"
+ ],
+ "commit": "3d8e0380cad33432cf4745695eca65d5c4453ccb",
+ "mutants_valid": 40,
+ "killed": 37,
+ "equivalent": 3,
+ "raw_killed": 35,
+ "raw_survived": 5,
+ "kill_rate_raw": 0.875,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 38,
+   "function": "dino8::kernel::cad2d::sq23::MakeDonuts(double, double, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "original": "  if (!std::isfinite(inside) || !std::isfinite(outside) || !(outside > 0)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "mutated": "  if (!std::isfinite(inside) || !std::isfinite(outside) || !(outside > 1)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 62,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "original": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = -1) {",
+   "mutated": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = -2) {",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "original": "  if (!(len > 0) || !(w > 0)) return t;",
+   "mutated": "  if (!(len > 1) || !(w > 0)) return t;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq23::AnnotationModelSize(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  double f = 0;",
+   "mutated": "  double f = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 87,
+   "function": "dino8::kernel::cad2d::sq23::AnnotationPaperSize(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  double f = 0;",
+   "mutated": "  double f = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "equivalent_notes": "first run 40 mutants, 35 killed, 5 survived: line 38 (outside > 1 for outside > 0 in MakeDonuts) and line 66 (len > 1 for len > 0 in TraceFromSegment) are killed by new assertions (a donut with outside diameter 0.5 and 1, a trace 0.5 long; re-run of the gate on those lines); line 62 (default width -2 for -1: any negative width means the variable), lines 80 and 87 (initial value of f, set by ParsePlotScale before use) are the same behaviour"
+}

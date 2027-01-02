@@ -1,0 +1,65 @@
+{
+ "row": "D8-BLENDER-SPLIT-0206",
+ "tests": [
+  "extra::Sq10VertexGroupsNormalizeAllMakesEveryVertexSumToOneWithLocks"
+ ],
+ "files": [
+  "dino8-kernel/src/vertex_weights.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 7,
+ "killed": 7,
+ "equivalent": 0,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "0206_123_0",
+   "desc": " == : if (lock.count(group) == 0) w = static_cast<float>(std::min(1.0, w * s -> if (lock.count(group) != 0) w = static_cast<float>(std::min(1.0, w * s",
+   "killed": true,
+   "first_failure": "FAILED: (0.1, 0.2, 0.2) becomes (0.2, 0.4, 0.4)",
+   "equivalent": null
+  },
+  {
+   "id": "0206_123_1",
+   "desc": "negate: if (lock.count(group) == 0) w = static_cast<float>(std::min(1.0, w * s -> if (!(lock.count(group) == 0)) w = static_cast<float>(std::min(1.0, w ",
+   "killed": true,
+   "first_failure": "FAILED: (0.1, 0.2, 0.2) becomes (0.2, 0.4, 0.4)",
+   "equivalent": null
+  },
+  {
+   "id": "0206_118_2",
+   "desc": "\\b0\\b(?!\\.): double locked_sum = 0.0, free_sum = 0.0; -> double locked_sum = 0.1, free_sum = 0.0;",
+   "killed": true,
+   "first_failure": "FAILED: (0.1, 0.2, 0.2) becomes (0.2, 0.4, 0.4)",
+   "equivalent": null
+  },
+  {
+   "id": "0206_121_3",
+   "desc": "\\b1\\.0\\b: const double scale = std::max(0.0, 1.0 - locked_sum) / free_sum; -> const double scale = std::max(0.0, 0.0 - locked_sum) / free_sum;",
+   "killed": true,
+   "first_failure": "FAILED: (0.1, 0.2, 0.2) becomes (0.2, 0.4, 0.4)",
+   "equivalent": null
+  },
+  {
+   "id": "0206_121_4",
+   "desc": "\\b0\\b(?!\\.): const double scale = std::max(0.0, 1.0 - locked_sum) / free_sum; -> const double scale = std::max(0.1, 1.0 - locked_sum) / free_sum;",
+   "killed": true,
+   "first_failure": "FAILED: A locked at 1.0: B becomes 0 and stays a member",
+   "equivalent": null
+  },
+  {
+   "id": "0206_119_5",
+   "desc": " != : for (const auto& [group, w] : m) (lock.count(group) != 0 ? locked_sum  -> for (const auto& [group, w] : m) (lock.count(group) == 0 ? locked_sum ",
+   "killed": true,
+   "first_failure": "FAILED: (0.1, 0.2, 0.2) becomes (0.2, 0.4, 0.4)",
+   "equivalent": null
+  },
+  {
+   "id": "0206_119_6",
+   "desc": "\\b0\\b(?!\\.): for (const auto& [group, w] : m) (lock.count(group) != 0 ? locked_sum  -> for (const auto& [group, w] : m) (lock.count(group) != 1 ? locked_sum ",
+   "killed": true,
+   "first_failure": "FAILED: (0.1, 0.2, 0.2) becomes (0.2, 0.4, 0.4)",
+   "equivalent": null
+  }
+ ]
+}

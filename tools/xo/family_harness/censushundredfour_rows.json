@@ -1,0 +1,1397 @@
+[
+ {
+  "id": "D8-AUTOCAD-CENSUS-0060",
+  "split_id": "D8-AUTOCAD-SPLITB-9801",
+  "test": "extra::FamCensusHundredFourAliasL",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias L as a shortcut for LINE, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps L, in any letter case, to LINE and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias L read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command LINE does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasL in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9801"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0075",
+  "split_id": "D8-AUTOCAD-SPLITB-9802",
+  "test": "extra::FamCensusHundredFourAliasMv",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias MV as a shortcut for MVIEW, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps MV, in any letter case, to MVIEW and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias MV read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command MVIEW does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasMv in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9802"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0077",
+  "split_id": "D8-AUTOCAD-SPLITB-9803",
+  "test": "extra::FamCensusHundredFourAliasOp",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias OP as a shortcut for OPTIONS, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps OP, in any letter case, to OPTIONS and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias OP read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command OPTIONS does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasOp in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9803"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0080",
+  "split_id": "D8-AUTOCAD-SPLITB-9804",
+  "test": "extra::FamCensusHundredFourAliasP",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias P as a shortcut for PAN, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps P, in any letter case, to PAN and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias P read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command PAN does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasP in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9804"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0081",
+  "split_id": "D8-AUTOCAD-SPLITB-9805",
+  "test": "extra::FamCensusHundredFourAliasPa",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias PA as a shortcut for PASTESPEC, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps PA, in any letter case, to PASTESPEC and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias PA read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command PASTESPEC does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasPa in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9805"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0082",
+  "split_id": "D8-AUTOCAD-SPLITB-9806",
+  "test": "extra::FamCensusHundredFourAliasParam",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias PARAM as a shortcut for BPARAMETER, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps PARAM, in any letter case, to BPARAMETER and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias PARAM read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command BPARAMETER does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasParam in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9806"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0083",
+  "split_id": "D8-AUTOCAD-SPLITB-9807",
+  "test": "extra::FamCensusHundredFourAliasPe",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias PE as a shortcut for PEDIT, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps PE, in any letter case, to PEDIT and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias PE read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command PEDIT does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasPe in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9807"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0085",
+  "split_id": "D8-AUTOCAD-SPLITB-9808",
+  "test": "extra::FamCensusHundredFourAliasPo",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias PO as a shortcut for POINT, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps PO, in any letter case, to POINT and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias PO read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command POINT does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasPo in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9808"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0089",
+  "split_id": "D8-AUTOCAD-SPLITB-9809",
+  "test": "extra::FamCensusHundredFourAliasPre",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias PRE as a shortcut for PREVIEW, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps PRE, in any letter case, to PREVIEW and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias PRE read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command PREVIEW does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasPre in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9809"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0091",
+  "split_id": "D8-AUTOCAD-SPLITB-9810",
+  "test": "extra::FamCensusHundredFourAliasPu",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias PU as a shortcut for PURGE, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps PU, in any letter case, to PURGE and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias PU read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command PURGE does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasPu in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9810"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0092",
+  "split_id": "D8-AUTOCAD-SPLITB-9811",
+  "test": "extra::FamCensusHundredFourAliasR",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias R as a shortcut for REDRAW, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps R, in any letter case, to REDRAW and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias R read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command REDRAW does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasR in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9811"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0093",
+  "split_id": "D8-AUTOCAD-SPLITB-9812",
+  "test": "extra::FamCensusHundredFourAliasRa",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias RA as a shortcut for REDRAWALL, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps RA, in any letter case, to REDRAWALL and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias RA read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command REDRAWALL does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasRa in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9812"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0096",
+  "split_id": "D8-AUTOCAD-SPLITB-9813",
+  "test": "extra::FamCensusHundredFourAliasRec",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias REC as a shortcut for RECTANG, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps REC, in any letter case, to RECTANG and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias REC read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command RECTANG does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasRec in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9813"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0098",
+  "split_id": "D8-AUTOCAD-SPLITB-9814",
+  "test": "extra::FamCensusHundredFourAliasRen",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias REN as a shortcut for RENAME, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps REN, in any letter case, to RENAME and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias REN read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command RENAME does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasRen in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9814"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0099",
+  "split_id": "D8-AUTOCAD-SPLITB-9815",
+  "test": "extra::FamCensusHundredFourAliasRev",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias REV as a shortcut for REVOLVE, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps REV, in any letter case, to REVOLVE and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias REV read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command REVOLVE does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasRev in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9815"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0104",
+  "split_id": "D8-AUTOCAD-SPLITB-9816",
+  "test": "extra::FamCensusHundredFourAliasSec",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias SEC as a shortcut for SECTION, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps SEC, in any letter case, to SECTION and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias SEC read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command SECTION does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasSec in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9816"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0107",
+  "split_id": "D8-AUTOCAD-SPLITB-9817",
+  "test": "extra::FamCensusHundredFourAliasSn",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias SN as a shortcut for SNAP, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps SN, in any letter case, to SNAP and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias SN read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command SNAP does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasSn in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9817"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0108",
+  "split_id": "D8-AUTOCAD-SPLITB-9818",
+  "test": "extra::FamCensusHundredFourAliasSo",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias SO as a shortcut for SOLID, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps SO, in any letter case, to SOLID and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias SO read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command SOLID does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasSo in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9818"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0109",
+  "split_id": "D8-AUTOCAD-SPLITB-9819",
+  "test": "extra::FamCensusHundredFourAliasSp",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias SP as a shortcut for SPELL, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps SP, in any letter case, to SPELL and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias SP read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command SPELL does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasSp in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9819"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0111",
+  "split_id": "D8-AUTOCAD-SPLITB-9820",
+  "test": "extra::FamCensusHundredFourAliasSpe",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias SPE as a shortcut for SPLINEDIT, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps SPE, in any letter case, to SPLINEDIT and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias SPE read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command SPLINEDIT does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasSpe in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9820"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0116",
+  "split_id": "D8-AUTOCAD-SPLITB-9821",
+  "test": "extra::FamCensusHundredFourAliasTol",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias TOL as a shortcut for TOLERANCE, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps TOL, in any letter case, to TOLERANCE and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias TOL read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command TOLERANCE does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasTol in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9821"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0118",
+  "split_id": "D8-AUTOCAD-SPLITB-9822",
+  "test": "extra::FamCensusHundredFourAliasTr",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias TR as a shortcut for TRIM, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps TR, in any letter case, to TRIM and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias TR read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command TRIM does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasTr in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9822"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0121",
+  "split_id": "D8-AUTOCAD-SPLITB-9823",
+  "test": "extra::FamCensusHundredFourAliasUni",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias UNI as a shortcut for UNION, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps UNI, in any letter case, to UNION and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias UNI read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command UNION does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasUni in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9823"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0122",
+  "split_id": "D8-AUTOCAD-SPLITB-9824",
+  "test": "extra::FamCensusHundredFourAliasV",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias V as a shortcut for VIEW, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps V, in any letter case, to VIEW and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias V read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command VIEW does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasV in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9824"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0123",
+  "split_id": "D8-AUTOCAD-SPLITB-9825",
+  "test": "extra::FamCensusHundredFourAliasVp",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias VP as a shortcut for DDVPOINT, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps VP, in any letter case, to DDVPOINT and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias VP read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command DDVPOINT does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasVp in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9825"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0126",
+  "split_id": "D8-AUTOCAD-SPLITB-9826",
+  "test": "extra::FamCensusHundredFourAliasXa",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias XA as a shortcut for XATTACH, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps XA, in any letter case, to XATTACH and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias XA read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command XATTACH does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasXa in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9826"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0128",
+  "split_id": "D8-AUTOCAD-SPLITB-9827",
+  "test": "extra::FamCensusHundredFourAliasXc",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias XC as a shortcut for XCLIP, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps XC, in any letter case, to XCLIP and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias XC read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command XCLIP does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasXc in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9827"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0132",
+  "split_id": "D8-AUTOCAD-SPLITB-9828",
+  "test": "extra::FamCensusHundredFourAlias3a",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias 3A as a shortcut for 3DARRAY, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps 3A, in any letter case, to 3DARRAY and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias 3A read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command 3DARRAY does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAlias3a in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9828"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0133",
+  "split_id": "D8-AUTOCAD-SPLITB-9829",
+  "test": "extra::FamCensusHundredFourAlias3do",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias 3DO as a shortcut for 3DORBIT, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps 3DO, in any letter case, to 3DORBIT and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias 3DO read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command 3DORBIT does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAlias3do in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9829"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0134",
+  "split_id": "D8-AUTOCAD-SPLITB-9830",
+  "test": "extra::FamCensusHundredFourAlias3f",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias 3F as a shortcut for 3DFACE, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps 3F, in any letter case, to 3DFACE and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias 3F read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command 3DFACE does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAlias3f in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9830"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0138",
+  "split_id": "D8-AUTOCAD-SPLITB-9831",
+  "test": "extra::FamCensusHundredFourAliasLi",
+  "program": "autocad",
+  "op": "an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h)",
+  "statement": "Dino 8 provides the command alias LI as a shortcut for LIST, held as an entry of its command-alias table (kernel cad2d_census104_alias.h): the shipped table maps LI, in any letter case, to LIST and every word that is not an alias to itself in capitals; the alias is rebound to a command word of 1 to 31 letters, digits, underscore or hyphen (kept in capitals) and every other text is refused with a message naming the alias and leaving the table unchanged; the alias is removed; the table is written as alias lines and read back, counting the lines it cannot apply; and each change is undone and redone.",
+  "corpus": "fam_censushundredfour_tests.cpp: alias LI read through three letter-case spellings, 6 further words that are not aliases, 14 accepted command texts and 54 refused texts (with NUL padding built in the test), 6 new-alias texts, removed and restored, saved and reloaded, loaded from 24 PGP texts (5 of them with two or more bad lines, bad counts 2/3/4/4/5, of mixed kinds), walked through an undo and redo script of 22 steps, plus 19 table set cases and 16 table load texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shipped alias table maps the alias to the command in any letter case (all lower, all capitals, alternating), lists it as a line of the saved text, keeps earlier shipped aliases, and the further list holds exactly thirty aliases (a thirty-first one is caught)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias (the alias with a tail or a head, the command word itself in any case) resolves to itself in capitals and is not an alias"
+   },
+   {
+    "id": "c3",
+    "text": "the alias is rebound to any command word of 1 to 31 letters, digits, underscore or hyphen, kept in capitals, and every other text (empty, blank, comma, semicolon, star, other punctuation, padding by blank, tab, carriage return, form feed, vertical tab, newline, NUL or no-break space, control characters, 32 characters or more, non-ASCII) is refused with a message naming the alias, leaving the table and the undo list unchanged; new aliases follow the same word rule"
+   },
+   {
+    "id": "c4",
+    "text": "removing the alias makes the word resolve to itself and drops the line from the saved text, a second removal is refused with a message naming the alias, and undo brings the alias back"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text loads into a fresh editor to the same table, and loading a PGP text replaces the table by its lines, counting the lines it cannot apply (no comma, no star, an empty or invalid word), applying the later of two lines for an alias, ignoring comments and empty lines and trimming blanks around the parts"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the table before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the table adds no entry, and a new change in the middle of the list discards the pending redo entries"
+   },
+   {
+    "id": "c7",
+    "text": "the alias table underneath refuses an alias or command that is empty or holds a blank, tab, comma, semicolon or star, and reading PGP text counts the lines that have no comma, no star or such a word"
+   }
+  ],
+  "rest": "that the command LIST does what the reference application's command of that name does, equality of any result with it, the reference application's own alias file layout, its alias editing dialog and its per-profile handling of aliases",
+  "notes": "P2 census104 2026-12-31: test extra::FamCensusHundredFourAliasLi in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py (oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to an entry of the command-alias table of the 2D drafting kernel (cad2d_census104_alias.h), remainder in open row D8-AUTOCAD-SPLITB-9831"
+ }
+]

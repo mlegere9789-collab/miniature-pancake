@@ -1,0 +1,461 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 36,
+  "original": "{\"mm\", Quantity::Length, 0.001, \"mm\", false, true},",
+  "mutated": "{\"mm\", Quantity::Length, (0.001) * 1.001, \"mm\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 36,
+  "original": "{\"mm\", Quantity::Length, 0.001, \"mm\", false, true},",
+  "mutated": "{\"mm\", Quantity::Length, 0.001, \"mmx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 36,
+  "original": "{\"mm\", Quantity::Length, 0.001, \"mm\", false, true},",
+  "mutated": "{\"mm\", Quantity::Length, 0.001, \"mm\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 36,
+  "original": "{\"mm\", Quantity::Length, 0.001, \"mm\", false, true},",
+  "mutated": "{\"mm\", Quantity::Length, 0.001, \"mm\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 36,
+  "original": "{\"mm\", Quantity::Length, 0.001, \"mm\", false, true},",
+  "mutated": "{\"mm\", Quantity::Area, 0.001, \"mm\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 37,
+  "original": "{\"cm\", Quantity::Length, 0.01, \"cm\", false, true},",
+  "mutated": "{\"cm\", Quantity::Length, (0.01) * 1.001, \"cm\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 37,
+  "original": "{\"cm\", Quantity::Length, 0.01, \"cm\", false, true},",
+  "mutated": "{\"cm\", Quantity::Length, 0.01, \"cmx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 37,
+  "original": "{\"cm\", Quantity::Length, 0.01, \"cm\", false, true},",
+  "mutated": "{\"cm\", Quantity::Length, 0.01, \"cm\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 37,
+  "original": "{\"cm\", Quantity::Length, 0.01, \"cm\", false, true},",
+  "mutated": "{\"cm\", Quantity::Length, 0.01, \"cm\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 37,
+  "original": "{\"cm\", Quantity::Length, 0.01, \"cm\", false, true},",
+  "mutated": "{\"cm\", Quantity::Area, 0.01, \"cm\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 38,
+  "original": "{\"m\", Quantity::Length, 1.0, \"m\", false, true},",
+  "mutated": "{\"m\", Quantity::Length, (1.0) * 1.001, \"m\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 38,
+  "original": "{\"m\", Quantity::Length, 1.0, \"m\", false, true},",
+  "mutated": "{\"m\", Quantity::Length, 1.0, \"mx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 38,
+  "original": "{\"m\", Quantity::Length, 1.0, \"m\", false, true},",
+  "mutated": "{\"m\", Quantity::Length, 1.0, \"m\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 38,
+  "original": "{\"m\", Quantity::Length, 1.0, \"m\", false, true},",
+  "mutated": "{\"m\", Quantity::Length, 1.0, \"m\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 38,
+  "original": "{\"m\", Quantity::Length, 1.0, \"m\", false, true},",
+  "mutated": "{\"m\", Quantity::Area, 1.0, \"m\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 39,
+  "original": "{\"km\", Quantity::Length, 1000.0, \"km\", false, true},",
+  "mutated": "{\"km\", Quantity::Length, (1000.0) * 1.001, \"km\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 39,
+  "original": "{\"km\", Quantity::Length, 1000.0, \"km\", false, true},",
+  "mutated": "{\"km\", Quantity::Length, 1000.0, \"kmx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 39,
+  "original": "{\"km\", Quantity::Length, 1000.0, \"km\", false, true},",
+  "mutated": "{\"km\", Quantity::Length, 1000.0, \"km\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 39,
+  "original": "{\"km\", Quantity::Length, 1000.0, \"km\", false, true},",
+  "mutated": "{\"km\", Quantity::Length, 1000.0, \"km\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 39,
+  "original": "{\"km\", Quantity::Length, 1000.0, \"km\", false, true},",
+  "mutated": "{\"km\", Quantity::Area, 1000.0, \"km\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 40,
+  "original": "{\"in\", Quantity::Length, 0.0254, \"in\", false, true},",
+  "mutated": "{\"in\", Quantity::Length, (0.0254) * 1.001, \"in\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 40,
+  "original": "{\"in\", Quantity::Length, 0.0254, \"in\", false, true},",
+  "mutated": "{\"in\", Quantity::Length, 0.0254, \"inx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 40,
+  "original": "{\"in\", Quantity::Length, 0.0254, \"in\", false, true},",
+  "mutated": "{\"in\", Quantity::Length, 0.0254, \"in\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 40,
+  "original": "{\"in\", Quantity::Length, 0.0254, \"in\", false, true},",
+  "mutated": "{\"in\", Quantity::Length, 0.0254, \"in\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 40,
+  "original": "{\"in\", Quantity::Length, 0.0254, \"in\", false, true},",
+  "mutated": "{\"in\", Quantity::Area, 0.0254, \"in\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 41,
+  "original": "{\"ft\", Quantity::Length, 0.3048, \"ft\", false, true},",
+  "mutated": "{\"ft\", Quantity::Length, (0.3048) * 1.001, \"ft\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 41,
+  "original": "{\"ft\", Quantity::Length, 0.3048, \"ft\", false, true},",
+  "mutated": "{\"ft\", Quantity::Length, 0.3048, \"ftx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 41,
+  "original": "{\"ft\", Quantity::Length, 0.3048, \"ft\", false, true},",
+  "mutated": "{\"ft\", Quantity::Length, 0.3048, \"ft\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 41,
+  "original": "{\"ft\", Quantity::Length, 0.3048, \"ft\", false, true},",
+  "mutated": "{\"ft\", Quantity::Length, 0.3048, \"ft\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 41,
+  "original": "{\"ft\", Quantity::Length, 0.3048, \"ft\", false, true},",
+  "mutated": "{\"ft\", Quantity::Area, 0.3048, \"ft\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 42,
+  "original": "{\"yd\", Quantity::Length, 0.9144, \"yd\", false, true},",
+  "mutated": "{\"yd\", Quantity::Length, (0.9144) * 1.001, \"yd\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 42,
+  "original": "{\"yd\", Quantity::Length, 0.9144, \"yd\", false, true},",
+  "mutated": "{\"yd\", Quantity::Length, 0.9144, \"ydx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 42,
+  "original": "{\"yd\", Quantity::Length, 0.9144, \"yd\", false, true},",
+  "mutated": "{\"yd\", Quantity::Length, 0.9144, \"yd\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 42,
+  "original": "{\"yd\", Quantity::Length, 0.9144, \"yd\", false, true},",
+  "mutated": "{\"yd\", Quantity::Length, 0.9144, \"yd\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 42,
+  "original": "{\"yd\", Quantity::Length, 0.9144, \"yd\", false, true},",
+  "mutated": "{\"yd\", Quantity::Area, 0.9144, \"yd\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Length",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 68,
+  "original": "{\"lmm\", Quantity::Layout, 0.001, \"mm\", false, true},",
+  "mutated": "{\"lmm\", Quantity::Layout, (0.001) * 1.001, \"mm\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Layout",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 68,
+  "original": "{\"lmm\", Quantity::Layout, 0.001, \"mm\", false, true},",
+  "mutated": "{\"lmm\", Quantity::Layout, 0.001, \"mmx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 68,
+  "original": "{\"lmm\", Quantity::Layout, 0.001, \"mm\", false, true},",
+  "mutated": "{\"lmm\", Quantity::Layout, 0.001, \"mm\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 68,
+  "original": "{\"lmm\", Quantity::Layout, 0.001, \"mm\", false, true},",
+  "mutated": "{\"lmm\", Quantity::Layout, 0.001, \"mm\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 68,
+  "original": "{\"lmm\", Quantity::Layout, 0.001, \"mm\", false, true},",
+  "mutated": "{\"lmm\", Quantity::Area, 0.001, \"mm\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Layout",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 69,
+  "original": "{\"lcm\", Quantity::Layout, 0.01, \"cm\", false, true},",
+  "mutated": "{\"lcm\", Quantity::Layout, (0.01) * 1.001, \"cm\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Layout",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 69,
+  "original": "{\"lcm\", Quantity::Layout, 0.01, \"cm\", false, true},",
+  "mutated": "{\"lcm\", Quantity::Layout, 0.01, \"cmx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 69,
+  "original": "{\"lcm\", Quantity::Layout, 0.01, \"cm\", false, true},",
+  "mutated": "{\"lcm\", Quantity::Layout, 0.01, \"cm\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 69,
+  "original": "{\"lcm\", Quantity::Layout, 0.01, \"cm\", false, true},",
+  "mutated": "{\"lcm\", Quantity::Layout, 0.01, \"cm\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 69,
+  "original": "{\"lcm\", Quantity::Layout, 0.01, \"cm\", false, true},",
+  "mutated": "{\"lcm\", Quantity::Area, 0.01, \"cm\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Layout",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 70,
+  "original": "{\"lin\", Quantity::Layout, 0.0254, \"in\", false, true},",
+  "mutated": "{\"lin\", Quantity::Layout, (0.0254) * 1.001, \"in\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Layout",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 70,
+  "original": "{\"lin\", Quantity::Layout, 0.0254, \"in\", false, true},",
+  "mutated": "{\"lin\", Quantity::Layout, 0.0254, \"inx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 70,
+  "original": "{\"lin\", Quantity::Layout, 0.0254, \"in\", false, true},",
+  "mutated": "{\"lin\", Quantity::Layout, 0.0254, \"in\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 70,
+  "original": "{\"lin\", Quantity::Layout, 0.0254, \"in\", false, true},",
+  "mutated": "{\"lin\", Quantity::Layout, 0.0254, \"in\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Layout",
+  "status": "survived",
+  "label": "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 70,
+  "original": "{\"lin\", Quantity::Layout, 0.0254, \"in\", false, true},",
+  "mutated": "{\"lin\", Quantity::Area, 0.0254, \"in\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Layout",
+  "status": "killed"
+ }
+]

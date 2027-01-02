@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"material.emission_sourcex\", {\"colour\", \"texture\"}, \"colour\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"aterial.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"material.emission_source\", {\"colour\"}, \"colour\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\", \"zz\"}, \"colour\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\", \"color\"}, \"colour\"),",
+  "status": "killed",
+  "round": "neighbour word added: color"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\", \"image\"}, \"colour\"),",
+  "status": "killed",
+  "round": "neighbour word added: image"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\", \"colour_texture\"}, \"colour\"),",
+  "status": "killed",
+  "round": "neighbour word added: colour_texture"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"material.emission_source\", {\"colourx\", \"texture\"}, \"colour\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 69,
+  "original": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"colour\"),",
+  "mutated": "ms::MkChoice(\"material.emission_source\", {\"colour\", \"texture\"}, \"texture\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

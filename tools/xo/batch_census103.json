@@ -1,0 +1,574 @@
+{
+ "batch_id": "p2-census103",
+ "branch": "w0-p2-census103",
+ "scope_note": "These credits cover 19 Archicad command rows with a document-state effect on a small own element store (plan polygons, prisms, meshes, windows, profiles, input and tracker origins, saved state and view) with undo and redo: delete, move, copy-free edits of nodes and edges, chamfer, curved edges, face pull and offset, divide, flip, split, point deletion, window mirror, profile creation, origin commands, revert and view fitting; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form document text, refusals with their message, undo and redo depths and round trip) and pinned by tables from an independent Python model; none claims equality with the reference application; its own behaviour stays in the open remainder rows.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/geometry_edit_commands.h",
+  "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-642 (whole-number parsing, area and fraction helpers, the name check, the text dump, the command splitter and dispatcher, every command, undo and redo, the saved snapshot, the view history). The commands that no row names (poly_new, morph_new, mesh_new, window_new, select, save) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning run.",
+  "tests_run": "all 19 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census103_gate/geom.json",
+    "file": "dino8-kernel/include/dino8/kernel/geometry_edit_commands.h",
+    "lines": "1-642",
+    "what": "the whole geometry edit command model",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0600",
+     "D8-ARCHICAD-CENSUS-0606",
+     "D8-ARCHICAD-CENSUS-0607",
+     "D8-ARCHICAD-CENSUS-0605",
+     "D8-ARCHICAD-CENSUS-0601",
+     "D8-ARCHICAD-CENSUS-0102",
+     "D8-ARCHICAD-CENSUS-0104",
+     "D8-ARCHICAD-CENSUS-0105",
+     "D8-ARCHICAD-CENSUS-0106",
+     "D8-ARCHICAD-CENSUS-0107",
+     "D8-ARCHICAD-CENSUS-0115",
+     "D8-ARCHICAD-CENSUS-0154",
+     "D8-ARCHICAD-CENSUS-0026",
+     "D8-ARCHICAD-CENSUS-0037",
+     "D8-ARCHICAD-CENSUS-0618",
+     "D8-ARCHICAD-CENSUS-0006",
+     "D8-ARCHICAD-CENSUS-0028",
+     "D8-ARCHICAD-CENSUS-0029",
+     "D8-ARCHICAD-CENSUS-0030"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-ARCHICAD-CENSUS-0600",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadDeleteNode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2411"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0606",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadMoveNode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2412"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0607",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadPetPaletteMoveEdge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2413"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0605",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadPolygonCornerChamfer"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2414"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0601",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadCurvedEdgeEditing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2415"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0102",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadPullFace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2416"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0104",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadOffsetFace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2417"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0105",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadDivideEdge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2418"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0106",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadFlipFace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2419"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0107",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadSplitMorph"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2420"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0115",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadDeleteMeshPoints"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2421"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0154",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadWindowOrientationFlip"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2422"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0026",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadCreateProfileFromSelection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2423"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0037",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadLocalOrigin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2424"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0618",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadTrackerOriginReset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2425"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0006",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadRevertToLastSaved"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2426"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0028",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadFitInWindow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2427"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0029",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadFitSelectionInWindow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2428"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0030",
+   "tests": [
+    "extra::FamCensusOneHundredThreeArchicadPreviousZoom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (polygons with nodes, edge bulges and doubled area, prisms with outline, heights, face flags and doubled volume, meshes with points and height sum, windows, profiles, origin, cursor, tracker, relative input, selection and view) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census103_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-2429"
+   ]
+  }
+ ]
+}

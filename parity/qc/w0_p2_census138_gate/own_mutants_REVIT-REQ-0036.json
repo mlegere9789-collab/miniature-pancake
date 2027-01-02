@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 62,
+"original": "ms::MkChoice(\"dimension.override_policy\", {\"keep\", \"clear\", \"ask\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"dimension.override_policy\", {\"keep\", \"clear\", \"ask\"}, \"clear\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 62,
+"original": "ms::MkChoice(\"dimension.override_policy\", {\"keep\", \"clear\", \"ask\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"dimension.override_policyx\", {\"keep\", \"clear\", \"ask\"}, \"keep\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 62,
+"original": "ms::MkChoice(\"dimension.override_policy\", {\"keep\", \"clear\", \"ask\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"dimension.override_policy\", {\"keepz\", \"clear\", \"ask\"}, \"keep\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 62,
+"original": "ms::MkChoice(\"dimension.override_policy\", {\"keep\", \"clear\", \"ask\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"dimension.override_policy\", {\"keep\", \"clear\"}, \"keep\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 62,
+"original": "ms::MkChoice(\"dimension.override_policy\", {\"keep\", \"clear\", \"ask\"}, \"keep\"),",
+"mutated": "ms::MkChoice(\"dimension.override_policy\", {\"keep\", \"clear\", \"ask\", \"zz\"}, \"keep\"),",
+"status": "killed",
+"round": "word added"
+}
+]

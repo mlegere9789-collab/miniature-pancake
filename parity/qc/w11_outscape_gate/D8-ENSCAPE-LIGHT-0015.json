@@ -1,0 +1,194 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff"
+ ],
+ "control": null,
+ "lines": [
+  "outscape_calc.h:286-290"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h"
+ ],
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 9,
+ "baseline": {
+  "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff": {
+   "seconds": 0.01,
+   "checks_ok": 48,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 287,
+   "function": "dino8::kernel::outscape::IlluminanceFromPoint(double, double, double)",
+   "original": "  return candela * std::max(cosIncidence, 0.0) / (distance * distance);",
+   "mutated": "  return candela * std::max(cosIncidence, 0.0) * (distance * distance);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: light: 1000 lm at 2 m gives 19.8944 lx",
+   "killed_by": "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 287,
+   "function": "dino8::kernel::outscape::IlluminanceFromPoint(double, double, double)",
+   "original": "  return candela * std::max(cosIncidence, 0.0) / (distance * distance);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: light: 1000 lm at 2 m gives 19.8944 lx",
+   "killed_by": "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 290,
+   "function": "dino8::kernel::outscape::CandelaFromIsotropicLumens(double)",
+   "original": "inline double CandelaFromIsotropicLumens(double lumens) { return lumens / (4.0 * kPi); }",
+   "mutated": "inline double CandelaFromIsotropicLumens(double lumens) { return lumens * (4.0 * kPi); }",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: light: 1000 lm isotropic is 79.577 cd",
+   "killed_by": "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 290,
+   "function": "dino8::kernel::outscape::CandelaFromIsotropicLumens(double)",
+   "original": "inline double CandelaFromIsotropicLumens(double lumens) { return lumens / (4.0 * kPi); }",
+   "mutated": "inline double CandelaFromIsotropicLumens(double lumens) { return lumens / (-4.0 * kPi); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: light: 1000 lm isotropic is 79.577 cd",
+   "killed_by": "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::IlluminanceFromPoint(double, double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::CandelaFromIsotropicLumens(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 58.2,
+  "per_mutant_wall": 14.5,
+  "per_mutant_worker_mean": 14.5,
+  "build_mean": 14.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 12,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 287,
+   "function": "dino8::kernel::outscape::IlluminanceFromPoint(double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return candela * std::max(cosIncidence, 0.0) / (distance * distance);",
+   "mutated": "  return candela * std::max(cosIncidence, 0.0) * (distance * distance);",
+   "build_seconds": 16.61,
+   "killed_by": "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: light: 1000 lm at 2 m gives 19.8944 lx",
+   "test_seconds": 0.01,
+   "seconds": 16.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 287,
+   "function": "dino8::kernel::outscape::IlluminanceFromPoint(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return candela * std::max(cosIncidence, 0.0) / (distance * distance);",
+   "mutated": "  return {};",
+   "build_seconds": 16.07,
+   "killed_by": "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: light: 1000 lm at 2 m gives 19.8944 lx",
+   "test_seconds": 0.01,
+   "seconds": 16.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 290,
+   "function": "dino8::kernel::outscape::CandelaFromIsotropicLumens(double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "inline double CandelaFromIsotropicLumens(double lumens) { return lumens / (4.0 * kPi); }",
+   "mutated": "inline double CandelaFromIsotropicLumens(double lumens) { return lumens * (4.0 * kPi); }",
+   "build_seconds": 14.44,
+   "killed_by": "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: light: 1000 lm isotropic is 79.577 cd",
+   "test_seconds": 0.01,
+   "seconds": 14.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 290,
+   "function": "dino8::kernel::outscape::CandelaFromIsotropicLumens(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4.0",
+   "original": "inline double CandelaFromIsotropicLumens(double lumens) { return lumens / (4.0 * kPi); }",
+   "mutated": "inline double CandelaFromIsotropicLumens(double lumens) { return lumens / (-4.0 * kPi); }",
+   "build_seconds": 11.01,
+   "killed_by": "extra::Sq11OutscapePointLightFollowsInverseSquareLawWithoutCutoff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: light: 1000 lm isotropic is 79.577 cd",
+   "test_seconds": 0.0,
+   "seconds": 11.02
+  }
+ ]
+}

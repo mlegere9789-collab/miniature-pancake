@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 38,
+"original": "{\"object.lightprobe_add\", \"light_probe\", \"Light Probe\"},",
+"mutated": "{\"object.lightprobe_add~\", \"light_probe\", \"Light Probe\"},",
+"status": "killed",
+"literal": "\"object.lightprobe_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 38,
+"original": "{\"object.lightprobe_add\", \"light_probe\", \"Light Probe\"},",
+"mutated": "{\"object.lightprobe_add\", \"light_probe~\", \"Light Probe\"},",
+"status": "killed",
+"literal": "\"light_probe\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 38,
+"original": "{\"object.lightprobe_add\", \"light_probe\", \"Light Probe\"},",
+"mutated": "{\"object.lightprobe_add\", \"light_probe\", \"Light Probe~\"},",
+"status": "killed",
+"literal": "\"Light Probe\""
+}
+]

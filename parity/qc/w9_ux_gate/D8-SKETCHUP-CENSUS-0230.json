@@ -1,0 +1,51 @@
+{
+ "row": "D8-SKETCHUP-CENSUS-0230",
+ "group": "units_group",
+ "group_file": "parity/qc/w9_ux_gate/units_group.json",
+ "tests": [
+  "extra::Sq9UxUnitSketchupLengthList"
+ ],
+ "files": [
+  "dino8-kernel/src/units.cpp",
+  "dino8-kernel/src/file_io.cpp"
+ ],
+ "mutants_tried": 57,
+ "killed": 51,
+ "survived": 5,
+ "compile_failed": 1,
+ "kill_rate": 0.9107,
+ "seed": 1,
+ "survivors": [
+  {
+   "file": "file_io.cpp",
+   "line": 1608,
+   "original": "return Result::Ok;",
+   "mutated": "return {};"
+  },
+  {
+   "file": "units.cpp",
+   "line": 44,
+   "original": "size_t i = 0;",
+   "mutated": "size_t i = 1;"
+  },
+  {
+   "file": "file_io.cpp",
+   "line": 1615,
+   "original": "return ok ? Result::Ok : Result::Failed;",
+   "mutated": "return {};"
+  },
+  {
+   "file": "units.cpp",
+   "line": 79,
+   "original": "return 0.0;",
+   "mutated": "return {};"
+  },
+  {
+   "file": "units.cpp",
+   "line": 109,
+   "original": "while (b < e && std::isspace(static_cast<unsigned char>(text[b]))) ++b;",
+   "mutated": "while (b + 1 < e && std::isspace(static_cast<unsigned char>(text[b]))) ++b;"
+  }
+ ],
+ "survivors_note": "equivalent: return {} equals Result::Ok and 0.0 (value-initialised enum and double); trimming an all-blank text leaves a blank that names no unit either way. Two more survivors of this run (name compare start index, Model::Save status) were killed afterwards by new assertions and verified with own mutants U13, U14 and F7; the gate was not re-run for them."
+}

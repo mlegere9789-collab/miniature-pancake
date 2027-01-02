@@ -1,0 +1,189 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeSunAngularDiameterSoftensShadows"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 3,
+ "candidate_mutants": 24,
+ "baseline": {
+  "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": {
+   "seconds": 0.02,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeSunAngularDiameterSoftensShadows"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 3,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.75,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 82,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "original": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+   "mutated": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize <= kShadePi)) return -1.0;",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 82,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "original": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+   "mutated": "  if (!(distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi))) return -1.0;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m",
+   "killed_by": "extra::Sq8OutscapeSunAngularDiameterSoftensShadows"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 83,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "original": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+   "mutated": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / -2.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m",
+   "killed_by": "extra::Sq8OutscapeSunAngularDiameterSoftensShadows"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 83,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "original": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+   "mutated": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 4.0);",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m",
+   "killed_by": "extra::Sq8OutscapeSunAngularDiameterSoftensShadows"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::PenumbraWidth(double, double)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 5.6,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 1.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 82,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+   "mutated": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize <= kShadePi)) return -1.0;",
+   "build_seconds": 1.65,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 82,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+   "mutated": "  if (!(distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi))) return -1.0;",
+   "build_seconds": 1.32,
+   "killed_by": "extra::Sq8OutscapeSunAngularDiameterSoftensShadows",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m",
+   "test_seconds": 0.01,
+   "seconds": 1.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 83,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+   "mutated": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / -2.0);",
+   "build_seconds": 1.2,
+   "killed_by": "extra::Sq8OutscapeSunAngularDiameterSoftensShadows",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m",
+   "test_seconds": 0.01,
+   "seconds": 1.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 83,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+   "mutated": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 4.0);",
+   "build_seconds": 1.36,
+   "killed_by": "extra::Sq8OutscapeSunAngularDiameterSoftensShadows",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m",
+   "test_seconds": 0.01,
+   "seconds": 1.38
+  }
+ ]
+}

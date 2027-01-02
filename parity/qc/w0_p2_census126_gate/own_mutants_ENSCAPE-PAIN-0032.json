@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 41,
+"original": "MkWhole(\"share.upload_chunk_kb\", 1024, 64, 65536),",
+"mutated": "MkWhole(\"share.upload_chunk_kb\", 1025, 64, 65536),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 41,
+"original": "MkWhole(\"share.upload_chunk_kb\", 1024, 64, 65536),",
+"mutated": "MkWhole(\"share.upload_chunk_kbx\", 1024, 64, 65536),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 41,
+"original": "MkWhole(\"share.upload_chunk_kb\", 1024, 64, 65536),",
+"mutated": "MkWhole(\"share.upload_chunk_kb\", 1024, 65, 65536),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 41,
+"original": "MkWhole(\"share.upload_chunk_kb\", 1024, 64, 65536),",
+"mutated": "MkWhole(\"share.upload_chunk_kb\", 1024, 63, 65536),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 41,
+"original": "MkWhole(\"share.upload_chunk_kb\", 1024, 64, 65536),",
+"mutated": "MkWhole(\"share.upload_chunk_kb\", 1024, 64, 65537),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 41,
+"original": "MkWhole(\"share.upload_chunk_kb\", 1024, 64, 65536),",
+"mutated": "MkWhole(\"share.upload_chunk_kb\", 1024, 64, 65535),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

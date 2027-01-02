@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 76,
+"original": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"mutated": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"top_bottom\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 76,
+"original": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"mutated": "MkChoice(\"render.output.stereo_formatx\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 76,
+"original": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"mutated": "MkChoice(\"render.output.stereo_format\", {\"side_by_sidez\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 76,
+"original": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"mutated": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\"}, \"side_by_side\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 76,
+"original": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"mutated": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\", \"auto\"}, \"side_by_side\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 76,
+"original": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"mutated": "MkChoice(\"render.output.stereo_format\", {\"none\", \"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 76,
+"original": "MkChoice(\"render.output.stereo_format\", {\"side_by_side\", \"top_bottom\", \"interlace\", \"anaglyph\"}, \"side_by_side\"),",
+"mutated": "MkChoice(\"render.output.stereo_format\", {\"anaglyph\", \"top_bottom\", \"interlace\", \"side_by_side\"}, \"side_by_side\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

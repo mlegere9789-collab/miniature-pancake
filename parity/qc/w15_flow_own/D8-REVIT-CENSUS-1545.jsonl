@@ -1,0 +1,10 @@
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "angle in radians", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "sine and cosine swapped", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "text for the elevation accepted", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "a plane with a non-finite origin accepted", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "elevation scaled by the radius", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "elevation dropped", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default radius 0", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "infinite angle accepted", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "clockwise angle", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}
+{"row": "D8-REVIT-CENSUS-1545", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "plane ignored", "result": "killed", "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"}

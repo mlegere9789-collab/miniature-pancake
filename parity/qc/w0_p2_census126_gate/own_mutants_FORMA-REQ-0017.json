@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 61,
+"original": "MkSwitch(\"panel.fullscreen\", false),",
+"mutated": "MkSwitch(\"panel.fullscreen\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 61,
+"original": "MkSwitch(\"panel.fullscreen\", false),",
+"mutated": "MkSwitch(\"panel.fullscreenx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

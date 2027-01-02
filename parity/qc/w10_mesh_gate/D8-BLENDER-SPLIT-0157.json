@@ -1,0 +1,661 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/subd.cpp:624-951"
+ ],
+ "files": [
+  "dino8-kernel/src/subd.cpp"
+ ],
+ "commit": "bfa949414dd37b3c657987ac58a287395f414d1a",
+ "seed": "1",
+ "executed_line_count": 89,
+ "candidate_mutants": 136,
+ "baseline": {
+  "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances": {
+   "seconds": 0.01,
+   "checks_ok": 65,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+   ]
+  }
+ },
+ "mutants_tried": 21,
+ "killed": 9,
+ "survived": 11,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.45,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 705,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "      if (e->FaceCount() != 2 || e->Vertex(0u) == nullptr || e->Vertex(1u) == nullptr) continue;",
+   "mutated": "      if (e->FaceCount() != 2 || e->Vertex(0u) == nullptr || e->Vertex(0u) == nullptr) continue;",
+   "operator": "literal-int",
+   "desc": "1u -> 0u"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 722,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "    for (const ON_SubDVertex* v = vit.FirstVertex(); v != nullptr; v = vit.NextVertex()) {",
+   "mutated": "    for (const ON_SubDVertex* v = vit.FirstVertex(); v == nullptr; v = vit.NextVertex()) {",
+   "operator": "relational",
+   "desc": "!= -> =="
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 733,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(dino8::kernel::SubD&)#1}::operator()(dino8::kernel::SubD&) const",
+   "original": "    bool changed = false;",
+   "mutated": "    bool changed = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 753,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(dino8::kernel::SubD&)#1}::operator()(dino8::kernel::SubD&) const",
+   "original": "    if (changed) {",
+   "mutated": "    if (!(changed)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 770,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "    bool all_on = !face.on_plane.empty();",
+   "mutated": "    bool all_on = face.on_plane.empty();",
+   "operator": "negation",
+   "desc": "remove !"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 774,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "  if (has_in_plane_face) {",
+   "mutated": "  if (!(has_in_plane_face)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 844,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_SubDVertex const*, ON_SubDVertex const*)#1}::operator()(ON_SubDVertex const*, ON_SubDVertex const*) const",
+   "original": "    return nullptr;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 900,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "    for (unsigned int i = 0; i < count; ++i) {",
+   "mutated": "    for (unsigned int i = 0; i <= count; ++i) {",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 901,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "      if (!mirrored_on_plane[i]) continue;",
+   "mutated": "      if (!mirrored_on_plane[i]) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 908,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "      const unsigned int i1 = (i + 1) % count;",
+   "mutated": "      const unsigned int i1 = (i - 1) % count;",
+   "operator": "arith",
+   "desc": "+ -> -"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 768,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "  bool has_in_plane_face = false;",
+   "mutated": "  bool has_in_plane_face = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 627,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "  if (!plane_normal.Unitize()) {",
+   "mutated": "  if (plane_normal.Unitize()) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::Symmetrize: plane_normal must be nonzero)",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 661,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_3dPoint const&)#1}::operator()(ON_3dPoint const&) const",
+   "original": "    return plane_normal.x * p.x + plane_normal.y * p.y + plane_normal.z * p.z - plane_offset;",
+   "mutated": "    return plane_normal.x * p.x + plane_normal.y * p.y + plane_normal.z * p.z + plane_offset;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis x, low half, +normal: symmetrized V 12, E 20, F 10",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 840,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_SubDVertex const*, ON_SubDVertex const*)#1}::operator()(ON_SubDVertex const*, ON_SubDVertex const*) const",
+   "original": "    for (unsigned int i = 0; i < n; ++i) {",
+   "mutated": "    for (unsigned int i = 1; i < n; ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis x, low half, +normal: no crease edge is left on the welded seam",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 842,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_SubDVertex const*, ON_SubDVertex const*)#1}::operator()(ON_SubDVertex const*, ON_SubDVertex const*) const",
+   "original": "      if (e != nullptr && e->OtherEndVertex(v0) == v1) return e;",
+   "mutated": "      if (e != nullptr || e->OtherEndVertex(v0) == v1) return e;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis x, low half, +normal: no crease edge is left on the welded seam",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 856,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "      const unsigned int src = count - 1 - i;",
+   "mutated": "      const unsigned int src = count - 1 + i;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::Symmetrize: ON_SubD::FindOrAddFace failed for a mirrored face)",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 865,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "      if (v == nullptr) {",
+   "mutated": "      if (!(v == nullptr)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::Symmetrize: ON_SubD::FindOrAddVertex failed)",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 907,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "    for (unsigned int i = 0; i < count; ++i) {",
+   "mutated": "    for (unsigned int i = 1; i < count; ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis x, low half, +normal: no crease edge is left on the welded seam",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 911,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "      if (seam != nullptr && seam->m_edge_tag == ON_SubDEdgeTag::Crease) {",
+   "mutated": "      if (!(seam != nullptr && seam->m_edge_tag == ON_SubDEdgeTag::Crease)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 918,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "original": "    if (added == nullptr) {",
+   "mutated": "    if (added != nullptr) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::Symmetrize: ON_SubD::FindOrAddFace failed for a mirrored face)",
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 664,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "    return p - 2.0 * signed_dist / plane_normal;",
+   "message": "../src/dino8-kernel/src/subd.cpp:664:34: error: no match for \u2018operator/\u2019 (operand types are \u2018double\u2019 and \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019})"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 3,
+   "survived": 3,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/subd.cpp :: dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const": {
+   "killed": 6,
+   "survived": 8,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/subd.cpp :: dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_3dPoint const&)#1}::operator()(ON_3dPoint const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/subd.cpp :: dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_3dPoint const&, double)#1}::operator()(ON_3dPoint const&, double) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/subd.cpp :: dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(dino8::kernel::SubD&)#1}::operator()(dino8::kernel::SubD&) const": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/subd.cpp :: dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_SubDVertex const*, ON_SubDVertex const*)#1}::operator()(ON_SubDVertex const*, ON_SubDVertex const*) const": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 390.8,
+  "per_mutant_wall": 18.6,
+  "per_mutant_worker_mean": 18.6,
+  "build_mean": 18.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 20,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 627,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!plane_normal.Unitize()) {",
+   "mutated": "  if (plane_normal.Unitize()) {",
+   "build_seconds": 23.43,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::Symmetrize: plane_normal must be nonzero)",
+   "test_seconds": 0.02,
+   "seconds": 23.47
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 661,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_3dPoint const&)#1}::operator()(ON_3dPoint const&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    return plane_normal.x * p.x + plane_normal.y * p.y + plane_normal.z * p.z - plane_offset;",
+   "mutated": "    return plane_normal.x * p.x + plane_normal.y * p.y + plane_normal.z * p.z + plane_offset;",
+   "build_seconds": 20.45,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis x, low half, +normal: symmetrized V 12, E 20, F 10",
+   "test_seconds": 0.01,
+   "seconds": 20.48
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 664,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_3dPoint const&, double)#1}::operator()(ON_3dPoint const&, double) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    return p - 2.0 * signed_dist * plane_normal;",
+   "mutated": "    return p - 2.0 * signed_dist / plane_normal;",
+   "build_seconds": 4.69,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/subd.cpp:664:34: error: no match for \u2018operator/\u2019 (operand types are \u2018double\u2019 and \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019})",
+   "seconds": 4.73
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 705,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "literal-int",
+   "desc": "1u -> 0u",
+   "original": "      if (e->FaceCount() != 2 || e->Vertex(0u) == nullptr || e->Vertex(1u) == nullptr) continue;",
+   "mutated": "      if (e->FaceCount() != 2 || e->Vertex(0u) == nullptr || e->Vertex(0u) == nullptr) continue;",
+   "build_seconds": 19.81,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 19.86
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 722,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    for (const ON_SubDVertex* v = vit.FirstVertex(); v != nullptr; v = vit.NextVertex()) {",
+   "mutated": "    for (const ON_SubDVertex* v = vit.FirstVertex(); v == nullptr; v = vit.NextVertex()) {",
+   "build_seconds": 19.82,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 19.85
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 733,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(dino8::kernel::SubD&)#1}::operator()(dino8::kernel::SubD&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    bool changed = false;",
+   "mutated": "    bool changed = true;",
+   "build_seconds": 20.74,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 20.78
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 753,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(dino8::kernel::SubD&)#1}::operator()(dino8::kernel::SubD&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (changed) {",
+   "mutated": "    if (!(changed)) {",
+   "build_seconds": 26.59,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 26.62
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 770,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    bool all_on = !face.on_plane.empty();",
+   "mutated": "    bool all_on = face.on_plane.empty();",
+   "build_seconds": 21.8,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 21.82
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 774,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (has_in_plane_face) {",
+   "mutated": "  if (!(has_in_plane_face)) {",
+   "build_seconds": 22.58,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 22.6
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 840,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_SubDVertex const*, ON_SubDVertex const*)#1}::operator()(ON_SubDVertex const*, ON_SubDVertex const*) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (unsigned int i = 0; i < n; ++i) {",
+   "mutated": "    for (unsigned int i = 1; i < n; ++i) {",
+   "build_seconds": 16.42,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis x, low half, +normal: no crease edge is left on the welded seam",
+   "test_seconds": 0.01,
+   "seconds": 16.44
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 842,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_SubDVertex const*, ON_SubDVertex const*)#1}::operator()(ON_SubDVertex const*, ON_SubDVertex const*) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "      if (e != nullptr && e->OtherEndVertex(v0) == v1) return e;",
+   "mutated": "      if (e != nullptr || e->OtherEndVertex(v0) == v1) return e;",
+   "build_seconds": 18.96,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis x, low half, +normal: no crease edge is left on the welded seam",
+   "test_seconds": 0.01,
+   "seconds": 19.01
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 844,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const::{lambda(ON_SubDVertex const*, ON_SubDVertex const*)#1}::operator()(ON_SubDVertex const*, ON_SubDVertex const*) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return nullptr;",
+   "mutated": "    return {};",
+   "build_seconds": 18.32,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 18.37
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 856,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      const unsigned int src = count - 1 - i;",
+   "mutated": "      const unsigned int src = count - 1 + i;",
+   "build_seconds": 18.0,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::Symmetrize: ON_SubD::FindOrAddFace failed for a mirrored face)",
+   "test_seconds": 0.01,
+   "seconds": 18.03
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 865,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (v == nullptr) {",
+   "mutated": "      if (!(v == nullptr)) {",
+   "build_seconds": 15.98,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::Symmetrize: ON_SubD::FindOrAddVertex failed)",
+   "test_seconds": 0.01,
+   "seconds": 16.01
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 900,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    for (unsigned int i = 0; i < count; ++i) {",
+   "mutated": "    for (unsigned int i = 0; i <= count; ++i) {",
+   "build_seconds": 20.16,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 20.18
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 901,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "      if (!mirrored_on_plane[i]) continue;",
+   "mutated": "      if (!mirrored_on_plane[i]) break;",
+   "build_seconds": 16.57,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 16.59
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 907,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (unsigned int i = 0; i < count; ++i) {",
+   "mutated": "    for (unsigned int i = 1; i < count; ++i) {",
+   "build_seconds": 17.8,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axis x, low half, +normal: no crease edge is left on the welded seam",
+   "test_seconds": 0.02,
+   "seconds": 17.84
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 908,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      const unsigned int i1 = (i + 1) % count;",
+   "mutated": "      const unsigned int i1 = (i - 1) % count;",
+   "build_seconds": 18.42,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 18.45
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 911,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (seam != nullptr && seam->m_edge_tag == ON_SubDEdgeTag::Crease) {",
+   "mutated": "      if (!(seam != nullptr && seam->m_edge_tag == ON_SubDEdgeTag::Crease)) {",
+   "build_seconds": 18.11,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 18.14
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 918,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (added == nullptr) {",
+   "mutated": "    if (added != nullptr) {",
+   "build_seconds": 17.0,
+   "killed_by": "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::Symmetrize: ON_SubD::FindOrAddFace failed for a mirrored face)",
+   "test_seconds": 0.01,
+   "seconds": 17.03
+  },
+  {
+   "file": "dino8-kernel/src/subd.cpp",
+   "line": 768,
+   "function": "dino8::kernel::SubD::Symmetrize(ON_3dVector, double, double, double) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool has_in_plane_face = false;",
+   "mutated": "  bool has_in_plane_face = true;",
+   "build_seconds": 14.5,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 14.52
+  }
+ ]
+}

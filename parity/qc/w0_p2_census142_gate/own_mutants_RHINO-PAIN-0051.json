@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"pdf.font_embedding\", {\"subset\", \"full\", \"none\"}, \"subset\"),",
+"mutated": "ms::MkChoice(\"pdf.font_embedding\", {\"subset\", \"full\", \"none\"}, \"full\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"pdf.font_embedding\", {\"subset\", \"full\", \"none\"}, \"subset\"),",
+"mutated": "ms::MkChoice(\"pdf.font_embeddingx\", {\"subset\", \"full\", \"none\"}, \"subset\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"pdf.font_embedding\", {\"subset\", \"full\", \"none\"}, \"subset\"),",
+"mutated": "ms::MkChoice(\"pdf.font_embedding\", {\"subsetz\", \"full\", \"none\"}, \"subset\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"pdf.font_embedding\", {\"subset\", \"full\", \"none\"}, \"subset\"),",
+"mutated": "ms::MkChoice(\"pdf.font_embedding\", {\"subset\", \"full\"}, \"subset\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"pdf.font_embedding\", {\"subset\", \"full\", \"none\"}, \"subset\"),",
+"mutated": "ms::MkChoice(\"pdf.font_embedding\", {\"subset\", \"full\", \"none\", \"zz\"}, \"subset\"),",
+"status": "killed",
+"round": "word added"
+}
+]

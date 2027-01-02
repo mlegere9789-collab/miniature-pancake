@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 65,
+"original": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1, false),",
+"mutated": "ms::MkReal(\"wheel_navigation.opacity\", 1.3, 0, 1, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 65,
+"original": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1, false),",
+"mutated": "ms::MkReal(\"wheel_navigation.opacityx\", 0.8, 0, 1, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 65,
+"original": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1, false),",
+"mutated": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0.001, 1, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 65,
+"original": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1, false),",
+"mutated": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, -0.001, 1, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 65,
+"original": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1, false),",
+"mutated": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1.001, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 65,
+"original": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1, false),",
+"mutated": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 0.999, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 65,
+"original": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1, false),",
+"mutated": "ms::MkReal(\"wheel_navigation.opacity\", 0.8, 0, 1, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

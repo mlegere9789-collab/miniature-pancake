@@ -1,0 +1,8 @@
+{"row": "D8-REVIT-CENSUS-1620", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "u and v swapped", "result": "killed", "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"}
+{"row": "D8-REVIT-CENSUS-1620", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "normal flipped", "result": "killed", "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"}
+{"row": "D8-REVIT-CENSUS-1620", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Closest is the query point", "result": "killed", "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"}
+{"row": "D8-REVIT-CENSUS-1620", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "non-finite point accepted", "result": "killed", "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"}
+{"row": "D8-REVIT-CENSUS-1620", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Closest from swapped uv", "result": "killed", "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"}
+{"row": "D8-REVIT-CENSUS-1620", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "surface guard removed", "result": "killed", "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"}
+{"row": "D8-REVIT-CENSUS-1620", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "query point from the surface input", "result": "killed", "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"}
+{"row": "D8-REVIT-CENSUS-1620", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "normal doubled", "result": "killed", "killed_by": "extra::Sq24FlowSurfaceNormalAtPointNearestFoot"}

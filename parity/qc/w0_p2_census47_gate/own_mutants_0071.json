@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 70,
+"original": "ms::MkChoice(\"element.overhead_line_type\", {\"solid\", \"dashed\", \"dotted\", \"dash_dot\"}, \"dashed\"),",
+"mutated": "ms::MkChoice(\"element.overhead_line_type\", {\"solid\", \"dashed\", \"dotted\", \"dash_dot\"}, \"solid\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 70,
+"original": "ms::MkChoice(\"element.overhead_line_type\", {\"solid\", \"dashed\", \"dotted\", \"dash_dot\"}, \"dashed\"),",
+"mutated": "ms::MkChoice(\"element.overhead_line_typex\", {\"solid\", \"dashed\", \"dotted\", \"dash_dot\"}, \"dashed\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 70,
+"original": "ms::MkChoice(\"element.overhead_line_type\", {\"solid\", \"dashed\", \"dotted\", \"dash_dot\"}, \"dashed\"),",
+"mutated": "ms::MkChoice(\"element.overhead_line_type\", {\"solidz\", \"dashed\", \"dotted\", \"dash_dot\"}, \"dashed\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 70,
+"original": "ms::MkChoice(\"element.overhead_line_type\", {\"solid\", \"dashed\", \"dotted\", \"dash_dot\"}, \"dashed\"),",
+"mutated": "ms::MkChoice(\"element.overhead_line_type\", {\"solid\", \"dashed\", \"dotted\"}, \"dashed\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

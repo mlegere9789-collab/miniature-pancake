@@ -1,0 +1,48 @@
+[
+ {
+  "id": "poly-quad",
+  "result": "killed",
+  "by": "Sq12InteropVrmlReadForms",
+  "desc": "a quad polygon is triangulated instead of kept",
+  "tests": [
+   "Sq12InteropVrmlReadForms",
+   "Sq12InteropX3dReadForms"
+  ]
+ },
+ {
+  "id": "vrml-open-run",
+  "result": "killed",
+  "by": "Sq12InteropVrmlRefusals",
+  "desc": "vrml run not closed by -1 accepted",
+  "tests": [
+   "Sq12InteropVrmlRefusals"
+  ]
+ },
+ {
+  "id": "x3d-open-run",
+  "result": "killed",
+  "by": "Sq12InteropX3dRefusals",
+  "desc": "x3d run not closed by -1 accepted",
+  "tests": [
+   "Sq12InteropX3dRefusals"
+  ]
+ },
+ {
+  "id": "x3d-write-quad",
+  "result": "killed",
+  "by": "Sq12InteropX3dWriteDecoded",
+  "desc": "x3d quad corners 2 and 3 swapped",
+  "tests": [
+   "Sq12InteropX3dWriteDecoded"
+  ]
+ },
+ {
+  "id": "x3d-write-color",
+  "result": "killed",
+  "by": "Sq12InteropX3dWriteDecoded",
+  "desc": "x3d blue channel scaled by 254",
+  "tests": [
+   "Sq12InteropX3dWriteDecoded"
+  ]
+ }
+]

@@ -1,0 +1,495 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+ ],
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "lines": [
+  "Lisp.cpp:3721-3737"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "a1889cb0e333005ea87a66050263b51be2574886",
+ "seed": "1",
+ "executed_line_count": 15,
+ "candidate_mutants": 31,
+ "baseline": {
+  "extra::Sq19ScriptLisp0347VlRegistryDescendents": {
+   "seconds": 0.0,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 4,
+ "timeout_killed": 0,
+ "crash_killed": 3,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3722,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-registry-descendents\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"vl-registry-descendents\", a, 0, 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3722,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-registry-descendents\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"vl-registry-descendents\", a, 1, -2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\" T 1) -> an error   [got (\"D8TEST\" \"D8TEST2\") (type 6)]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3723,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::string key = RegKey(NeedStr(\"vl-registry-descendents\", a[0]), true);",
+   "mutated": "      const std::string key = RegKey(NeedStr(\"vl-registry-descendents\", a[0]), false);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"Software\\\\D8Test\") -> nil   [got (\"SUB1\" \"SUB2\" \"SUB3\") (type 6)]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3723,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::string key = RegKey(NeedStr(\"vl-registry-descendents\", a[0]), true);",
+   "mutated": "      const std::string key = RegKey(NeedStr(\"vl-registry-descendents\", a[1]), true);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got error: bad argument type: stringp: nil in vl-registry-descendents]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3725,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (self == in.registry_.end()) return Nil();",
+   "mutated": "      if (!(self == in.registry_.end())) return Nil();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3727,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a.size() == 2 && !IsNil(a[1])) {",
+   "mutated": "      if (!(a.size() == 2 && !IsNil(a[1]))) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3727,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a.size() == 2 && !IsNil(a[1])) {",
+   "mutated": "      if (a.size() != 2 && !IsNil(a[1])) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\\\\Sub1\" T) -> (\"ALPHA\" \"V1\")   [got (\"DEEPER\") (type 6)]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3728,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        for (const auto& kv : self->second) if (!kv.first.empty()) out.push_back(Str(kv.first));",
+   "mutated": "        for (const auto& kv : self->second) if (kv.first.empty()) out.push_back(Str(kv.first));",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\\\\Sub1\" T) -> (\"ALPHA\" \"V1\")   [got (\"\") (type 6)]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3733,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() && it->first.compare(0, prefix.size(), prefix) == 0; ++it)",
+   "mutated": "      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() && it->first.compare(0, prefix.size(), prefix) == 1; ++it)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3733,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() && it->first.compare(0, prefix.size(), prefix) == 0; ++it)",
+   "mutated": "      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() || it->first.compare(0, prefix.size(), prefix) == 0; ++it)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3734,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        subs.insert(it->first.substr(prefix.size(), it->first.find('\\\\', prefix.size()) - prefix.size()));",
+   "mutated": "        subs.insert(it->first.substr(prefix.size(), it->first.find('\\\\', prefix.size()) + prefix.size()));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got (\"SUB1\" \"SUB1\\\\DEEPER\" \"SUB2\" \"SUB2\\\\DEEP\" \"SUB3\") (type 6)]",
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3725,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      if (self == in.registry_.end()) return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3725:47: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3729,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "        return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3729:17: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3731,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      const std::string prefix = key - \"\\\\\";",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3731:38: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3736,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3736:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 4
+  }
+ },
+ "seconds": {
+  "wall_total": 19.9,
+  "per_mutant_wall": 1.3,
+  "per_mutant_worker_mean": 1.3,
+  "build_mean": 1.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3722,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      NeedArgs(\"vl-registry-descendents\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"vl-registry-descendents\", a, 0, 2);",
+   "build_seconds": 0.78,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.0,
+   "seconds": 0.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3722,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      NeedArgs(\"vl-registry-descendents\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"vl-registry-descendents\", a, 1, -2);",
+   "build_seconds": 0.79,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\" T 1) -> an error   [got (\"D8TEST\" \"D8TEST2\") (type 6)]",
+   "test_seconds": 0.01,
+   "seconds": 0.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3723,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      const std::string key = RegKey(NeedStr(\"vl-registry-descendents\", a[0]), true);",
+   "mutated": "      const std::string key = RegKey(NeedStr(\"vl-registry-descendents\", a[0]), false);",
+   "build_seconds": 0.78,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"Software\\\\D8Test\") -> nil   [got (\"SUB1\" \"SUB2\" \"SUB3\") (type 6)]",
+   "test_seconds": 0.01,
+   "seconds": 0.79
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3723,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string key = RegKey(NeedStr(\"vl-registry-descendents\", a[0]), true);",
+   "mutated": "      const std::string key = RegKey(NeedStr(\"vl-registry-descendents\", a[1]), true);",
+   "build_seconds": 0.78,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got error: bad argument type: stringp: nil in vl-registry-descendents]",
+   "test_seconds": 0.01,
+   "seconds": 0.79
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3725,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (self == in.registry_.end()) return Nil();",
+   "mutated": "      if (!(self == in.registry_.end())) return Nil();",
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got nil (type 0)]",
+   "test_seconds": 0.0,
+   "seconds": 0.96
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3725,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (self == in.registry_.end()) return Nil();",
+   "mutated": "      if (self == in.registry_.end()) return {};",
+   "build_seconds": 2.43,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3725:47: error: returning initializer list",
+   "seconds": 2.44
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3727,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (a.size() == 2 && !IsNil(a[1])) {",
+   "mutated": "      if (!(a.size() == 2 && !IsNil(a[1]))) {",
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 0.97
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3727,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (a.size() == 2 && !IsNil(a[1])) {",
+   "mutated": "      if (a.size() != 2 && !IsNil(a[1])) {",
+   "build_seconds": 0.8,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\\\\Sub1\" T) -> (\"ALPHA\" \"V1\")   [got (\"DEEPER\") (type 6)]",
+   "test_seconds": 0.01,
+   "seconds": 0.82
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3728,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        for (const auto& kv : self->second) if (!kv.first.empty()) out.push_back(Str(kv.first));",
+   "mutated": "        for (const auto& kv : self->second) if (kv.first.empty()) out.push_back(Str(kv.first));",
+   "build_seconds": 0.79,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\\\\Sub1\" T) -> (\"ALPHA\" \"V1\")   [got (\"\") (type 6)]",
+   "test_seconds": 0.01,
+   "seconds": 0.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3729,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "        return MakeList(out);",
+   "mutated": "        return {};",
+   "build_seconds": 2.4,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3729:17: error: returning initializer list",
+   "seconds": 2.41
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3731,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      const std::string prefix = key + \"\\\\\";",
+   "mutated": "      const std::string prefix = key - \"\\\\\";",
+   "build_seconds": 2.76,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3731:38: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 2.76
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3733,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() && it->first.compare(0, prefix.size(), prefix) == 0; ++it)",
+   "mutated": "      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() && it->first.compare(0, prefix.size(), prefix) == 1; ++it)",
+   "build_seconds": 0.84,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 0.86
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3733,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() && it->first.compare(0, prefix.size(), prefix) == 0; ++it)",
+   "mutated": "      for (auto it = in.registry_.lower_bound(prefix); it != in.registry_.end() || it->first.compare(0, prefix.size(), prefix) == 0; ++it)",
+   "build_seconds": 0.88,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.0,
+   "seconds": 0.89
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3734,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "        subs.insert(it->first.substr(prefix.size(), it->first.find('\\\\', prefix.size()) - prefix.size()));",
+   "mutated": "        subs.insert(it->first.substr(prefix.size(), it->first.find('\\\\', prefix.size()) + prefix.size()));",
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq19ScriptLisp0347VlRegistryDescendents",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0347 vl-registry-descendents: (vl-registry-descendents \"HKEY_CURRENT_USER\\\\Software\\\\D8Test\") -> (\"SUB1\" \"SUB2\" \"SUB3\")   [got (\"SUB1\" \"SUB1\\\\DEEPER\" \"SUB2\" \"SUB2\\\\DEEP\" \"SUB3\") (type 6)]",
+   "test_seconds": 0.01,
+   "seconds": 0.97
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3736,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#219}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return MakeList(out);",
+   "mutated": "      return {};",
+   "build_seconds": 2.78,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3736:15: error: returning initializer list",
+   "seconds": 2.79
+  }
+ ]
+}

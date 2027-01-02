@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 38,
+  "original": "ms::MkWhole(\"cycles.max_bounces_transparent\", 8, 0, 1024),",
+  "mutated": "ms::MkWhole(\"cycles.max_bounces_transparentx\", 8, 0, 1024),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 38,
+  "original": "ms::MkWhole(\"cycles.max_bounces_transparent\", 8, 0, 1024),",
+  "mutated": "ms::MkWhole(\"ycles.max_bounces_transparent\", 8, 0, 1024),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 38,
+  "original": "ms::MkWhole(\"cycles.max_bounces_transparent\", 8, 0, 1024),",
+  "mutated": "ms::MkWhole(\"cycles.max_bounces_transparent\", 9, 0, 1024),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 38,
+  "original": "ms::MkWhole(\"cycles.max_bounces_transparent\", 8, 0, 1024),",
+  "mutated": "ms::MkWhole(\"cycles.max_bounces_transparent\", 8, 1, 1024),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 38,
+  "original": "ms::MkWhole(\"cycles.max_bounces_transparent\", 8, 0, 1024),",
+  "mutated": "ms::MkWhole(\"cycles.max_bounces_transparent\", 8, 0, 1025),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

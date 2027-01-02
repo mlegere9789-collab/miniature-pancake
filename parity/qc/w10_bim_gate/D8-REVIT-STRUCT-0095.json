@@ -1,0 +1,58 @@
+{
+ "row": "D8-REVIT-STRUCT-0095",
+ "tests": [
+  "extra::Sq10StructRebarMassIsLengthTimesTypeMass",
+  "extra::StructRebarMassFromLength"
+ ],
+ "group_tests": [
+  "extra::Sq10StructRebarMassIsLengthTimesTypeMass",
+  "extra::Sq10StructRebarFixedNumberLayout",
+  "extra::Sq10StructRebarNumberWithSpacingLayout",
+  "extra::Sq10StructFramingCutLength"
+ ],
+ "files": [
+  "dino8-kernel/src/struct_calc.cpp"
+ ],
+ "group": "struct_group",
+ "evidence": "final run",
+ "commit": "1e6724d9d4194707976396f8ecd15edf78351a6c",
+ "seed": "1",
+ "max": 60,
+ "executed_line_count": 34,
+ "mutants_tried": 36,
+ "killed": 34,
+ "survived": 2,
+ "compile_failed": 3,
+ "kill_rate": 0.9444,
+ "first_run": {
+  "tried": 36,
+  "killed": 34,
+  "kill_rate": 0.9444
+ },
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 125,
+   "function": "dino8::kernel::RebarMassPerLength(double, double)",
+   "original": "  if (!(diameter > 0) || !(density > 0)) return 0;",
+   "mutated": "  if (!(diameter >= 0) || !(density > 0)) return 0;",
+   "operator": "relational",
+   "reason": "equivalent: a diameter of 0 gives a mass of 0 either way"
+  },
+  {
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "line": 153,
+   "function": "dino8::kernel::ComputeBarLayout(dino8::kernel::BarLayoutInput const&)",
+   "original": "  const double tol = 1e-9;",
+   "mutated": "  const double tol = 1e-6;",
+   "operator": "literal-tolerance",
+   "reason": "tolerance flip in the maximum-spacing and clear-spacing rules, which these rows do not claim"
+  }
+ ],
+ "reapplied": [],
+ "own_mutants": {
+  "n": 5,
+  "killed": 5,
+  "survivors": []
+ }
+}

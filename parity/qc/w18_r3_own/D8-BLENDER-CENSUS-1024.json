@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 22,
+  "old": "!(radius > 0.0)",
+  "new": "(radius > 0.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 23,
+  "old": "blades < 3",
+  "new": "blades < 4",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 23,
+  "old": "x * x + y * y <= radius * radius",
+  "new": "x * x + y * y <= radius",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 24,
+  "old": "std::cos(kPi / blades)",
+  "new": "std::cos(2.0 * kPi / blades)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 25,
+  "old": "k < blades",
+  "new": "k + 1 < blades",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 26,
+  "old": "(k + 0.5)",
+  "new": "k",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 26,
+  "old": "2.0 * kPi / blades",
+  "new": "kPi / blades",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 27,
+  "old": "> apothem",
+  "new": "> radius",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 27,
+  "old": "return false;",
+  "new": "return true;",
+  "result": "killed"
+ }
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 28,
+"original": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"random\", \"poisson_disk\"}, \"random\"),",
+"mutated": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"random\", \"poisson_disk\"}, \"poisson_disk\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 28,
+"original": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"random\", \"poisson_disk\"}, \"random\"),",
+"mutated": "MkChoice(\"geonode.distribute_points_on_faces.modex\", {\"random\", \"poisson_disk\"}, \"random\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 28,
+"original": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"random\", \"poisson_disk\"}, \"random\"),",
+"mutated": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"randomz\", \"poisson_disk\"}, \"random\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 28,
+"original": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"random\", \"poisson_disk\"}, \"random\"),",
+"mutated": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"random\"}, \"random\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 28,
+"original": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"random\", \"poisson_disk\"}, \"random\"),",
+"mutated": "MkChoice(\"geonode.distribute_points_on_faces.mode\", {\"random\", \"poisson_disk\", \"extra2\"}, \"random\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

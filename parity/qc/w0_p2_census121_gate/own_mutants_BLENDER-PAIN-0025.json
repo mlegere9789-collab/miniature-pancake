@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 81,
+"original": "ms::MkWhole(\"autosave.interval_minutes\", 2, 1, 120),",
+"mutated": "ms::MkWhole(\"autosave.interval_minutes\", 3, 1, 120),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 81,
+"original": "ms::MkWhole(\"autosave.interval_minutes\", 2, 1, 120),",
+"mutated": "ms::MkWhole(\"autosave.interval_minutesx\", 2, 1, 120),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 81,
+"original": "ms::MkWhole(\"autosave.interval_minutes\", 2, 1, 120),",
+"mutated": "ms::MkWhole(\"autosave.interval_minutes\", 2, 2, 120),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 81,
+"original": "ms::MkWhole(\"autosave.interval_minutes\", 2, 1, 120),",
+"mutated": "ms::MkWhole(\"autosave.interval_minutes\", 2, 0, 120),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 81,
+"original": "ms::MkWhole(\"autosave.interval_minutes\", 2, 1, 120),",
+"mutated": "ms::MkWhole(\"autosave.interval_minutes\", 2, 1, 121),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 81,
+"original": "ms::MkWhole(\"autosave.interval_minutes\", 2, 1, 120),",
+"mutated": "ms::MkWhole(\"autosave.interval_minutes\", 2, 1, 119),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 83,
+"original": "mst::MkChoice(\"output.audio_channels\", {\"mono\", \"stereo\", \"surround4\", \"surround51\", \"surround71\"}, \"stereo\"),",
+"mutated": "mst::MkChoice(\"output.audio_channels\", {\"mono\", \"stereo\", \"surround4\", \"surround51\", \"surround71\"}, \"mono\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 83,
+"original": "mst::MkChoice(\"output.audio_channels\", {\"mono\", \"stereo\", \"surround4\", \"surround51\", \"surround71\"}, \"stereo\"),",
+"mutated": "mst::MkChoice(\"output.audio_channelsx\", {\"mono\", \"stereo\", \"surround4\", \"surround51\", \"surround71\"}, \"stereo\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 83,
+"original": "mst::MkChoice(\"output.audio_channels\", {\"mono\", \"stereo\", \"surround4\", \"surround51\", \"surround71\"}, \"stereo\"),",
+"mutated": "mst::MkChoice(\"output.audio_channels\", {\"monoz\", \"stereo\", \"surround4\", \"surround51\", \"surround71\"}, \"stereo\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 83,
+"original": "mst::MkChoice(\"output.audio_channels\", {\"mono\", \"stereo\", \"surround4\", \"surround51\", \"surround71\"}, \"stereo\"),",
+"mutated": "mst::MkChoice(\"output.audio_channels\", {\"mono\", \"stereo\", \"surround4\", \"surround51\"}, \"stereo\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

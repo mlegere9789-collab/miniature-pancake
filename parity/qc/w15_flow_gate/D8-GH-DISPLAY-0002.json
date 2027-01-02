@@ -1,0 +1,191 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq15Flow.cpp:142-153"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp"
+ ],
+ "commit": "1a2cce31e99999c48d4aa1e74e7cd4efee770613",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 24,
+ "baseline": {
+  "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels": {
+   "seconds": 0.01,
+   "checks_ok": 107,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 3,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.75,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 150,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::ColourV(Colour{ch(1, 0), ch(2, 0), ch(3, 0), ch(0, 255)}));",
+   "mutated": "      c.Out(0, Value::ColourV(Colour{ch(1, 0), ch(2, 0), ch(3, 0), ch(0, 256)}));",
+   "operator": "literal-int",
+   "desc": "255 -> 256"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 149,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(int, double)#1}::operator()(int, double) const",
+   "original": "      auto ch = [&](int i, double fb) { return static_cast<float>(std::clamp(c.Num(i, fb), 0.0, 255.0) / 255.0); };",
+   "mutated": "      auto ch = [&](int i, double fb) { return static_cast<float>(std::clamp(c.Num(i, fb), 0.0, 255.0) * 255.0); };",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour ARGB opaque red [solved]: alpha 1.000000 (got 65025.000000)",
+   "killed_by": "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 149,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(int, double)#1}::operator()(int, double) const",
+   "original": "      auto ch = [&](int i, double fb) { return static_cast<float>(std::clamp(c.Num(i, fb), 0.0, 255.0) / 255.0); };",
+   "mutated": "      auto ch = [&](int i, double fb) { return static_cast<float>(std::clamp(c.Num(i, fb), 0.0, -255.0) / 255.0); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour ARGB opaque red [solved]: alpha 1.000000 (got -1.000000)",
+   "killed_by": "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 150,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::ColourV(Colour{ch(1, 0), ch(2, 0), ch(3, 0), ch(0, 255)}));",
+   "mutated": "      c.Out(0, Value::ColourV(Colour{ch(1, 0), ch(-2, 0), ch(3, 0), ch(0, 255)}));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour ARGB all different [solved]: green 0.125490 (got 0.000000)",
+   "killed_by": "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp :: dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(int, double)#1}::operator()(int, double) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp :: dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 23.7,
+  "per_mutant_wall": 5.9,
+  "per_mutant_worker_mean": 5.9,
+  "build_mean": 5.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 149,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(int, double)#1}::operator()(int, double) const",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "      auto ch = [&](int i, double fb) { return static_cast<float>(std::clamp(c.Num(i, fb), 0.0, 255.0) / 255.0); };",
+   "mutated": "      auto ch = [&](int i, double fb) { return static_cast<float>(std::clamp(c.Num(i, fb), 0.0, 255.0) * 255.0); };",
+   "build_seconds": 6.04,
+   "killed_by": "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour ARGB opaque red [solved]: alpha 1.000000 (got 65025.000000)",
+   "test_seconds": 0.01,
+   "seconds": 6.07
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 149,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const::{lambda(int, double)#1}::operator()(int, double) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255.0",
+   "original": "      auto ch = [&](int i, double fb) { return static_cast<float>(std::clamp(c.Num(i, fb), 0.0, 255.0) / 255.0); };",
+   "mutated": "      auto ch = [&](int i, double fb) { return static_cast<float>(std::clamp(c.Num(i, fb), 0.0, -255.0) / 255.0); };",
+   "build_seconds": 5.48,
+   "killed_by": "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour ARGB opaque red [solved]: alpha 1.000000 (got -1.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 150,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "255 -> 256",
+   "original": "      c.Out(0, Value::ColourV(Colour{ch(1, 0), ch(2, 0), ch(3, 0), ch(0, 255)}));",
+   "mutated": "      c.Out(0, Value::ColourV(Colour{ch(1, 0), ch(2, 0), ch(3, 0), ch(0, 256)}));",
+   "build_seconds": 6.22,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 6.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 150,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      c.Out(0, Value::ColourV(Colour{ch(1, 0), ch(2, 0), ch(3, 0), ch(0, 255)}));",
+   "mutated": "      c.Out(0, Value::ColourV(Colour{ch(1, 0), ch(-2, 0), ch(3, 0), ch(0, 255)}));",
+   "build_seconds": 5.84,
+   "killed_by": "extra::Sq15FlowColourArgbKeepsAlphaAndScalesChannels",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour ARGB all different [solved]: green 0.125490 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.86
+  }
+ ]
+}

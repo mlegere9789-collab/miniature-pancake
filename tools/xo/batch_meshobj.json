@@ -1,0 +1,836 @@
+{
+ "batch_id": "p2-meshobj",
+ "branch": "w0-p2-meshobj",
+ "scope_note": "These credits cover new kernel functions (src/meshobj_sq32.cpp) for ordered stacks with an active item (modifier add, remove, move, move to index, clear, set active), material slots with the face indices they renumber, hair-curve sets (cyclic toggle, delete, duplicate, switch direction, subdivide, clear tilt, separate, circle, select ends, more and less) and polygon-soup edits (delete, extrude vertices, selection-mode flush, seam and sharp marks), plus the existing Hide and Reveal functions of src/objops_sq29.cpp, pinned by closed-form tables from an independent Python oracle; none claims equality with Blender output data.",
+ "claim_map": {
+  "file": "dino8-kernel/src/meshobj_sq32.cpp",
+  "note": "Claimed code: every code line of src/meshobj_sq32.cpp (lines 1-12 are includes and the namespace opener; 89, 155-156 and 556-557 hold only comments, blank lines or closing braces) lies in one of the four gated ranges, and the lines of src/objops_sq29.cpp named below. Each range was gated with every mutant the tool generates for it, seed 21, at the branch tip. Survivors (all equivalent, proofs in the mutants file): L86 Key: '<' to '<=' is equivalent: the two branches differ only when a == b, and then both return the pair (a, a); a soup never has a repeated corner (refused) and an edge item (a, a) is refused as 'no such edge' on either branch; L110 StackRemove: '>' to '>=' is equivalent: the branch is the else of 'stack.active == index', so active == index cannot reach it and > and >= give the same result; L145 StackClear: 'return Stack();' to 'return {};' is equivalent: both build the same value-initialised empty stack; L519 SelectionFlush: '&&' to '||' in 'from == Edge && to == Face' is equivalent: the branches before it consume every pair that has from == Vertex or (Edge, Vertex), and equal kinds return early, so the only pairs that reach it are (Edge, Face), (Face, Vertex) and (Face, Edge); of these 'from == Edge || to == Face' is true exactly for (Edge, Face), as before",
+  "tests_run": "all 29 FamMeshObj tests against every range",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "file": "dino8-kernel/src/meshobj_sq32.cpp",
+    "lines": "13-154",
+    "what": "shared helpers (CheckStack, CheckIndex, SwappedIndex, CheckCurves, CheckPointFlags, CopyCurve, Lerp, CheckSoup, Key) and StackAdd, StackRemove, StackMove, StackMoveToIndex, StackClear, StackSetActive",
+    "relied_on_by": "every row (helpers)",
+    "rows": [
+     "D8-BLENDER-OBJECT-0116",
+     "D8-BLENDER-OBJECT-0126",
+     "D8-BLENDER-OBJECT-0125",
+     "D8-BLENDER-OBJECT-0123",
+     "D8-BLENDER-OBJECT-0124",
+     "D8-BLENDER-OBJECT-0128",
+     "D8-BLENDER-OBJECT-0127",
+     "D8-BLENDER-OBJECT-0103",
+     "D8-BLENDER-OBJECT-0108",
+     "D8-BLENDER-OBJECT-0107",
+     "D8-BLENDER-OBJECT-0109",
+     "D8-BLENDER-CURVES-0007",
+     "D8-BLENDER-CURVES-0008",
+     "D8-BLENDER-CURVES-0010",
+     "D8-BLENDER-CURVES-0030",
+     "D8-BLENDER-CURVES-0031",
+     "D8-BLENDER-CURVES-0024",
+     "D8-BLENDER-CURVES-0028",
+     "D8-BLENDER-CURVES-0002",
+     "D8-BLENDER-CURVES-0018",
+     "D8-BLENDER-CURVES-0022",
+     "D8-BLENDER-CURVES-0019",
+     "D8-BLENDER-MESH-0020",
+     "D8-BLENDER-MESH-0050",
+     "D8-BLENDER-MESH-0132"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_meshobj_gate/slots_curves.json",
+    "file": "dino8-kernel/src/meshobj_sq32.cpp",
+    "lines": "156-342",
+    "what": "CheckSlots, SlotAdd, SlotRemove, SlotMove, SlotRemoveAll, CurvesToggleCyclic, CurvesDelete, CurvesDuplicate, CurvesReverse, CurvesSubdivide, CurvesClearTilt, CurvesSeparate, CurvesAddCircle",
+    "rows": [
+     "D8-BLENDER-OBJECT-0103",
+     "D8-BLENDER-OBJECT-0108",
+     "D8-BLENDER-OBJECT-0107",
+     "D8-BLENDER-OBJECT-0109",
+     "D8-BLENDER-CURVES-0007",
+     "D8-BLENDER-CURVES-0008",
+     "D8-BLENDER-CURVES-0010",
+     "D8-BLENDER-CURVES-0030",
+     "D8-BLENDER-CURVES-0031",
+     "D8-BLENDER-CURVES-0024",
+     "D8-BLENDER-CURVES-0028",
+     "D8-BLENDER-CURVES-0002"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_meshobj_gate/point_select.json",
+    "file": "dino8-kernel/src/meshobj_sq32.cpp",
+    "lines": "345-398",
+    "what": "PointsSelectEnds, PointsSelectMore, PointsSelectLess",
+    "rows": [
+     "D8-BLENDER-CURVES-0018",
+     "D8-BLENDER-CURVES-0022",
+     "D8-BLENDER-CURVES-0019"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_meshobj_gate/soups.json",
+    "file": "dino8-kernel/src/meshobj_sq32.cpp",
+    "lines": "400-555",
+    "what": "EdgeList, SoupDelete, SoupExtrudeVertices, SelectionFlush, MarkEdges",
+    "rows": [
+     "D8-BLENDER-MESH-0020",
+     "D8-BLENDER-MESH-0050",
+     "D8-BLENDER-MESH-0132",
+     "D8-BLENDER-MESH-0075",
+     "D8-BLENDER-MESH-0076"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_meshobj_gate/hide_reveal.json",
+    "file": "dino8-kernel/src/objops_sq29.cpp",
+    "lines": "11-16,172-198",
+    "what": "Refuse, CheckSize, CheckVisibility, HideElements, RevealElements (existing code, now pinned for the mesh rows)",
+    "rows": [
+     "D8-BLENDER-MESH-0063",
+     "D8-BLENDER-MESH-0112"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-OBJECT-0116",
+   "tests": [
+    "extra::FamMeshObjModifierAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table stack (empty and up to four items, every active index) the result is the old list followed by the new id with the new item active"
+    },
+    {
+     "id": "c2",
+     "text": "an id already present and each kind of invalid stack are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7001"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0126",
+   "tests": [
+    "extra::FamMeshObjModifierRemove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table stack, every index and every active index the remaining ids and the active item equal the independently computed ones"
+    },
+    {
+     "id": "c2",
+     "text": "an index below 0 or at the size, removal from an empty stack and each kind of invalid stack are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json"
+   ],
+   "own_mutants": 23,
+   "own_killed": 22,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7002"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0125",
+   "tests": [
+    "extra::FamMeshObjModifierMoveUp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table stack, every index and every active index the new order and the active item equal the independently computed ones, the end positions included"
+    },
+    {
+     "id": "c2",
+     "text": "an index outside the list, a step other than -1 or 1 and each kind of invalid stack are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json"
+   ],
+   "own_mutants": 27,
+   "own_killed": 27,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7003"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0123",
+   "tests": [
+    "extra::FamMeshObjModifierMoveDown"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table stack, every index and every active index the new order and the active item equal the independently computed ones, the end positions included"
+    },
+    {
+     "id": "c2",
+     "text": "an index outside the list, a step other than -1 or 1 and each kind of invalid stack are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json"
+   ],
+   "own_mutants": 27,
+   "own_killed": 27,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7004"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0124",
+   "tests": [
+    "extra::FamMeshObjModifierMoveToIndex"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table stack, every index, every target and every active index the new order and the active item equal the independently computed ones (including index equal to target)"
+    },
+    {
+     "id": "c2",
+     "text": "an index or target outside the list and each kind of invalid stack are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json"
+   ],
+   "own_mutants": 13,
+   "own_killed": 13,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7005"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0128",
+   "tests": [
+    "extra::FamMeshObjModifiersClear"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table stack the result is the empty stack with active index -1"
+    },
+    {
+     "id": "c2",
+     "text": "each kind of invalid stack is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7006"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0127",
+   "tests": [
+    "extra::FamMeshObjModifierSetActive"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table stack, every index and every previous active index the order is unchanged and the active index equals the given index"
+    },
+    {
+     "id": "c2",
+     "text": "an index outside the list, an empty stack and each kind of invalid stack are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7007"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0103",
+   "tests": [
+    "extra::FamMeshObjMaterialSlotAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table state the slot list gains the new id at the end with that slot active and the face indices are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "a repeated slot id, a face on a missing slot and each kind of invalid slot list are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7008"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0108",
+   "tests": [
+    "extra::FamMeshObjMaterialSlotRemove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table state and every index the slot list, the active slot and the face indices equal the independently computed ones (faces tracked by the id of their slot)"
+    },
+    {
+     "id": "c2",
+     "text": "an index outside the list, nothing to remove, a face on a missing slot and each kind of invalid slot list are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 17,
+   "own_killed": 17,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7009"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0107",
+   "tests": [
+    "extra::FamMeshObjMaterialSlotMove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table state, every index and both steps the slot order, the active slot and the face indices equal the independently computed ones (faces tracked by the id of their slot), the end positions included"
+    },
+    {
+     "id": "c2",
+     "text": "an index outside the list, a step other than -1 or 1, a face on a missing slot and each kind of invalid slot list are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 12,
+   "own_killed": 12,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7010"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0109",
+   "tests": [
+    "extra::FamMeshObjMaterialSlotsRemoveAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table state the result has no slot, active index -1 and all face indices 0"
+    },
+    {
+     "id": "c2",
+     "text": "a face on a missing slot and each kind of invalid slot list are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7011"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0007",
+   "tests": [
+    "extra::FamMeshObjCurvesCyclicToggle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table set returns the independently computed flags with positions, tilts, counts and selection unchanged, the 2-point and 3-point boundary and the unselected curves included"
+    },
+    {
+     "id": "c2",
+     "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7012"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0008",
+   "tests": [
+    "extra::FamMeshObjCurvesDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table set returns the independently computed remaining curves (selection cleared), including the empty result and the unchanged result of nothing selected"
+    },
+    {
+     "id": "c2",
+     "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7013"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0010",
+   "tests": [
+    "extra::FamMeshObjCurvesDuplicate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table set returns the originals (deselected) followed by the selected copies, including the unchanged result of nothing selected"
+    },
+    {
+     "id": "c2",
+     "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 19,
+   "own_killed": 19,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7014"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0030",
+   "tests": [
+    "extra::FamMeshObjCurvesSwitchDirection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table set returns the independently computed reversed point and tilt lists for the selected curves only"
+    },
+    {
+     "id": "c2",
+     "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 17,
+   "own_killed": 17,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7015"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0031",
+   "tests": [
+    "extra::FamMeshObjCurvesClearTilt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table set returns tilt 0 on the points of selected curves and the original tilt elsewhere"
+    },
+    {
+     "id": "c2",
+     "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7016"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0024",
+   "tests": [
+    "extra::FamMeshObjCurvesSeparate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table set returns the independently computed pair of sets, including an empty first set (nothing selected) and an empty second set (all selected)"
+    },
+    {
+     "id": "c2",
+     "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 13,
+   "own_killed": 13,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7017"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0028",
+   "tests": [
+    "extra::FamMeshObjCurvesSubdivide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with one cut every table set returns the independently computed points and tilts (midpoints), selected and unselected curves, open, closed and single-point curves"
+    },
+    {
+     "id": "c2",
+     "text": "with 2, 3, 5 and 64 cuts the interpolation fractions, new counts and tilts equal the independently computed ones"
+    },
+    {
+     "id": "c3",
+     "text": "cuts of 0, -1 and 65, and an inconsistent curve set are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 73,
+   "own_killed": 73,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7018"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0002",
+   "tests": [
+    "extra::FamMeshObjCurvesAddCircle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table circle returns n points on the circle at the closed-form angles (within 1e-12), one cyclic selected curve, tilts 0"
+    },
+    {
+     "id": "c2",
+     "text": "2 or fewer points, radius 0, negative, NaN or infinite are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/slots_curves.json"
+   ],
+   "own_mutants": 41,
+   "own_killed": 41,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7019"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0018",
+   "tests": [
+    "extra::FamMeshObjCurvesSelectEnds"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table layout, selection pattern and (first, last) pair returns the independently computed flags, with caps at the curve length and cyclic curves unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong length, a cyclic curve of 2 points and a curve without points are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/point_select.json"
+   ],
+   "own_mutants": 32,
+   "own_killed": 32,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7020"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0022",
+   "tests": [
+    "extra::FamMeshObjCurvesSelectMore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table layout and selection pattern returns the independently computed flags, with wrap-round on closed curves and no spill across curves"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong length, a cyclic curve of 2 points and a curve without points are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/point_select.json"
+   ],
+   "own_mutants": 45,
+   "own_killed": 45,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7021"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVES-0019",
+   "tests": [
+    "extra::FamMeshObjCurvesSelectLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every table layout and selection pattern returns the independently computed flags, with wrap-round on closed curves and single-point curves staying selected"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong length, a cyclic curve of 2 points and a curve without points are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/point_select.json"
+   ],
+   "own_mutants": 43,
+   "own_killed": 43,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7022"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0020",
+   "tests": [
+    "extra::FamMeshObjMeshDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "deleting vertices returns the independently computed surviving faces with renumbered corners and surviving positions on every table soup"
+    },
+    {
+     "id": "c2",
+     "text": "deleting edges (either vertex order, repeats) returns the independently computed surviving faces with all vertices kept"
+    },
+    {
+     "id": "c3",
+     "text": "deleting faces returns the independently computed face list with all vertices kept"
+    },
+    {
+     "id": "c4",
+     "text": "ids out of range, an odd edge list, a missing edge and an invalid soup are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/soups.json"
+   ],
+   "own_mutants": 78,
+   "own_killed": 78,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7023"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0050",
+   "tests": [
+    "extra::FamMeshObjMeshExtrudeVertices"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "on every table soup and vertex list the new vertex ids, new edges and positions equal the independently computed ones, repeats and order of the list not mattering"
+    },
+    {
+     "id": "c2",
+     "text": "a vertex id out of range and each kind of invalid soup are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/soups.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7024"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0132",
+   "tests": [
+    "extra::FamMeshObjMeshSelectMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the edge list of every table soup is the sorted list of distinct unordered corner pairs"
+    },
+    {
+     "id": "c2",
+     "text": "every conversion between the three kinds on every table soup and selection pattern equals the independently computed flags, with the all-corners rule firing on whole faces and edges"
+    },
+    {
+     "id": "c3",
+     "text": "the same-kind conversion returns the flags unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "a flag list of the wrong length and each kind of invalid soup are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/stack_helpers.json",
+    "parity/qc/w0_p2_meshobj_gate/soups.json"
+   ],
+   "own_mutants": 106,
+   "own_killed": 105,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7025"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0075",
+   "tests": [
+    "extra::FamMeshObjMeshMarkSeam"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table of seam and sharp flags, every selection pattern of up to 4 edges and both settings the flags equal the independently computed ones, the other kind untouched"
+    },
+    {
+     "id": "c2",
+     "text": "lists of different lengths are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/soups.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7026"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0076",
+   "tests": [
+    "extra::FamMeshObjMeshMarkSharp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table of seam and sharp flags, every selection pattern of up to 4 edges and both settings the flags equal the independently computed ones, the other kind untouched"
+    },
+    {
+     "id": "c2",
+     "text": "lists of different lengths are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/soups.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7027"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0063",
+   "tests": [
+    "extra::FamMeshObjMeshHide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table state and both options the hidden and selected lists equal the independently computed ones"
+    },
+    {
+     "id": "c2",
+     "text": "an element that is hidden and selected and lists of different lengths are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/hide_reveal.json"
+   ],
+   "own_mutants": 11,
+   "own_killed": 11,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7028"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0112",
+   "tests": [
+    "extra::FamMeshObjMeshReveal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for every table state and both options the hidden and selected lists equal the independently computed ones"
+    },
+    {
+     "id": "c2",
+     "text": "an element that is hidden and selected and lists of different lengths are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshobj_gate/hide_reveal.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7029"
+   ]
+  }
+ ]
+}

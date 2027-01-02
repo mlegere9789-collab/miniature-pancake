@@ -1,0 +1,20 @@
+[
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 29,
+  "kind": "equivalent",
+  "reason": "AliasTrim leading-blank loop: with 'a <= b' the one extra step is at a == b == size, where s[a] is the terminating NUL of a std::string (a valid read for a const string, not a space), so the loop stops as before; with 'a + 1 < b' the loop can stop one position early only when that last position is a space and every position before it was a space too (the whole text is blank), and then the trailing loop that follows moves b down to a, so the returned text is empty exactly as before"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 42,
+  "kind": "equivalent",
+  "reason": "AliasTable::Load line loop: the mutants skip the pass at pos == size (a text that ends in a newline, or the empty text); in that pass nl becomes npos then size, the line is the empty string and is skipped by the empty-line test, and pos is then moved past the end, so skipping it changes nothing"
+ },
+ {
+  "file": "cad2d_census104_alias.h",
+  "line": 144,
+  "kind": "equivalent",
+  "reason": "AliasEditor::Apply line loop: the mutants skip the pass at pos == size (a text that ends in a newline, or the empty text); in that pass the line is the empty string, which the empty-line test skips, and pos is then moved past the end, so skipping it changes nothing"
+ }
+]

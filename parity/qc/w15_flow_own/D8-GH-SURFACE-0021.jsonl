@@ -1,0 +1,7 @@
+{"row": "D8-GH-SURFACE-0021", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "inward solid not turned", "result": "killed", "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"}
+{"row": "D8-GH-SURFACE-0021", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "Ixx and Iyy swapped", "result": "killed", "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"}
+{"row": "D8-GH-SURFACE-0021", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "principal descending", "result": "killed", "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"}
+{"row": "D8-GH-SURFACE-0021", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "gyration order", "result": "killed", "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"}
+{"row": "D8-GH-SURFACE-0021", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "open mesh accepted", "result": "killed", "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"}
+{"row": "D8-GH-SURFACE-0021", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "centroid not reported", "result": "killed", "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"}
+{"row": "D8-GH-SURFACE-0021", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "products order", "result": "killed", "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"}

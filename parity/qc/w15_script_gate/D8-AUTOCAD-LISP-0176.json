@@ -1,0 +1,105 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0176",
+ "tests": [
+  "extra::Sq23ScriptLisp0176Gcd"
+ ],
+ "group_run": "grp_bits.json (tests extra::Sq23ScriptLisp0229Logand,extra::Sq23ScriptLisp0230Logior,extra::Sq23ScriptLisp0231Lsh,extra::Sq23ScriptLisp0176Gcd,extra::Sq23ScriptLisp0128Boole, lines ['Lisp.cpp:3596-3606,3609-3619,3621-3627,3630-3645'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "35495326a074c989ab90190962238acc22c045ee",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3621,
+   3627
+  ]
+ ],
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3622,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#197}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      NeedArgs(\"gcd\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"gcd\", a, -2, 2);",
+   "build_seconds": 79.65,
+   "killed_by": "extra::Sq23ScriptLisp0176Gcd",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0176 gcd: (gcd 81 57) -> integer 3   [got error: too few arguments to gcd]",
+   "test_seconds": 0.13,
+   "seconds": 79.82
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3623,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#197}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      long long x = NeedInt(\"gcd\", a[0]), y = NeedInt(\"gcd\", a[1]);",
+   "mutated": "      long long x = NeedInt(\"gcd\", a[0]), y = NeedInt(\"gcd\", a[2]);",
+   "build_seconds": 80.56,
+   "killed_by": "extra::Sq23ScriptLisp0176Gcd",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0176 gcd: (gcd 81 57) -> integer 3   [got error: bad argument type: integerp: nil in gcd]",
+   "test_seconds": 0.12,
+   "seconds": 80.7
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3626,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#197}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Int(x);",
+   "mutated": "      return {};",
+   "build_seconds": 13.89,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3626:15: error: returning initializer list",
+   "seconds": 14.04
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3624,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#197}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (x <= 0 || y <= 0) Fail(\"bad argument value: gcd needs positive integers\");",
+   "mutated": "      if (x <= 1 || y <= 0) Fail(\"bad argument value: gcd needs positive integers\");",
+   "build_seconds": 85.75,
+   "killed_by": "extra::Sq23ScriptLisp0176Gcd",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0176 gcd: (gcd 1 1) -> integer 1   [got error: bad argument value: gcd needs positive integers]",
+   "test_seconds": 0.16,
+   "seconds": 86.0
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3625,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#197}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      while (y != 0) { const long long r = x % y; x = y; y = r; }",
+   "mutated": "      while (y != 1) { const long long r = x % y; x = y; y = r; }",
+   "build_seconds": 88.24,
+   "killed_by": "extra::Sq23ScriptLisp0176Gcd",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8",
+   "test_seconds": 0.08,
+   "seconds": 88.36
+  }
+ ]
+}

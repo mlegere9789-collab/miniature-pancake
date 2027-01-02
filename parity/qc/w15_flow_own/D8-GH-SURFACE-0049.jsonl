@@ -1,0 +1,10 @@
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "corners not ordered (swap/mixed corners)", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "wrong default of Corner B", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "unwelded box instead of valid solid", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "infinite corner not refused", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "box taller than the corners", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "x thickness limit raised", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "x thickness limit exclusive", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "y thickness limit raised", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "z thickness limit raised", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}
+{"row": "D8-GH-SURFACE-0049", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "z thickness limit exclusive", "result": "killed", "killed_by": "extra::Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder"}

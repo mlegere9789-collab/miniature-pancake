@@ -1,0 +1,7 @@
+{"row": "D8-GH-VECTOR-0067", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "z takes the y draw", "result": "killed", "killed_by": "extra::Sq21FlowPopulate3DIsSeededUniformAndInsideTheBox"}
+{"row": "D8-GH-VECTOR-0067", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "x and y draws swapped", "result": "killed", "killed_by": "extra::Sq21FlowPopulate3DIsSeededUniformAndInsideTheBox"}
+{"row": "D8-GH-VECTOR-0067", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "seed offset by one", "result": "killed", "killed_by": "extra::Sq21FlowPopulate3DIsSeededUniformAndInsideTheBox"}
+{"row": "D8-GH-VECTOR-0067", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "count 100000 refused", "result": "killed", "killed_by": "extra::Sq21FlowPopulate3DIsSeededUniformAndInsideTheBox"}
+{"row": "D8-GH-VECTOR-0067", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "default seed 2", "result": "killed", "killed_by": "extra::Sq21FlowPopulate3DIsSeededUniformAndInsideTheBox"}
+{"row": "D8-GH-VECTOR-0067", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "reversed z range ignored", "result": "killed", "killed_by": "extra::Sq21FlowPopulate3DIsSeededUniformAndInsideTheBox"}
+{"row": "D8-GH-VECTOR-0067", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "seed -1 accepted", "result": "killed", "killed_by": "extra::Sq21FlowPopulate3DIsSeededUniformAndInsideTheBox"}

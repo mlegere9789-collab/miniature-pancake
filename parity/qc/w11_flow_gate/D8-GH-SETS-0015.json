@@ -1,0 +1,453 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11FlowPartitionListChunks"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "dino8-app/src/flow/FlowNodesCore.cpp:268-285"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCore.cpp"
+ ],
+ "commit": "31cee206015215e1e99ad0ccd944f928af0464ed",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 27,
+ "baseline": {
+  "extra::Sq11FlowPartitionListChunks": {
+   "seconds": 0.01,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11FlowPartitionListChunks"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 12,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 1,
+ "crash_killed": 3,
+ "kill_rate": 0.9231,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 277,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (size_t i = 0; i < l.size(); i += static_cast<size_t>(size)) {",
+   "mutated": "      for (size_t i = 0; i <= l.size(); i += static_cast<size_t>(size)) {",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 274,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const std::vector<Value>& l = c.List(0);",
+   "mutated": "      const std::vector<Value>& l = c.List(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 275,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int size = std::max(1, c.Int(1));",
+   "mutated": "      const int size = std::max(-1, c.Int(1));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 275,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int size = std::max(1, c.Int(1));",
+   "mutated": "      const int size = std::max(1, c.Int(2));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;0}[0];{0;1}[1];{0;2}[2];{0;3}[3];{0;4}[4];{0;5}[5];{0;6}[6];{0;7}[7];{0;8}[8];{0;9}[9]",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 276,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      int branch = 0;",
+   "mutated": "      int branch = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;1}[0,1,2];{0;2}[3,4,5];{0;3}[6,7,8];{0;4}[9]",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 277,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (size_t i = 0; i < l.size(); i += static_cast<size_t>(size)) {",
+   "mutated": "      for (size_t i = 1; i < l.size(); i += static_cast<size_t>(size)) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;0}[1,2,3];{0;1}[4,5,6];{0;2}[7,8,9]",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 278,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (size_t k = i; k < l.size() && k < i + static_cast<size_t>(size); ++k) {",
+   "mutated": "        for (size_t k = i; k < l.size() || k < i + static_cast<size_t>(size); ++k) {",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq11FlowPartitionListChunks threw an uncaught exception instead of completing (std::bad_alloc)",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 278,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (size_t k = i; k < l.size() && k < i + static_cast<size_t>(size); ++k) {",
+   "mutated": "        for (size_t k = i; k < l.size() && k < i - static_cast<size_t>(size); ++k) {",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;0}[0,1,2,3,4,5,6,7,8,9]",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 280,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          c.outputs.resize(1);",
+   "mutated": "          ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 280,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          c.outputs.resize(1);",
+   "mutated": "          c.outputs.resize(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 281,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          c.outputs[0].push_back({p, l[k]});",
+   "mutated": "          c.outputs[1].push_back({p, l[k]});",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 281,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "          c.outputs[0].push_back({p, l[k]});",
+   "mutated": "          ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 283,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        ++branch;",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;0}[0,1,2,3,4,5,6,7,8,9]",
+   "killed_by": "extra::Sq11FlowPartitionListChunks"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCore.cpp :: dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 12,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 79.9,
+  "per_mutant_wall": 6.1,
+  "per_mutant_worker_mean": 6.1,
+  "build_mean": 4.6,
+  "test_mean": 1.6,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 274,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::vector<Value>& l = c.List(0);",
+   "mutated": "      const std::vector<Value>& l = c.List(1);",
+   "build_seconds": 4.56,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got",
+   "test_seconds": 0.01,
+   "seconds": 4.58
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 275,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const int size = std::max(1, c.Int(1));",
+   "mutated": "      const int size = std::max(-1, c.Int(1));",
+   "build_seconds": 4.41,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 24.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 275,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const int size = std::max(1, c.Int(1));",
+   "mutated": "      const int size = std::max(1, c.Int(2));",
+   "build_seconds": 4.34,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;0}[0];{0;1}[1];{0;2}[2];{0;3}[3];{0;4}[4];{0;5}[5];{0;6}[6];{0;7}[7];{0;8}[8];{0;9}[9]",
+   "test_seconds": 0.01,
+   "seconds": 4.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 276,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      int branch = 0;",
+   "mutated": "      int branch = 1;",
+   "build_seconds": 4.58,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;1}[0,1,2];{0;2}[3,4,5];{0;3}[6,7,8];{0;4}[9]",
+   "test_seconds": 0.01,
+   "seconds": 4.61
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 277,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (size_t i = 0; i < l.size(); i += static_cast<size_t>(size)) {",
+   "mutated": "      for (size_t i = 1; i < l.size(); i += static_cast<size_t>(size)) {",
+   "build_seconds": 4.39,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;0}[1,2,3];{0;1}[4,5,6];{0;2}[7,8,9]",
+   "test_seconds": 0.01,
+   "seconds": 4.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 277,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      for (size_t i = 0; i < l.size(); i += static_cast<size_t>(size)) {",
+   "mutated": "      for (size_t i = 0; i <= l.size(); i += static_cast<size_t>(size)) {",
+   "build_seconds": 4.57,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 4.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 278,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "        for (size_t k = i; k < l.size() && k < i + static_cast<size_t>(size); ++k) {",
+   "mutated": "        for (size_t k = i; k < l.size() || k < i + static_cast<size_t>(size); ++k) {",
+   "build_seconds": 4.55,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq11FlowPartitionListChunks threw an uncaught exception instead of completing (std::bad_alloc)",
+   "test_seconds": 0.01,
+   "seconds": 4.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 278,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        for (size_t k = i; k < l.size() && k < i + static_cast<size_t>(size); ++k) {",
+   "mutated": "        for (size_t k = i; k < l.size() && k < i - static_cast<size_t>(size); ++k) {",
+   "build_seconds": 5.17,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;0}[0,1,2,3,4,5,6,7,8,9]",
+   "test_seconds": 0.01,
+   "seconds": 5.19
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 280,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "          c.outputs.resize(1);",
+   "mutated": "          ;",
+   "build_seconds": 4.67,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 4.68
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 280,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "          c.outputs.resize(1);",
+   "mutated": "          c.outputs.resize(0);",
+   "build_seconds": 4.44,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.0,
+   "seconds": 4.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 281,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "          c.outputs[0].push_back({p, l[k]});",
+   "mutated": "          c.outputs[1].push_back({p, l[k]});",
+   "build_seconds": 4.91,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 4.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 281,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "          c.outputs[0].push_back({p, l[k]});",
+   "mutated": "          ;",
+   "build_seconds": 4.35,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got",
+   "test_seconds": 0.01,
+   "seconds": 4.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 283,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        ++branch;",
+   "mutated": "        ;",
+   "build_seconds": 4.61,
+   "killed_by": "extra::Sq11FlowPartitionListChunks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Partition List size 3 [solved]: {0;0}[0,1,2];{0;1}[3,4,5];{0;2}[6,7,8];{0;3}[9] got {0;0}[0,1,2,3,4,5,6,7,8,9]",
+   "test_seconds": 0.01,
+   "seconds": 4.63
+  }
+ ]
+}

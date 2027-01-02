@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 89,
+"original": "ms::MkChoice(\"gpencil.stroke_cap\", {\"round\", \"flat\"}, \"round\"),",
+"mutated": "ms::MkChoice(\"gpencil.stroke_cap\", {\"round\", \"flat\"}, \"flat\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 89,
+"original": "ms::MkChoice(\"gpencil.stroke_cap\", {\"round\", \"flat\"}, \"round\"),",
+"mutated": "ms::MkChoice(\"gpencil.stroke_capx\", {\"round\", \"flat\"}, \"round\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 89,
+"original": "ms::MkChoice(\"gpencil.stroke_cap\", {\"round\", \"flat\"}, \"round\"),",
+"mutated": "ms::MkChoice(\"gpencil.stroke_cap\", {\"roundz\", \"flat\"}, \"round\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 89,
+"original": "ms::MkChoice(\"gpencil.stroke_cap\", {\"round\", \"flat\"}, \"round\"),",
+"mutated": "ms::MkChoice(\"gpencil.stroke_cap\", {\"round\"}, \"round\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 89,
+"original": "ms::MkChoice(\"gpencil.stroke_cap\", {\"round\", \"flat\"}, \"round\"),",
+"mutated": "ms::MkChoice(\"gpencil.stroke_cap\", {\"round\", \"flat\", \"zz\"}, \"round\"),",
+"status": "killed",
+"round": "word added"
+}
+]

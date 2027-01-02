@@ -1,0 +1,19 @@
+{
+ "row": "D8-REVIT-REQ-0040",
+ "group": "sel_hide",
+ "group_file": "parity/qc/w9_ux_gate/sel_hide.json",
+ "tests": [
+  "extra::Sq9UxHideIsolateByTypeAndSelection"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_select.cpp"
+ ],
+ "mutants_tried": 60,
+ "killed": 60,
+ "survived": 0,
+ "compile_failed": 0,
+ "kill_rate": 1.0,
+ "seed": 1,
+ "survivors": [],
+ "survivors_note": ""
+}

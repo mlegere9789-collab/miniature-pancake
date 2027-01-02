@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 63,
+"original": "MkSwitch(\"archive.include_history\", true),",
+"mutated": "MkSwitch(\"archive.include_history\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 63,
+"original": "MkSwitch(\"archive.include_history\", true),",
+"mutated": "MkSwitch(\"archive.include_historyx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

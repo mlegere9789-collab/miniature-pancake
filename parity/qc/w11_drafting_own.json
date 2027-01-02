@@ -1,0 +1,147 @@
+{
+ "D8-AUTOCAD-SNAP-0047": {
+  "tried": 9,
+  "killed": 9,
+  "survivors": []
+ },
+ "D8-AUTOCAD-SNAP-0049": {
+  "tried": 7,
+  "killed": 7,
+  "survivors": []
+ },
+ "D8-AUTOCAD-SNAP-0034": {
+  "tried": 9,
+  "killed": 9,
+  "survivors": []
+ },
+ "D8-AUTOCAD-SNAP-0038": {
+  "tried": 13,
+  "killed": 13,
+  "survivors": []
+ },
+ "D8-AUTOCAD-LAYER-0019": {
+  "tried": 10,
+  "killed": 10,
+  "survivors": []
+ },
+ "D8-AUTOCAD-PLOT-0025": {
+  "tried": 22,
+  "killed": 22,
+  "survivors": []
+ },
+ "D8-AUTOCAD-PLOT-0004": {
+  "tried": 20,
+  "killed": 20,
+  "survivors": []
+ },
+ "D8-AUTOCAD-CENSUS-1169": {
+  "tried": 10,
+  "killed": 10,
+  "survivors": []
+ },
+ "D8-AUTOCAD-LAYER-0050": {
+  "tried": 15,
+  "killed": 14,
+  "survivors": [
+   "too wide a value not refused"
+  ]
+ },
+ "D8-AUTOCAD-CMDLINE-0172": {
+  "tried": 16,
+  "killed": 16,
+  "survivors": []
+ },
+ "D8-AUTOCAD-CENSUS-0120": {
+  "tried": 6,
+  "killed": 6,
+  "survivors": []
+ },
+ "D8-AUTOCAD-CENSUS-0057": {
+  "tried": 5,
+  "killed": 5,
+  "survivors": []
+ },
+ "D8-AUTOCAD-CENSUS-0011": {
+  "tried": 5,
+  "killed": 5,
+  "survivors": []
+ },
+ "D8-AUTOCAD-TEXT-0073": {
+  "tried": 29,
+  "killed": 29,
+  "survivors": []
+ },
+ "D8-AUTOCAD-SPLIT-7502": {
+  "tried": 13,
+  "killed": 13,
+  "survivors": []
+ },
+ "D8-AUTOCAD-CENSUS-0303": {
+  "tried": 15,
+  "killed": 14,
+  "survivors": [
+   "negative zero shown"
+  ]
+ },
+ "D8-AUTOCAD-CENSUS-0277": {
+  "tried": 10,
+  "killed": 10,
+  "survivors": []
+ },
+ "D8-AUTOCAD-CENSUS-0284": {
+  "tried": 10,
+  "killed": 10,
+  "survivors": []
+ },
+ "D8-AUTOCAD-CENSUS-0295": {
+  "tried": 10,
+  "killed": 10,
+  "survivors": []
+ },
+ "D8-AUTOCAD-DRAW-0020": {
+  "tried": 14,
+  "killed": 14,
+  "survivors": []
+ },
+ "D8-AUTOCAD-MODIFY-0042": {
+  "tried": 13,
+  "killed": 13,
+  "survivors": []
+ },
+ "D8-AUTOCAD-SYSVAR-0012": {
+  "tried": 14,
+  "killed": 13,
+  "survivors": [
+   "collinear corner at the next start"
+  ]
+ },
+ "D8-AUTOCAD-SYSVAR-0008": {
+  "tried": 7,
+  "killed": 7,
+  "survivors": []
+ },
+ "D8-AUTOCAD-SYSVAR-0005": {
+  "tried": 8,
+  "killed": 7,
+  "survivors": [
+   "every point moves every dimension"
+  ]
+ },
+ "D8-AUTOCAD-CENSUS-0487": {
+  "tried": 8,
+  "killed": 8,
+  "survivors": []
+ },
+ "D8-AUTOCAD-CENSUS-0582": {
+  "tried": 9,
+  "killed": 9,
+  "survivors": []
+ },
+ "D8-AUTOCAD-SPLIT-0042": {
+  "tried": 16,
+  "killed": 15,
+  "survivors": [
+   "bearing without a number accepted"
+  ]
+ }
+}

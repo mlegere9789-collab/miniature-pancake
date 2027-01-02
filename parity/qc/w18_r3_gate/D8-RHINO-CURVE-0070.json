@@ -1,0 +1,694 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+  "extra::Sq18R3IntersectTwoSetsUsesTheTolerancePassedIn"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/geom_ops.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 23,
+ "candidate_mutants": 36,
+ "baseline": {
+  "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+   ]
+  },
+  "extra::Sq18R3IntersectTwoSetsUsesTheTolerancePassedIn": {
+   "seconds": 0.01,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R3IntersectTwoSetsUsesTheTolerancePassedIn"
+   ]
+  }
+ },
+ "mutants_tried": 22,
+ "killed": 16,
+ "survived": 1,
+ "compile_failed": 5,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9412,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 899,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "original": "    return x.ta < y.ta;",
+   "mutated": "    return x.ta <= y.ta;",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 881,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "  if (!(tolerance > 0.0)) Bad(\"IntersectTwoSets\", \"tolerance must be positive\");",
+   "mutated": "  if (!(tolerance > 1.0)) Bad(\"IntersectTwoSets\", \"tolerance must be positive\");",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly threw an uncaught exception instead of completing (dino8::kernel::IntersectTwoSets: tolerance must be positive)",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 881,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "  if (!(tolerance > 0.0)) Bad(\"IntersectTwoSets\", \"tolerance must be positive\");",
+   "mutated": "  if (!(tolerance >= 0.0)) Bad(\"IntersectTwoSets\", \"tolerance must be positive\");",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a non-positive tolerance is rejected",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 883,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "  opt.tolerance = tolerance;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines 0.01 apart intersect within tolerance 0.05: one hit at (5, 0)",
+   "killed_by": "extra::Sq18R3IntersectTwoSetsUsesTheTolerancePassedIn"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 885,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "  for (size_t i = 0; i < a.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i > a.size(); ++i)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (0.000000)",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 885,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "  for (size_t i = 0; i < a.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i + 1 < a.size(); ++i)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (3.000000)",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 886,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "    for (size_t j = 0; j < b.size(); ++j)",
+   "mutated": "    for (size_t j = 0; j + 1 < b.size(); ++j)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (4.000000)",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 886,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "    for (size_t j = 0; j < b.size(); ++j)",
+   "mutated": "    for (size_t j = 0; j > b.size(); ++j)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (0.000000)",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 889,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "        s.a_index = static_cast<int>(i);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: each expected crossing is reported with its pair of set indices",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 890,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "        s.b_index = static_cast<int>(j);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: each expected crossing is reported with its pair of set indices",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 891,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "        s.point = h.point;",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: each expected crossing is reported with its pair of set indices",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 892,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "        s.ta = h.ta;",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: ta is the parameter on the curve of the first set and tb the one on the second set",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 893,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "        s.tb = h.tb;",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: ta is the parameter on the curve of the first set and tb the one on the second set",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 894,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "        out.push_back(s);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (0.000000)",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 897,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "original": "    if (x.a_index != y.a_index) return x.a_index < y.a_index;",
+   "mutated": "    if (!(x.a_index != y.a_index)) return x.a_index < y.a_index;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossings are ordered by set indices",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 898,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "original": "    if (x.b_index != y.b_index) return x.b_index < y.b_index;",
+   "mutated": "    if (x.b_index == y.b_index) return x.b_index < y.b_index;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossings are ordered by set indices",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 901,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (0.000000)",
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" - fn + \": \" + what);",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:49: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [16]\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" - what);",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:61: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 897,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "    if (x.a_index != y.a_index) return {};",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:897:41: error: returning initializer list"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 898,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "    if (x.b_index != y.b_index) return {};",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:898:41: error: returning initializer list"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 899,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "    return {};",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:899:13: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/geom_ops.cpp :: dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/geom_ops.cpp :: dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)": {
+   "killed": 14,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/geom_ops.cpp :: dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 3
+  }
+ },
+ "seconds": {
+  "wall_total": 96.4,
+  "per_mutant_wall": 4.4,
+  "per_mutant_worker_mean": 4.4,
+  "build_mean": 4.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 21,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" + what);",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" - fn + \": \" + what);",
+   "build_seconds": 1.61,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:49: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [16]\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.63
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" + what);",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" - what);",
+   "build_seconds": 1.39,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:61: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.42
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 881,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(tolerance > 0.0)) Bad(\"IntersectTwoSets\", \"tolerance must be positive\");",
+   "mutated": "  if (!(tolerance > 1.0)) Bad(\"IntersectTwoSets\", \"tolerance must be positive\");",
+   "build_seconds": 5.12,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly threw an uncaught exception instead of completing (dino8::kernel::IntersectTwoSets: tolerance must be positive)",
+   "test_seconds": 0.01,
+   "seconds": 5.14
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 881,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(tolerance > 0.0)) Bad(\"IntersectTwoSets\", \"tolerance must be positive\");",
+   "mutated": "  if (!(tolerance >= 0.0)) Bad(\"IntersectTwoSets\", \"tolerance must be positive\");",
+   "build_seconds": 5.11,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a non-positive tolerance is rejected",
+   "test_seconds": 0.01,
+   "seconds": 5.13
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 883,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  opt.tolerance = tolerance;",
+   "mutated": "  ;",
+   "build_seconds": 5.06,
+   "killed_by": "extra::Sq18R3IntersectTwoSetsUsesTheTolerancePassedIn",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: lines 0.01 apart intersect within tolerance 0.05: one hit at (5, 0)",
+   "test_seconds": 0.02,
+   "seconds": 5.08
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 885,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < a.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i > a.size(); ++i)",
+   "build_seconds": 5.06,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.07
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 885,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t i = 0; i < a.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i + 1 < a.size(); ++i)",
+   "build_seconds": 5.3,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (3.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.32
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 886,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (size_t j = 0; j < b.size(); ++j)",
+   "mutated": "    for (size_t j = 0; j + 1 < b.size(); ++j)",
+   "build_seconds": 5.03,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (4.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.04
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 886,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    for (size_t j = 0; j < b.size(); ++j)",
+   "mutated": "    for (size_t j = 0; j > b.size(); ++j)",
+   "build_seconds": 5.57,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.59
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 889,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        s.a_index = static_cast<int>(i);",
+   "mutated": "        ;",
+   "build_seconds": 4.73,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: each expected crossing is reported with its pair of set indices",
+   "test_seconds": 0.01,
+   "seconds": 4.75
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 890,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        s.b_index = static_cast<int>(j);",
+   "mutated": "        ;",
+   "build_seconds": 5.33,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: each expected crossing is reported with its pair of set indices",
+   "test_seconds": 0.01,
+   "seconds": 5.35
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 891,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        s.point = h.point;",
+   "mutated": "        ;",
+   "build_seconds": 5.46,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each expected crossing is reported with its pair of set indices",
+   "test_seconds": 0.01,
+   "seconds": 5.48
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 892,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        s.ta = h.ta;",
+   "mutated": "        ;",
+   "build_seconds": 5.13,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: ta is the parameter on the curve of the first set and tb the one on the second set",
+   "test_seconds": 0.01,
+   "seconds": 5.15
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 893,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        s.tb = h.tb;",
+   "mutated": "        ;",
+   "build_seconds": 5.37,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: ta is the parameter on the curve of the first set and tb the one on the second set",
+   "test_seconds": 0.01,
+   "seconds": 5.39
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 894,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        out.push_back(s);",
+   "mutated": "        ;",
+   "build_seconds": 5.46,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.48
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 897,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (x.a_index != y.a_index) return x.a_index < y.a_index;",
+   "mutated": "    if (x.a_index != y.a_index) return {};",
+   "build_seconds": 1.21,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:897:41: error: returning initializer list",
+   "seconds": 1.22
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 897,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (x.a_index != y.a_index) return x.a_index < y.a_index;",
+   "mutated": "    if (!(x.a_index != y.a_index)) return x.a_index < y.a_index;",
+   "build_seconds": 5.66,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossings are ordered by set indices",
+   "test_seconds": 0.01,
+   "seconds": 5.68
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 898,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (x.b_index != y.b_index) return x.b_index < y.b_index;",
+   "mutated": "    if (x.b_index != y.b_index) return {};",
+   "build_seconds": 1.46,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:898:41: error: returning initializer list",
+   "seconds": 1.47
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 898,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (x.b_index != y.b_index) return x.b_index < y.b_index;",
+   "mutated": "    if (x.b_index == y.b_index) return x.b_index < y.b_index;",
+   "build_seconds": 5.55,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the crossings are ordered by set indices",
+   "test_seconds": 0.01,
+   "seconds": 5.57
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 899,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    return x.ta < y.ta;",
+   "mutated": "    return x.ta <= y.ta;",
+   "build_seconds": 4.79,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 4.82
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 901,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 5.3,
+   "killed_by": "extra::Sq6GeoIntersectTwoSetsReportsTheCrossingsBetweenTheSetsOnly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: six crossings between the sets (0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.32
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 899,
+   "function": "dino8::kernel::IntersectTwoSets(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, double)::{lambda(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&)#1}::operator()(dino8::kernel::SetIntersection const&, dino8::kernel::SetIntersection const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return x.ta < y.ta;",
+   "mutated": "    return {};",
+   "build_seconds": 1.34,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:899:13: error: returning initializer list",
+   "seconds": 1.36
+  }
+ ]
+}

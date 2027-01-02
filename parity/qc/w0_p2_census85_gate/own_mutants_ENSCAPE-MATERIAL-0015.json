@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"material.projectionx\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"aterial.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\"}, \"uv\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\", \"zz\"}, \"uv\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\", \"planar\"}, \"uv\"),",
+  "status": "killed",
+  "round": "neighbour word added: planar"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\", \"triplane\"}, \"uv\"),",
+  "status": "killed",
+  "round": "neighbour word added: triplane"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\", \"uvw\"}, \"uv\"),",
+  "status": "killed",
+  "round": "neighbour word added: uvw"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"material.projection\", {\"uvx\", \"box\", \"triplanar\"}, \"uv\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 67,
+  "original": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"uv\"),",
+  "mutated": "ms::MkChoice(\"material.projection\", {\"uv\", \"box\", \"triplanar\"}, \"box\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

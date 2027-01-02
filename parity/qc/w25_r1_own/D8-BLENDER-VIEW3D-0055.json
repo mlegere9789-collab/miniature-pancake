@@ -1,0 +1,107 @@
+[
+ {
+  "id": "0055-1",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "survived",
+  "desc": "Clear keeps the lock",
+  "first": null
+ },
+ {
+  "id": "0055-2",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "survived",
+  "desc": "Clear always reports true",
+  "first": null
+ },
+ {
+  "id": "0055-3",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "survived",
+  "desc": "Clear reports the opposite",
+  "first": null
+ },
+ {
+  "id": "0055-4",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "Follow follows another object",
+  "first": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay"
+ },
+ {
+  "id": "0055-5",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "Follow follows with no lock",
+  "first": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay"
+ },
+ {
+  "id": "0055-6",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "eye moves the wrong way",
+  "first": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay"
+ },
+ {
+  "id": "0055-7",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "target moves the wrong way",
+  "first": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay"
+ },
+ {
+  "id": "0055-8",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "move is from - to",
+  "first": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay"
+ },
+ {
+  "id": "0055-9",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "from not checked for finite",
+  "first": "FAILED: a point that is not finite does not move the view"
+ },
+ {
+  "id": "0055-10",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "to not checked for finite",
+  "first": "FAILED: a point that is not finite does not move the view"
+ },
+ {
+  "id": "0055-11",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "lock with no active reports true",
+  "first": "FAILED: with no active object the lock is refused and the view does not follow"
+ },
+ {
+  "id": "0055-12",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "a new lock does not replace the old",
+  "first": "FAILED: locking to object 9 replaces the lock on 7: only 9 moves the view now"
+ },
+ {
+  "id": "0055-13",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "lock never reports success",
+  "first": "FAILED: locking to the active object 7"
+ },
+ {
+  "id": "0055-14",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "target stays",
+  "first": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay"
+ },
+ {
+  "id": "0055-15",
+  "row": "D8-BLENDER-VIEW3D-0055",
+  "result": "killed",
+  "desc": "eye stays",
+  "first": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay"
+ }
+]

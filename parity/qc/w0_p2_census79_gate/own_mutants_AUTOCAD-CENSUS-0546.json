@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 50,
+"original": "MkSwitch(\"sysvar.ssmautoopen\", false),",
+"mutated": "MkSwitch(\"sysvar.ssmautoopen\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 50,
+"original": "MkSwitch(\"sysvar.ssmautoopen\", false),",
+"mutated": "MkSwitch(\"sysvar.ssmautoopenx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

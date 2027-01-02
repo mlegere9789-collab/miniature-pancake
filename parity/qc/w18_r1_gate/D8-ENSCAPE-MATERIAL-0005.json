@@ -1,0 +1,263 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent",
+  "extra::Sq18R1SpecularControlStaysInItsRange"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 4,
+ "candidate_mutants": 37,
+ "baseline": {
+  "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent"
+   ]
+  },
+  "extra::Sq18R1SpecularControlStaysInItsRange": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R1SpecularControlStaysInItsRange"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 16,
+   "function": "dino8::kernel::outscape::SafeClamp01(double)",
+   "original": "inline double SafeClamp01(double v) { return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v); }",
+   "mutated": "inline double SafeClamp01(double v) { return v < 0.0 ? 0.0 : (v < 1.0 ? 1.0 : v); }",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour",
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 16,
+   "function": "dino8::kernel::outscape::SafeClamp01(double)",
+   "original": "inline double SafeClamp01(double v) { return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v); }",
+   "mutated": "inline double SafeClamp01(double v) { return v < 0.0 ? 0.0 : (v > -1.0 ? 1.0 : v); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour",
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 197,
+   "function": "dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  const double m = SafeClamp01(metallic), d = 0.08 * SafeClamp01(specular);",
+   "mutated": "  const double m = SafeClamp01(metallic), d = -0.08 * SafeClamp01(specular);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.08",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour",
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 197,
+   "function": "dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  const double m = SafeClamp01(metallic), d = 0.08 * SafeClamp01(specular);",
+   "mutated": "  const double m = SafeClamp01(metallic), d = 0.16 * SafeClamp01(specular);",
+   "operator": "literal-float",
+   "desc": "0.08 -> 0.16",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour",
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 198,
+   "function": "dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {d * (1.0 - m) + baseColour.r * m, d * (1.0 - m) + baseColour.g * m, d * (1.0 - m) + baseColour.b * m};",
+   "mutated": "  return {d * (0.0 - m) + baseColour.r * m, d * (1.0 - m) + baseColour.g * m, d * (1.0 - m) + baseColour.b * m};",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a fully metallic surface reflects its base colour",
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 198,
+   "function": "dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {d * (1.0 - m) + baseColour.r * m, d * (1.0 - m) + baseColour.g * m, d * (1.0 - m) + baseColour.b * m};",
+   "mutated": "  return {d * (1.0 - m) + baseColour.r * m, d * (1.0 - m) + baseColour.g * m, d / (1.0 - m) + baseColour.b * m};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a fully metallic surface reflects its base colour",
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::SafeClamp01(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 168.8,
+  "per_mutant_wall": 28.1,
+  "per_mutant_worker_mean": 28.1,
+  "build_mean": 28.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 16,
+   "function": "dino8::kernel::outscape::SafeClamp01(double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "inline double SafeClamp01(double v) { return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v); }",
+   "mutated": "inline double SafeClamp01(double v) { return v < 0.0 ? 0.0 : (v < 1.0 ? 1.0 : v); }",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour",
+   "test_seconds": 0.01,
+   "seconds": 1.67
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 16,
+   "function": "dino8::kernel::outscape::SafeClamp01(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "inline double SafeClamp01(double v) { return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v); }",
+   "mutated": "inline double SafeClamp01(double v) { return v < 0.0 ? 0.0 : (v > -1.0 ? 1.0 : v); }",
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour",
+   "test_seconds": 0.02,
+   "seconds": 1.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 197,
+   "function": "dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.08",
+   "original": "  const double m = SafeClamp01(metallic), d = 0.08 * SafeClamp01(specular);",
+   "mutated": "  const double m = SafeClamp01(metallic), d = -0.08 * SafeClamp01(specular);",
+   "build_seconds": 42.07,
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour",
+   "test_seconds": 0.01,
+   "seconds": 42.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 197,
+   "function": "dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "literal-float",
+   "desc": "0.08 -> 0.16",
+   "original": "  const double m = SafeClamp01(metallic), d = 0.08 * SafeClamp01(specular);",
+   "mutated": "  const double m = SafeClamp01(metallic), d = 0.16 * SafeClamp01(specular);",
+   "build_seconds": 40.63,
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour",
+   "test_seconds": 0.01,
+   "seconds": 40.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 198,
+   "function": "dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return {d * (1.0 - m) + baseColour.r * m, d * (1.0 - m) + baseColour.g * m, d * (1.0 - m) + baseColour.b * m};",
+   "mutated": "  return {d * (0.0 - m) + baseColour.r * m, d * (1.0 - m) + baseColour.g * m, d * (1.0 - m) + baseColour.b * m};",
+   "build_seconds": 35.84,
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a fully metallic surface reflects its base colour",
+   "test_seconds": 0.01,
+   "seconds": 35.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 198,
+   "function": "dino8::kernel::outscape::MaterialF0(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {d * (1.0 - m) + baseColour.r * m, d * (1.0 - m) + baseColour.g * m, d * (1.0 - m) + baseColour.b * m};",
+   "mutated": "  return {d * (1.0 - m) + baseColour.r * m, d * (1.0 - m) + baseColour.g * m, d / (1.0 - m) + baseColour.b * m};",
+   "build_seconds": 46.54,
+   "killed_by": "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: F0: a fully metallic surface reflects its base colour",
+   "test_seconds": 0.01,
+   "seconds": 46.57
+  }
+ ]
+}

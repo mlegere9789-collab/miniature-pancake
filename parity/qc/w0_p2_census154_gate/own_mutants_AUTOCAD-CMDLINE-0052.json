@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 47,
+"original": "ms::MkSwitch(\"cmdline.hyperlink_pointer\", true),",
+"mutated": "ms::MkSwitch(\"cmdline.hyperlink_pointer\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 47,
+"original": "ms::MkSwitch(\"cmdline.hyperlink_pointer\", true),",
+"mutated": "ms::MkSwitch(\"cmdline.hyperlink_pointerx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

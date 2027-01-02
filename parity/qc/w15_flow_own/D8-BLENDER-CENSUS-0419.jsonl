@@ -1,0 +1,10 @@
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "floor division rounds the wrong way", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "floored modulo as truncated", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "gcd of signed numbers", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "2^53 result refused", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "multiply add missing", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "exponent -1 accepted", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "(-1)^n parity", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "multiply subtract", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "truncated modulo wrong", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}
+{"row": "D8-BLENDER-CENSUS-0419", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "operand 2^53 refused", "result": "killed", "killed_by": "extra::Sq21FlowIntegerMathIsExactWholeNumberArithmetic"}

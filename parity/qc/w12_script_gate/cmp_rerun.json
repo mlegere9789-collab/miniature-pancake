@@ -1,0 +1,922 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq12ScriptLisp0079Greater",
+  "extra::Sq12ScriptLisp0080GreaterEqual",
+  "extra::Sq12ScriptLisp0081Less",
+  "extra::Sq12ScriptLisp0082LessEqual",
+  "extra::Sq12ScriptLisp0089NotEqual",
+  "extra::Sq12ScriptLisp0083Times",
+  "extra::Sq12ScriptLisp0088Minus"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/script/Lisp.cpp:1630-1632,1644-1645,1671,1776-1783"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "5c2453e1591bd8be7cd86c175bfe1c820de46b2b",
+ "seed": "1",
+ "executed_line_count": 14,
+ "candidate_mutants": 48,
+ "baseline": {
+  "extra::Sq12ScriptLisp0079Greater": {
+   "seconds": 0.01,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0079Greater"
+   ]
+  },
+  "extra::Sq12ScriptLisp0080GreaterEqual": {
+   "seconds": 0.01,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0080GreaterEqual"
+   ]
+  },
+  "extra::Sq12ScriptLisp0081Less": {
+   "seconds": 0.01,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0081Less"
+   ]
+  },
+  "extra::Sq12ScriptLisp0082LessEqual": {
+   "seconds": 0.01,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0082LessEqual"
+   ]
+  },
+  "extra::Sq12ScriptLisp0089NotEqual": {
+   "seconds": 0.01,
+   "checks_ok": 64,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0089NotEqual"
+   ]
+  },
+  "extra::Sq12ScriptLisp0083Times": {
+   "seconds": 0.01,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0083Times"
+   ]
+  },
+  "extra::Sq12ScriptLisp0088Minus": {
+   "seconds": 0.01,
+   "checks_ok": 40,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq12ScriptLisp0088Minus"
+   ]
+  }
+ },
+ "mutants_tried": 27,
+ "killed": 19,
+ "survived": 8,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.7037,
+ "survivors": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1630,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "          case '+': acc += x; break;",
+   "mutated": "          case '+': acc += x; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1631,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "          case '-': acc -= x; break;",
+   "mutated": "          case '-': acc -= x; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1632,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "          case '*': acc *= x; break;",
+   "mutated": "          case '*': acc *= x; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1644,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "        case '-': acc -= x; break;",
+   "mutated": "        case '-': acc -= x; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1645,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "        case '*': acc *= x; break;",
+   "mutated": "        case '*': acc *= x; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1671,
+   "function": "dino8::lisp::Builtins::Cmp(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, int)",
+   "original": "      if (!ok) return Nil();",
+   "mutated": "      if (!ok) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1781,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\">=\"] = [](Interp&, List& a) { return Cmp(\">=\", a, 5); };",
+   "mutated": "    t[\">=\"] = [](Interp&, List& a) { return Cmp(\">=\", a, 6); };",
+   "operator": "literal-int",
+   "desc": "5 -> 6"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1781,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\">=\"] = [](Interp&, List& a) { return Cmp(\">=\", a, 5); };",
+   "mutated": "    t[\">=\"] = [](Interp&, List& a) { return Cmp(\">=\", a, -5); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 5"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1630,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "          case '+': acc += x; break;",
+   "mutated": "          case '+': acc -= x; break;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0083 *: (* (+ 1 2) (- 10 6)) -> integer 12   [got -4 (type 2)]",
+   "killed_by": "extra::Sq12ScriptLisp0083Times"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1631,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "          case '-': acc -= x; break;",
+   "mutated": "          case '-': acc += x; break;",
+   "operator": "arith",
+   "desc": "-= -> +=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0083 *: (* (+ 1 2) (- 10 6)) -> integer 12   [got 48 (type 2)]",
+   "killed_by": "extra::Sq12ScriptLisp0083Times"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1632,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "          case '*': acc *= x; break;",
+   "mutated": "          case '*': acc /= x; break;",
+   "operator": "arith",
+   "desc": "*= -> /=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: LISP-0083 *: (* 2 3) -> integer 6   [got 0 (type 2)]",
+   "killed_by": "extra::Sq12ScriptLisp0083Times"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1644,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "        case '-': acc -= x; break;",
+   "mutated": "        case '-': acc += x; break;",
+   "operator": "arith",
+   "desc": "-= -> +=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (- 50 40.0 2.5) -> real 7.500000 +-0.000000   [got 92.5 (type 3)]",
+   "killed_by": "extra::Sq12ScriptLisp0088Minus"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1645,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "original": "        case '*': acc *= x; break;",
+   "mutated": "        case '*': acc /= x; break;",
+   "operator": "arith",
+   "desc": "*= -> /=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0083 *: (* 2 3 4.0) -> real 24.000000 +-0.000000   [got 0.166667 (type 3)]",
+   "killed_by": "extra::Sq12ScriptLisp0083Times"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1671,
+   "function": "dino8::lisp::Builtins::Cmp(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, int)",
+   "original": "      if (!ok) return Nil();",
+   "mutated": "      if (ok) return Nil();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0079 >: (> 1 2) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq12ScriptLisp0079Greater"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1776,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#5}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"=\"] = [](Interp&, List& a) { return Cmp(\"=\", a, 0); };",
+   "mutated": "    t[\"=\"] = [](Interp&, List& a) { return Cmp(\"=\", a, 1); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0089 /=: (= 2 2) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq12ScriptLisp0089NotEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1777,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#6}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"/=\"] = [](Interp&, List& a) { return Cmp(\"/=\", a, 1); };",
+   "mutated": "    t[\"/=\"] = [](Interp&, List& a) { return Cmp(\"/=\", a, -1); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0089 /=: (/= 1 2) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq12ScriptLisp0089NotEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1777,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#6}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"/=\"] = [](Interp&, List& a) { return Cmp(\"/=\", a, 1); };",
+   "mutated": "    t[\"/=\"] = [](Interp&, List& a) { return Cmp(\"/=\", a, 2); };",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0089 /=: (/= 2 1) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq12ScriptLisp0089NotEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1778,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"<\"] = [](Interp&, List& a) { return Cmp(\"<\", a, 2); };",
+   "mutated": "    t[\"<\"] = [](Interp&, List& a) { return Cmp(\"<\", a, -2); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0081 <: (< 1 2) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq12ScriptLisp0081Less"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1778,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"<\"] = [](Interp&, List& a) { return Cmp(\"<\", a, 2); };",
+   "mutated": "    t[\"<\"] = [](Interp&, List& a) { return Cmp(\"<\", a, 3); };",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0081 <: (< 1 2) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq12ScriptLisp0081Less"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1779,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\">\"] = [](Interp&, List& a) { return Cmp(\">\", a, 3); };",
+   "mutated": "    t[\">\"] = [](Interp&, List& a) { return Cmp(\">\", a, 4); };",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0079 >: (> 1 2) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq12ScriptLisp0079Greater"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1779,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\">\"] = [](Interp&, List& a) { return Cmp(\">\", a, 3); };",
+   "mutated": "    t[\">\"] = [](Interp&, List& a) { return Cmp(\">\", a, -3); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0079 >: (> 2 2) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq12ScriptLisp0079Greater"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1780,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#9}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"<=\"] = [](Interp&, List& a) { return Cmp(\"<=\", a, 4); };",
+   "mutated": "    t[\"<=\"] = [](Interp&, List& a) { return Cmp(\"<=\", a, 3); };",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0082 <=: (<= 1 2) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq12ScriptLisp0082LessEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1780,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#9}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"<=\"] = [](Interp&, List& a) { return Cmp(\"<=\", a, 4); };",
+   "mutated": "    t[\"<=\"] = [](Interp&, List& a) { return Cmp(\"<=\", a, -4); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0082 <=: (<= 1 2) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq12ScriptLisp0082LessEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1782,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#11}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "mutated": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, 2, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (1+ 5) -> integer 6   [got error: too few arguments to 1+]",
+   "killed_by": "extra::Sq12ScriptLisp0088Minus"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1782,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#11}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "mutated": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, -1, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (1+ 5) -> integer 6   [got error: too few arguments to 1+]",
+   "killed_by": "extra::Sq12ScriptLisp0088Minus"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1783,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#12}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"1-\"] = [](Interp&, List& a) { NeedArgs(\"1-\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1-\", '-', b); };",
+   "mutated": "    t[\"1-\"] = [](Interp&, List& a) { NeedArgs(\"1-\", a, 1, 1); List b{a[0], Int(0)}; return Arith(\"1-\", '-', b); };",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (1- 5) -> integer 4   [got 5 (type 2)]",
+   "killed_by": "extra::Sq12ScriptLisp0088Minus"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1783,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#12}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"1-\"] = [](Interp&, List& a) { NeedArgs(\"1-\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1-\", '-', b); };",
+   "mutated": "    t[\"1-\"] = [](Interp&, List& a) { NeedArgs(\"1-\", a, -1, 1); List b{a[0], Int(1)}; return Arith(\"1-\", '-', b); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (1- 5) -> integer 4   [got error: too few arguments to 1-]",
+   "killed_by": "extra::Sq12ScriptLisp0088Minus"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 5,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 7,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)": {
+   "killed": 5,
+   "survived": 5,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Cmp(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, int)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#5}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#6}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#9}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#11}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#12}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 72.2,
+  "per_mutant_wall": 2.7,
+  "per_mutant_worker_mean": 2.7,
+  "build_mean": 2.6,
+  "test_mean": 0.1,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1630,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "          case '+': acc += x; break;",
+   "mutated": "          case '+': acc -= x; break;",
+   "build_seconds": 2.36,
+   "killed_by": "extra::Sq12ScriptLisp0083Times",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0083 *: (* (+ 1 2) (- 10 6)) -> integer 12   [got -4 (type 2)]",
+   "test_seconds": 0.07,
+   "seconds": 2.46
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1630,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "          case '+': acc += x; break;",
+   "mutated": "          case '+': acc += x; continue;",
+   "build_seconds": 2.62,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.12,
+   "seconds": 2.76
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1631,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "arith",
+   "desc": "-= -> +=",
+   "original": "          case '-': acc -= x; break;",
+   "mutated": "          case '-': acc += x; break;",
+   "build_seconds": 2.58,
+   "killed_by": "extra::Sq12ScriptLisp0083Times",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0083 *: (* (+ 1 2) (- 10 6)) -> integer 12   [got 48 (type 2)]",
+   "test_seconds": 0.07,
+   "seconds": 2.67
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1631,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "          case '-': acc -= x; break;",
+   "mutated": "          case '-': acc -= x; continue;",
+   "build_seconds": 2.13,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.08,
+   "seconds": 2.23
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1632,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "          case '*': acc *= x; break;",
+   "mutated": "          case '*': acc *= x; continue;",
+   "build_seconds": 2.15,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.1,
+   "seconds": 2.27
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1632,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "arith",
+   "desc": "*= -> /=",
+   "original": "          case '*': acc *= x; break;",
+   "mutated": "          case '*': acc /= x; break;",
+   "build_seconds": 2.72,
+   "killed_by": "extra::Sq12ScriptLisp0083Times",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: LISP-0083 *: (* 2 3) -> integer 6   [got 0 (type 2)]",
+   "test_seconds": 0.09,
+   "seconds": 2.84
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1644,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case '-': acc -= x; break;",
+   "mutated": "        case '-': acc -= x; continue;",
+   "build_seconds": 2.43,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.09,
+   "seconds": 2.56
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1644,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "arith",
+   "desc": "-= -> +=",
+   "original": "        case '-': acc -= x; break;",
+   "mutated": "        case '-': acc += x; break;",
+   "build_seconds": 2.3,
+   "killed_by": "extra::Sq12ScriptLisp0088Minus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (- 50 40.0 2.5) -> real 7.500000 +-0.000000   [got 92.5 (type 3)]",
+   "test_seconds": 0.08,
+   "seconds": 2.4
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1645,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        case '*': acc *= x; break;",
+   "mutated": "        case '*': acc *= x; continue;",
+   "build_seconds": 2.36,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.12,
+   "seconds": 2.5
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1645,
+   "function": "dino8::lisp::Builtins::Arith(char const*, char, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)",
+   "operator": "arith",
+   "desc": "*= -> /=",
+   "original": "        case '*': acc *= x; break;",
+   "mutated": "        case '*': acc /= x; break;",
+   "build_seconds": 2.19,
+   "killed_by": "extra::Sq12ScriptLisp0083Times",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0083 *: (* 2 3 4.0) -> real 24.000000 +-0.000000   [got 0.166667 (type 3)]",
+   "test_seconds": 0.06,
+   "seconds": 2.3
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1671,
+   "function": "dino8::lisp::Builtins::Cmp(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, int)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!ok) return Nil();",
+   "mutated": "      if (ok) return Nil();",
+   "build_seconds": 2.21,
+   "killed_by": "extra::Sq12ScriptLisp0079Greater",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0079 >: (> 1 2) -> nil   [got T (type 1)]",
+   "test_seconds": 0.02,
+   "seconds": 2.26
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1671,
+   "function": "dino8::lisp::Builtins::Cmp(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (!ok) return Nil();",
+   "mutated": "      if (!ok) return {};",
+   "build_seconds": 2.35,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.1,
+   "seconds": 2.48
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1776,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#5}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    t[\"=\"] = [](Interp&, List& a) { return Cmp(\"=\", a, 0); };",
+   "mutated": "    t[\"=\"] = [](Interp&, List& a) { return Cmp(\"=\", a, 1); };",
+   "build_seconds": 2.16,
+   "killed_by": "extra::Sq12ScriptLisp0089NotEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0089 /=: (= 2 2) -> T   [got nil (type 0)]",
+   "test_seconds": 0.06,
+   "seconds": 2.25
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1777,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#6}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    t[\"/=\"] = [](Interp&, List& a) { return Cmp(\"/=\", a, 1); };",
+   "mutated": "    t[\"/=\"] = [](Interp&, List& a) { return Cmp(\"/=\", a, -1); };",
+   "build_seconds": 2.95,
+   "killed_by": "extra::Sq12ScriptLisp0089NotEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0089 /=: (/= 1 2) -> T   [got nil (type 0)]",
+   "test_seconds": 0.09,
+   "seconds": 3.08
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1777,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#6}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    t[\"/=\"] = [](Interp&, List& a) { return Cmp(\"/=\", a, 1); };",
+   "mutated": "    t[\"/=\"] = [](Interp&, List& a) { return Cmp(\"/=\", a, 2); };",
+   "build_seconds": 2.65,
+   "killed_by": "extra::Sq12ScriptLisp0089NotEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0089 /=: (/= 2 1) -> T   [got nil (type 0)]",
+   "test_seconds": 0.1,
+   "seconds": 2.78
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1778,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "    t[\"<\"] = [](Interp&, List& a) { return Cmp(\"<\", a, 2); };",
+   "mutated": "    t[\"<\"] = [](Interp&, List& a) { return Cmp(\"<\", a, -2); };",
+   "build_seconds": 2.76,
+   "killed_by": "extra::Sq12ScriptLisp0081Less",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0081 <: (< 1 2) -> T   [got nil (type 0)]",
+   "test_seconds": 0.06,
+   "seconds": 2.85
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1778,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#7}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "    t[\"<\"] = [](Interp&, List& a) { return Cmp(\"<\", a, 2); };",
+   "mutated": "    t[\"<\"] = [](Interp&, List& a) { return Cmp(\"<\", a, 3); };",
+   "build_seconds": 2.52,
+   "killed_by": "extra::Sq12ScriptLisp0081Less",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0081 <: (< 1 2) -> T   [got nil (type 0)]",
+   "test_seconds": 0.05,
+   "seconds": 2.6
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1779,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "    t[\">\"] = [](Interp&, List& a) { return Cmp(\">\", a, 3); };",
+   "mutated": "    t[\">\"] = [](Interp&, List& a) { return Cmp(\">\", a, 4); };",
+   "build_seconds": 2.35,
+   "killed_by": "extra::Sq12ScriptLisp0079Greater",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0079 >: (> 1 2) -> nil   [got T (type 1)]",
+   "test_seconds": 0.01,
+   "seconds": 2.39
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1779,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "    t[\">\"] = [](Interp&, List& a) { return Cmp(\">\", a, 3); };",
+   "mutated": "    t[\">\"] = [](Interp&, List& a) { return Cmp(\">\", a, -3); };",
+   "build_seconds": 2.38,
+   "killed_by": "extra::Sq12ScriptLisp0079Greater",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0079 >: (> 2 2) -> nil   [got T (type 1)]",
+   "test_seconds": 0.01,
+   "seconds": 2.42
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1780,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#9}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "original": "    t[\"<=\"] = [](Interp&, List& a) { return Cmp(\"<=\", a, 4); };",
+   "mutated": "    t[\"<=\"] = [](Interp&, List& a) { return Cmp(\"<=\", a, 3); };",
+   "build_seconds": 2.86,
+   "killed_by": "extra::Sq12ScriptLisp0082LessEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0082 <=: (<= 1 2) -> T   [got nil (type 0)]",
+   "test_seconds": 0.05,
+   "seconds": 2.96
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1780,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#9}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4",
+   "original": "    t[\"<=\"] = [](Interp&, List& a) { return Cmp(\"<=\", a, 4); };",
+   "mutated": "    t[\"<=\"] = [](Interp&, List& a) { return Cmp(\"<=\", a, -4); };",
+   "build_seconds": 2.64,
+   "killed_by": "extra::Sq12ScriptLisp0082LessEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0082 <=: (<= 1 2) -> T   [got nil (type 0)]",
+   "test_seconds": 0.07,
+   "seconds": 2.74
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1781,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "5 -> 6",
+   "original": "    t[\">=\"] = [](Interp&, List& a) { return Cmp(\">=\", a, 5); };",
+   "mutated": "    t[\">=\"] = [](Interp&, List& a) { return Cmp(\">=\", a, 6); };",
+   "build_seconds": 3.17,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.14,
+   "seconds": 3.36
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1781,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#10}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 5",
+   "original": "    t[\">=\"] = [](Interp&, List& a) { return Cmp(\">=\", a, 5); };",
+   "mutated": "    t[\">=\"] = [](Interp&, List& a) { return Cmp(\">=\", a, -5); };",
+   "build_seconds": 2.93,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.13,
+   "seconds": 3.11
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1782,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#11}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "mutated": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, 2, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "build_seconds": 2.69,
+   "killed_by": "extra::Sq12ScriptLisp0088Minus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (1+ 5) -> integer 6   [got error: too few arguments to 1+]",
+   "test_seconds": 0.11,
+   "seconds": 2.83
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1782,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#11}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "mutated": "    t[\"1+\"] = [](Interp&, List& a) { NeedArgs(\"1+\", a, -1, 1); List b{a[0], Int(1)}; return Arith(\"1+\", '+', b); };",
+   "build_seconds": 2.57,
+   "killed_by": "extra::Sq12ScriptLisp0088Minus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (1+ 5) -> integer 6   [got error: too few arguments to 1+]",
+   "test_seconds": 0.12,
+   "seconds": 2.73
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1783,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#12}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    t[\"1-\"] = [](Interp&, List& a) { NeedArgs(\"1-\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1-\", '-', b); };",
+   "mutated": "    t[\"1-\"] = [](Interp&, List& a) { NeedArgs(\"1-\", a, 1, 1); List b{a[0], Int(0)}; return Arith(\"1-\", '-', b); };",
+   "build_seconds": 3.14,
+   "killed_by": "extra::Sq12ScriptLisp0088Minus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (1- 5) -> integer 4   [got 5 (type 2)]",
+   "test_seconds": 0.13,
+   "seconds": 3.29
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1783,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#12}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    t[\"1-\"] = [](Interp&, List& a) { NeedArgs(\"1-\", a, 1, 1); List b{a[0], Int(1)}; return Arith(\"1-\", '-', b); };",
+   "mutated": "    t[\"1-\"] = [](Interp&, List& a) { NeedArgs(\"1-\", a, -1, 1); List b{a[0], Int(1)}; return Arith(\"1-\", '-', b); };",
+   "build_seconds": 2.95,
+   "killed_by": "extra::Sq12ScriptLisp0088Minus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0088 -: (1- 5) -> integer 4   [got error: too few arguments to 1-]",
+   "test_seconds": 0.12,
+   "seconds": 3.1
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 63,
+"original": "MkWhole(\"var.hideprecision\", 0, 0, 1),",
+"mutated": "MkWhole(\"var.hideprecision\", 1, 0, 1),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 63,
+"original": "MkWhole(\"var.hideprecision\", 0, 0, 1),",
+"mutated": "MkWhole(\"var.hideprecisionx\", 0, 0, 1),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 63,
+"original": "MkWhole(\"var.hideprecision\", 0, 0, 1),",
+"mutated": "MkWhole(\"var.hideprecision\", 0, 1, 1),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 63,
+"original": "MkWhole(\"var.hideprecision\", 0, 0, 1),",
+"mutated": "MkWhole(\"var.hideprecision\", 0, -1, 1),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 63,
+"original": "MkWhole(\"var.hideprecision\", 0, 0, 1),",
+"mutated": "MkWhole(\"var.hideprecision\", 0, 0, 2),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 63,
+"original": "MkWhole(\"var.hideprecision\", 0, 0, 1),",
+"mutated": "MkWhole(\"var.hideprecision\", 0, 0, 0),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"shadow.qualityx\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"hadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\"}, \"medium\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\", \"zz\"}, \"medium\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\", \"medium_high\"}, \"medium\"),",
+  "status": "killed",
+  "round": "neighbour word added: medium_high"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\", \"extreme\"}, \"medium\"),",
+  "status": "killed",
+  "round": "neighbour word added: extreme"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\", \"mid\"}, \"medium\"),",
+  "status": "killed",
+  "round": "neighbour word added: mid"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"shadow.quality\", {\"lowx\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 34,
+  "original": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"medium\"),",
+  "mutated": "ms::MkChoice(\"shadow.quality\", {\"low\", \"medium\", \"high\", \"ultra\"}, \"low\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

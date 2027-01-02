@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 54,
+"original": "ms::MkSwitch(\"ui.system_browser\", false),",
+"mutated": "ms::MkSwitch(\"ui.system_browser\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 54,
+"original": "ms::MkSwitch(\"ui.system_browser\", false),",
+"mutated": "ms::MkSwitch(\"ui.system_browserx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

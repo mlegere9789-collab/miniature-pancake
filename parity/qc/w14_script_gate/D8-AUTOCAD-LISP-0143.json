@@ -1,0 +1,55 @@
+{
+ "row": "D8-AUTOCAD-LISP-0143",
+ "test": "extra::Sq16ScriptLisp0143DefunQListSet",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 3048,
+   "operator": "unary-minus",
+   "original": "      NeedArgs(\"defun-q-list-set\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"defun-q-list-set\", a, -2, 2);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3049,
+   "operator": "literal-int",
+   "original": "      const std::string n = NeedSymName(\"defun-q-list-set\", a[0]);",
+   "mutated": "      const std::string n = NeedSymName(\"defun-q-list-set\", a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3051,
+   "operator": "literal-int",
+   "original": "      const List& def = NeedList(\"defun-q-list-set\", a[1]);",
+   "mutated": "      const List& def = NeedList(\"defun-q-list-set\", a[2]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3052,
+   "operator": "negation",
+   "original": "      if (def.empty() || !(IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
+   "mutated": "      if (def.empty() || (IsList(def[0]) || IsNil(def[0]))) Fail(\"bad argument type: defun-q-list-set needs a list that starts with the parameter list\");",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3055,
+   "operator": "delete-statement",
+   "original": "      in.Globals()[n] = in.Eval(MakeList(form));",
+   "mutated": "      ;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3050,
+   "operator": "negation",
+   "original": "      if (IsBuiltinName(n)) Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "mutated": "      if (!(IsBuiltinName(n))) Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

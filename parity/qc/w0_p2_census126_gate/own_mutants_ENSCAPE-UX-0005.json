@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 49,
+"original": "MkSwitch(\"library.auto_optimise\", true),",
+"mutated": "MkSwitch(\"library.auto_optimise\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 49,
+"original": "MkSwitch(\"library.auto_optimise\", true),",
+"mutated": "MkSwitch(\"library.auto_optimisex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

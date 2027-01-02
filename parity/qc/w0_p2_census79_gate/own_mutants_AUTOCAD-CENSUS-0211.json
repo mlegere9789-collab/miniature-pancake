@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 25,
+"original": "MkWhole(\"sysvar.autocompletemode\", 3, 0, 7),",
+"mutated": "MkWhole(\"sysvar.autocompletemode\", 4, 0, 7),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 25,
+"original": "MkWhole(\"sysvar.autocompletemode\", 3, 0, 7),",
+"mutated": "MkWhole(\"sysvar.autocompletemodex\", 3, 0, 7),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 25,
+"original": "MkWhole(\"sysvar.autocompletemode\", 3, 0, 7),",
+"mutated": "MkWhole(\"sysvar.autocompletemode\", 3, 1, 7),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 25,
+"original": "MkWhole(\"sysvar.autocompletemode\", 3, 0, 7),",
+"mutated": "MkWhole(\"sysvar.autocompletemode\", 3, -1, 7),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 25,
+"original": "MkWhole(\"sysvar.autocompletemode\", 3, 0, 7),",
+"mutated": "MkWhole(\"sysvar.autocompletemode\", 3, 0, 8),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 25,
+"original": "MkWhole(\"sysvar.autocompletemode\", 3, 0, 7),",
+"mutated": "MkWhole(\"sysvar.autocompletemode\", 3, 0, 6),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 395,
+  "old": "!c.In(0).curve",
+  "new": "c.In(0).curve",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 397,
+  "old": "bool smooth = false;",
+  "new": "bool smooth = true;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 398,
+  "old": "k.IsClosed()",
+  "new": "!k.IsClosed()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 401,
+  "old": "k.TangentAt(dm.min), tb",
+  "new": "k.TangentAt(dm.max), tb",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 402,
+  "old": "ta.Length() > 0.5",
+  "new": "ta.Length() > 1.5",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 402,
+  "old": "tb.Length() > 0.5",
+  "new": "tb.Length() > 1.5",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 402,
+  "old": "ta.Length() > 0.5 && tb.Length()",
+  "new": "ta.Length() > 0.5 || tb.Length()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 402,
+  "old": "< 1e-6",
+  "new": "> 1e-6",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 402,
+  "old": "< 1e-6",
+  "new": "< 1e-3",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 402,
+  "old": "ON_CrossProduct(ta, tb)",
+  "new": "ON_CrossProduct(ta, ta)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 402,
+  "old": "ON_DotProduct(ta, tb)",
+  "new": "ON_DotProduct(ta, ta)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "line": 404,
+  "old": "Value::Boolean(smooth)",
+  "new": "Value::Boolean(!smooth)",
+  "result": "killed"
+ }
+]

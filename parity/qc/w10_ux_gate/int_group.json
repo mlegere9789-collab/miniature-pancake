@@ -1,0 +1,200 @@
+{
+ "tests": [
+  "extra::Sq10UxSnapIntersection"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "commit": "c86de2ee8299f95cc243274bce7174379e871cd2",
+ "seed": "1",
+ "executed_line_count": 105,
+ "mutants_tried": 67,
+ "killed": 51,
+ "survived": 9,
+ "compile_failed": 7,
+ "kill_rate": 0.85,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Best(dino8::kernel::ux::SnapKind, std::vector<dino8::kernel::ux::(anonymous namespace)::Cand, std::allocator<dino8::kernel::ux::(anonymous namespace)::Cand> > const&, double)",
+   "original": "  if (best == nullptr) return std::nullopt;",
+   "mutated": "  if (best == nullptr) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 137,
+   "function": "dino8::kernel::ux::(anonymous namespace)::OnArc(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)",
+   "original": "  double d = theta - a.a0;",
+   "mutated": "  double d = theta + a.a0;",
+   "operator": "arith",
+   "desc": "- -> +"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 268,
+   "function": "dino8::kernel::ux::(anonymous namespace)::IntersectShapes(dino8::kernel::CurveClassification const&, dino8::kernel::CurveClassification const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> >&)",
+   "original": "    if (p1.DistanceTo(p2) > 1e-7) return;",
+   "mutated": "    if (p1.DistanceTo(p2) >= 1e-7) return;",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 275,
+   "function": "dino8::kernel::ux::(anonymous namespace)::IntersectShapes(dino8::kernel::CurveClassification const&, dino8::kernel::CurveClassification const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> >&)",
+   "original": "    if (len2 <= 0.0) return;",
+   "mutated": "    if (len2 < 0.0) return;",
+   "operator": "relational",
+   "desc": "<= -> <"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 291,
+   "function": "dino8::kernel::ux::(anonymous namespace)::IntersectShapes(dino8::kernel::CurveClassification const&, dino8::kernel::CurveClassification const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> >&)",
+   "original": "      if (disc < 0.0) disc = 0.0;",
+   "mutated": "      if (disc <= 0.0) disc = 0.0;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 310,
+   "function": "dino8::kernel::ux::(anonymous namespace)::IntersectShapes(dino8::kernel::CurveClassification const&, dino8::kernel::CurveClassification const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> >&)",
+   "original": "    if (h2 < 0.0) h2 = 0.0;",
+   "mutated": "    if (h2 <= 0.0) h2 = 0.0;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 262,
+   "function": "dino8::kernel::ux::(anonymous namespace)::IntersectShapes(dino8::kernel::CurveClassification const&, dino8::kernel::CurveClassification const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> >&)",
+   "original": "    if (n2 <= 1e-18 * std::max(1.0, (d1 * d1) * (d2 * d2))) return;",
+   "mutated": "    if (n2 < 1e-18 * std::max(1.0, (d1 * d1) * (d2 * d2))) return;",
+   "operator": "relational",
+   "desc": "<= -> <"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 290,
+   "function": "dino8::kernel::ux::(anonymous namespace)::IntersectShapes(dino8::kernel::CurveClassification const&, dino8::kernel::CurveClassification const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> >&)",
+   "original": "      if (disc < -1e-9 * std::max(1.0, qb * qb)) return;",
+   "mutated": "      if (disc < -1e-9 * std::max(2.0, qb * qb)) return;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0"
+  },
+  {
+   "file": "dino8-kernel/src/ux_snap.cpp",
+   "line": 295,
+   "function": "dino8::kernel::ux::(anonymous namespace)::IntersectShapes(dino8::kernel::CurveClassification const&, dino8::kernel::CurveClassification const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> >&)",
+   "original": "        const double t = (-qb + (k == 0 ? 1.0 : -1.0) * root) / (2.0 * qa2);",
+   "mutated": "        const double t = (-qb - (k == 0 ? 1.0 : -1.0) * root) / (2.0 * qa2);",
+   "operator": "arith",
+   "desc": "+ -> -"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 6,
+   "survived": 5,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 13,
+   "survived": 2,
+   "compile_failed": 7
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::Best(dino8::kernel::ux::SnapKind, std::vector<dino8::kernel::ux::(anonymous namespace)::Cand, std::allocator<dino8::kernel::ux::(anonymous namespace)::Cand> > const&, double)": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::Dist(ON_3dPoint, ON_3dPoint)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::ToArc(dino8::kernel::CurveClassification const&, dino8::kernel::ux::(anonymous namespace)::ArcShape&)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::OnArc(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, double)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::AngleOf(dino8::kernel::ux::(anonymous namespace)::ArcShape const&, ON_3dVector)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::(anonymous namespace)::IntersectShapes(dino8::kernel::CurveClassification const&, dino8::kernel::CurveClassification const&, std::vector<ON_3dPoint, std::allocator<ON_3dPoint> >&)": {
+   "killed": 26,
+   "survived": 7,
+   "compile_failed": 6
+  },
+  "dino8-kernel/src/ux_snap.cpp :: dino8::kernel::ux::SnapToIntersections(std::vector<dino8::kernel::NurbsCurve, std::allocator<dino8::kernel::NurbsCurve> > const&, ON_3dPoint, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "group": "int",
+ "survivors_note": "equivalent: return {} equals std::nullopt; start angle always 0; comparisons at exactly 1e-7, 1e-9, 0 or a zero discriminant (the same point results); a zero-length segment gives NaN, which never hits; the order of the two roots only matters for exact ties; the floor of the discriminant tolerance (1.0 or 2.0) is below any practical scale"
+}

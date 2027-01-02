@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 40,
+"original": "ms::MkChoice(\"print.paper_size\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\"}, \"a4\"),",
+"mutated": "ms::MkChoice(\"print.paper_size\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\"}, \"a0\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 40,
+"original": "ms::MkChoice(\"print.paper_size\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\"}, \"a4\"),",
+"mutated": "ms::MkChoice(\"print.paper_sizex\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\"}, \"a4\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 40,
+"original": "ms::MkChoice(\"print.paper_size\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\"}, \"a4\"),",
+"mutated": "ms::MkChoice(\"print.paper_size\", {\"a0z\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\"}, \"a4\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 40,
+"original": "ms::MkChoice(\"print.paper_size\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\"}, \"a4\"),",
+"mutated": "ms::MkChoice(\"print.paper_size\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\"}, \"a4\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 40,
+"original": "ms::MkChoice(\"print.paper_size\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\"}, \"a4\"),",
+"mutated": "ms::MkChoice(\"print.paper_size\", {\"a0\", \"a1\", \"a2\", \"a3\", \"a4\", \"letter\", \"legal\", \"tabloid\", \"zz\"}, \"a4\"),",
+"status": "killed",
+"round": "word added"
+}
+]

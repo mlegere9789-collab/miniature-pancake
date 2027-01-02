@@ -1,0 +1,57 @@
+{
+ "row": "D8-AUTOCAD-LISP-0138",
+ "test": "extra::Sq16ScriptLisp0138Cond",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 6,
+ "killed": 5,
+ "survived": 1,
+ "survivors_justified": 1,
+ "kills": [
+  {
+   "line": 3623,
+   "operator": "relational",
+   "original": "    for (size_t k = 1; k < items.size(); ++k) {",
+   "mutated": "    for (size_t k = 1; k <= items.size(); ++k) {",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3626,
+   "operator": "literal-int",
+   "original": "      Value t = Eval(cl[0]);",
+   "mutated": "      Value t = Eval(cl[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3627,
+   "operator": "literal-int",
+   "original": "      if (Truthy(t)) { for (size_t j = 1; j < cl.size(); ++j) t = Eval(cl[j]); return t; }",
+   "mutated": "      if (Truthy(t)) { for (size_t j = 0; j < cl.size(); ++j) t = Eval(cl[j]); return t; }",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3622,
+   "operator": "negation",
+   "original": "  if (n == \"cond\") {",
+   "mutated": "  if (!(n == \"cond\")) {",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3624,
+   "operator": "negation",
+   "original": "      if (!IsList(items[k])) Fail(\"bad cond clause\");",
+   "mutated": "      if (IsList(items[k])) Fail(\"bad cond clause\");",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": [
+  {
+   "line": 3629,
+   "operator": "return-default",
+   "original": "    return Nil();",
+   "mutated": "    return {};",
+   "gate": "sq16_g1b.json",
+   "justification": "a default-constructed Value is nil, so the mutant returns the same value"
+  }
+ ]
+}

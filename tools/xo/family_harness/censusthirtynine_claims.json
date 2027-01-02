@@ -1,0 +1,51 @@
+{
+ "file": "two headers, see the groups",
+ "note": "Claimed code: every function of the two new headers, gated with every mutant the tool generates (max per line 12) over the whole file; no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censusthirtynine_survivor_labels.json. The improved noise (outscape_sq26_noise.h) is relied on and credited elsewhere.",
+ "tests_run": "all 28 tests of the family against both groups",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census39_gate/tex.json",
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "lines": "17-256",
+   "what": "AddColours, ExposeColour, HashMix32, CellNoise, ClampCell, CellOf, NoiseTexture, GraniteColour, ClampOctaves, FbmValue, TurbulenceValue, PerlinMarbleValue, WavesValue, WaveWarp, WoodValue, GradientModeName, ParseGradientMode, GradientPosition, GradientColour, GridValue, MaskColour, PerturbUv, ProjectionName, ParseProjection, ProjectPoint, ResampleUv, SampleBitmap",
+   "rows": [
+    "D8-RHINO-CENSUS-0501",
+    "D8-RHINO-CENSUS-0504",
+    "D8-RHINO-CENSUS-0512",
+    "D8-RHINO-CENSUS-0506",
+    "D8-RHINO-CENSUS-0505",
+    "D8-RHINO-CENSUS-0519",
+    "D8-RHINO-CENSUS-0513",
+    "D8-RHINO-CENSUS-0520",
+    "D8-RHINO-CENSUS-0521",
+    "D8-RHINO-CENSUS-0522",
+    "D8-RHINO-CENSUS-0507",
+    "D8-RHINO-CENSUS-0508",
+    "D8-RHINO-CENSUS-0510",
+    "D8-RHINO-CENSUS-0514",
+    "D8-RHINO-CENSUS-0515",
+    "D8-RHINO-CENSUS-0516",
+    "D8-RHINO-CENSUS-0517"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census39_gate/map.json",
+   "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+   "lines": "14-145",
+   "what": "MapperName, ParseMapperKind, MapperParameterCount, detail::SolveParameter, EvalMapper",
+   "rows": [
+    "D8-GH-CENSUS-0243",
+    "D8-GH-CENSUS-0244",
+    "D8-GH-CENSUS-0245",
+    "D8-GH-CENSUS-0246",
+    "D8-GH-CENSUS-0247",
+    "D8-GH-CENSUS-0248",
+    "D8-GH-CENSUS-0249",
+    "D8-GH-CENSUS-0250",
+    "D8-GH-CENSUS-0251",
+    "D8-GH-CENSUS-0252",
+    "D8-GH-CENSUS-0253"
+   ]
+  }
+ ]
+}

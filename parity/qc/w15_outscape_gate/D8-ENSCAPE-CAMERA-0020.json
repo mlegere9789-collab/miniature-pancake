@@ -1,0 +1,276 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "9a7e25cb01630127e13fff859d39fc942d708bae",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 35,
+ "baseline": {
+  "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl": {
+   "seconds": 0.01,
+   "checks_ok": 53,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 427,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "original": "  if (mode == ProjectionMode::Panorama) return {360.0, 180.0};",
+   "mutated": "  if (mode != ProjectionMode::Panorama) return {360.0, 180.0};",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a panorama is 360 x 180 with the control 10 and aspect 1",
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 427,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "original": "  if (mode == ProjectionMode::Panorama) return {360.0, 180.0};",
+   "mutated": "  if (mode == ProjectionMode::Panorama) return {720.0, 180.0};",
+   "operator": "literal-float",
+   "desc": "360.0 -> 720.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a panorama is 360 x 180 with the control 10 and aspect 1",
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 429,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "original": "  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 0.0) || !std::isfinite(aspect)) return {nan, nan};",
+   "mutated": "  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 1.0) || !std::isfinite(aspect)) return {nan, nan};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: square: the same vertical angle",
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 429,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "original": "  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 0.0) || !std::isfinite(aspect)) return {nan, nan};",
+   "mutated": "  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 0.0) || std::isfinite(aspect)) return {nan, nan};",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high",
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 430,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "original": "  const double h = horizontalControlDeg * kDegToRad;",
+   "mutated": "  const double h = horizontalControlDeg / kDegToRad;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high",
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 431,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "original": "  return {horizontalControlDeg, 2.0 * std::atan(std::tan(h / 2.0) / aspect) * kRadToDeg};",
+   "mutated": "  return {horizontalControlDeg, 4.0 * std::atan(std::tan(h / 2.0) / aspect) * kRadToDeg};",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high",
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 431,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "original": "  return {horizontalControlDeg, 2.0 * std::atan(std::tan(h / 2.0) / aspect) * kRadToDeg};",
+   "mutated": "  return {horizontalControlDeg, 2.0 * std::atan(std::tan(h * 2.0) / aspect) * kRadToDeg};",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high",
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 105.7,
+  "per_mutant_wall": 15.1,
+  "per_mutant_worker_mean": 26.1,
+  "build_mean": 26.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 427,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (mode == ProjectionMode::Panorama) return {360.0, 180.0};",
+   "mutated": "  if (mode != ProjectionMode::Panorama) return {360.0, 180.0};",
+   "build_seconds": 23.55,
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a panorama is 360 x 180 with the control 10 and aspect 1",
+   "test_seconds": 0.02,
+   "seconds": 23.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 427,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "operator": "literal-float",
+   "desc": "360.0 -> 720.0",
+   "original": "  if (mode == ProjectionMode::Panorama) return {360.0, 180.0};",
+   "mutated": "  if (mode == ProjectionMode::Panorama) return {720.0, 180.0};",
+   "build_seconds": 23.62,
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a panorama is 360 x 180 with the control 10 and aspect 1",
+   "test_seconds": 0.01,
+   "seconds": 23.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 429,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 0.0) || !std::isfinite(aspect)) return {nan, nan};",
+   "mutated": "  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 1.0) || !std::isfinite(aspect)) return {nan, nan};",
+   "build_seconds": 23.66,
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: square: the same vertical angle",
+   "test_seconds": 0.02,
+   "seconds": 23.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 429,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 0.0) || !std::isfinite(aspect)) return {nan, nan};",
+   "mutated": "  if (!(horizontalControlDeg > 0.0) || !(horizontalControlDeg < 180.0) || !(aspect > 0.0) || std::isfinite(aspect)) return {nan, nan};",
+   "build_seconds": 24.26,
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high",
+   "test_seconds": 0.01,
+   "seconds": 24.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 430,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double h = horizontalControlDeg * kDegToRad;",
+   "mutated": "  const double h = horizontalControlDeg / kDegToRad;",
+   "build_seconds": 28.58,
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high",
+   "test_seconds": 0.01,
+   "seconds": 28.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 431,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "  return {horizontalControlDeg, 2.0 * std::atan(std::tan(h / 2.0) / aspect) * kRadToDeg};",
+   "mutated": "  return {horizontalControlDeg, 4.0 * std::atan(std::tan(h / 2.0) / aspect) * kRadToDeg};",
+   "build_seconds": 29.12,
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high",
+   "test_seconds": 0.02,
+   "seconds": 29.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 431,
+   "function": "dino8::kernel::outscape::EffectiveFieldOfView(dino8::kernel::outscape::ProjectionMode, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return {horizontalControlDeg, 2.0 * std::atan(std::tan(h / 2.0) / aspect) * kRadToDeg};",
+   "mutated": "  return {horizontalControlDeg, 2.0 * std::atan(std::tan(h * 2.0) / aspect) * kRadToDeg};",
+   "build_seconds": 29.73,
+   "killed_by": "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high",
+   "test_seconds": 0.02,
+   "seconds": 29.78
+  }
+ ]
+}

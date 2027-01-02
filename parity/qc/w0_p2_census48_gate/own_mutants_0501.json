@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 73,
+"original": "ms::MkSwitch(\"import.preserve_origin\", false),",
+"mutated": "ms::MkSwitch(\"import.preserve_origin\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 73,
+"original": "ms::MkSwitch(\"import.preserve_origin\", false),",
+"mutated": "ms::MkSwitch(\"import.preserve_originx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

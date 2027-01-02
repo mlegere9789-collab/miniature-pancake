@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 76,
+"original": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\"}, \"f1\"),",
+"mutated": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\"}, \"f2\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 76,
+"original": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\"}, \"f1\"),",
+"mutated": "MkChoice(\"shader.voronoi_texture.featurex\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\"}, \"f1\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 76,
+"original": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\"}, \"f1\"),",
+"mutated": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1z\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\"}, \"f1\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 76,
+"original": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\"}, \"f1\"),",
+"mutated": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\"}, \"f1\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 76,
+"original": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\"}, \"f1\"),",
+"mutated": "MkChoice(\"shader.voronoi_texture.feature\", {\"f1\", \"f2\", \"smooth_f1\", \"distance_to_edge\", \"n_sphere_radius\", \"extra2\"}, \"f1\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

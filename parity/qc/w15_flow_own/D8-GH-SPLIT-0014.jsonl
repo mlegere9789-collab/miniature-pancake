@@ -1,0 +1,10 @@
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowData.cpp", "note": "curves are not moved", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowData.cpp", "note": "surfaces are not moved", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowData.cpp", "note": "meshes are not moved", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "motion halved", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "Z motion dropped", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "default motion not zero", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "Y and Z of the motion swapped", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowData.cpp", "note": "solids are not moved", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "moved the opposite way", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}
+{"row": "D8-GH-SPLIT-0014", "file": "dino8-app/src/flow/FlowData.cpp", "note": "curves with four or more control points are not moved", "result": "killed", "killed_by": "extra::Sq26FlowMoveCarriesCurvesSurfacesMeshes"}

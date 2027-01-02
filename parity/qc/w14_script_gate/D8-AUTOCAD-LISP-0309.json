@@ -1,0 +1,34 @@
+{
+ "row": "D8-AUTOCAD-LISP-0309",
+ "test": "extra::Sq16ScriptLisp0309Vlbbref",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1588,
+   "operator": "literal-int",
+   "original": "    NeedArgs(\"vl-bb-ref\", a, 1, 1);",
+   "mutated": "    NeedArgs(\"vl-bb-ref\", a, 2, 1);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1589,
+   "operator": "literal-int",
+   "original": "    const std::string& n = NeedSymName(\"vl-bb-ref\", a[0]);",
+   "mutated": "    const std::string& n = NeedSymName(\"vl-bb-ref\", a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1591,
+   "operator": "relational",
+   "original": "    return it != Blackboard().end() ? it->second : Nil();",
+   "mutated": "    return it == Blackboard().end() ? it->second : Nil();",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

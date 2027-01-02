@@ -1,0 +1,121 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0546",
+ "tests": [
+  "extra::Sq23ScriptLisp0546KeyState"
+ ],
+ "group_run": "grp_key.json (tests extra::Sq23ScriptLisp0546KeyState, lines ['Lisp.cpp:3765-3772'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "7b0fbcee94e49c9fb559da06147e08b959457121",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3765,
+   3772
+  ]
+ ],
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3766,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      NeedArgs(\"acet-sys-keystate\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"acet-sys-keystate\", a, 0, 1);",
+   "build_seconds": 2.28,
+   "killed_by": "extra::Sq23ScriptLisp0546KeyState",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 2.36
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3768,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (a[0].i < 1 || a[0].i > 254) Fail(\"bad argument value: a virtual key code is 1 to 254 in acet-sys-keystate\");",
+   "mutated": "      if (a[1].i < 1 || a[0].i > 254) Fail(\"bad argument value: a virtual key code is 1 to 254 in acet-sys-keystate\");",
+   "build_seconds": 2.64,
+   "killed_by": "extra::Sq23ScriptLisp0546KeyState",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0546 acet-sys-keystate: (acet-sys-keystate 0) -> an error   [got 0 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 2.68
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3767,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (a[0].t != Value::T::Int) Fail(\"bad argument type: integerp: \" + Interp::Format(a[0], true) + \" in acet-sys-keystate\");",
+   "mutated": "      if (a[0].t != Value::T::Int) Fail(\"bad argument type: integerp: \" + Interp::Format(a[1], true) + \" in acet-sys-keystate\");",
+   "build_seconds": 2.76,
+   "killed_by": "extra::Sq23ScriptLisp0546KeyState",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0546 acet-sys-keystate: (acet-sys-keystate 20.5) -> an error mentioning \"20.5\"   [got error: bad argument type: integerp:  in acet-sys-keystate]",
+   "test_seconds": 0.01,
+   "seconds": 2.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3770,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const int s = in.host.key_state(static_cast<int>(a[0].i));",
+   "mutated": "      const int s = in.host.key_state(static_cast<int>(a[1].i));",
+   "build_seconds": 2.41,
+   "killed_by": "extra::Sq23ScriptLisp0546KeyState",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0546 acet-sys-keystate: (acet-sys-keystate 20) -> integer 1   [got 0 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 2.49
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3771,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      return Int((s & 0x8000 ? 0x8000 : 0) | (s & 1));",
+   "mutated": "      return Int((s & 0x8000 ? 0x8000 : 1) | (s & 1));",
+   "build_seconds": 2.59,
+   "killed_by": "extra::Sq23ScriptLisp0546KeyState",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0546 acet-sys-keystate: (acet-sys-keystate 65) -> integer 0   [got 1 (type 2)]",
+   "test_seconds": 0.02,
+   "seconds": 2.63
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3769,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (!in.host.key_state) return Int(0);",
+   "mutated": "      if (!in.host.key_state) return {};",
+   "build_seconds": 7.53,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3769:39: error: returning initializer list",
+   "seconds": 7.57
+  }
+ ]
+}

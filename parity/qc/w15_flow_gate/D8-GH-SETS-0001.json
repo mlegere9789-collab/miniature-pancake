@@ -1,0 +1,250 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesCore.cpp:207-222"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCore.cpp"
+ ],
+ "commit": "e82de4ec7f3a9b214f2d389322904e804574e0a0",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 11,
+ "baseline": {
+  "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch": {
+   "seconds": 0.02,
+   "checks_ok": 25,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 217,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Tree* t = c.TreeIn(0);",
+   "mutated": "      const Tree* t = c.TreeIn(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Length ten numbers [solved]: the length is 10 (got [0])",
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 218,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!t || t->branches.empty()) { c.Out(0, Value::Integer(0)); return; }",
+   "mutated": "      if (!t && t->branches.empty()) { c.Out(0, Value::Integer(0)); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Length empty [solved]: the length is 0 (got [0])",
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 218,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!t || t->branches.empty()) { c.Out(0, Value::Integer(0)); return; }",
+   "mutated": "      if (!t || t->branches.empty()) { c.Out(0, Value::Integer(1)); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Length empty [solved]: the length is 0 (got [1])",
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 219,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.outputs.resize(1);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 219,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.outputs.resize(1);",
+   "mutated": "      c.outputs.resize(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq21FlowListLengthCountsTheItemsOfEachBranch threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 220,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Branch& b : t->branches) c.outputs[0].push_back({b.path, Value::Integer(static_cast<long long>(b.items.size()))});",
+   "mutated": "      for (const Branch& b : t->branches) c.outputs[1].push_back({b.path, Value::Integer(static_cast<long long>(b.items.size()))});",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: List Length ten numbers [solved]: the length is 10 (got [0])",
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCore.cpp :: dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 71.3,
+  "per_mutant_wall": 11.9,
+  "per_mutant_worker_mean": 11.9,
+  "build_mean": 11.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 217,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const Tree* t = c.TreeIn(0);",
+   "mutated": "      const Tree* t = c.TreeIn(1);",
+   "build_seconds": 11.64,
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Length ten numbers [solved]: the length is 10 (got [0])",
+   "test_seconds": 0.02,
+   "seconds": 11.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 218,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!t || t->branches.empty()) { c.Out(0, Value::Integer(0)); return; }",
+   "mutated": "      if (!t && t->branches.empty()) { c.Out(0, Value::Integer(0)); return; }",
+   "build_seconds": 11.66,
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Length empty [solved]: the length is 0 (got [0])",
+   "test_seconds": 0.03,
+   "seconds": 11.71
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 218,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!t || t->branches.empty()) { c.Out(0, Value::Integer(0)); return; }",
+   "mutated": "      if (!t || t->branches.empty()) { c.Out(0, Value::Integer(1)); return; }",
+   "build_seconds": 12.24,
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Length empty [solved]: the length is 0 (got [1])",
+   "test_seconds": 0.03,
+   "seconds": 12.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 219,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.outputs.resize(1);",
+   "mutated": "      ;",
+   "build_seconds": 14.34,
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 14.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 219,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.outputs.resize(1);",
+   "mutated": "      c.outputs.resize(-1);",
+   "build_seconds": 11.01,
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq21FlowListLengthCountsTheItemsOfEachBranch threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "test_seconds": 0.02,
+   "seconds": 11.04
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 220,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (const Branch& b : t->branches) c.outputs[0].push_back({b.path, Value::Integer(static_cast<long long>(b.items.size()))});",
+   "mutated": "      for (const Branch& b : t->branches) c.outputs[1].push_back({b.path, Value::Integer(static_cast<long long>(b.items.size()))});",
+   "build_seconds": 10.01,
+   "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: List Length ten numbers [solved]: the length is 10 (got [0])",
+   "test_seconds": 0.04,
+   "seconds": 10.09
+  }
+ ]
+}

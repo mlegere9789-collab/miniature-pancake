@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 45,
+"original": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 5, 1440),",
+"mutated": "ms::MkWhole(\"options.sync_reminder.minutes\", 31, 5, 1440),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 45,
+"original": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 5, 1440),",
+"mutated": "ms::MkWhole(\"options.sync_reminder.minutesx\", 30, 5, 1440),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 45,
+"original": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 5, 1440),",
+"mutated": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 6, 1440),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 45,
+"original": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 5, 1440),",
+"mutated": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 4, 1440),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 45,
+"original": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 5, 1440),",
+"mutated": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 5, 1441),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 45,
+"original": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 5, 1440),",
+"mutated": "ms::MkWhole(\"options.sync_reminder.minutes\", 30, 5, 1439),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

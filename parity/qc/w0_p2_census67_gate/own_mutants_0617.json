@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 65,
+"original": "MkChoice(\"tracker.coordinate_mode\", {\"absolute\", \"relative\", \"polar\"}, \"relative\"),",
+"mutated": "MkChoice(\"tracker.coordinate_mode\", {\"absolute\", \"relative\", \"polar\"}, \"absolute\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 65,
+"original": "MkChoice(\"tracker.coordinate_mode\", {\"absolute\", \"relative\", \"polar\"}, \"relative\"),",
+"mutated": "MkChoice(\"tracker.coordinate_modex\", {\"absolute\", \"relative\", \"polar\"}, \"relative\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 65,
+"original": "MkChoice(\"tracker.coordinate_mode\", {\"absolute\", \"relative\", \"polar\"}, \"relative\"),",
+"mutated": "MkChoice(\"tracker.coordinate_mode\", {\"absolutez\", \"relative\", \"polar\"}, \"relative\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 65,
+"original": "MkChoice(\"tracker.coordinate_mode\", {\"absolute\", \"relative\", \"polar\"}, \"relative\"),",
+"mutated": "MkChoice(\"tracker.coordinate_mode\", {\"absolute\", \"relative\"}, \"relative\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

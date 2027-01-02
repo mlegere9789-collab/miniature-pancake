@@ -1,0 +1,9 @@
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Y axis reversed", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "normal reversed", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "origin at the end of the line", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "point-on-line threshold 1e-7", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "bent curves accepted", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "X axis not unit length", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "distance not divided by the line length", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "missing curve accepted", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}
+{"row": "D8-REVIT-CENSUS-1683", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "non-finite point not checked", "result": "killed", "killed_by": "extra::Sq26FlowPlaneByLineAndPointFrame"}

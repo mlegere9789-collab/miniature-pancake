@@ -1,0 +1,143 @@
+{
+ "tests": [
+  "extra::Sq10UxUnitMicrons",
+  "extra::Sq10UxUnitMillimeters",
+  "extra::Sq10UxUnitDecimeters",
+  "extra::Sq10UxUnitMeters",
+  "extra::Sq10UxUnitHectometers",
+  "extra::Sq10UxUnitKilometers",
+  "extra::Sq10UxUnitGigameters",
+  "extra::Sq10UxUnitMils",
+  "extra::Sq10UxUnitMiles",
+  "extra::Sq10UxUnitNauticalMiles",
+  "extra::Sq10UxUnitAstronomicalUnits",
+  "extra::Sq10UxUnitLightYears"
+ ],
+ "files": [
+  "dino8-kernel/src/units.cpp"
+ ],
+ "commit": "05121f3d741697f1a6c19911f6c8fb2ab3b0350d",
+ "seed": "1",
+ "executed_line_count": 62,
+ "mutants_tried": 42,
+ "killed": 39,
+ "survived": 2,
+ "compile_failed": 1,
+ "kill_rate": 0.9512,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/units.cpp",
+   "line": 79,
+   "function": "dino8::kernel::MetersPerUnit(dino8::kernel::UnitSystem)",
+   "original": "  return 0.0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/units.cpp",
+   "line": 109,
+   "function": "dino8::kernel::ParseUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::UnitSystem&)",
+   "original": "  while (b < e && std::isspace(static_cast<unsigned char>(text[b]))) ++b;",
+   "mutated": "  while (b + 1 < e && std::isspace(static_cast<unsigned char>(text[b]))) ++b;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "bool-literal": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/units.cpp :: dino8::kernel::(anonymous namespace)::EqualNoCase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/units.cpp :: dino8::kernel::MetersPerUnit(dino8::kernel::UnitSystem)": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/units.cpp :: dino8::kernel::UnitScaleFactor(dino8::kernel::UnitSystem, dino8::kernel::UnitSystem)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/units.cpp :: dino8::kernel::AllLengthUnits()::{lambda()#1}::operator()() const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/units.cpp :: dino8::kernel::AllLengthUnits()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/units.cpp :: dino8::kernel::UnitName(dino8::kernel::UnitSystem)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/units.cpp :: dino8::kernel::UnitAbbreviation(dino8::kernel::UnitSystem)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/units.cpp :: dino8::kernel::ParseUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::UnitSystem&)": {
+   "killed": 16,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "group": "units",
+ "survivors_note": "equivalent: `return {}` equals 0.0 for a double; the all-blank loop bound (b + 1 < e) leaves empty text either way"
+}

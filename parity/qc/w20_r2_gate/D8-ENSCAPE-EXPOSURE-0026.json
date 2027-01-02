@@ -1,0 +1,385 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+  "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+  "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h"
+ ],
+ "commit": "562ced14bb629450e4ac49b63884c6d74f882987",
+ "seed": "2",
+ "executed_line_count": 6,
+ "candidate_mutants": 47,
+ "baseline": {
+  "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN"
+   ]
+  },
+  "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas"
+   ]
+  },
+  "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::ToneReinhard(double)",
+   "original": "inline double ToneReinhard(double l) { return l <= 0.0 ? 0.0 : l / (1.0 + l); }",
+   "mutated": "inline double ToneReinhard(double l) { return l <= 0.0 ? 0.0 : l / (1.0 - l); }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: display range: NaN, negatives and -inf give exact black, +inf gives exact white",
+   "killed_by": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::ToneReinhard(double)",
+   "original": "inline double ToneReinhard(double l) { return l <= 0.0 ? 0.0 : l / (1.0 + l); }",
+   "mutated": "inline double ToneReinhard(double l) { return l <= 0.0 ? 0.0 : l / (-1.0 + l); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Reinhard L / (1 + L)",
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "original": "  if (x <= 0.0) return 0.0;",
+   "mutated": "  if (x >= 0.0) return 0.0;",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: display range: NaN, negatives and -inf give exact black, +inf gives exact white",
+   "killed_by": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "original": "  if (x <= 0.0) return 0.0;",
+   "mutated": "  if (x <= 1.0) return 0.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 89,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "original": "  if (x >= 1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154",
+   "mutated": "  if (x <= 1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: display range: the ACES fit saturates at white for huge inputs instead of overflowing to NaN",
+   "killed_by": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 89,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "original": "  if (x >= 1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154",
+   "mutated": "  if (x >= -1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1e30",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 90,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "original": "  const double v = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);",
+   "mutated": "  const double v = (x * (2.51 * x + 0.03)) / (x * (2.43 * x - 0.59) + 0.14);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 90,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "original": "  const double v = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);",
+   "mutated": "  const double v = (x * (2.51 * x + 0.03)) / (x * (4.86 * x + 0.59) + 0.14);",
+   "operator": "literal-float",
+   "desc": "2.43 -> 4.86",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 91,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "original": "  return rendermath::Clamp(v, 0.0, 1.0);",
+   "mutated": "  return rendermath::Clamp(v, 1.0, 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 91,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "original": "  return rendermath::Clamp(v, 0.0, 1.0);",
+   "mutated": "  return rendermath::Clamp(v, 0.0, -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::ToneReinhard(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::ToneAcesFit(double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 566.5,
+  "per_mutant_wall": 56.7,
+  "per_mutant_worker_mean": 56.7,
+  "build_mean": 56.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::ToneReinhard(double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline double ToneReinhard(double l) { return l <= 0.0 ? 0.0 : l / (1.0 + l); }",
+   "mutated": "inline double ToneReinhard(double l) { return l <= 0.0 ? 0.0 : l / (1.0 - l); }",
+   "build_seconds": 58.78,
+   "killed_by": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: display range: NaN, negatives and -inf give exact black, +inf gives exact white",
+   "test_seconds": 0.01,
+   "seconds": 58.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::ToneReinhard(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "inline double ToneReinhard(double l) { return l <= 0.0 ? 0.0 : l / (1.0 + l); }",
+   "mutated": "inline double ToneReinhard(double l) { return l <= 0.0 ? 0.0 : l / (-1.0 + l); }",
+   "build_seconds": 61.89,
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Reinhard L / (1 + L)",
+   "test_seconds": 0.02,
+   "seconds": 61.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  if (x <= 0.0) return 0.0;",
+   "mutated": "  if (x >= 0.0) return 0.0;",
+   "build_seconds": 63.41,
+   "killed_by": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: display range: NaN, negatives and -inf give exact black, +inf gives exact white",
+   "test_seconds": 0.01,
+   "seconds": 63.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (x <= 0.0) return 0.0;",
+   "mutated": "  if (x <= 1.0) return 0.0;",
+   "build_seconds": 55.99,
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "test_seconds": 0.01,
+   "seconds": 56.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 89,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  if (x >= 1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154",
+   "mutated": "  if (x <= 1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154",
+   "build_seconds": 57.23,
+   "killed_by": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: display range: the ACES fit saturates at white for huge inputs instead of overflowing to NaN",
+   "test_seconds": 0.01,
+   "seconds": 57.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 89,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1e30",
+   "original": "  if (x >= 1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154",
+   "mutated": "  if (x >= -1e30) return 1.0;  // the fit tends to 2.51/2.43 > 1 here and x * x would overflow to inf/inf = NaN above 1e154",
+   "build_seconds": 57.9,
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "test_seconds": 0.01,
+   "seconds": 57.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 90,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const double v = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);",
+   "mutated": "  const double v = (x * (2.51 * x + 0.03)) / (x * (2.43 * x - 0.59) + 0.14);",
+   "build_seconds": 61.45,
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "test_seconds": 0.01,
+   "seconds": 61.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 90,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "operator": "literal-float",
+   "desc": "2.43 -> 4.86",
+   "original": "  const double v = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);",
+   "mutated": "  const double v = (x * (2.51 * x + 0.03)) / (x * (4.86 * x + 0.59) + 0.14);",
+   "build_seconds": 59.56,
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "test_seconds": 0.02,
+   "seconds": 59.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 91,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return rendermath::Clamp(v, 0.0, 1.0);",
+   "mutated": "  return rendermath::Clamp(v, 1.0, 1.0);",
+   "build_seconds": 41.02,
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "test_seconds": 0.02,
+   "seconds": 41.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 91,
+   "function": "dino8::kernel::outscape::ToneAcesFit(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  return rendermath::Clamp(v, 0.0, 1.0);",
+   "mutated": "  return rendermath::Clamp(v, 0.0, -1.0);",
+   "build_seconds": 48.96,
+   "killed_by": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)",
+   "test_seconds": 0.01,
+   "seconds": 48.98
+  }
+ ]
+}

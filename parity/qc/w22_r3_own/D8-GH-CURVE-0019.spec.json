@@ -1,0 +1,123 @@
+[
+ {
+  "id": "p1",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "if (k.IsClosed()) {\n        const kernel::Interval dm = k.Domain();\n        const Vector3d ta",
+  "new": "if (!k.IsClosed()) {\n        const kernel::Interval dm = k.Domain();\n        const Vector3d ta",
+  "desc": "closed test negated",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p2",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "ta.Length() > 1e-12 && tb.Length() > 1e-12",
+  "new": "ta.Length() < 1e-12 && tb.Length() > 1e-12",
+  "desc": "start tangent guard inverted",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p3",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "ta.Length() > 1e-12 && tb.Length() > 1e-12",
+  "new": "ta.Length() > 1e-12 && tb.Length() < 1e-12",
+  "desc": "end tangent guard inverted",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p4",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "ON_DotProduct(ta, tb)) < 1e-6;",
+  "new": "ON_DotProduct(ta, tb)) < 1e-3;",
+  "desc": "angle tolerance 1e-3",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p5",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "ON_DotProduct(ta, tb)) < 1e-6;",
+  "new": "ON_DotProduct(ta, tb)) < 1e-10;",
+  "desc": "angle tolerance 1e-10",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p6",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb))",
+  "new": "std::atan2(ON_CrossProduct(ta, ta).Length(), ON_DotProduct(ta, tb))",
+  "desc": "cross of the start tangent with itself",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p7",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "tb = k.TangentAt(dm.max);",
+  "new": "tb = k.TangentAt(dm.min);",
+  "desc": "end tangent read at the start",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p8",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "const Vector3d ta = k.TangentAt(dm.min), tb",
+  "new": "const Vector3d ta = k.TangentAt(dm.max), tb",
+  "desc": "start tangent read at the end",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p9",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "c.Out(0, Value::Boolean(smooth));\n    };\n    r.Add(d);\n  }\n}\n\n}  // namespace dino8::flow",
+  "new": "c.Out(0, Value::Boolean(!smooth));\n    };\n    r.Add(d);\n  }\n}\n\n}  // namespace dino8::flow",
+  "desc": "result negated",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p10",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "if (!c.In(0).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+  "new": "if (c.In(0).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+  "desc": "missing-curve test negated",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ },
+ {
+  "id": "p11",
+  "row": "D8-GH-CURVE-0019",
+  "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+  "old": "ON_DotProduct(ta, tb)) < 1e-6;",
+  "new": "ON_DotProduct(ta, tb)) <= 1e-6 * 100;",
+  "desc": "angle tolerance 1e-4",
+  "tests": [
+   "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  ]
+ }
+]

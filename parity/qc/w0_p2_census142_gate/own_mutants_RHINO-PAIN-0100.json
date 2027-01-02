@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 65,
+"original": "ms::MkSwitch(\"reference.pin_version\", true),",
+"mutated": "ms::MkSwitch(\"reference.pin_version\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 65,
+"original": "ms::MkSwitch(\"reference.pin_version\", true),",
+"mutated": "ms::MkSwitch(\"reference.pin_versionx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

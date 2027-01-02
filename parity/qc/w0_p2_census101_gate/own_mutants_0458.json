@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 35,
+"original": "MkSwitch(\"sysvar.viewcube_follow_ucs\", true),",
+"mutated": "MkSwitch(\"sysvar.viewcube_follow_ucs\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 35,
+"original": "MkSwitch(\"sysvar.viewcube_follow_ucs\", true),",
+"mutated": "MkSwitch(\"sysvar.viewcube_follow_ucsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

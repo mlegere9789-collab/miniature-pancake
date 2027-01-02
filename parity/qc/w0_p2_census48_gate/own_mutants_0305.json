@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 38,
+"original": "ms::MkSwitch(\"material.lock_aspect\", true),",
+"mutated": "ms::MkSwitch(\"material.lock_aspect\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 38,
+"original": "ms::MkSwitch(\"material.lock_aspect\", true),",
+"mutated": "ms::MkSwitch(\"material.lock_aspectx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

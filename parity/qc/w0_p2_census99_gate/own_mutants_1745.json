@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 52,
+"original": "MkSwitch(\"view.overlay.edit_crease\", true),",
+"mutated": "MkSwitch(\"view.overlay.edit_crease\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 52,
+"original": "MkSwitch(\"view.overlay.edit_crease\", true),",
+"mutated": "MkSwitch(\"view.overlay.edit_creasex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

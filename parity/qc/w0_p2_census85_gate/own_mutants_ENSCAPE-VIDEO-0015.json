@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 45,
+  "original": "ms::MkSwitch(\"video.panoramic\", false),",
+  "mutated": "ms::MkSwitch(\"video.panoramicx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 45,
+  "original": "ms::MkSwitch(\"video.panoramic\", false),",
+  "mutated": "ms::MkSwitch(\"ideo.panoramic\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 45,
+  "original": "ms::MkSwitch(\"video.panoramic\", false),",
+  "mutated": "ms::MkSwitch(\"video.panoramic\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

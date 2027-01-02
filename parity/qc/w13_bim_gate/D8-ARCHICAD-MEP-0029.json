@@ -1,0 +1,196 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13SizeMismatchRepair"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "f538f4c3dd07fc12ad2bfc999e606f0ab7af2df5",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 31,
+ "baseline": {
+  "extra::Sq13SizeMismatchRepair": {
+   "seconds": 0.0,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13SizeMismatchRepair"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 838,
+   "function": "dino8::kernel::sq13bim::TransitionLength(double, double, double)",
+   "original": "  if (!(alphaDeg > 0 && alphaDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(alphaDeg > 0 && alphaDeg < 180.0)) return -2.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: size mismatch: an included angle of exactly 180 degrees marks the repair length invalid",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 838,
+   "function": "dino8::kernel::sq13bim::TransitionLength(double, double, double)",
+   "original": "  if (!(alphaDeg > 0 && alphaDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(alphaDeg > 0 && alphaDeg < 180.0)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: size mismatch: an included angle of exactly 180 degrees marks the repair length invalid",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 839,
+   "function": "dino8::kernel::sq13bim::TransitionLength(double, double, double)",
+   "original": "  return std::fabs(d2 - d1) / (2.0 * std::tan(alphaDeg * kPi / 360.0));",
+   "mutated": "  return std::fabs(d2 - d1) / (2.0 * std::tan(alphaDeg / kPi / 360.0));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: size mismatch: the repair transition is 0.06869 m for a 0.05 m difference at 40 degrees",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 839,
+   "function": "dino8::kernel::sq13bim::TransitionLength(double, double, double)",
+   "original": "  return std::fabs(d2 - d1) / (2.0 * std::tan(alphaDeg * kPi / 360.0));",
+   "mutated": "  return std::fabs(d2 - d1) / (2.0 * std::tan(alphaDeg * kPi / 720.0));",
+   "operator": "literal-float",
+   "desc": "360.0 -> 720.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: size mismatch: the repair transition is 0.06869 m for a 0.05 m difference at 40 degrees",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 844,
+   "function": "dino8::kernel::sq13bim::FindMismatches(std::vector<dino8::kernel::sq13bim::PortConn, std::allocator<dino8::kernel::sq13bim::PortConn> > const&, double, double)",
+   "original": "  for (size_t i = 0; i < conns.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < conns.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: size mismatch: the first connection is checked too",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 844,
+   "function": "dino8::kernel::sq13bim::FindMismatches(std::vector<dino8::kernel::sq13bim::PortConn, std::allocator<dino8::kernel::sq13bim::PortConn> > const&, double, double)",
+   "original": "  for (size_t i = 0; i < conns.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i <= conns.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: size mismatch: with tolerance 0 the 0.5 mm difference also counts",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 845,
+   "function": "dino8::kernel::sq13bim::FindMismatches(std::vector<dino8::kernel::sq13bim::PortConn, std::allocator<dino8::kernel::sq13bim::PortConn> > const&, double, double)",
+   "original": "    if (std::fabs(conns[i].dA - conns[i].dB) > tolerance) out.push_back({static_cast<int>(i), TransitionLength(conns[i].dA, conns[i].dB, alphaDeg)});",
+   "mutated": "    if (std::fabs(conns[i].dA + conns[i].dB) > tolerance) out.push_back({static_cast<int>(i), TransitionLength(conns[i].dA, conns[i].dB, alphaDeg)});",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: size mismatch: connections 1, 2 and 4 are mismatched",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 845,
+   "function": "dino8::kernel::sq13bim::FindMismatches(std::vector<dino8::kernel::sq13bim::PortConn, std::allocator<dino8::kernel::sq13bim::PortConn> > const&, double, double)",
+   "original": "    if (std::fabs(conns[i].dA - conns[i].dB) > tolerance) out.push_back({static_cast<int>(i), TransitionLength(conns[i].dA, conns[i].dB, alphaDeg)});",
+   "mutated": "    if (std::fabs(conns[i].dA - conns[i].dB) < tolerance) out.push_back({static_cast<int>(i), TransitionLength(conns[i].dA, conns[i].dB, alphaDeg)});",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: size mismatch: connections 1, 2 and 4 are mismatched",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 847,
+   "function": "dino8::kernel::sq13bim::FindMismatches(std::vector<dino8::kernel::sq13bim::PortConn, std::allocator<dino8::kernel::sq13bim::PortConn> > const&, double, double)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: size mismatch: connections 1, 2 and 4 are mismatched",
+   "killed_by": "extra::Sq13SizeMismatchRepair"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::TransitionLength(double, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::FindMismatches(std::vector<dino8::kernel::sq13bim::PortConn, std::allocator<dino8::kernel::sq13bim::PortConn> > const&, double, double)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 29.4,
+  "per_mutant_wall": 3.3,
+  "per_mutant_worker_mean": 3.3,
+  "build_mean": 3.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

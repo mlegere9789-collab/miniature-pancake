@@ -1,0 +1,205 @@
+{
+ "row": "D8-BLENDER-SPLIT-0132",
+ "tests": [
+  "extra::Sq10MeshMergeCollapseMergesEachConnectedGroupToItsOwnCentre"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 27,
+ "killed": 23,
+ "equivalent": 4,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "m1",
+   "desc": "collapsed vertex stays at the first vertex",
+   "killed": true,
+   "first_failure": "FAILED: the groups collapse to their means (0.5, 0) and (1.5, 2)",
+   "equivalent": null
+  },
+  {
+   "id": "m2",
+   "desc": "groups joined through unlisted vertices",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "m3",
+   "desc": "mean with a wrong divisor",
+   "killed": true,
+   "first_failure": "FAILED: the groups collapse to their means (0.5, 0) and (1.5, 2)",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2036_0",
+   "desc": "negate: if (cleaned.empty() || cleaned.back() != v) cleaned.push_back(v); -> if (!(cleaned.empty() || cleaned.back() != v)) cleaned.push_back(v);",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2016_1",
+   "desc": "negate: if (listed.count(a) != 0 && listed.count(b) != 0) dsu.Union(a, b); -> if (!(listed.count(a) != 0 && listed.count(b) != 0)) dsu.Union(a, b);",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2015_2",
+   "desc": "\\b1\\b(?![.e]): const int a = poly[k], b = poly[(k + 1) % poly.size()]; -> const int a = poly[k], b = poly[(k + 0) % poly.size()];",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2038_3",
+   "desc": " == : if (cleaned.size() >= 3 && std::set<int>(cleaned.begin(), cleaned.end( -> if (cleaned.size() >= 3 && std::set<int>(cleaned.begin(), cleaned.end(",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2038_4",
+   "desc": " >= : if (cleaned.size() >= 3 && std::set<int>(cleaned.begin(), cleaned.end( -> if (cleaned.size() > 3 && std::set<int>(cleaned.begin(), cleaned.end()",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2016_5",
+   "desc": " != : if (listed.count(a) != 0 && listed.count(b) != 0) dsu.Union(a, b); -> if (listed.count(a) == 0 && listed.count(b) != 0) dsu.Union(a, b);",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2037_6",
+   "desc": " == : while (cleaned.size() > 1 && cleaned.front() == cleaned.back()) cleane -> while (cleaned.size() > 1 && cleaned.front() != cleaned.back()) cleane",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2036_7",
+   "desc": " != : if (cleaned.empty() || cleaned.back() != v) cleaned.push_back(v); -> if (cleaned.empty() || cleaned.back() == v) cleaned.push_back(v);",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2037_8",
+   "desc": "\\b1\\b(?![.e]): while (cleaned.size() > 1 && cleaned.front() == cleaned.back()) cleane -> while (cleaned.size() > 0 && cleaned.front() == cleaned.back()) cleane",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a cleaned face of one corner is dropped by the next size >= 3 test either way"
+  },
+  {
+   "id": "0132_2014_9",
+   "desc": "\\b0\\b(?!\\.): for (size_t k = 0; k < poly.size(); ++k) { -> for (size_t k = 1; k < poly.size(); ++k) {",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2014_10",
+   "desc": "\\+\\+: for (size_t k = 0; k < poly.size(); ++k) { -> for (size_t k = 0; k < poly.size(); --k) {",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2015_11",
+   "desc": " \\+ : const int a = poly[k], b = poly[(k + 1) % poly.size()]; -> const int a = poly[k], b = poly[(k - 1) % poly.size()];",
+   "killed": true,
+   "first_failure": "FAILED: a triangle with two joined corners listed (0-2 is its closing edge, 0-1 its first) loses its face; one corner alone changes nothing",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2024_12",
+   "desc": "\\b0\\b(?!\\.): Vector3d sum(0, 0, 0); -> Vector3d sum(1, 0, 0);",
+   "killed": true,
+   "first_failure": "FAILED: the groups collapse to their means (0.5, 0) and (1.5, 2)",
+   "equivalent": null
+  },
+  {
+   "id": "0132_2026_13",
+   "desc": "delete: sum /= static_cast<double>(members.size()); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: the groups collapse to their means (0.5, 0) and (1.5, 2)",
+   "equivalent": null
+  },
+  {
+   "id": "b0132_2037_1",
+   "desc": " > : while (cleaned.size() > 1 && cleaned.front() == cleaned.back()) cleane -> while (cleaned.size() >= 1 && cleaned.front() == cleaned.back()) clean",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a cleaned face of one corner is dropped by the next size >= 3 test either way"
+  },
+  {
+   "id": "b0132_2014_7",
+   "desc": " < : for (size_t k = 0; k < poly.size(); ++k) { -> for (size_t k = 0; k <= poly.size(); ++k) {",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "loop bound one too large reads one slot past a vector: undefined behaviour"
+  },
+  {
+   "id": "b0132_2025_8",
+   "desc": " - : for (int v : members) sum += s.p[static_cast<size_t>(v)] - Point3d::Or -> for (int v : members) sum += s.p[static_cast<size_t>(v)] + Point3d::Or",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "Point3d::Origin is the zero point, so the sign of that term changes nothing"
+  },
+  {
+   "id": "b0132_2028_4",
+   "desc": " \\+ : s.p[static_cast<size_t>(keep)] = Point3d::Origin + sum; -> s.p[static_cast<size_t>(keep)] = Point3d::Origin - sum;",
+   "killed": true,
+   "first_failure": "FAILED: the groups collapse to their means (0.5, 0) and (1.5, 2)",
+   "equivalent": null
+  },
+  {
+   "id": "b0132_2016_5",
+   "desc": " && : if (listed.count(a) != 0 && listed.count(b) != 0) dsu.Union(a, b); -> if (listed.count(a) != 0 || listed.count(b) != 0) dsu.Union(a, b);",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "b0132_2038_6",
+   "desc": "negate: if (cleaned.size() >= 3 && std::set<int>(cleaned.begin(), cleaned.end( -> if (!(cleaned.size() >= 3 && std::set<int>(cleaned.begin(), cleaned.en",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "b0132_2010_12",
+   "desc": "delete: listed.insert(v); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "b0132_2036_13",
+   "desc": " \\|\\| : if (cleaned.empty() || cleaned.back() != v) cleaned.push_back(v); -> if (cleaned.empty() && cleaned.back() != v) cleaned.push_back(v);",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "b0132_2040_15",
+   "desc": "delete: s.f = faces; -> ;",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  },
+  {
+   "id": "b0132_2021_16",
+   "desc": "\\b0\\b(?!\\.): std::iota(target.begin(), target.end(), 0); -> std::iota(target.begin(), target.end(), 1);",
+   "killed": true,
+   "first_failure": "FAILED: two groups: 7 vertices, 4 faces",
+   "equivalent": null
+  }
+ ]
+}

@@ -1,0 +1,969 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13ProjectLocationStoreAndSun"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "e2de388e4f734d3925d1ca936b5850bb7a6107d3",
+ "seed": "1",
+ "executed_line_count": 89,
+ "candidate_mutants": 188,
+ "baseline": {
+  "extra::Sq13ProjectLocationStoreAndSun": {
+   "seconds": 0.01,
+   "checks_ok": 31,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13ProjectLocationStoreAndSun"
+   ]
+  }
+ },
+ "mutants_tried": 70,
+ "killed": 58,
+ "survived": 2,
+ "compile_failed": 10,
+ "timeout_killed": 0,
+ "crash_killed": 3,
+ "kill_rate": 0.9667,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 278,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(t[a]))) ++a;",
+   "mutated": "  while (a <= b && std::isspace(static_cast<unsigned char>(t[a]))) ++a;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 278,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(t[a]))) ++a;",
+   "mutated": "  while (a + 1 < b && std::isspace(static_cast<unsigned char>(t[a]))) ++a;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 255,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Wrap360(double)",
+   "original": "  double r = std::fmod(d, 360.0);",
+   "mutated": "  double r = std::fmod(d, 720.0);",
+   "operator": "literal-float",
+   "desc": "360.0 -> 720.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: project north 360 and -360 are stored as 0, never as 360",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 256,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Wrap360(double)",
+   "original": "  if (r < 0) r += 360.0;",
+   "mutated": "  if (r < 0) r += -360.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: project north -30 is stored as 330",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 257,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Wrap360(double)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: project north -30 is stored as 330",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 261,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Num(double)",
+   "original": "  std::snprintf(b, sizeof b, \"%.17g\", v);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 262,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Num(double)",
+   "original": "  return b;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 267,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AttrNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  if (p == std::string::npos) return false;",
+   "mutated": "  if (p == std::string::npos) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a missing attribute, latitude 91, a non-number and foreign text are refused",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 268,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AttrNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  const size_t b = p + key.size();",
+   "mutated": "  const size_t b = p - key.size();",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 270,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AttrNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  if (e == std::string::npos) return false;",
+   "mutated": "  if (e != std::string::npos) return false;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 271,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AttrNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  const std::string t = s.substr(b, e - b);",
+   "mutated": "  const std::string t = s.substr(b, e + b);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 273,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AttrNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  out = std::strtod(t.c_str(), &end);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 274,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AttrNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  return end != t.c_str() && *end == '\\0' && std::isfinite(out);",
+   "mutated": "  return end != t.c_str() || *end == '\\0' && std::isfinite(out);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a missing attribute, latitude 91, a non-number and foreign text are refused",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 277,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  size_t a = 0, b = t.size();",
+   "mutated": "  size_t a = 1, b = t.size();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 279,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(t[b - 1]))) --b;",
+   "mutated": "  while (b < a && std::isspace(static_cast<unsigned char>(t[b - 1]))) --b;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: blanks and line breaks around the numbers are tolerated",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 280,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  t = t.substr(a, b - a);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: blanks and line breaks around the numbers are tolerated",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 281,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  if (t.empty()) return false;",
+   "mutated": "  if (t.empty()) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: a latitude above 90, longitude above 180, one number, four numbers, text, no coordinates and an unclosed tag are refused",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 283,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  out = std::strtod(t.c_str(), &end);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 284,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)",
+   "original": "  return *end == '\\0' && std::isfinite(out);",
+   "mutated": "  return *end == '\\0' || std::isfinite(out);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: a text altitude or latitude is refused and the target stays",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 290,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    else if (c == '<') o += \"&lt;\";",
+   "mutated": "    else if (c != '<') o += \"&lt;\";",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the name is escaped, the KML 2.2 namespace and a Point are written",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 291,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    else if (c == '>') o += \"&gt;\";",
+   "mutated": "    else if (c != '>') o += \"&gt;\";",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the name is escaped, the KML 2.2 namespace and a Point are written",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 294,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return o;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the name is escaped, the KML 2.2 namespace and a Point are written",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 299,
+   "function": "dino8::kernel::sq13bim::ValidLocation(dino8::kernel::sq13bim::ProjectLocation const&)",
+   "original": "  return std::isfinite(l.latDeg) && std::isfinite(l.lonDeg) && std::isfinite(l.tzHours) && std::isfinite(l.altitudeM) && std::isfinite(l.projectNorthDeg) &&",
+   "mutated": "  return std::isfinite(l.latDeg) && std::isfinite(l.lonDeg) && std::isfinite(l.tzHours) && std::isfinite(l.altitudeM) && std::isfinite(l.projectNorthDeg) ||",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: values outside the ranges or not numbers are invalid",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 300,
+   "function": "dino8::kernel::sq13bim::ValidLocation(dino8::kernel::sq13bim::ProjectLocation const&)",
+   "original": "         l.latDeg >= -90.0 && l.latDeg <= 90.0 && l.lonDeg >= -180.0 && l.lonDeg <= 180.0 && l.tzHours >= -12.0 && l.tzHours <= 14.0;",
+   "mutated": "         l.latDeg >= -90.0 && l.latDeg <= 90.0 && l.lonDeg > -180.0 && l.lonDeg <= 180.0 && l.tzHours >= -12.0 && l.tzHours <= 14.0;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: latitude 90, longitude -180 and time zone +14 are valid",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 304,
+   "function": "dino8::kernel::sq13bim::Normalised(dino8::kernel::sq13bim::ProjectLocation)",
+   "original": "  l.projectNorthDeg = Wrap360(l.projectNorthDeg);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: project north -30 is stored as 330",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 305,
+   "function": "dino8::kernel::sq13bim::Normalised(dino8::kernel::sq13bim::ProjectLocation)",
+   "original": "  return l;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: project north -30 is stored as 330",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 315,
+   "function": "dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (xml.find(\"<location\") == std::string::npos) return false;",
+   "mutated": "  if (xml.find(\"<location\") != std::string::npos) return false;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 316,
+   "function": "dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (!AttrNumber(xml, \"latitude\", l.latDeg) || !AttrNumber(xml, \"longitude\", l.lonDeg) || !AttrNumber(xml, \"timezone\", l.tzHours) ||",
+   "mutated": "  if (AttrNumber(xml, \"latitude\", l.latDeg) || !AttrNumber(xml, \"longitude\", l.lonDeg) || !AttrNumber(xml, \"timezone\", l.tzHours) ||",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 317,
+   "function": "dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "      !AttrNumber(xml, \"altitude\", l.altitudeM) || !AttrNumber(xml, \"projectNorth\", l.projectNorthDeg))",
+   "mutated": "      AttrNumber(xml, \"altitude\", l.altitudeM) || !AttrNumber(xml, \"projectNorth\", l.projectNorthDeg))",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 318,
+   "function": "dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a missing attribute, latitude 91, a non-number and foreign text are refused",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 319,
+   "function": "dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (!ValidLocation(l)) return false;",
+   "mutated": "  if (!ValidLocation(l)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a missing attribute, latitude 91, a non-number and foreign text are refused",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 320,
+   "function": "dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  out = Normalised(l);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 321,
+   "function": "dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 332,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (a == std::string::npos) return false;",
+   "mutated": "  if (a != std::string::npos) return false;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 334,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (b == std::string::npos) return false;",
+   "mutated": "  if (b != std::string::npos) return false;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 335,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  const std::string body = kml.substr(a + open.size(), b - a - open.size());",
+   "mutated": "  const std::string body = kml.substr(a + open.size(), b - a + open.size());",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 337,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  size_t pos = 0;",
+   "mutated": "  size_t pos = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 340,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "    if (c == std::string::npos) {",
+   "mutated": "    if (c != std::string::npos) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 341,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "      parts.push_back(body.substr(pos));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: blanks and line breaks around the numbers are tolerated",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 342,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "      break;",
+   "mutated": "      continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13ProjectLocationStoreAndSun threw an uncaught exception instead of completing (std::bad_alloc)",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 344,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "    parts.push_back(body.substr(pos, c - pos));",
+   "mutated": "    parts.push_back(body.substr(pos, c + pos));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 345,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "    pos = c + 1;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 9",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 347,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (parts.size() < 2 || parts.size() > 3) return false;",
+   "mutated": "  if (parts.size() < 2 || parts.size() < 3) return false;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the altitude is optional and then 0",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 349,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (!ParseNumberToken(parts[0], l.lonDeg) || !ParseNumberToken(parts[1], l.latDeg)) return false;",
+   "mutated": "  if (ParseNumberToken(parts[0], l.lonDeg) || !ParseNumberToken(parts[1], l.latDeg)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 350,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  l.altitudeM = 0.0;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the altitude is optional and then 0",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 351,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (parts.size() == 3 && !ParseNumberToken(parts[2], l.altitudeM)) return false;",
+   "mutated": "  if (parts.size() == 3 && !ParseNumberToken(parts[1], l.altitudeM)) return false;",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 352,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  if (!ValidLocation(l)) return false;",
+   "mutated": "  if (!ValidLocation(l)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: a latitude above 90, longitude above 180, one number, four numbers, text, no coordinates and an unclosed tag are refused",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 353,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  out = l;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 354,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the KML reference sample reads as longitude -122.08, latitude 37.42",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 360,
+   "function": "dino8::kernel::sq13bim::SunAtProjectLocation(dino8::kernel::sq13bim::ProjectLocation const&, int, int, int, double)",
+   "original": "  o.trueAzimuthDeg = Wrap360(s.azimuthDeg);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun: at solar noon the true azimuth is 180 and the project azimuth 150 (north 30)",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 361,
+   "function": "dino8::kernel::sq13bim::SunAtProjectLocation(dino8::kernel::sq13bim::ProjectLocation const&, int, int, int, double)",
+   "original": "  o.azimuthDeg = Wrap360(s.azimuthDeg - l.projectNorthDeg);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun: at solar noon the true azimuth is 180 and the project azimuth 150 (north 30)",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 362,
+   "function": "dino8::kernel::sq13bim::SunAtProjectLocation(dino8::kernel::sq13bim::ProjectLocation const&, int, int, int, double)",
+   "original": "  o.elevationDeg = s.elevationDeg;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun: the 21 June maximum at 47.38 N is 66.06 degrees near 13.46 h local",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 363,
+   "function": "dino8::kernel::sq13bim::SunAtProjectLocation(dino8::kernel::sq13bim::ProjectLocation const&, int, int, int, double)",
+   "original": "  return o;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun: the 21 June maximum at 47.38 N is 66.06 degrees near 13.46 h local",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 256,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Wrap360(double)",
+   "original": "  if (r < 0) r += 360.0;",
+   "mutated": "  if (r <= 0) r += 360.0;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: project north 360 and -360 are stored as 0, never as 360",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 274,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AttrNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  return end != t.c_str() && *end == '\\0' && std::isfinite(out);",
+   "mutated": "  return end == t.c_str() && *end == '\\0' && std::isfinite(out);",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 317,
+   "function": "dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "      !AttrNumber(xml, \"altitude\", l.altitudeM) || !AttrNumber(xml, \"projectNorth\", l.projectNorthDeg))",
+   "mutated": "      !AttrNumber(xml, \"altitude\", l.altitudeM) && !AttrNumber(xml, \"projectNorth\", l.projectNorthDeg))",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: location xml: a written location reads back bit for bit",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 350,
+   "function": "dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)",
+   "original": "  l.altitudeM = 0.0;",
+   "mutated": "  l.altitudeM = 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the altitude is optional and then 0",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 361,
+   "function": "dino8::kernel::sq13bim::SunAtProjectLocation(dino8::kernel::sq13bim::ProjectLocation const&, int, int, int, double)",
+   "original": "  o.azimuthDeg = Wrap360(s.azimuthDeg - l.projectNorthDeg);",
+   "mutated": "  o.azimuthDeg = Wrap360(s.azimuthDeg + l.projectNorthDeg);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun: at solar noon the true azimuth is 180 and the project azimuth 150 (north 30)",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 290,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    else if (c == '<') o += \"&lt;\";",
+   "mutated": "    else if (!(c == '<')) o += \"&lt;\";",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: location kml: the name is escaped, the KML 2.2 namespace and a Point are written",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 300,
+   "function": "dino8::kernel::sq13bim::ValidLocation(dino8::kernel::sq13bim::ProjectLocation const&)",
+   "original": "         l.latDeg >= -90.0 && l.latDeg <= 90.0 && l.lonDeg >= -180.0 && l.lonDeg <= 180.0 && l.tzHours >= -12.0 && l.tzHours <= 14.0;",
+   "mutated": "         l.latDeg >= -90.0 && l.latDeg <= 90.0 && l.lonDeg >= 180.0 && l.lonDeg <= 180.0 && l.tzHours >= -12.0 && l.tzHours <= 14.0;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: location: a normal place is valid",
+   "killed_by": "extra::Sq13ProjectLocationStoreAndSun"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 265,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  const std::string key = name - \"=\\\"\";",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:265:32: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 289,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "    if (c == '&') o -= \"&amp;\";",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:289:21: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [6]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 291,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "    else if (c == '>') o -= \"&gt;\";",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:291:26: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [5]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 292,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "    else o -= c;",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:292:12: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 309,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return \"<location latitude=\\\"\" + Num(l.latDeg) + \"\\\" longitude=\\\"\" + Num(l.lonDeg) - \"\\\" timezone=\\\"\" + Num(l.tzHours) + \"\\\" altitude=\\\"\" + Num(l.altitudeM) +",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:309:86: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [13]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 310,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "         \"\\\" projectNorth=\\\"\" + Num(Wrap360(l.projectNorthDeg)) - \"\\\"/>\";",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:310:65: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [4]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 325,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><kml xmlns=\\\"http://www.opengis.net/kml/2.2\\\"><Placemark><name>\" - XmlEscape(name) +",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:325:118: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [100]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 326,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "         \"</name><Point><coordinates>\" - Num(l.lonDeg) + \",\" + Num(l.latDeg) + \",\" + Num(l.altitudeM) + \"</coordinates></Point></Placemark></kml>\";",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:326:40: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 310,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "         \"\\\" projectNorth=\\\"\" - Num(Wrap360(l.projectNorthDeg)) + \"\\\"/>\";",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:310:31: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 326,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "         \"</name><Point><coordinates>\" + Num(l.lonDeg) - \",\" + Num(l.latDeg) + \",\" + Num(l.altitudeM) + \"</coordinates></Point></Placemark></kml>\";",
+   "message": "../src/dino8-kernel/src/sq13_bim.cpp:326:56: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 10
+  },
+  "bool-literal": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 12,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::Wrap360(double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::Num(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::AttrNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::ParseNumberToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&)": {
+   "killed": 6,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::XmlEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ValidLocation(dino8::kernel::sq13bim::ProjectLocation const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::Normalised(dino8::kernel::sq13bim::ProjectLocation)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::LocationToXml[abi:cxx11](dino8::kernel::sq13bim::ProjectLocation const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::LocationFromXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::LocationToKml(dino8::kernel::sq13bim::ProjectLocation const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::LocationFromKml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::sq13bim::ProjectLocation&)": {
+   "killed": 17,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::SunAtProjectLocation(dino8::kernel::sq13bim::ProjectLocation const&, int, int, int, double)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 217.4,
+  "per_mutant_wall": 3.1,
+  "per_mutant_worker_mean": 3.1,
+  "build_mean": 2.6,
+  "test_mean": 0.6,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

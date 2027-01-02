@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-delete\", a, 1, 1);",
+  "new": "      NeedArgs(\"vl-file-delete\", a, 0, 1);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-delete\", a, 1, 1);",
+  "new": "      NeedArgs(\"vl-file-delete\", a, 1, 2);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"a\" \"b\") -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-delete\", a[0]));",
+  "new": "      const fs::path p = in.ResolvePath(a[0].s);",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete 5) -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-delete\", a[0]));",
+  "new": "      const fs::path p = std::filesystem::path(NeedStr(\"vl-file-delete\", a[0]));",
+  "why": "drawing directory resolution dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted",
+  "new": "      if (!fs::is_regular_file(p, ec)) return True();   // a missing name, and a directory, are not deleted",
+  "why": "nil result becomes T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted",
+  "new": "      if (!(!fs::is_regular_file(p, ec))) return Nil();   // a missing name, and a directory, are not deleted",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted\n      return Bool(fs::remove(p, ec) && !ec);",
+  "new": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted\n      return Bool(!(fs::remove(p, ec) && !ec));",
+  "why": "result negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted\n      return Bool(fs::remove(p, ec) && !ec);",
+  "new": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted\n      return Bool(fs::remove(p, ec) && ec);",
+  "why": "failure flag inverted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got nil (type 0)]"
+ }
+]

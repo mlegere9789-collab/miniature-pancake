@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 48,
+"original": "MkSwitch(\"acad.plinereversewidths\", true),",
+"mutated": "MkSwitch(\"acad.plinereversewidths\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 48,
+"original": "MkSwitch(\"acad.plinereversewidths\", true),",
+"mutated": "MkSwitch(\"acad.plinereversewidthsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

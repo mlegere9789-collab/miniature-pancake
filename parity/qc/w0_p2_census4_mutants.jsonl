@@ -1,0 +1,30 @@
+{"row": "D8-BLENDER-CENSUS-0828", "tests": ["extra::BlenderCensus4ResolutionScale"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 4, "own_killed": 4}
+{"row": "D8-BLENDER-CENSUS-0829", "tests": ["extra::BlenderCensus4ResolutionScale"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 4, "own_killed": 4}
+{"row": "D8-BLENDER-CENSUS-0830", "tests": ["extra::BlenderCensus4ResolutionScale"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 4, "own_killed": 4}
+{"row": "D8-BLENDER-CENSUS-0831", "tests": ["extra::BlenderCensus4PixelAspect"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 2, "own_killed": 2}
+{"row": "D8-BLENDER-CENSUS-0832", "tests": ["extra::BlenderCensus4PixelAspect"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 2, "own_killed": 2}
+{"row": "D8-BLENDER-CENSUS-0835", "tests": ["extra::BlenderCensus4FrameRangeStepping"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 2, "own_killed": 2}
+{"row": "D8-BLENDER-CENSUS-0836", "tests": ["extra::BlenderCensus4FrameRangeStepping"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 2, "own_killed": 2}
+{"row": "D8-BLENDER-CENSUS-0837", "tests": ["extra::BlenderCensus4FrameRangeStepping"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0838", "tests": ["extra::BlenderCensus4FrameRateTime"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 10, "own_killed": 10}
+{"row": "D8-BLENDER-CENSUS-0760", "tests": ["extra::BlenderCensus4DisplayGamma"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json", "parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0759", "tests": ["extra::BlenderCensus4ExposureStops"], "gate_files": ["parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0461", "tests": ["extra::BlenderCensus4GammaNode"], "gate_files": ["parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0480", "tests": ["extra::BlenderCensus4InvertColour"], "gate_files": ["parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0499", "tests": ["extra::BlenderCensus4RgbToBw"], "gate_files": ["parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0481", "tests": ["extra::BlenderCensus4MixColours"], "gate_files": ["parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 1, "own_killed": 1}
+{"row": "D8-BLENDER-CENSUS-0479", "tests": ["extra::BlenderCensus4HueSaturation"], "gate_files": ["parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0467", "tests": ["extra::BlenderCensus4MapRange"], "gate_files": ["parity/qc/w0_p2_census4_gate/g3math.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0469", "tests": ["extra::BlenderCensus4MathArithmetic"], "gate_files": ["parity/qc/w0_p2_census4_gate/g3math.json"], "own_mutants": 3, "own_killed": 3}
+{"row": "D8-BLENDER-CENSUS-0498", "tests": ["extra::BlenderCensus4MathRounding"], "gate_files": ["parity/qc/w0_p2_census4_gate/g3math.json"], "own_mutants": 1, "own_killed": 1}
+{"row": "D8-BLENDER-CENSUS-0465", "tests": ["extra::BlenderCensus4ColorRampLinear"], "gate_files": ["parity/qc/w0_p2_census4_gate/g4ramp.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0496", "tests": ["extra::BlenderCensus4ColorRampConstantEase"], "gate_files": ["parity/qc/w0_p2_census4_gate/g4ramp.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0486", "tests": ["extra::BlenderCensus4GradientBlend"], "gate_files": ["parity/qc/w0_p2_census4_gate/g4ramp.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0468", "tests": ["extra::BlenderCensus4MapValue"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0891", "tests": ["extra::BlenderCensus4MistPassLinear"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json", "parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 1, "own_killed": 1}
+{"row": "D8-BLENDER-CENSUS-0948", "tests": ["extra::BlenderCensus4MistWorldFalloff"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json", "parity/qc/w0_p2_census4_gate/g2col.json"], "own_mutants": 1, "own_killed": 1}
+{"row": "D8-BLENDER-CENSUS-0721", "tests": ["extra::BlenderCensus4ShutterLength"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 2, "own_killed": 2}
+{"row": "D8-BLENDER-CENSUS-0720", "tests": ["extra::BlenderCensus4ShutterPlacement"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 2, "own_killed": 2}
+{"row": "D8-BLENDER-CENSUS-0725", "tests": ["extra::BlenderCensus4ShutterSteps"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 2, "own_killed": 2}
+{"row": "D8-BLENDER-CENSUS-0696", "tests": ["extra::BlenderCensus4ClampLight"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 0, "own_killed": 0}
+{"row": "D8-BLENDER-CENSUS-0697", "tests": ["extra::BlenderCensus4ClampLight"], "gate_files": ["parity/qc/w0_p2_census4_gate/g1own.json"], "own_mutants": 0, "own_killed": 0}

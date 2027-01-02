@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 66,
+"original": "ms::MkChoice(\"texture.mapping_extension\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\", \"checker\"}, \"repeat\"),",
+"mutated": "ms::MkChoice(\"texture.mapping_extension\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\", \"checker\"}, \"extend\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 66,
+"original": "ms::MkChoice(\"texture.mapping_extension\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\", \"checker\"}, \"repeat\"),",
+"mutated": "ms::MkChoice(\"texture.mapping_extensionx\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\", \"checker\"}, \"repeat\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 66,
+"original": "ms::MkChoice(\"texture.mapping_extension\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\", \"checker\"}, \"repeat\"),",
+"mutated": "ms::MkChoice(\"texture.mapping_extension\", {\"repeatz\", \"extend\", \"clip\", \"clip_cube\", \"checker\"}, \"repeat\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 66,
+"original": "ms::MkChoice(\"texture.mapping_extension\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\", \"checker\"}, \"repeat\"),",
+"mutated": "ms::MkChoice(\"texture.mapping_extension\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\"}, \"repeat\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 66,
+"original": "ms::MkChoice(\"texture.mapping_extension\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\", \"checker\"}, \"repeat\"),",
+"mutated": "ms::MkChoice(\"texture.mapping_extension\", {\"repeat\", \"extend\", \"clip\", \"clip_cube\", \"checker\", \"zz\"}, \"repeat\"),",
+"status": "killed",
+"round": "word added"
+}
+]

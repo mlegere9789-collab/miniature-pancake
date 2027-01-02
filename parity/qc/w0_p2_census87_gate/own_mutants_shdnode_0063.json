@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 51,
+"original": "MkColour(\"shader.color.value\", \"#CCCCCC\"),",
+"mutated": "MkColour(\"shader.color.value\", \"#0CCCCC\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 51,
+"original": "MkColour(\"shader.color.value\", \"#CCCCCC\"),",
+"mutated": "MkColour(\"shader.color.valuex\", \"#CCCCCC\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

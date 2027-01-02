@@ -1,0 +1,5 @@
+{"row": "D8-GH-SURFACE-0020", "file": "dino8-app/src/flow/FlowNodesSurface.cpp", "note": "signed volume", "result": "killed", "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"}
+{"row": "D8-GH-SURFACE-0020", "file": "dino8-app/src/flow/FlowNodesSurface.cpp", "note": "centroid at origin", "result": "killed", "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"}
+{"row": "D8-GH-SURFACE-0020", "file": "dino8-app/src/flow/FlowNodesSurface.cpp", "note": "open mesh measured", "result": "killed", "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"}
+{"row": "D8-GH-SURFACE-0020", "file": "dino8-app/src/flow/FlowNodesSurface.cpp", "note": "open mesh volume 1", "result": "killed", "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"}
+{"row": "D8-GH-SURFACE-0020", "file": "dino8-app/src/flow/FlowNodesSurface.cpp", "note": "centroid is a vector", "result": "killed", "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"}

@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 37,
+"original": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 1, 64),",
+"mutated": "ms::MkWhole(\"brep_vertex.marker_size\", 5, 1, 64),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 37,
+"original": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 1, 64),",
+"mutated": "ms::MkWhole(\"brep_vertex.marker_sizex\", 4, 1, 64),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 37,
+"original": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 1, 64),",
+"mutated": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 2, 64),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 37,
+"original": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 1, 64),",
+"mutated": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 0, 64),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 37,
+"original": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 1, 64),",
+"mutated": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 1, 65),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 37,
+"original": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 1, 64),",
+"mutated": "ms::MkWhole(\"brep_vertex.marker_size\", 4, 1, 63),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

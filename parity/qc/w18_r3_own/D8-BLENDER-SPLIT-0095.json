@@ -1,0 +1,58 @@
+[
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender3.cpp",
+  "line": 509,
+  "old": "k < 0 ||",
+  "new": "k < 1 ||",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender3.cpp",
+  "line": 509,
+  "old": "k >= static_cast<int>(p.pts.size())",
+  "new": "k > static_cast<int>(p.pts.size())",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender3.cpp",
+  "line": 511,
+  "old": "i < k",
+  "new": "i <= k",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender3.cpp",
+  "line": 511,
+  "old": "p.pts[static_cast<size_t>(i)].DistanceTo(p.pts[static_cast<size_t>(i + 1)])",
+  "new": "p.pts[static_cast<size_t>(i)].DistanceTo(p.pts[0])",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender3.cpp",
+  "line": 512,
+  "old": "PolyLength(p)",
+  "new": "PolyLength(p) - 1.0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender3.cpp",
+  "line": 513,
+  "old": "len / total",
+  "new": "total / len",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender3.cpp",
+  "line": 513,
+  "old": "total > 0 ?",
+  "new": "total > 1 ?",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesBlender3.cpp",
+  "line": 514,
+  "old": "Value::Number(len)",
+  "new": "Value::Number(total)",
+  "result": "killed"
+ }
+]

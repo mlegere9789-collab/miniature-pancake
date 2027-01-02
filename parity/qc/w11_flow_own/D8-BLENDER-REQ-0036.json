@@ -1,0 +1,100 @@
+[
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "face normals not angle weighted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "tangent x with the cancelling 1 - n.x^2",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "tangent y sign flipped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "tangent x without n.z^2",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "tangent not made perpendicular",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "loose vertex normal -Z",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "face normal z flipped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "fallback tangent along Z",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "Euler X angle from swapped matrix entries",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "binormal z reversed",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "Euler X angle from swapped matrix entries (second form)",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "binormal y from a quotient",
+  "result": "survived"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "gimbal branch sign of the normal y term",
+  "result": "survived"
+ },
+ {
+  "row": "D8-BLENDER-REQ-0036",
+  "test": "extra::Sq11FlowMeshToPointsFrameOutputs",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "gimbal threshold 1e-9",
+  "result": "killed"
+ }
+]

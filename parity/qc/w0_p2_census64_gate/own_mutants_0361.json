@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 40,
+"original": "MkSwitch(\"var.frameselection\", false),",
+"mutated": "MkSwitch(\"var.frameselection\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 40,
+"original": "MkSwitch(\"var.frameselection\", false),",
+"mutated": "MkSwitch(\"var.frameselectionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

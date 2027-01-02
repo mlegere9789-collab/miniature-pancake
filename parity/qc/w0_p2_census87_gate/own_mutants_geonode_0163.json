@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 31,
+"original": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 1, 1000),",
+"mutated": "MkWhole(\"geonode.mesh_bevel.segments\", 2, 1, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 31,
+"original": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 1, 1000),",
+"mutated": "MkWhole(\"geonode.mesh_bevel.segmentsx\", 1, 1, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 31,
+"original": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 1, 1000),",
+"mutated": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 2, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 31,
+"original": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 1, 1000),",
+"mutated": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 0, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 31,
+"original": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 1, 1000),",
+"mutated": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 1, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 31,
+"original": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 1, 1000),",
+"mutated": "MkWhole(\"geonode.mesh_bevel.segments\", 1, 1, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

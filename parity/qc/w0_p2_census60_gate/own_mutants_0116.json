@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 35,
+"original": "ms::MkText(\"mesh.edge_surface\", \"General\", 40, false),",
+"mutated": "ms::MkText(\"mesh.edge_surface\", \"GeneralX\", 40, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 35,
+"original": "ms::MkText(\"mesh.edge_surface\", \"General\", 40, false),",
+"mutated": "ms::MkText(\"mesh.edge_surfacex\", \"General\", 40, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 35,
+"original": "ms::MkText(\"mesh.edge_surface\", \"General\", 40, false),",
+"mutated": "ms::MkText(\"mesh.edge_surface\", \"General\", 41, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 35,
+"original": "ms::MkText(\"mesh.edge_surface\", \"General\", 40, false),",
+"mutated": "ms::MkText(\"mesh.edge_surface\", \"General\", 39, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 35,
+"original": "ms::MkText(\"mesh.edge_surface\", \"General\", 40, false),",
+"mutated": "ms::MkText(\"mesh.edge_surface\", \"General\", 40, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

@@ -1,0 +1,234 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23CleanMergesCollinearAndCoincidentStrokes",
+  "extra::Sq23CleanOrdersByDepthAndReports"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h:40-40,61-61,81-81"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h"
+ ],
+ "commit": "3d8e0380cad33432cf4745695eca65d5c4453ccb",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 10,
+ "baseline": {
+  "extra::Sq23CleanMergesCollinearAndCoincidentStrokes": {
+   "seconds": 0.01,
+   "checks_ok": 30,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23CleanMergesCollinearAndCoincidentStrokes"
+   ]
+  },
+  "extra::Sq23CleanOrdersByDepthAndReports": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23CleanOrdersByDepthAndReports"
+   ]
+  }
+ },
+ "mutants_tried": 5,
+ "killed": 4,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 81,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::{lambda(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&)#1}::operator()(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&) const",
+   "original": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo < y.lo; });",
+   "mutated": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo <= y.lo; });",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)",
+   "original": "inline CleanResult CleanStrokes(const std::vector<Stroke>& in, double tol = 1e-9) {",
+   "mutated": "inline CleanResult CleanStrokes(const std::vector<Stroke>& in, double tol = 1e-6) {",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "tag": "check",
+   "first_failing_check": "FAILED: at the default tolerance a stroke 5e-7 long stays",
+   "killed_by": "extra::Sq23CleanMergesCollinearAndCoincidentStrokes"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 61,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)",
+   "original": "      if (da <= tol && db <= tol) { g = &cand; break; }",
+   "mutated": "      if (da <= tol && db <= tol) { g = &cand; continue; }",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: a stroke near two lines joins the first group",
+   "killed_by": "extra::Sq23CleanMergesCollinearAndCoincidentStrokes"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 61,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)",
+   "original": "      if (da <= tol && db <= tol) { g = &cand; break; }",
+   "mutated": "      if (!(da <= tol && db <= tol)) { g = &cand; break; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: touching strokes merge into (0,0)-(10,0)",
+   "killed_by": "extra::Sq23CleanMergesCollinearAndCoincidentStrokes"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 81,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::{lambda(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&)#1}::operator()(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&) const",
+   "original": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo < y.lo; });",
+   "mutated": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo > y.lo; });",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: touching strokes merge into (0,0)-(10,0)",
+   "killed_by": "extra::Sq23CleanMergesCollinearAndCoincidentStrokes"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h :: dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h :: dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::{lambda(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&)#1}::operator()(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 21.0,
+  "per_mutant_wall": 4.2,
+  "per_mutant_worker_mean": 4.2,
+  "build_mean": 4.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "original": "inline CleanResult CleanStrokes(const std::vector<Stroke>& in, double tol = 1e-9) {",
+   "mutated": "inline CleanResult CleanStrokes(const std::vector<Stroke>& in, double tol = 1e-6) {",
+   "build_seconds": 4.04,
+   "killed_by": "extra::Sq23CleanMergesCollinearAndCoincidentStrokes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: at the default tolerance a stroke 5e-7 long stays",
+   "test_seconds": 0.01,
+   "seconds": 4.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 61,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      if (da <= tol && db <= tol) { g = &cand; break; }",
+   "mutated": "      if (da <= tol && db <= tol) { g = &cand; continue; }",
+   "build_seconds": 3.41,
+   "killed_by": "extra::Sq23CleanMergesCollinearAndCoincidentStrokes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a stroke near two lines joins the first group",
+   "test_seconds": 0.01,
+   "seconds": 3.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 61,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (da <= tol && db <= tol) { g = &cand; break; }",
+   "mutated": "      if (!(da <= tol && db <= tol)) { g = &cand; break; }",
+   "build_seconds": 4.23,
+   "killed_by": "extra::Sq23CleanMergesCollinearAndCoincidentStrokes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: touching strokes merge into (0,0)-(10,0)",
+   "test_seconds": 0.01,
+   "seconds": 4.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 81,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::{lambda(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&)#1}::operator()(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo < y.lo; });",
+   "mutated": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo <= y.lo; });",
+   "build_seconds": 3.87,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 81,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::{lambda(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&)#1}::operator()(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo < y.lo; });",
+   "mutated": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo > y.lo; });",
+   "build_seconds": 5.32,
+   "killed_by": "extra::Sq23CleanMergesCollinearAndCoincidentStrokes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: touching strokes merge into (0,0)-(10,0)",
+   "test_seconds": 0.01,
+   "seconds": 5.35
+  }
+ ]
+}

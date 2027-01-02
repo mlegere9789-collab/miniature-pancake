@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 32,
+"original": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64, false),",
+"mutated": "ms::MkReal(\"parallel.min_speedup\", 3.5, 1, 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 32,
+"original": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64, false),",
+"mutated": "ms::MkReal(\"parallel.min_speedupx\", 3, 1, 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 32,
+"original": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64, false),",
+"mutated": "ms::MkReal(\"parallel.min_speedup\", 3, 1.001, 64, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 32,
+"original": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64, false),",
+"mutated": "ms::MkReal(\"parallel.min_speedup\", 3, 0.999, 64, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 32,
+"original": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64, false),",
+"mutated": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64.064, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 32,
+"original": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64, false),",
+"mutated": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 63.936, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 32,
+"original": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64, false),",
+"mutated": "ms::MkReal(\"parallel.min_speedup\", 3, 1, 64, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]

@@ -1,0 +1,83 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "if (enc == OutputEncoding::LinearScene) return exposed;",
+  "new": "if (enc != OutputEncoding::LinearScene) return exposed;",
+  "why": "modes swapped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "const double exposed = SanitizeScene(SanitizeScene(sceneLinear) * exposureScale);",
+  "new": "const double exposed = SanitizeScene(sceneLinear) * exposureScale;",
+  "why": "exposed value not sanitised",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: linear: values beyond 1e30 (and +inf) are capped at +1e30 and values below it pass"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "return tone >= 1.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));",
+  "new": "return tone > 1.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));",
+  "why": "white not exact",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: display: a very bright value is exactly white 1.0"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "return tone >= 1.0 ? 1.0 : SanitizeDisplay(rendermath::LinearToSrgb(tone));",
+  "new": "return tone >= 1.0 ? 1.0 : SanitizeDisplay(tone);",
+  "why": "no transfer curve in display mode",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "const double tone = SanitizeDisplay(ApplyToneCurve(curve, exposed));",
+  "new": "const double tone = SanitizeDisplay(exposed);",
+  "why": "no tone mapping in display mode",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "if (std::isnan(v) || v < 0.0) return 0.0;",
+  "new": "if (std::isnan(v)) return 0.0;",
+  "why": "negative scene values pass",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: linear and display: negative values, a negative exposure scale and NaN give exactly 0"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "return v > 1e30 ? 1e30 : v;",
+  "new": "return v;",
+  "why": "no cap at 1e30",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: display: a very bright value is exactly white 1.0"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "const double exposed = SanitizeScene(SanitizeScene(sceneLinear) * exposureScale);",
+  "new": "const double exposed = SanitizeScene(SanitizeScene(sceneLinear) + exposureScale);",
+  "why": "exposure added instead of multiplied",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: output: display mode tone maps then applies the sRGB curve (0.6125), with exposure applied first"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "if (enc == OutputEncoding::LinearScene) return exposed;",
+  "new": "if (enc == OutputEncoding::LinearScene) return ApplyToneCurve(curve, exposed);",
+  "why": "tone curve applied in linear mode",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: output: linear mode keeps the exposed scene value, unclamped (8 x 0.25 = 2)"
+ }
+]

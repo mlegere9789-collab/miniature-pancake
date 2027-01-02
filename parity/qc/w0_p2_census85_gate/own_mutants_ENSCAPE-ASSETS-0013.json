@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 62,
+  "original": "ms::MkReal(\"asset.lod_fade_width\", 2, 0, 1000, false),",
+  "mutated": "ms::MkReal(\"asset.lod_fade_widthx\", 2, 0, 1000, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 62,
+  "original": "ms::MkReal(\"asset.lod_fade_width\", 2, 0, 1000, false),",
+  "mutated": "ms::MkReal(\"sset.lod_fade_width\", 2, 0, 1000, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 62,
+  "original": "ms::MkReal(\"asset.lod_fade_width\", 2, 0, 1000, false),",
+  "mutated": "ms::MkReal(\"asset.lod_fade_width\", 3, 0, 1000, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 62,
+  "original": "ms::MkReal(\"asset.lod_fade_width\", 2, 0, 1000, false),",
+  "mutated": "ms::MkReal(\"asset.lod_fade_width\", 2, 1, 1000, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 62,
+  "original": "ms::MkReal(\"asset.lod_fade_width\", 2, 0, 1000, false),",
+  "mutated": "ms::MkReal(\"asset.lod_fade_width\", 2, 0, 1001, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 62,
+  "original": "ms::MkReal(\"asset.lod_fade_width\", 2, 0, 1000, false),",
+  "mutated": "ms::MkReal(\"asset.lod_fade_width\", 2, 0, 1000, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 84,
+"original": "MkText(\"var.enterprisemenu\", \"\", 260, true),",
+"mutated": "MkText(\"var.enterprisemenu\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 84,
+"original": "MkText(\"var.enterprisemenu\", \"\", 260, true),",
+"mutated": "MkText(\"var.enterprisemenux\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 84,
+"original": "MkText(\"var.enterprisemenu\", \"\", 260, true),",
+"mutated": "MkText(\"var.enterprisemenu\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 84,
+"original": "MkText(\"var.enterprisemenu\", \"\", 260, true),",
+"mutated": "MkText(\"var.enterprisemenu\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 84,
+"original": "MkText(\"var.enterprisemenu\", \"\", 260, true),",
+"mutated": "MkText(\"var.enterprisemenu\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

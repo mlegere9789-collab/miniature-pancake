@@ -1,0 +1,48 @@
+{
+ "row": "D8-AUTOCAD-LISP-0414",
+ "test": "extra::Sq16ScriptLisp0414GetPointAtParam",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2590,
+   "operator": "literal-int",
+   "original": "      NeedArgs(\"vlax-curve-getPointAtParam\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vlax-curve-getPointAtParam\", a, 2, 3);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2591,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getPointAtParam\", a[0], \"pointat\", {NeedNum(\"vlax-curve-getPointAtParam\", a[1])});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getPointAtParam\", a[0], \"pointat\", {NeedNum(\"vlax-curve-getPointAtParam\", a[0])});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2592,
+   "operator": "literal-int",
+   "original": "      return Pt3Value({o[0], o[1], o[2]});",
+   "mutated": "      return Pt3Value({o[0], o[2], o[2]});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2591,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getPointAtParam\", a[0], \"pointat\", {NeedNum(\"vlax-curve-getPointAtParam\", a[1])});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getPointAtParam\", a[0], \"pointat\", {NeedNum(\"vlax-curve-getPointAtParam\", a[2])});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2590,
+   "operator": "unary-minus",
+   "original": "      NeedArgs(\"vlax-curve-getPointAtParam\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vlax-curve-getPointAtParam\", a, -2, 2);",
+   "gate": "sq16_g5.json"
+  }
+ ],
+ "survivors": []
+}

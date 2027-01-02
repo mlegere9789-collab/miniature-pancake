@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 60,
+"original": "ms::MkSwitch(\"sequencer.snapping.enabled\", true),",
+"mutated": "ms::MkSwitch(\"sequencer.snapping.enabled\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 60,
+"original": "ms::MkSwitch(\"sequencer.snapping.enabled\", true),",
+"mutated": "ms::MkSwitch(\"sequencer.snapping.enabledx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

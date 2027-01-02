@@ -1,0 +1,27 @@
+{
+ "row": "D8-AUTOCAD-LISP-0094",
+ "test": "extra::Sq16ScriptLisp0094Abs",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1848,
+   "operator": "literal-int",
+   "original": "      NeedArgs(\"abs\", a, 1, 1); NeedNum(\"abs\", a[0]);",
+   "mutated": "      NeedArgs(\"abs\", a, 1, 1); NeedNum(\"abs\", a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1849,
+   "operator": "relational",
+   "original": "      return a[0].t == Value::T::Int ? Int(std::llabs(a[0].i)) : Real(std::fabs(a[0].r));",
+   "mutated": "      return a[0].t != Value::T::Int ? Int(std::llabs(a[0].i)) : Real(std::fabs(a[0].r));",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

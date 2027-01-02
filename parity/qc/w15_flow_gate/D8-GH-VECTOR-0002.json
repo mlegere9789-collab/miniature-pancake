@@ -1,0 +1,311 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesRows2.cpp:306-318"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows2.cpp"
+ ],
+ "commit": "e82de4ec7f3a9b214f2d389322904e804574e0a0",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 20,
+ "baseline": {
+  "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized": {
+   "seconds": 0.02,
+   "checks_ok": 67,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 312,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d v = c.Pt(1) - c.Pt(0);",
+   "mutated": "      Vector3d v = c.Pt(-1) - c.Pt(0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 312,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d v = c.Pt(1) - c.Pt(0);",
+   "mutated": "      Vector3d v = c.Pt(0) - c.Pt(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 314,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Bool(2, false) && len > 1e-12) v.Unitize();",
+   "mutated": "      if (!(c.Bool(2, false) && len > 1e-12)) v.Unitize();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 314,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Bool(2, false) && len > 1e-12) v.Unitize();",
+   "mutated": "      if (c.Bool(2, false) || len > 1e-12) v.Unitize();",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 315,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Vector(v));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 315,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Vector(v));",
+   "mutated": "      c.Out(1, Value::Vector(v));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 316,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Number(len));",
+   "mutated": "      c.Out(-1, Value::Number(len));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 316,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Number(len));",
+   "mutated": "      c.Out(2, Value::Number(len));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the length before unitizing ([nan, 7.81024967591])",
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 93.0,
+  "per_mutant_wall": 11.6,
+  "per_mutant_worker_mean": 11.6,
+  "build_mean": 11.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 312,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      Vector3d v = c.Pt(1) - c.Pt(0);",
+   "mutated": "      Vector3d v = c.Pt(-1) - c.Pt(0);",
+   "build_seconds": 14.05,
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "test_seconds": 0.03,
+   "seconds": 14.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 312,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      Vector3d v = c.Pt(1) - c.Pt(0);",
+   "mutated": "      Vector3d v = c.Pt(0) - c.Pt(0);",
+   "build_seconds": 12.06,
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "test_seconds": 0.02,
+   "seconds": 12.11
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 314,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (c.Bool(2, false) && len > 1e-12) v.Unitize();",
+   "mutated": "      if (!(c.Bool(2, false) && len > 1e-12)) v.Unitize();",
+   "build_seconds": 11.99,
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "test_seconds": 0.02,
+   "seconds": 12.05
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 314,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "      if (c.Bool(2, false) && len > 1e-12) v.Unitize();",
+   "mutated": "      if (c.Bool(2, false) || len > 1e-12) v.Unitize();",
+   "build_seconds": 11.1,
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "test_seconds": 0.03,
+   "seconds": 11.19
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 315,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Vector(v));",
+   "mutated": "      ;",
+   "build_seconds": 10.55,
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "test_seconds": 0.02,
+   "seconds": 10.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 315,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Vector(v));",
+   "mutated": "      c.Out(1, Value::Vector(v));",
+   "build_seconds": 10.28,
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the vector",
+   "test_seconds": 0.02,
+   "seconds": 10.32
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 316,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(1, Value::Number(len));",
+   "mutated": "      c.Out(-1, Value::Number(len));",
+   "build_seconds": 11.45,
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 11.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 316,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      c.Out(1, Value::Number(len));",
+   "mutated": "      c.Out(2, Value::Number(len));",
+   "build_seconds": 11.05,
+   "killed_by": "extra::Sq21FlowVector2PtIsTipMinusBaseOptionallyUnitized",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector 2Pt plain [solved]: the length before unitizing ([nan, 7.81024967591])",
+   "test_seconds": 0.03,
+   "seconds": 11.1
+  }
+ ]
+}

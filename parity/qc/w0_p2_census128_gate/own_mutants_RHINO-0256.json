@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 73,
+"original": "ms::MkWhole(\"curve_object.display_width\", 1, 1, 32),",
+"mutated": "ms::MkWhole(\"curve_object.display_width\", 2, 1, 32),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 73,
+"original": "ms::MkWhole(\"curve_object.display_width\", 1, 1, 32),",
+"mutated": "ms::MkWhole(\"curve_object.display_widthx\", 1, 1, 32),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 73,
+"original": "ms::MkWhole(\"curve_object.display_width\", 1, 1, 32),",
+"mutated": "ms::MkWhole(\"curve_object.display_width\", 1, 2, 32),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 73,
+"original": "ms::MkWhole(\"curve_object.display_width\", 1, 1, 32),",
+"mutated": "ms::MkWhole(\"curve_object.display_width\", 1, 0, 32),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 73,
+"original": "ms::MkWhole(\"curve_object.display_width\", 1, 1, 32),",
+"mutated": "ms::MkWhole(\"curve_object.display_width\", 1, 1, 33),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 73,
+"original": "ms::MkWhole(\"curve_object.display_width\", 1, 1, 32),",
+"mutated": "ms::MkWhole(\"curve_object.display_width\", 1, 1, 31),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_class_settings_censusonehundredtwentyeight.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

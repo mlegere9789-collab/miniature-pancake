@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 31,
+"original": "ms::MkChoice(\"block.parameter_grip_count\", {\"0\", \"1\", \"2\", \"4\"}, \"1\"),",
+"mutated": "ms::MkChoice(\"block.parameter_grip_count\", {\"0\", \"1\", \"2\", \"4\"}, \"0\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 31,
+"original": "ms::MkChoice(\"block.parameter_grip_count\", {\"0\", \"1\", \"2\", \"4\"}, \"1\"),",
+"mutated": "ms::MkChoice(\"block.parameter_grip_countx\", {\"0\", \"1\", \"2\", \"4\"}, \"1\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 31,
+"original": "ms::MkChoice(\"block.parameter_grip_count\", {\"0\", \"1\", \"2\", \"4\"}, \"1\"),",
+"mutated": "ms::MkChoice(\"block.parameter_grip_count\", {\"0z\", \"1\", \"2\", \"4\"}, \"1\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 31,
+"original": "ms::MkChoice(\"block.parameter_grip_count\", {\"0\", \"1\", \"2\", \"4\"}, \"1\"),",
+"mutated": "ms::MkChoice(\"block.parameter_grip_count\", {\"0\", \"1\", \"2\"}, \"1\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 31,
+"original": "ms::MkChoice(\"block.parameter_grip_count\", {\"0\", \"1\", \"2\", \"4\"}, \"1\"),",
+"mutated": "ms::MkChoice(\"block.parameter_grip_count\", {\"0\", \"1\", \"2\", \"4\", \"zz\"}, \"1\"),",
+"status": "killed",
+"round": "word added"
+}
+]

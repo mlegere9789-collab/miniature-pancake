@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 48,
+"original": "ms::MkChoice(\"property.availability\", {\"all\", \"none\", \"custom\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"property.availability\", {\"all\", \"none\", \"custom\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 48,
+"original": "ms::MkChoice(\"property.availability\", {\"all\", \"none\", \"custom\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"property.availabilityx\", {\"all\", \"none\", \"custom\"}, \"all\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 48,
+"original": "ms::MkChoice(\"property.availability\", {\"all\", \"none\", \"custom\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"property.availability\", {\"allz\", \"none\", \"custom\"}, \"all\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 48,
+"original": "ms::MkChoice(\"property.availability\", {\"all\", \"none\", \"custom\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"property.availability\", {\"all\", \"none\"}, \"all\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 48,
+"original": "ms::MkChoice(\"property.availability\", {\"all\", \"none\", \"custom\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"property.availability\", {\"all\", \"none\", \"custom\", \"zz\"}, \"all\"),",
+"status": "killed",
+"round": "word added"
+}
+]

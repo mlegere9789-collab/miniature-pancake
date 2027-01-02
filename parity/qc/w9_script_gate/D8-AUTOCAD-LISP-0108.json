@@ -1,0 +1,32 @@
+{
+ "label": "r0108",
+ "tests": [
+  "Sq9ScriptLisp0108Alert"
+ ],
+ "ranges": "cov:108-126,1953-1953",
+ "seed": 1,
+ "killed": 2,
+ "survived": 1,
+ "compile_failed": 2,
+ "survivors": [
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  }
+ ],
+ "kills": [
+  {
+   "line": 1953,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0108Alert"
+  },
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0108Alert"
+  }
+ ]
+}

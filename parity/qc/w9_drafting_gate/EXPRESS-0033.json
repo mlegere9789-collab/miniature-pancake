@@ -1,0 +1,398 @@
+{
+ "row": "D8-AUTOCAD-EXPRESS-0033",
+ "tests": [
+  "extra::Sq9DraftingJulianDates"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h"
+ ],
+ "summary": {
+  "tried": 49,
+  "killed_first_pass": 46,
+  "fixed_by_new_assertions": 1,
+  "equivalent": 2,
+  "unresolved": 0,
+  "first_pass_rate": 0.9387755102040817,
+  "final_rate": 1.0,
+  "official": [
+   29,
+   28
+  ],
+  "mini": [
+   20,
+   18
+  ],
+  "own": [
+   8,
+   8
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_draft_extra.h",
+   120,
+   "0 -> 1",
+   "the initial value of y is overwritten by CivilFromDays before it is read"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   120,
+   "0 -> 1",
+   "the initial value of y is overwritten by CivilFromDays before it is read"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [
+  [
+   "cad2d_draft_extra.h",
+   92,
+   "399 -> 400"
+  ]
+ ],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 130,
+   "function": "dino8::kernel::cad2d::dx::JulianWeekday(double)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const long long n = static_cast<long long>(std::floor(jd + 0.5));",
+   "mutated": "  const long long n = static_cast<long long>(std::floor(jd - 0.5));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 91,
+   "function": "dino8::kernel::cad2d::dx::detail::DaysFromCivil(long long, int, int)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "  y -= m <= 2;",
+   "mutated": "  y -= m <= -2;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::dx::CalendarToJulian(int, int, int, int, int, double)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return 2440587.5 + days + (hour * 3600.0 + minute * 60.0 + second) / 86400.0;",
+   "mutated": "  return 2440587.5 + days + (hour * 3600.0 + minute * 60.0 - second) / 86400.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::dx::JulianToCalendar(double, int&, int&, int&, int&, int&, double&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 60.0",
+   "original": "  second = sod - minute * 60.0;",
+   "mutated": "  second = sod - minute * -60.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 105,
+   "function": "dino8::kernel::cad2d::dx::detail::CivilFromDays(long long, long long&, int&, int&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const long long mp = (5 * doy + 2) / 153;",
+   "mutated": "  const long long mp = (5 / doy + 2) / 153;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::dx::JulianWeekday(double)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  return static_cast<int>(((n + 1) % 7 + 7) % 7);",
+   "mutated": "  return static_cast<int>(((n + -1) % 7 + 7) % 7);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 93,
+   "function": "dino8::kernel::cad2d::dx::detail::DaysFromCivil(long long, int, int)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const long long yoe = y - era * 400;",
+   "mutated": "  const long long yoe = y - era / 400;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 123,
+   "function": "dino8::kernel::cad2d::dx::JulianToCalendar(double, int&, int&, int&, int&, int&, double&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "literal-float",
+   "desc": "3600.0 -> 7200.0",
+   "original": "  hour = static_cast<int>(sod / 3600.0);",
+   "mutated": "  hour = static_cast<int>(sod / 7200.0);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 102,
+   "function": "dino8::kernel::cad2d::dx::detail::CivilFromDays(long long, long long&, int&, int&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const long long yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;",
+   "mutated": "  const long long yoe = (doe - doe * 1460 + doe / 36524 - doe / 146096) / 365;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 95,
+   "function": "dino8::kernel::cad2d::dx::detail::DaysFromCivil(long long, int, int)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const long long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;",
+   "mutated": "  const long long doe = yoe * 365 + yoe / 4 - yoe / 100 - doy;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 125,
+   "function": "dino8::kernel::cad2d::dx::JulianToCalendar(double, int&, int&, int&, int&, int&, double&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  minute = static_cast<int>(sod / 60.0);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::dx::detail::CivilFromDays(long long, long long&, int&, int&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  d = static_cast<int>(doy - (153 * mp + 2) / 5 + 1);",
+   "mutated": "  d = static_cast<int>(doy - (153 * mp + 2) / 5 - 1);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 92,
+   "function": "dino8::kernel::cad2d::dx::detail::DaysFromCivil(long long, int, int)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "literal-int",
+   "desc": "399 -> 400",
+   "original": "  const long long era = (y >= 0 ? y : y - 399) / 400;",
+   "mutated": "  const long long era = (y >= 0 ? y : y - 400) / 400;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 116,
+   "function": "dino8::kernel::cad2d::dx::JulianToCalendar(double, int&, int&, int&, int&, int&, double&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double shifted = jd - 2440587.5;",
+   "mutated": "  const double shifted = jd + 2440587.5;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 101,
+   "function": "dino8::kernel::cad2d::dx::detail::CivilFromDays(long long, long long&, int&, int&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "literal-int",
+   "desc": "146097 -> 146098",
+   "original": "  const long long doe = z - era * 146097;",
+   "mutated": "  const long long doe = z - era * 146098;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 94,
+   "function": "dino8::kernel::cad2d::dx::detail::DaysFromCivil(long long, int, int)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 153",
+   "original": "  const long long doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;",
+   "mutated": "  const long long doy = (-153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 124,
+   "function": "dino8::kernel::cad2d::dx::JulianToCalendar(double, int&, int&, int&, int&, int&, double&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "literal-float",
+   "desc": "3600.0 -> 7200.0",
+   "original": "  sod -= hour * 3600.0;",
+   "mutated": "  sod -= hour * 7200.0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 104,
+   "function": "dino8::kernel::cad2d::dx::detail::CivilFromDays(long long, long long&, int&, int&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "literal-int",
+   "desc": "100 -> 99",
+   "original": "  const long long doy = doe - (365 * yoe + yoe / 4 - yoe / 100);",
+   "mutated": "  const long long doy = doe - (365 * yoe + yoe / 4 - yoe / 99);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 96,
+   "function": "dino8::kernel::cad2d::dx::detail::DaysFromCivil(long long, int, int)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "literal-int",
+   "desc": "719468 -> 719467",
+   "original": "  return era * 146097 + doe - 719468;",
+   "mutated": "  return era * 146097 + doe - 719467;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 120,
+   "function": "dino8::kernel::cad2d::dx::JulianToCalendar(double, int&, int&, int&, int&, int&, double&)",
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  long long y = 0;",
+   "mutated": "  long long y = 1;",
+   "status": "SURVIVED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingJulianDates",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "y -= m <= 2;",
+   "new": "y -= m <= 1;",
+   "desc": "January and February not moved to the previous year",
+   "status": "KILLED",
+   "first": [
+    "FAILED: 28 February to 1 March: 2 days in 2000 and 2024, 1 day in 1900 and 2100"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingJulianDates",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "return static_cast<int>(((n + 1) % 7 + 7) % 7);",
+   "new": "return static_cast<int>(((n + 2) % 7 + 7) % 7);",
+   "desc": "weekday off by one",
+   "status": "KILLED",
+   "first": [
+    "FAILED: weekday of 2000-1-1 is 6"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingJulianDates",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "return 2440587.5 + days",
+   "new": "return 2440587.0 + days",
+   "desc": "epoch off by half a day",
+   "status": "KILLED",
+   "first": [
+    "FAILED: 2000-1-1 12:0:0 is Julian day 2451545.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingJulianDates",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (sod >= 86400.0) { sod -= 86400.0; ++days; }",
+   "new": "if (false) { sod -= 86400.0; ++days; }",
+   "desc": "no carry into the next day",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a time within half a millisecond of midnight is shown as 00:00:00 of the next day"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingJulianDates",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "/ 5 + d - 1;",
+   "new": "/ 5 + d;",
+   "desc": "day of year off by one",
+   "status": "KILLED",
+   "first": [
+    "FAILED: 2000-1-1 12:0:0 is Julian day 2451545.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingJulianDates",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "const long long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;",
+   "new": "const long long doe = yoe * 365 + yoe / 4 + doy;",
+   "desc": "century years are leap years",
+   "status": "KILLED",
+   "first": [
+    "FAILED: 2000-1-1 12:0:0 is Julian day 2451545.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingJulianDates",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "(hour * 3600.0 + minute * 60.0 + second) / 86400.0",
+   "new": "(hour * 3600.0 + minute * 30.0 + second) / 86400.0",
+   "desc": "minutes of 30 seconds",
+   "status": "KILLED",
+   "first": [
+    "FAILED: 1957-10-4 19:26:24 is Julian day 2436116.310000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-EXPRESS-0033",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingJulianDates",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "hour = static_cast<int>(sod / 3600.0);",
+   "new": "hour = static_cast<int>(sod / 3600.0) % 12;",
+   "desc": "12-hour clock",
+   "status": "KILLED",
+   "first": [
+    "FAILED: 2451545.000000 is 2000-1-1 12:0:0"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

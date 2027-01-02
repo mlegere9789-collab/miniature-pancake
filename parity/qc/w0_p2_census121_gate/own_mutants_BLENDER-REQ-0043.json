@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 78,
+"original": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_default\", \"all\", \"custom\"}, \"workspace_default\"),",
+"mutated": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_default\", \"all\", \"custom\"}, \"all\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 78,
+"original": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_default\", \"all\", \"custom\"}, \"workspace_default\"),",
+"mutated": "ms::MkChoice(\"workspace.tab_setx\", {\"workspace_default\", \"all\", \"custom\"}, \"workspace_default\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 78,
+"original": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_default\", \"all\", \"custom\"}, \"workspace_default\"),",
+"mutated": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_defaultz\", \"all\", \"custom\"}, \"workspace_default\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 78,
+"original": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_default\", \"all\", \"custom\"}, \"workspace_default\"),",
+"mutated": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_default\", \"all\"}, \"workspace_default\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 78,
+"original": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_default\", \"all\", \"custom\"}, \"workspace_default\"),",
+"mutated": "ms::MkChoice(\"workspace.tab_set\", {\"workspace_default\", \"all\", \"custom\", \"zz\"}, \"workspace_default\"),",
+"status": "killed",
+"round": "word added"
+}
+]

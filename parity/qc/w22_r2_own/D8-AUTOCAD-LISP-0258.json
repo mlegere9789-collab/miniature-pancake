@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"read-char\", a, 1, 1);",
+  "new": "      NeedArgs(\"read-char\", a, 0, 1);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"read-char\", a, 1, 1);",
+  "new": "      NeedArgs(\"read-char\", a, 1, 2);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0258 read-char: (read-char g g) -> an error   [got 65 (type 2)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in read-char\");",
+  "new": "      if (!(a[0].t != Value::T::File || !in.files_.count(a[0].i))) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in read-char\");",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0258 read-char: (read-char f) -> integer 65   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_rc_2988735804035/drawing/a.txt\"> in read-char]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in read-char\");",
+  "new": "      if (a[0].t == Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in read-char\");",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0258 read-char: (read-char f) -> integer 65   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_rc_3024611233016/drawing/a.txt\"> in read-char]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (c == EOF) return Nil();",
+  "new": "      if (c == EOF) return True();",
+  "why": "nil result becomes T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0258 read-char: (read-char f) -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (c == EOF) return Nil();",
+  "new": "      if (c != EOF) return Nil();",
+  "why": "comparison == flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0258 read-char: (read-char f) -> integer 65   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (c < 0x80) return Int(c);",
+  "new": "      if (c <= 0x80) return Int(c);",
+  "why": "comparison < flipped",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const int n = (c >> 5) == 6 ? 1 : (c >> 4) == 14 ? 2 : (c >> 3) == 30 ? 3 : 0;   // continuation bytes of a UTF-8 sequence",
+  "new": "      const int n = (c >>= 5) == 6 ? 1 : (c >> 4) == 14 ? 2 : (c >> 3) == 30 ? 3 : 0;   // continuation bytes of a UTF-8 sequence",
+  "why": "comparison > flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0258 read-char: (list (read-char f) (read-char f) (read-char f) (read-char f) (read-char f)) -> (97 8364 98 233 nil)   [got (97 7 4 5 98) (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!f.readable) Fail(\"bad argument: the file is not open for reading in read-char\");",
+  "new": "      if (!(!f.readable)) Fail(\"bad argument: the file is not open for reading in read-char\");",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0258 read-char: (read-char f) -> integer 65   [got error: bad argument: the file is not open for reading in read-char]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (c == '\\r') { const int d = std::fgetc(f.fp); if (d == '\\n') return Int(10); if (d != EOF) std::ungetc(d, f.fp); return Int(13); }",
+  "new": "      if (c == '\\r') { const int d = std::fgetc(f.fp); if (d == '\\n') return Int(10); if (d == EOF) std::ungetc(d, f.fp); return Int(13); }",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0258 read-char: (list (read-char f) (read-char f) (read-char f) (read-char f)) -> (65 13 66 nil)   [got (65 13 nil nil) (type 6)]"
+ }
+]

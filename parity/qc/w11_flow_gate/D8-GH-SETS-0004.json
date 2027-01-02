@@ -1,0 +1,123 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11FlowReverseListOrder"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "dino8-app/src/flow/FlowNodesCore.cpp:214-219"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCore.cpp"
+ ],
+ "commit": "503fc0ed978dea9724ecc23c67fbbf3fae34d71a",
+ "seed": "1",
+ "executed_line_count": 1,
+ "candidate_mutants": 2,
+ "baseline": {
+  "extra::Sq11FlowReverseListOrder": {
+   "seconds": 0.01,
+   "checks_ok": 14,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11FlowReverseListOrder"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 218,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(0); std::reverse(l.begin(), l.end()); c.OutList(0, l); };",
+   "mutated": "    d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(0); std::reverse(l.begin(), l.end()); c.OutList(1, l); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Reverse List five texts [solved]: [a b c d e] -> [e d c b a]",
+   "killed_by": "extra::Sq11FlowReverseListOrder"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 218,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(0); std::reverse(l.begin(), l.end()); c.OutList(0, l); };",
+   "mutated": "    d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(1); std::reverse(l.begin(), l.end()); c.OutList(0, l); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Reverse List five texts [solved]: [a b c d e] -> [e d c b a]",
+   "killed_by": "extra::Sq11FlowReverseListOrder"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCore.cpp :: dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 10.5,
+  "per_mutant_wall": 5.2,
+  "per_mutant_worker_mean": 5.2,
+  "build_mean": 5.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 218,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(0); std::reverse(l.begin(), l.end()); c.OutList(0, l); };",
+   "mutated": "    d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(0); std::reverse(l.begin(), l.end()); c.OutList(1, l); };",
+   "build_seconds": 5.27,
+   "killed_by": "extra::Sq11FlowReverseListOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Reverse List five texts [solved]: [a b c d e] -> [e d c b a]",
+   "test_seconds": 0.01,
+   "seconds": 5.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 218,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(0); std::reverse(l.begin(), l.end()); c.OutList(0, l); };",
+   "mutated": "    d.eval = [](EvalContext& c) { std::vector<Value> l = c.List(1); std::reverse(l.begin(), l.end()); c.OutList(0, l); };",
+   "build_seconds": 5.14,
+   "killed_by": "extra::Sq11FlowReverseListOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Reverse List five texts [solved]: [a b c d e] -> [e d c b a]",
+   "test_seconds": 0.01,
+   "seconds": 5.16
+  }
+ ]
+}

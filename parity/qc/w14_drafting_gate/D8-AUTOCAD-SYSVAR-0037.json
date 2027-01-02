@@ -1,0 +1,19 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0037",
+ "tests": [
+  "extra::Sq14EnvironmentVariablesReadOnly"
+ ],
+ "group_gate": "grp_vars.json",
+ "group_commit": "1067741c31562e82294cbefae893d32e264499a6",
+ "group_seed": "1",
+ "group_max": 45,
+ "group_tried": 48,
+ "group_killed": 44,
+ "group_survived": 1,
+ "group_kill_rate": 0.9778,
+ "worktrees_clean": true,
+ "row_mutants": 3,
+ "row_killed": 3,
+ "row_survivors": [],
+ "note": "counts are the group gate mutants on lines the row test executes; a mutant counts as killed when any test of the group failed"
+}

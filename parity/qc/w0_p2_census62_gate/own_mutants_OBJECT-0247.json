@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 43,
+"original": "{\"object.volume_add\", \"volume\", \"Volume\"},",
+"mutated": "{\"object.volume_add~\", \"volume\", \"Volume\"},",
+"status": "killed",
+"literal": "\"object.volume_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 43,
+"original": "{\"object.volume_add\", \"volume\", \"Volume\"},",
+"mutated": "{\"object.volume_add\", \"volume~\", \"Volume\"},",
+"status": "killed",
+"literal": "\"volume\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 43,
+"original": "{\"object.volume_add\", \"volume\", \"Volume\"},",
+"mutated": "{\"object.volume_add\", \"volume\", \"Volume~\"},",
+"status": "killed",
+"literal": "\"Volume\""
+}
+]

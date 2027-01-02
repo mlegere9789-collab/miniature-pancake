@@ -1,0 +1,8 @@
+{"row": "D8-GH-PARAMS-0045", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "alpha of the swatch dropped", "result": "killed", "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"}
+{"row": "D8-GH-PARAMS-0045", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "alpha not saved", "result": "killed", "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"}
+{"row": "D8-GH-PARAMS-0045", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "old file loads transparent", "result": "killed", "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"}
+{"row": "D8-GH-PARAMS-0045", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "alpha never loaded", "result": "killed", "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"}
+{"row": "D8-GH-PARAMS-0045", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "green saved with six digits", "result": "killed", "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"}
+{"row": "D8-GH-PARAMS-0045", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "blue saved with six digits", "result": "killed", "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"}
+{"row": "D8-GH-PARAMS-0045", "file": "dino8-app/src/flow/FlowGraph.cpp", "note": "green and blue swapped on load", "result": "killed", "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"}
+{"row": "D8-GH-PARAMS-0045", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "swatch not a colour source", "result": "killed", "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"}

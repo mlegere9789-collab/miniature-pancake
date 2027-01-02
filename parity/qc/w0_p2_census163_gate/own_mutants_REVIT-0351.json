@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"link.positioning\", {\"origin_to_origin\", \"center_to_center\", \"shared_coordinates\"}, \"origin_to_origin\"),",
+"mutated": "ms::MkChoice(\"link.positioning\", {\"origin_to_origin\", \"center_to_center\", \"shared_coordinates\"}, \"center_to_center\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"link.positioning\", {\"origin_to_origin\", \"center_to_center\", \"shared_coordinates\"}, \"origin_to_origin\"),",
+"mutated": "ms::MkChoice(\"link.positioningx\", {\"origin_to_origin\", \"center_to_center\", \"shared_coordinates\"}, \"origin_to_origin\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"link.positioning\", {\"origin_to_origin\", \"center_to_center\", \"shared_coordinates\"}, \"origin_to_origin\"),",
+"mutated": "ms::MkChoice(\"link.positioning\", {\"origin_to_originz\", \"center_to_center\", \"shared_coordinates\"}, \"origin_to_origin\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"link.positioning\", {\"origin_to_origin\", \"center_to_center\", \"shared_coordinates\"}, \"origin_to_origin\"),",
+"mutated": "ms::MkChoice(\"link.positioning\", {\"origin_to_origin\", \"center_to_center\"}, \"origin_to_origin\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 36,
+"original": "ms::MkChoice(\"link.positioning\", {\"origin_to_origin\", \"center_to_center\", \"shared_coordinates\"}, \"origin_to_origin\"),",
+"mutated": "ms::MkChoice(\"link.positioning\", {\"origin_to_origin\", \"center_to_center\", \"shared_coordinates\", \"zz\"}, \"origin_to_origin\"),",
+"status": "killed",
+"round": "word added"
+}
+]

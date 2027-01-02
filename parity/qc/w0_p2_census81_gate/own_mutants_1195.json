@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 72,
+"original": "MkSwitch(\"save.auto_execution\", false),",
+"mutated": "MkSwitch(\"save.auto_execution\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 72,
+"original": "MkSwitch(\"save.auto_execution\", false),",
+"mutated": "MkSwitch(\"save.auto_executionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

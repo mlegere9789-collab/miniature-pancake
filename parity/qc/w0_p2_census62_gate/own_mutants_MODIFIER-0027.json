@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 73,
+"original": "{\"line_art\", \"Line Art\", \"grease_pencil\"},",
+"mutated": "{\"line_art~\", \"Line Art\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"line_art\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 73,
+"original": "{\"line_art\", \"Line Art\", \"grease_pencil\"},",
+"mutated": "{\"line_art\", \"Line Art~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Line Art\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 73,
+"original": "{\"line_art\", \"Line Art\", \"grease_pencil\"},",
+"mutated": "{\"line_art\", \"Line Art\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

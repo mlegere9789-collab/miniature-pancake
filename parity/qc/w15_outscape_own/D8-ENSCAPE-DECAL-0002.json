@@ -1,0 +1,51 @@
+{
+ "row": "D8-ENSCAPE-DECAL-0002",
+ "tests": [
+  "extra::Sq21OutscapeDecalOpacityBlendsWithTheSurfaceAndZeroShowsTheSurface"
+ ],
+ "mutants": [
+  {
+   "name": "d2_k_max",
+   "status": "killed",
+   "detail": "FAILED: opacity 0 shows the surface only"
+  },
+  {
+   "name": "d2_k_opacity_only",
+   "status": "survived",
+   "detail": ""
+  },
+  {
+   "name": "d2_k_alpha_only",
+   "status": "killed",
+   "detail": "FAILED: opacity 0 shows the surface only"
+  },
+  {
+   "name": "d2_nan_one",
+   "status": "killed",
+   "detail": "FAILED: an unknown opacity counts as 0"
+  },
+  {
+   "name": "d2_no_upper_clamp",
+   "status": "killed",
+   "detail": "FAILED: an opacity above 1 counts as 1"
+  },
+  {
+   "name": "d2_green_inverted",
+   "status": "killed",
+   "detail": "FAILED: opacity 0 shows the surface only"
+  },
+  {
+   "name": "d2_blue_decal_only",
+   "status": "killed",
+   "detail": "FAILED: opacity 0 shows the surface only"
+  },
+  {
+   "name": "d2_no_lower_clamp",
+   "status": "killed",
+   "detail": "FAILED: an opacity below 0 counts as 0"
+  }
+ ],
+ "justified_equivalent": {
+  "d2_k_opacity_only": "the image alpha is a clause of row 0006 (here alpha is always 1, so alpha x opacity equals opacity); killed by the 0006 test"
+ }
+}

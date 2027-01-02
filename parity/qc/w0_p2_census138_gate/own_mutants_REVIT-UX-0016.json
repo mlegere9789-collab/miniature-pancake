@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 81,
+"original": "ms::MkSwitch(\"export.dialog_remember\", true),",
+"mutated": "ms::MkSwitch(\"export.dialog_remember\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 81,
+"original": "ms::MkSwitch(\"export.dialog_remember\", true),",
+"mutated": "ms::MkSwitch(\"export.dialog_rememberx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

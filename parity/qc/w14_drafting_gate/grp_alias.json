@@ -1,0 +1,1189 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq14AliasDli",
+  "extra::Sq14AliasIad",
+  "extra::Sq14AliasDce",
+  "extra::Sq14AliasDed",
+  "extra::Sq14AliasRea",
+  "extra::Sq14AliasWe",
+  "extra::Sq14AliasOs",
+  "extra::Sq14AliasLen",
+  "extra::Sq14AliasPl",
+  "extra::Sq14AliasFi",
+  "extra::Sq14AliasLs",
+  "extra::Sq14AliasEx",
+  "extra::Sq14AliasAl",
+  "extra::Sq14AliasT",
+  "extra::Sq14AliasAp",
+  "extra::Sq14AliasTi",
+  "extra::Sq14AliasDov",
+  "extra::Sq14AliasTor",
+  "extra::Sq14AliasXb"
+ ],
+ "control": null,
+ "lines": [
+  "cad2d_sq11_text.h:22-86"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h"
+ ],
+ "commit": "1067741c31562e82294cbefae893d32e264499a6",
+ "seed": "1",
+ "executed_line_count": 44,
+ "candidate_mutants": 74,
+ "baseline": {
+  "extra::Sq14AliasDli": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasDli"
+   ]
+  },
+  "extra::Sq14AliasIad": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasIad"
+   ]
+  },
+  "extra::Sq14AliasDce": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasDce"
+   ]
+  },
+  "extra::Sq14AliasDed": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasDed"
+   ]
+  },
+  "extra::Sq14AliasRea": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasRea"
+   ]
+  },
+  "extra::Sq14AliasWe": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasWe"
+   ]
+  },
+  "extra::Sq14AliasOs": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasOs"
+   ]
+  },
+  "extra::Sq14AliasLen": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasLen"
+   ]
+  },
+  "extra::Sq14AliasPl": {
+   "seconds": 0.03,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasPl"
+   ]
+  },
+  "extra::Sq14AliasFi": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasFi"
+   ]
+  },
+  "extra::Sq14AliasLs": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasLs"
+   ]
+  },
+  "extra::Sq14AliasEx": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasEx"
+   ]
+  },
+  "extra::Sq14AliasAl": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasAl"
+   ]
+  },
+  "extra::Sq14AliasT": {
+   "seconds": 0.02,
+   "checks_ok": 108,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasT",
+    "extra::Sq14AliasTi",
+    "extra::Sq14AliasTor"
+   ]
+  },
+  "extra::Sq14AliasAp": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasAp"
+   ]
+  },
+  "extra::Sq14AliasTi": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasTi"
+   ]
+  },
+  "extra::Sq14AliasDov": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasDov"
+   ]
+  },
+  "extra::Sq14AliasTor": {
+   "seconds": 0.01,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasTor"
+   ]
+  },
+  "extra::Sq14AliasXb": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14AliasXb"
+   ]
+  }
+ },
+ "mutants_tried": 31,
+ "killed": 28,
+ "survived": 2,
+ "compile_failed": 1,
+ "timeout_killed": 2,
+ "crash_killed": 0,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    while (pos <= text.size()) {",
+   "mutated": "    while (pos + 1 <= text.size()) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq11::AliasUp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias stands for the command in upper, lower and mixed case",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  size_t a = 0, b = s.size();",
+   "mutated": "  size_t a = 1, b = s.size();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14AliasDli threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 1) > this->size() (which is 0))",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "mutated": "  while (a < b || std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias is in the table, any case",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias is in the table, any case",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    int bad = 0;",
+   "mutated": "    int bad = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    size_t pos = 0;",
+   "mutated": "    size_t pos = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 44,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (nl == std::string::npos) nl = text.size();",
+   "mutated": "      if (!(nl == std::string::npos)) nl = text.size();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 45,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      std::string line = text.substr(pos, nl - pos);",
+   "mutated": "      std::string line = text.substr(pos, nl + pos);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (semi != std::string::npos) line.erase(semi);",
+   "mutated": "      if (!(semi != std::string::npos)) line.erase(semi);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14AliasDli threw an uncaught exception instead of completing (basic_string::erase: __pos (which is 18446744073709551615) > this->size() (which is 9))",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      line = AliasTrim(line);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: spaces and comments in a user line are read",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 50,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (line.empty()) continue;",
+   "mutated": "      if (!(line.empty())) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (comma == std::string::npos) { ++bad; continue; }",
+   "mutated": "      if (comma != std::string::npos) { ++bad; continue; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      const std::string alias = AliasTrim(line.substr(0, comma));",
+   "mutated": "      const std::string alias = AliasTrim(line.substr(1, comma));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      std::string cmd = AliasTrim(line.substr(comma + 1));",
+   "mutated": "      std::string cmd = AliasTrim(line.substr(comma + 0));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (cmd.empty() || cmd[0] != '*') { ++bad; continue; }",
+   "mutated": "      if (cmd.empty() || cmd[0] == '*') { ++bad; continue; }",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 56,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      cmd = AliasTrim(cmd.substr(1));",
+   "mutated": "      cmd = AliasTrim(cmd.substr(-1));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14AliasDli threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 18446744073709551615) > this->size() (which is 4))",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 57,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!Set(alias, cmd)) ++bad;",
+   "mutated": "      if (Set(alias, cmd)) ++bad;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 59,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return bad;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: six invalid lines are counted and define nothing",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    auto ok = [](const std::string& s) { return !s.empty() && s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "mutated": "    auto ok = [](const std::string& s) { return !s.empty() || s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: six invalid lines are counted and define nothing",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 64,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (!ok(alias) || !ok(command)) return false;",
+   "mutated": "    if (!(!ok(alias) || !ok(command))) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 65,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    map_[AliasUp(alias)] = AliasUp(command);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias is in the table, any case",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) < 0; }",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: removed, the word is itself again",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    return it == map_.end() ? AliasUp(word) : it->second;",
+   "mutated": "    return it != map_.end() ? AliasUp(word) : it->second;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias stands for the command in upper, lower and mixed case",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 74,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Has(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 1; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias is in the table, any case",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const",
+   "original": "    return out;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the saved file has the line 'ALIAS, *COMMAND'",
+   "killed_by": "extra::Sq14AliasDli"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 1; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: removed, the word is itself again",
+   "killed_by": "extra::Sq14AliasDli"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 79,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "    for (const auto& kv : map_) out -= kv.first + \", *\" + kv.second + \"\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:79:37: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)"
+  }
+ ],
+ "by_operator": {
+  "return-default": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasUp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 15,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Has(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h :: dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 186.5,
+  "per_mutant_wall": 6.0,
+  "per_mutant_worker_mean": 6.0,
+  "build_mean": 4.7,
+  "test_mean": 1.4,
+  "baseline_tests": 0.3,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq11::AliasUp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 5.2,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias stands for the command in upper, lower and mixed case",
+   "test_seconds": 0.03,
+   "seconds": 5.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t a = 0, b = s.size();",
+   "mutated": "  size_t a = 1, b = s.size();",
+   "build_seconds": 5.57,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14AliasDli threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 1) > this->size() (which is 0))",
+   "test_seconds": 0.01,
+   "seconds": 5.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "mutated": "  while (a < b || std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "build_seconds": 5.16,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias is in the table, any case",
+   "test_seconds": 0.01,
+   "seconds": 5.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "build_seconds": 4.99,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.17,
+   "seconds": 5.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq11::AliasTrim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return {};",
+   "build_seconds": 5.36,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias is in the table, any case",
+   "test_seconds": 0.01,
+   "seconds": 5.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    int bad = 0;",
+   "mutated": "    int bad = 1;",
+   "build_seconds": 4.93,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 4.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    size_t pos = 0;",
+   "mutated": "    size_t pos = 1;",
+   "build_seconds": 4.96,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 4.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
+   "original": "    while (pos <= text.size()) {",
+   "mutated": "    while (pos + 1 <= text.size()) {",
+   "build_seconds": 5.29,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.15,
+   "seconds": 5.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 44,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (nl == std::string::npos) nl = text.size();",
+   "mutated": "      if (!(nl == std::string::npos)) nl = text.size();",
+   "build_seconds": 4.06,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.02,
+   "seconds": 24.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 45,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      std::string line = text.substr(pos, nl - pos);",
+   "mutated": "      std::string line = text.substr(pos, nl + pos);",
+   "build_seconds": 5.41,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 5.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 46,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + -1;",
+   "build_seconds": 4.94,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.02,
+   "seconds": 25.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 48,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (semi != std::string::npos) line.erase(semi);",
+   "mutated": "      if (!(semi != std::string::npos)) line.erase(semi);",
+   "build_seconds": 5.39,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14AliasDli threw an uncaught exception instead of completing (basic_string::erase: __pos (which is 18446744073709551615) > this->size() (which is 9))",
+   "test_seconds": 0.01,
+   "seconds": 5.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 49,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      line = AliasTrim(line);",
+   "mutated": "      ;",
+   "build_seconds": 5.25,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: spaces and comments in a user line are read",
+   "test_seconds": 0.02,
+   "seconds": 5.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 50,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (line.empty()) continue;",
+   "mutated": "      if (!(line.empty())) continue;",
+   "build_seconds": 5.68,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 5.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 52,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (comma == std::string::npos) { ++bad; continue; }",
+   "mutated": "      if (comma != std::string::npos) { ++bad; continue; }",
+   "build_seconds": 5.12,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 5.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 53,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string alias = AliasTrim(line.substr(0, comma));",
+   "mutated": "      const std::string alias = AliasTrim(line.substr(1, comma));",
+   "build_seconds": 5.62,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 5.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 54,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      std::string cmd = AliasTrim(line.substr(comma + 1));",
+   "mutated": "      std::string cmd = AliasTrim(line.substr(comma + 0));",
+   "build_seconds": 4.9,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 4.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 55,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (cmd.empty() || cmd[0] != '*') { ++bad; continue; }",
+   "mutated": "      if (cmd.empty() || cmd[0] == '*') { ++bad; continue; }",
+   "build_seconds": 5.62,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 5.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 56,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      cmd = AliasTrim(cmd.substr(1));",
+   "mutated": "      cmd = AliasTrim(cmd.substr(-1));",
+   "build_seconds": 4.61,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14AliasDli threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 18446744073709551615) > this->size() (which is 4))",
+   "test_seconds": 0.01,
+   "seconds": 4.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 57,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!Set(alias, cmd)) ++bad;",
+   "mutated": "      if (Set(alias, cmd)) ++bad;",
+   "build_seconds": 4.18,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.02,
+   "seconds": 4.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 59,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return bad;",
+   "mutated": "    return {};",
+   "build_seconds": 3.9,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: six invalid lines are counted and define nothing",
+   "test_seconds": 0.01,
+   "seconds": 3.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    auto ok = [](const std::string& s) { return !s.empty() && s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "mutated": "    auto ok = [](const std::string& s) { return !s.empty() || s.find_first_of(\" \\t,;*\") == std::string::npos; };",
+   "build_seconds": 4.55,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: six invalid lines are counted and define nothing",
+   "test_seconds": 0.02,
+   "seconds": 4.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 64,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (!ok(alias) || !ok(command)) return false;",
+   "mutated": "    if (!(!ok(alias) || !ok(command))) return false;",
+   "build_seconds": 4.15,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 4.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 65,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    map_[AliasUp(alias)] = AliasUp(command);",
+   "mutated": "    ;",
+   "build_seconds": 3.38,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias is in the table, any case",
+   "test_seconds": 0.01,
+   "seconds": 3.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 3.71,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the shipped text loads without a bad line",
+   "test_seconds": 0.01,
+   "seconds": 3.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) < 0; }",
+   "build_seconds": 4.29,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: removed, the word is itself again",
+   "test_seconds": 0.02,
+   "seconds": 4.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 72,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Resolve(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    return it == map_.end() ? AliasUp(word) : it->second;",
+   "mutated": "    return it != map_.end() ? AliasUp(word) : it->second;",
+   "build_seconds": 4.37,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias stands for the command in upper, lower and mixed case",
+   "test_seconds": 0.01,
+   "seconds": 4.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 74,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Has(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Has(const std::string& alias) const { return map_.count(AliasUp(alias)) > 1; }",
+   "build_seconds": 4.39,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the alias is in the table, any case",
+   "test_seconds": 0.01,
+   "seconds": 4.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 79,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    for (const auto& kv : map_) out += kv.first + \", *\" + kv.second + \"\\n\";",
+   "mutated": "    for (const auto& kv : map_) out -= kv.first + \", *\" + kv.second + \"\\n\";",
+   "build_seconds": 1.37,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:79:37: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
+   "seconds": 1.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Save[abi:cxx11]() const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return out;",
+   "mutated": "    return {};",
+   "build_seconds": 3.88,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: the saved file has the line 'ALIAS, *COMMAND'",
+   "test_seconds": 0.01,
+   "seconds": 3.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq11::AliasTable::Remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 0; }",
+   "mutated": "  bool Remove(const std::string& alias) { return map_.erase(AliasUp(alias)) > 1; }",
+   "build_seconds": 4.65,
+   "killed_by": "extra::Sq14AliasDli",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DLI -> DIMLINEAR: removed, the word is itself again",
+   "test_seconds": 0.01,
+   "seconds": 4.69
+  }
+ ]
+}

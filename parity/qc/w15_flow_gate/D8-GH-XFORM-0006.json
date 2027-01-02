@@ -1,0 +1,238 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowScaleScalesAboutTheCentre"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:177-187"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "35792fc44f4423a7289a0227470b83b30dcb6fdf",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 17,
+ "baseline": {
+  "extra::Sq21FlowScaleScalesAboutTheCentre": {
+   "seconds": 0.03,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowScaleScalesAboutTheCentre"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 4,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.6667,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 185,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double f = c.Num(2, 2);",
+   "mutated": "      const double f = c.Num(2, -2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 185,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double f = c.Num(2, 2);",
+   "mutated": "      const double f = c.Num(2, 1);",
+   "operator": "literal-int",
+   "desc": "2 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 186,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!std::isfinite(f) || f == 0) { c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+   "mutated": "      if (!std::isfinite(f) && f == 0) { c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a factor of [0] is flagged, no output",
+   "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 186,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!std::isfinite(f) || f == 0) { c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+   "mutated": "      if (!std::isfinite(f) || f == 1) { c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Scale point factor one [solved]: the point is Center + Factor (p - Center)",
+   "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 187,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+   "mutated": "      c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(-1), f)));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Scale point about a point [solved]: the point is Center + Factor (p - Center)",
+   "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 187,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+   "mutated": "      c.Out(1, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Scale point about a point [solved]: the point is Center + Factor (p - Center)",
+   "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 4,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 75.8,
+  "per_mutant_wall": 12.6,
+  "per_mutant_worker_mean": 12.6,
+  "build_mean": 12.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 185,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      const double f = c.Num(2, 2);",
+   "mutated": "      const double f = c.Num(2, -2);",
+   "build_seconds": 11.4,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 11.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 185,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "      const double f = c.Num(2, 2);",
+   "mutated": "      const double f = c.Num(2, 1);",
+   "build_seconds": 13.14,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 13.2
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 186,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!std::isfinite(f) || f == 0) { c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+   "mutated": "      if (!std::isfinite(f) && f == 0) { c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+   "build_seconds": 13.1,
+   "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a factor of [0] is flagged, no output",
+   "test_seconds": 0.04,
+   "seconds": 13.17
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 186,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!std::isfinite(f) || f == 0) { c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+   "mutated": "      if (!std::isfinite(f) || f == 1) { c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+   "build_seconds": 14.68,
+   "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Scale point factor one [solved]: the point is Center + Factor (p - Center)",
+   "test_seconds": 0.03,
+   "seconds": 14.74
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 187,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+   "mutated": "      c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(-1), f)));",
+   "build_seconds": 11.75,
+   "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Scale point about a point [solved]: the point is Center + Factor (p - Center)",
+   "test_seconds": 0.02,
+   "seconds": 11.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 187,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+   "mutated": "      c.Out(1, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+   "build_seconds": 11.34,
+   "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Scale point about a point [solved]: the point is Center + Factor (p - Center)",
+   "test_seconds": 0.02,
+   "seconds": 11.39
+  }
+ ]
+}

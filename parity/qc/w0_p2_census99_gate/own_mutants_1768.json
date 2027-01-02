@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 57,
+"original": "MkSwitch(\"view.gizmo.active_tools\", true),",
+"mutated": "MkSwitch(\"view.gizmo.active_tools\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 57,
+"original": "MkSwitch(\"view.gizmo.active_tools\", true),",
+"mutated": "MkSwitch(\"view.gizmo.active_toolsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

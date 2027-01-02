@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 61,
+"original": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\"}, \"centre\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 61,
+"original": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.alignmentx\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 61,
+"original": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.alignment\", {\"leftz\", \"centre\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 61,
+"original": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\"}, \"left\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 61,
+"original": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\", \"auto\"}, \"left\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 61,
+"original": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.alignment\", {\"none\", \"left\", \"centre\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 61,
+"original": "MkChoice(\"textnote.alignment\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.alignment\", {\"right\", \"centre\", \"left\"}, \"left\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

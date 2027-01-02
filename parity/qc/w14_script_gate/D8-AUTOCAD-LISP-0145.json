@@ -1,0 +1,218 @@
+{
+ "row": "D8-AUTOCAD-LISP-0145",
+ "test": "extra::Sq16ScriptLisp0145Defun",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 29,
+ "killed": 28,
+ "survived": 1,
+ "survivors_justified": 1,
+ "kills": [
+  {
+   "line": 3534,
+   "operator": "relational",
+   "original": "  if (args.size() > f.params.size()) Fail(\"too many arguments\");",
+   "mutated": "  if (args.size() < f.params.size()) Fail(\"too many arguments\");",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3534,
+   "operator": "negation",
+   "original": "  if (args.size() > f.params.size()) Fail(\"too many arguments\");",
+   "mutated": "  if (!(args.size() > f.params.size())) Fail(\"too many arguments\");",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3539,
+   "operator": "negation",
+   "original": "    if (!bound.insert(n).second) return;",
+   "mutated": "    if (bound.insert(n).second) return;",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3541,
+   "operator": "relational",
+   "original": "    saved.push_back({n, it != globals_.end(), it != globals_.end() ? it->second : Nil()});",
+   "mutated": "    saved.push_back({n, it == globals_.end(), it != globals_.end() ? it->second : Nil()});",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3541,
+   "operator": "delete-statement",
+   "original": "    saved.push_back({n, it != globals_.end(), it != globals_.end() ? it->second : Nil()});",
+   "mutated": "    ;",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3542,
+   "operator": "delete-statement",
+   "original": "    globals_[n] = std::move(val);",
+   "mutated": "    ;",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3544,
+   "operator": "relational",
+   "original": "  for (size_t k = 0; k < f.params.size(); ++k) bind(f.params[k], k < args.size() ? args[k] : Nil());",
+   "mutated": "  for (size_t k = 0; k <= f.params.size(); ++k) bind(f.params[k], k < args.size() ? args[k] : Nil());",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3544,
+   "operator": "loop-bound",
+   "original": "  for (size_t k = 0; k < f.params.size(); ++k) bind(f.params[k], k < args.size() ? args[k] : Nil());",
+   "mutated": "  for (size_t k = 0; k < f.params.size(); ++k) bind(f.params[k], k + 1 < args.size() ? args[k] : Nil());",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3549,
+   "operator": "relational",
+   "original": "      for (auto it = s.rbegin(); it != s.rend(); ++it) {",
+   "mutated": "      for (auto it = s.rbegin(); it == s.rend(); ++it) {",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3550,
+   "operator": "negation",
+   "original": "        if (it->had) g[it->name] = it->old; else g.erase(it->name);",
+   "mutated": "        if (!(it->had)) g[it->name] = it->old; else g.erase(it->name);",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3554,
+   "operator": "negation",
+   "original": "  if (++depth_ > kMaxDepth) { --depth_; Fail(\"recursion too deep\"); }",
+   "mutated": "  if (!(++depth_ > kMaxDepth)) { --depth_; Fail(\"recursion too deep\"); }",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3558,
+   "operator": "return-default",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3676,
+   "operator": "relational",
+   "original": "  if (n == \"defun\" || n == \"defun-q\") {",
+   "mutated": "  if (n != \"defun\" || n == \"defun-q\") {",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3676,
+   "operator": "logical",
+   "original": "  if (n == \"defun\" || n == \"defun-q\") {",
+   "mutated": "  if (n == \"defun\" && n == \"defun-q\") {",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3677,
+   "operator": "literal-int",
+   "original": "    if (items.size() < 3 || items[1].t != Value::T::Sym) Fail(\"defun needs a name and a parameter list\");",
+   "mutated": "    if (items.size() < 3 || items[0].t != Value::T::Sym) Fail(\"defun needs a name and a parameter list\");",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3677,
+   "operator": "relational",
+   "original": "    if (items.size() < 3 || items[1].t != Value::T::Sym) Fail(\"defun needs a name and a parameter list\");",
+   "mutated": "    if (items.size() > 3 || items[1].t != Value::T::Sym) Fail(\"defun needs a name and a parameter list\");",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3678,
+   "operator": "literal-int",
+   "original": "    const std::string name = items[1].s;",
+   "mutated": "    const std::string name = items[0].s;",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3678,
+   "operator": "literal-int",
+   "original": "    const std::string name = items[1].s;",
+   "mutated": "    const std::string name = items[2].s;",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3679,
+   "operator": "logical",
+   "original": "    if (Builtins::Table().count(name) || name == \"quote\" || name == \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
+   "mutated": "    if (Builtins::Table().count(name) || name == \"quote\" && name == \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3679,
+   "operator": "relational",
+   "original": "    if (Builtins::Table().count(name) || name == \"quote\" || name == \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
+   "mutated": "    if (Builtins::Table().count(name) || name != \"quote\" || name == \"setq\" || name == \"if\" || name == \"progn\" || name == \"and\" || name == \"or\" ||",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3680,
+   "operator": "logical",
+   "original": "        name == \"cond\" || name == \"while\" || name == \"repeat\" || name == \"foreach\" || name == \"vlax-for\" || name == \"lambda\" || name == \"defun\" || name == \"defun-q\" || name == \"function\")",
+   "mutated": "        name == \"cond\" || name == \"while\" || name == \"repeat\" && name == \"foreach\" || name == \"vlax-for\" || name == \"lambda\" || name == \"defun\" || name == \"defun-q\" || name == \"function\")",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3680,
+   "operator": "relational",
+   "original": "        name == \"cond\" || name == \"while\" || name == \"repeat\" || name == \"foreach\" || name == \"vlax-for\" || name == \"lambda\" || name == \"defun\" || name == \"defun-q\" || name == \"function\")",
+   "mutated": "        name == \"cond\" || name == \"while\" || name == \"repeat\" || name == \"foreach\" || name == \"vlax-for\" || name == \"lambda\" || name == \"defun\" || name != \"defun-q\" || name == \"function\")",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3682,
+   "operator": "relational",
+   "original": "    Value lam = EvalList(MakeList([&] { List l{Sym(\"lambda\")}; for (size_t k = 2; k < items.size(); ++k) l.push_back(items[k]); return l; }()));",
+   "mutated": "    Value lam = EvalList(MakeList([&] { List l{Sym(\"lambda\")}; for (size_t k = 2; k > items.size(); ++k) l.push_back(items[k]); return l; }()));",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3682,
+   "operator": "unary-minus",
+   "original": "    Value lam = EvalList(MakeList([&] { List l{Sym(\"lambda\")}; for (size_t k = 2; k < items.size(); ++k) l.push_back(items[k]); return l; }()));",
+   "mutated": "    Value lam = EvalList(MakeList([&] { List l{Sym(\"lambda\")}; for (size_t k = -2; k < items.size(); ++k) l.push_back(items[k]); return l; }()));",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3684,
+   "operator": "literal-int",
+   "original": "    if (name.rfind(\"c:\", 0) == 0 && host.on_define_command) host.on_define_command(name);",
+   "mutated": "    if (name.rfind(\"c:\", 0) == 1 && host.on_define_command) host.on_define_command(name);",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3684,
+   "operator": "logical",
+   "original": "    if (name.rfind(\"c:\", 0) == 0 && host.on_define_command) host.on_define_command(name);",
+   "mutated": "    if (name.rfind(\"c:\", 0) == 0 || host.on_define_command) host.on_define_command(name);",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3685,
+   "operator": "delete-statement",
+   "original": "    globals_[name] = lam;",
+   "mutated": "    ;",
+   "gate": "sq16_g7.json"
+  },
+  {
+   "line": 3686,
+   "operator": "return-default",
+   "original": "    return Sym(name);",
+   "mutated": "    return {};",
+   "gate": "sq16_g7.json"
+  }
+ ],
+ "survivors": [
+  {
+   "line": 3554,
+   "operator": "relational",
+   "original": "  if (++depth_ > kMaxDepth) { --depth_; Fail(\"recursion too deep\"); }",
+   "mutated": "  if (++depth_ >= kMaxDepth) { --depth_; Fail(\"recursion too deep\"); }",
+   "gate": "sq16_g7.json",
+   "justification": "recursion-depth cap compared at exactly its limit: a safety constant that the row does not state"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "row": "D8-REVIT-CENSUS-0782",
+ "tests": [
+  "extra::Sq19UxViewDepthIsTheLowestVisibleLimit"
+ ],
+ "group_run": "gate_G1b.json",
+ "files": [
+  "dino8-kernel/src/ux_sq19.cpp"
+ ],
+ "commit": "200b5b76415132c1ea887e1241ae30d3cc115e18",
+ "seed": "1",
+ "gate_mutants": 54,
+ "gate_killed": 44,
+ "gate_survived": 10,
+ "kill_rate": 0.8148,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 18,
+   "function": "dino8::kernel::ux::(anonymous namespace)::TrimBlanks(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "if (b == std::string::npos) return \"\";",
+   "mutated": "if (b == std::string::npos) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is the empty string for a string result"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::SingleLine(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "if (t.find('\\n') != std::string::npos) return false;",
+   "mutated": "if (t.find('\\n') != std::string::npos) return true;",
+   "operator": "bool-literal",
+   "justification": "a refused line that wrongly says yes leaves the value empty, which every caller refuses as not a 0 or 1, not a name, not four numbers"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 28,
+   "function": "dino8::kernel::ux::(anonymous namespace)::SingleLine(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "if (eq == std::string::npos || TrimBlanks(t.substr(0, eq)) != key) return false;",
+   "mutated": "if (eq == std::string::npos || TrimBlanks(t.substr(0, eq)) != key) return true;",
+   "operator": "bool-literal",
+   "justification": "a refused line that wrongly says yes leaves the value empty, which every caller refuses as not a 0 or 1, not a name, not four numbers"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 479,
+   "function": "dino8::kernel::ux::ViewRange::Classify(double, double) const",
+   "original": "if (!Valid() || !std::isfinite(z_low) || !std::isfinite(z_high)) return std::nullopt;",
+   "mutated": "if (!Valid() || !std::isfinite(z_low) || !std::isfinite(z_high)) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is `return std::nullopt` for an optional result"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 480,
+   "function": "dino8::kernel::ux::ViewRange::Classify(double, double) const",
+   "original": "if (z_low > z_high) std::swap(z_low, z_high);",
+   "mutated": "if (z_low >= z_high) std::swap(z_low, z_high);",
+   "operator": "relational",
+   "justification": "swapping equal elevations changes nothing"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 494,
+   "function": "dino8::kernel::ux::ViewRange::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "if (!SingleLine(text, \"view_range\", v)) return std::nullopt;",
+   "mutated": "if (!SingleLine(text, \"view_range\", v)) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is `return std::nullopt` for an optional result"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 500,
+   "function": "dino8::kernel::ux::ViewRange::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "if (tok.empty()) return std::nullopt;",
+   "mutated": "if (tok.empty()) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is `return std::nullopt` for an optional result"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 503,
+   "function": "dino8::kernel::ux::ViewRange::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "if (*endp != '\\0' || !std::isfinite(d)) return std::nullopt;",
+   "mutated": "if (*endp != '\\0' || !std::isfinite(d)) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is `return std::nullopt` for an optional result"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 506,
+   "function": "dino8::kernel::ux::ViewRange::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "if (n.size() != 4 || (!v.empty() && v.back() == ',')) return std::nullopt;",
+   "mutated": "if (n.size() != 4 || (!v.empty() && v.back() == ',')) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is `return std::nullopt` for an optional result"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 512,
+   "function": "dino8::kernel::ux::ViewRange::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "if (!r.Valid()) return std::nullopt;",
+   "mutated": "if (!r.Valid()) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is `return std::nullopt` for an optional result"
+  }
+ ]
+}

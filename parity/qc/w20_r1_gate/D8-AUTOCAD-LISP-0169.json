@@ -1,0 +1,300 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0169Expt"
+ ],
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "lines": [
+  "Lisp.cpp:2133-2139"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 4,
+ "candidate_mutants": 36,
+ "baseline": {
+  "extra::Sq8ScriptLisp0169Expt": {
+   "seconds": 0.01,
+   "checks_ok": 21,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0169Expt"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2134,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"expt\", a, 2, 2); NeedNum(\"expt\", a[0]); NeedNum(\"expt\", a[1]);",
+   "mutated": "      NeedArgs(\"expt\", a, 2, 2); NeedNum(\"expt\", a[1]); NeedNum(\"expt\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt \"2\" 3) -> an error   [got 0.0 (type 3)]",
+   "killed_by": "extra::Sq8ScriptLisp0169Expt"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2134,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"expt\", a, 2, 2); NeedNum(\"expt\", a[0]); NeedNum(\"expt\", a[1]);",
+   "mutated": "      NeedArgs(\"expt\", a, 2, -2); NeedNum(\"expt\", a[0]); NeedNum(\"expt\", a[1]);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2 3 4) -> an error   [got 8 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0169Expt"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2135,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a[0].t == Value::T::Int && a[1].t == Value::T::Int && a[1].i >= 0) {",
+   "mutated": "      if (a[0].t == Value::T::Int && a[1].t != Value::T::Int && a[1].i >= 0) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2 4) -> integer 16   [got 16.0 (type 3)]",
+   "killed_by": "extra::Sq8ScriptLisp0169Expt"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2135,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a[0].t == Value::T::Int && a[1].t == Value::T::Int && a[1].i >= 0) {",
+   "mutated": "      if (a[1].t == Value::T::Int && a[1].t == Value::T::Int && a[1].i >= 0) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2.0 3) -> real 8.000000 +-0.000000   [got 0 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0169Expt"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2136,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        long long r = 1; for (long long k = 0; k < a[1].i; ++k) r *= a[0].i; return Int(r);",
+   "mutated": "        long long r = 0; for (long long k = 0; k < a[1].i; ++k) r *= a[0].i; return Int(r);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2 4) -> integer 16   [got 0 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0169Expt"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2136,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        long long r = 1; for (long long k = 0; k < a[1].i; ++k) r *= a[0].i; return Int(r);",
+   "mutated": "        long long r = -1; for (long long k = 0; k < a[1].i; ++k) r *= a[0].i; return Int(r);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2 4) -> integer 16   [got -16 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0169Expt"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2138,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      return Real(std::pow(D(a[0]), D(a[1])));",
+   "mutated": "      return Real(std::pow(D(a[1]), D(a[1])));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 3.0 2.0) -> real 9.000000 +-0.000000   [got 4.0 (type 3)]",
+   "killed_by": "extra::Sq8ScriptLisp0169Expt"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2138,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2138:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 193.4,
+  "per_mutant_wall": 24.2,
+  "per_mutant_worker_mean": 24.2,
+  "build_mean": 24.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2134,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      NeedArgs(\"expt\", a, 2, 2); NeedNum(\"expt\", a[0]); NeedNum(\"expt\", a[1]);",
+   "mutated": "      NeedArgs(\"expt\", a, 2, 2); NeedNum(\"expt\", a[1]); NeedNum(\"expt\", a[1]);",
+   "build_seconds": 25.29,
+   "killed_by": "extra::Sq8ScriptLisp0169Expt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt \"2\" 3) -> an error   [got 0.0 (type 3)]",
+   "test_seconds": 0.01,
+   "seconds": 25.33
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2134,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      NeedArgs(\"expt\", a, 2, 2); NeedNum(\"expt\", a[0]); NeedNum(\"expt\", a[1]);",
+   "mutated": "      NeedArgs(\"expt\", a, 2, -2); NeedNum(\"expt\", a[0]); NeedNum(\"expt\", a[1]);",
+   "build_seconds": 27.1,
+   "killed_by": "extra::Sq8ScriptLisp0169Expt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2 3 4) -> an error   [got 8 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 27.13
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2135,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (a[0].t == Value::T::Int && a[1].t == Value::T::Int && a[1].i >= 0) {",
+   "mutated": "      if (a[0].t == Value::T::Int && a[1].t != Value::T::Int && a[1].i >= 0) {",
+   "build_seconds": 27.12,
+   "killed_by": "extra::Sq8ScriptLisp0169Expt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2 4) -> integer 16   [got 16.0 (type 3)]",
+   "test_seconds": 0.01,
+   "seconds": 27.16
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2135,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (a[0].t == Value::T::Int && a[1].t == Value::T::Int && a[1].i >= 0) {",
+   "mutated": "      if (a[1].t == Value::T::Int && a[1].t == Value::T::Int && a[1].i >= 0) {",
+   "build_seconds": 28.51,
+   "killed_by": "extra::Sq8ScriptLisp0169Expt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2.0 3) -> real 8.000000 +-0.000000   [got 0 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 28.55
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2136,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "        long long r = 1; for (long long k = 0; k < a[1].i; ++k) r *= a[0].i; return Int(r);",
+   "mutated": "        long long r = 0; for (long long k = 0; k < a[1].i; ++k) r *= a[0].i; return Int(r);",
+   "build_seconds": 29.2,
+   "killed_by": "extra::Sq8ScriptLisp0169Expt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2 4) -> integer 16   [got 0 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 29.22
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2136,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "        long long r = 1; for (long long k = 0; k < a[1].i; ++k) r *= a[0].i; return Int(r);",
+   "mutated": "        long long r = -1; for (long long k = 0; k < a[1].i; ++k) r *= a[0].i; return Int(r);",
+   "build_seconds": 25.73,
+   "killed_by": "extra::Sq8ScriptLisp0169Expt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 2 4) -> integer 16   [got -16 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 25.76
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2138,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      return Real(std::pow(D(a[0]), D(a[1])));",
+   "mutated": "      return Real(std::pow(D(a[1]), D(a[1])));",
+   "build_seconds": 26.3,
+   "killed_by": "extra::Sq8ScriptLisp0169Expt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0169 expt: (expt 3.0 2.0) -> real 9.000000 +-0.000000   [got 4.0 (type 3)]",
+   "test_seconds": 0.01,
+   "seconds": 26.32
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2138,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#20}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Real(std::pow(D(a[0]), D(a[1])));",
+   "mutated": "      return {};",
+   "build_seconds": 3.88,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2138:15: error: returning initializer list",
+   "seconds": 3.89
+  }
+ ]
+}

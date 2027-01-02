@@ -1,0 +1,253 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19DimensionTextEditorMarkers"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h"
+ ],
+ "commit": "7cec9bbe6720274ed4d9eb0b15a30dfd99bbbab6",
+ "seed": "1",
+ "executed_line_count": 10,
+ "candidate_mutants": 7,
+ "baseline": {
+  "extra::Sq19DimensionTextEditorMarkers": {
+   "seconds": 0.01,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19DimensionTextEditorMarkers"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sq19::OpenDimensionTextEditor[abi:cxx11](dino8::kernel::cad2d::sq19::DimTextRecord const&)",
+   "original": "  if (!d.user_text.empty()) return d.user_text;",
+   "mutated": "  if (d.user_text.empty()) return d.user_text;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: no typed text, no alternate units: the editor opens on <>",
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sq19::OpenDimensionTextEditor[abi:cxx11](dino8::kernel::cad2d::sq19::DimTextRecord const&)",
+   "original": "  if (!d.user_text.empty()) return d.user_text;",
+   "mutated": "  if (!d.user_text.empty()) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: typed text is shown as it is",
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 193,
+   "function": "dino8::kernel::cad2d::sq19::OpenDimensionTextEditor[abi:cxx11](dino8::kernel::cad2d::sq19::DimTextRecord const&)",
+   "original": "  return d.alt_units_on ? \"<> []\" : \"<>\";",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: no typed text, no alternate units: the editor opens on <>",
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 197,
+   "function": "dino8::kernel::cad2d::sq19::WriteBackDimensionText(dino8::kernel::cad2d::sq19::DimTextRecord&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (edited.empty() || edited == generated) d.user_text.clear();",
+   "mutated": "  if (!(edited.empty() || edited == generated)) d.user_text.clear();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: <> written back (alternate off): generated text R=10.00 mm",
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 197,
+   "function": "dino8::kernel::cad2d::sq19::WriteBackDimensionText(dino8::kernel::cad2d::sq19::DimTextRecord&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (edited.empty() || edited == generated) d.user_text.clear();",
+   "mutated": "  if (edited.empty() || edited != generated) d.user_text.clear();",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: <> written back (alternate off): generated text R=10.00 mm",
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq19::ShownDimensionText(dino8::kernel::cad2d::sq19::DimTextRecord const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::sq16::DimTextStyle const&)",
+   "original": "  return sq16::ComposeDimensionText(d.user_text.empty() ? std::string(d.alt_units_on ? \"<> []\" : \"<>\") : d.user_text, primary, alternate, st);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: <> written back (alternate off): generated text R=10.00 mm",
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::OpenDimensionTextEditor[abi:cxx11](dino8::kernel::cad2d::sq19::DimTextRecord const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::WriteBackDimensionText(dino8::kernel::cad2d::sq19::DimTextRecord&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::ShownDimensionText(dino8::kernel::cad2d::sq19::DimTextRecord const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::sq16::DimTextStyle const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 53.0,
+  "per_mutant_wall": 8.8,
+  "per_mutant_worker_mean": 8.8,
+  "build_mean": 8.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sq19::OpenDimensionTextEditor[abi:cxx11](dino8::kernel::cad2d::sq19::DimTextRecord const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!d.user_text.empty()) return d.user_text;",
+   "mutated": "  if (d.user_text.empty()) return d.user_text;",
+   "build_seconds": 9.85,
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no typed text, no alternate units: the editor opens on <>",
+   "test_seconds": 0.01,
+   "seconds": 9.9
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 192,
+   "function": "dino8::kernel::cad2d::sq19::OpenDimensionTextEditor[abi:cxx11](dino8::kernel::cad2d::sq19::DimTextRecord const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!d.user_text.empty()) return d.user_text;",
+   "mutated": "  if (!d.user_text.empty()) return {};",
+   "build_seconds": 10.01,
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: typed text is shown as it is",
+   "test_seconds": 0.01,
+   "seconds": 10.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 193,
+   "function": "dino8::kernel::cad2d::sq19::OpenDimensionTextEditor[abi:cxx11](dino8::kernel::cad2d::sq19::DimTextRecord const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return d.alt_units_on ? \"<> []\" : \"<>\";",
+   "mutated": "  return {};",
+   "build_seconds": 9.27,
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no typed text, no alternate units: the editor opens on <>",
+   "test_seconds": 0.01,
+   "seconds": 9.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 197,
+   "function": "dino8::kernel::cad2d::sq19::WriteBackDimensionText(dino8::kernel::cad2d::sq19::DimTextRecord&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (edited.empty() || edited == generated) d.user_text.clear();",
+   "mutated": "  if (!(edited.empty() || edited == generated)) d.user_text.clear();",
+   "build_seconds": 8.96,
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: <> written back (alternate off): generated text R=10.00 mm",
+   "test_seconds": 0.01,
+   "seconds": 9.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 197,
+   "function": "dino8::kernel::cad2d::sq19::WriteBackDimensionText(dino8::kernel::cad2d::sq19::DimTextRecord&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (edited.empty() || edited == generated) d.user_text.clear();",
+   "mutated": "  if (edited.empty() || edited != generated) d.user_text.clear();",
+   "build_seconds": 7.38,
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: <> written back (alternate off): generated text R=10.00 mm",
+   "test_seconds": 0.01,
+   "seconds": 7.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::sq19::ShownDimensionText(dino8::kernel::cad2d::sq19::DimTextRecord const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::sq16::DimTextStyle const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return sq16::ComposeDimensionText(d.user_text.empty() ? std::string(d.alt_units_on ? \"<> []\" : \"<>\") : d.user_text, primary, alternate, st);",
+   "mutated": "  return {};",
+   "build_seconds": 7.34,
+   "killed_by": "extra::Sq19DimensionTextEditorMarkers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: <> written back (alternate off): generated text R=10.00 mm",
+   "test_seconds": 0.02,
+   "seconds": 7.38
+  }
+ ]
+}

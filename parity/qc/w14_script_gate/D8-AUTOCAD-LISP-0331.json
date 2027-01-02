@@ -1,0 +1,41 @@
+{
+ "row": "D8-AUTOCAD-LISP-0331",
+ "test": "extra::Sq16ScriptLisp0331FilenameDirectory",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1564,
+   "operator": "unary-minus",
+   "original": "    NeedArgs(\"vl-filename-directory\", a, 1, 1);",
+   "mutated": "    NeedArgs(\"vl-filename-directory\", a, 1, -1);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1565,
+   "operator": "literal-int",
+   "original": "    const std::string& s = NeedStr(\"vl-filename-directory\", a[0]);",
+   "mutated": "    const std::string& s = NeedStr(\"vl-filename-directory\", a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1567,
+   "operator": "negation",
+   "original": "    if (sep == std::string::npos) return Str(\"\");",
+   "mutated": "    if (!(sep == std::string::npos)) return Str(\"\");",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1568,
+   "operator": "literal-int",
+   "original": "    return Str(FileCase(sep == 0 ? s.substr(0, 1) : s.substr(0, sep)));",
+   "mutated": "    return Str(FileCase(sep == 0 ? s.substr(0, 2) : s.substr(0, sep)));",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

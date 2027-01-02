@@ -1,0 +1,283 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesRows3.cpp:115-128"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp"
+ ],
+ "commit": "e86abe67dbff31695960dc97deeadb243e64790b",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 12,
+ "baseline": {
+  "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal": {
+   "seconds": 0.01,
+   "checks_ok": 78,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 120,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Plane p = c.PlaneIn(0);",
+   "mutated": "      Plane p = c.PlaneIn(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: origin (1.000000, 2.000000, 8.000000) (got 0.000000, 0.000000, 5.000000)",
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 122,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(n.Length() > kTiny)) { c.Fail(\"The plane has parallel axes\"); return; }",
+   "mutated": "      if (!(n.Length() >= kTiny)) { c.Fail(\"The plane has parallel axes\"); return; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: axes whose cross product is exactly 1e-12 long have no normal: flagged, no plane",
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 122,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(n.Length() > kTiny)) { c.Fail(\"The plane has parallel axes\"); return; }",
+   "mutated": "      if ((n.Length() > kTiny)) { c.Fail(\"The plane has parallel axes\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: the output is a plane",
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 123,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      p.origin = p.origin + UnitOf(n) * c.Num(1);",
+   "mutated": "      p.origin = p.origin + UnitOf(n) / c.Num(1);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: origin (1.000000, 2.000000, 8.000000) (got 1.000000, 2.000000, 3.200000)",
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 123,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      p.origin = p.origin + UnitOf(n) * c.Num(1);",
+   "mutated": "      p.origin = p.origin + UnitOf(n) * c.Num(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: origin (1.000000, 2.000000, 8.000000) (got 1.000000, 2.000000, 3.000000)",
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::PlaneV(p));",
+   "mutated": "      c.Out(1, Value::PlaneV(p));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: the output is a plane",
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::PlaneV(p));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: the output is a plane",
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 11.0,
+  "per_mutant_wall": 1.6,
+  "per_mutant_worker_mean": 1.6,
+  "build_mean": 1.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 120,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      Plane p = c.PlaneIn(0);",
+   "mutated": "      Plane p = c.PlaneIn(1);",
+   "build_seconds": 1.67,
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: origin (1.000000, 2.000000, 8.000000) (got 0.000000, 0.000000, 5.000000)",
+   "test_seconds": 0.01,
+   "seconds": 1.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 122,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      if (!(n.Length() > kTiny)) { c.Fail(\"The plane has parallel axes\"); return; }",
+   "mutated": "      if (!(n.Length() >= kTiny)) { c.Fail(\"The plane has parallel axes\"); return; }",
+   "build_seconds": 1.57,
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axes whose cross product is exactly 1e-12 long have no normal: flagged, no plane",
+   "test_seconds": 0.01,
+   "seconds": 1.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 122,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!(n.Length() > kTiny)) { c.Fail(\"The plane has parallel axes\"); return; }",
+   "mutated": "      if ((n.Length() > kTiny)) { c.Fail(\"The plane has parallel axes\"); return; }",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: the output is a plane",
+   "test_seconds": 0.01,
+   "seconds": 1.65
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 123,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      p.origin = p.origin + UnitOf(n) * c.Num(1);",
+   "mutated": "      p.origin = p.origin + UnitOf(n) / c.Num(1);",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: origin (1.000000, 2.000000, 8.000000) (got 1.000000, 2.000000, 3.200000)",
+   "test_seconds": 0.02,
+   "seconds": 1.55
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 123,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      p.origin = p.origin + UnitOf(n) * c.Num(1);",
+   "mutated": "      p.origin = p.origin + UnitOf(n) * c.Num(0);",
+   "build_seconds": 1.58,
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: origin (1.000000, 2.000000, 8.000000) (got 1.000000, 2.000000, 3.000000)",
+   "test_seconds": 0.01,
+   "seconds": 1.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::PlaneV(p));",
+   "mutated": "      c.Out(1, Value::PlaneV(p));",
+   "build_seconds": 1.29,
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: the output is a plane",
+   "test_seconds": 0.02,
+   "seconds": 1.32
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 124,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::PlaneV(p));",
+   "mutated": "      ;",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq15FlowPlaneOffsetMovesAlongTheUnitNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Offset up by 5 [solved]: the output is a plane",
+   "test_seconds": 0.01,
+   "seconds": 1.53
+  }
+ ]
+}

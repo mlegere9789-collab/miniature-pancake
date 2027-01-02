@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 48,
+"original": "ms::MkSwitch(\"export.stamp_settings\", true),",
+"mutated": "ms::MkSwitch(\"export.stamp_settings\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 48,
+"original": "ms::MkSwitch(\"export.stamp_settings\", true),",
+"mutated": "ms::MkSwitch(\"export.stamp_settingsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

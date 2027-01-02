@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 70,
+"original": "MkWhole(\"render.final_memory_cache_mb\", 0, 0, 65536),",
+"mutated": "MkWhole(\"render.final_memory_cache_mb\", 1, 0, 65536),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 70,
+"original": "MkWhole(\"render.final_memory_cache_mb\", 0, 0, 65536),",
+"mutated": "MkWhole(\"render.final_memory_cache_mbx\", 0, 0, 65536),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 70,
+"original": "MkWhole(\"render.final_memory_cache_mb\", 0, 0, 65536),",
+"mutated": "MkWhole(\"render.final_memory_cache_mb\", 0, 1, 65536),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 70,
+"original": "MkWhole(\"render.final_memory_cache_mb\", 0, 0, 65536),",
+"mutated": "MkWhole(\"render.final_memory_cache_mb\", 0, -1, 65536),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 70,
+"original": "MkWhole(\"render.final_memory_cache_mb\", 0, 0, 65536),",
+"mutated": "MkWhole(\"render.final_memory_cache_mb\", 0, 0, 65537),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 70,
+"original": "MkWhole(\"render.final_memory_cache_mb\", 0, 0, 65536),",
+"mutated": "MkWhole(\"render.final_memory_cache_mb\", 0, 0, 65535),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

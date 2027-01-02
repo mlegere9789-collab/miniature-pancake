@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 50,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"view\", \"cursor\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"view\", \"cursor\"}, \"local\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 50,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"view\", \"cursor\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientationx\", {\"global\", \"local\", \"view\", \"cursor\"}, \"global\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 50,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"view\", \"cursor\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientation\", {\"globalz\", \"local\", \"view\", \"cursor\"}, \"global\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 50,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"view\", \"cursor\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"view\"}, \"global\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 50,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"view\", \"cursor\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"view\", \"cursor\", \"zz\"}, \"global\"),",
+"status": "killed",
+"round": "word added"
+}
+]

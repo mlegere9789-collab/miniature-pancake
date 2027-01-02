@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 64,
+"original": "ms::MkSwitch(\"exchange.access_follows_project\", true),",
+"mutated": "ms::MkSwitch(\"exchange.access_follows_project\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 64,
+"original": "ms::MkSwitch(\"exchange.access_follows_project\", true),",
+"mutated": "ms::MkSwitch(\"exchange.access_follows_projectx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,451 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13ConstructionCostAgainstBudget"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "b1d6659b545ea4ae99ed6faeb6bc312a038ceaf8",
+ "seed": "1",
+ "executed_line_count": 23,
+ "candidate_mutants": 44,
+ "baseline": {
+  "extra::Sq13ConstructionCostAgainstBudget": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13ConstructionCostAgainstBudget"
+   ]
+  }
+ },
+ "mutants_tried": 29,
+ "killed": 29,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 706,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  if (!(budget > 0.0)) {",
+   "mutated": "  if (!(budget > 1.0)) {",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a zero area or a zero rate is allowed",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 706,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  if (!(budget > 0.0)) {",
+   "mutated": "  if (!(budget >= 0.0)) {",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a negative rate, a zero budget and a negative budget are refused",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 707,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "    e.error = \"the budget must be positive\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a negative rate, a zero budget and a negative budget are refused",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 708,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "    return e;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a negative rate, a zero budget and a negative budget are refused",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 711,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "    if (!(l.area >= 0.0) || !(l.rate >= 0.0)) {",
+   "mutated": "    if (!(l.area >= 1.0) || !(l.rate >= 0.0)) {",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a zero area or a zero rate is allowed",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 711,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "    if (!(l.area >= 0.0) || !(l.rate >= 0.0)) {",
+   "mutated": "    if (!(l.area > 0.0) || !(l.rate >= 0.0)) {",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a zero area or a zero rate is allowed",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 712,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "      e.error = \"area and rate must not be negative\";",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a negative area is refused with no partial result",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 713,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "      e.lineCost.clear();",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a negative area is refused with no partial result",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 714,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "      e.total = 0;",
+   "mutated": "      e.total = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a negative area is refused with no partial result",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 714,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "      e.total = 0;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a negative area is refused with no partial result",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 715,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "      return e;",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: a negative area is refused with no partial result",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 717,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "    e.lineCost.push_back(l.area * l.rate);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: the area program costs 7.77 + 1.35 + 0.12 = 9.24 million",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 717,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "    e.lineCost.push_back(l.area * l.rate);",
+   "mutated": "    e.lineCost.push_back(l.area / l.rate);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: the area program costs 7.77 + 1.35 + 0.12 = 9.24 million",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 718,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "    e.total += l.area * l.rate;",
+   "mutated": "    e.total -= l.area * l.rate;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: the area program costs 7.77 + 1.35 + 0.12 = 9.24 million",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 718,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "    e.total += l.area * l.rate;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: the area program costs 7.77 + 1.35 + 0.12 = 9.24 million",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 720,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  e.remaining = budget - e.total;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: against 10 million 760,000 remain, 92.4 % used, within the budget",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 720,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  e.remaining = budget - e.total;",
+   "mutated": "  e.remaining = budget + e.total;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: against 10 million 760,000 remain, 92.4 % used, within the budget",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 721,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  e.utilisationPercent = 100.0 * e.total / budget;",
+   "mutated": "  e.utilisationPercent = 100.0 * e.total * budget;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: against 10 million 760,000 remain, 92.4 % used, within the budget",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 721,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  e.utilisationPercent = 100.0 * e.total / budget;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: against 10 million 760,000 remain, 92.4 % used, within the budget",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 722,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  e.withinBudget = e.total <= budget;",
+   "mutated": "  e.withinBudget = e.total >= budget;",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: against 10 million 760,000 remain, 92.4 % used, within the budget",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 722,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  e.withinBudget = e.total <= budget;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: against 10 million 760,000 remain, 92.4 % used, within the budget",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 723,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  e.ok = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: the area program costs 7.77 + 1.35 + 0.12 = 9.24 million",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 723,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  e.ok = true;",
+   "mutated": "  e.ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: the area program costs 7.77 + 1.35 + 0.12 = 9.24 million",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 724,
+   "function": "dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)",
+   "original": "  return e;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: the area program costs 7.77 + 1.35 + 0.12 = 9.24 million",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 729,
+   "function": "dino8::kernel::sq13bim::RankByCost(std::vector<double, std::allocator<double> > const&)",
+   "original": "  std::iota(idx.begin(), idx.end(), 0);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: proposals rank by total with ties in their original order",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 729,
+   "function": "dino8::kernel::sq13bim::RankByCost(std::vector<double, std::allocator<double> > const&)",
+   "original": "  std::iota(idx.begin(), idx.end(), 0);",
+   "mutated": "  std::iota(idx.begin(), idx.end(), 1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: proposals rank by total with ties in their original order",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 730,
+   "function": "dino8::kernel::sq13bim::RankByCost(std::vector<double, std::allocator<double> > const&)::{lambda(int, int)#1}::operator()(int, int) const",
+   "original": "  std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) { return totals[a] < totals[b]; });",
+   "mutated": "  std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) { return totals[a] > totals[b]; });",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: proposals rank by total with ties in their original order",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 730,
+   "function": "dino8::kernel::sq13bim::RankByCost(std::vector<double, std::allocator<double> > const&)::{lambda(int, int)#1}::operator()(int, int) const",
+   "original": "  std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) { return totals[a] < totals[b]; });",
+   "mutated": "  std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) { return totals[a] <= totals[b]; });",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: proposals rank by total with ties in their original order",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 731,
+   "function": "dino8::kernel::sq13bim::RankByCost(std::vector<double, std::allocator<double> > const&)",
+   "original": "  return idx;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: cost: proposals rank by total with ties in their original order",
+   "killed_by": "extra::Sq13ConstructionCostAgainstBudget"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::EstimateCost(std::vector<dino8::kernel::sq13bim::CostLine, std::allocator<dino8::kernel::sq13bim::CostLine> > const&, double)": {
+   "killed": 24,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::RankByCost(std::vector<double, std::allocator<double> > const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::RankByCost(std::vector<double, std::allocator<double> > const&)::{lambda(int, int)#1}::operator()(int, int) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 178.0,
+  "per_mutant_wall": 6.1,
+  "per_mutant_worker_mean": 6.1,
+  "build_mean": 6.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

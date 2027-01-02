@@ -1,0 +1,44 @@
+[
+ {
+  "row": "D8-BLENDER-CENSUS-0434",
+  "test": "extra::Sq11FlowStringToValueParsesTheNumberPrefix",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "a trailing point without digits is not consumed",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0434",
+  "test": "extra::Sq11FlowStringToValueParsesTheNumberPrefix",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "an exponent without digits is consumed",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0434",
+  "test": "extra::Sq11FlowStringToValueParsesTheNumberPrefix",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "plus sign not accepted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0434",
+  "test": "extra::Sq11FlowStringToValueParsesTheNumberPrefix",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "upper-case E not accepted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0434",
+  "test": "extra::Sq11FlowStringToValueParsesTheNumberPrefix",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "plus in the exponent not accepted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0434",
+  "test": "extra::Sq11FlowStringToValueParsesTheNumberPrefix",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "Length off by one",
+  "result": "killed"
+ }
+]

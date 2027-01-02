@@ -1,0 +1,9 @@
+[
+ {
+  "line": 315,
+  "mutant": "Live(sel_) -> sel_",
+  "status": "killed",
+  "row_failed_lines": 14,
+  "rc": 1
+ }
+]

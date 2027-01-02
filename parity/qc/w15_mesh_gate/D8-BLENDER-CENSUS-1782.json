@@ -1,0 +1,357 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/mesh_sq17.cpp"
+ ],
+ "commit": "799a0d5500b51fa050987d23c206869d402eb618",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 39,
+   "function": "dino8::kernel::(anonymous namespace)::NeedFinite(ON_3dPoint const&, char const*)",
+   "original": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) throw std::invalid_argument(what);",
+   "mutated": "  if (!std::isfinite(p.x) && !std::isfinite(p.y) || !std::isfinite(p.z)) throw std::invalid_argument(what);",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: an increment of 0, -1, NaN or infinity, and a start or point that is not finite, are refused",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 39,
+   "function": "dino8::kernel::(anonymous namespace)::NeedFinite(ON_3dPoint const&, char const*)",
+   "original": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) throw std::invalid_argument(what);",
+   "mutated": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || std::isfinite(p.z)) throw std::invalid_argument(what);",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart threw an uncaught exception instead of completing (dino8::kernel::SnapToIncrement: the start must be finite)",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 344,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  NeedFinite(start, \"dino8::kernel::SnapToIncrement: the start must be finite\");",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: an increment of 0, -1, NaN or infinity, and a start or point that is not finite, are refused",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 345,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  NeedFinite(current, \"dino8::kernel::SnapToIncrement: the point must be finite\");",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: an increment of 0, -1, NaN or infinity, and a start or point that is not finite, are refused",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 346,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  if (!(std::isfinite(increment) && increment > 0.0)) throw std::invalid_argument(\"dino8::kernel::SnapToIncrement: the increment must be finite and positive\");",
+   "mutated": "  if (!(std::isfinite(increment) && increment >= 0.0)) throw std::invalid_argument(\"dino8::kernel::SnapToIncrement: the increment must be finite and positive\");",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: an increment of 0, -1, NaN or infinity, and a start or point that is not finite, are refused",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 346,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  if (!(std::isfinite(increment) && increment > 0.0)) throw std::invalid_argument(\"dino8::kernel::SnapToIncrement: the increment must be finite and positive\");",
+   "mutated": "  if (!(std::isfinite(increment) && increment > 1.0)) throw std::invalid_argument(\"dino8::kernel::SnapToIncrement: the increment must be finite and positive\");",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart threw an uncaught exception instead of completing (dino8::kernel::SnapToIncrement: the increment must be finite and positive)",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 347,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)::{lambda(double, double)#1}::operator()(double, double) const",
+   "original": "  const auto snap = [&](double s, double c) { return s + std::floor((c - s) / increment + 0.5) * increment; };",
+   "mutated": "  const auto snap = [&](double s, double c) { return s + std::floor((c - s) / increment - 0.5) * increment; };",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: start (1,2,3) increment 2: (4.9, 2, 0) -> (5, 2, 1) (-1.5 steps rounds up to -1)",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 347,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)::{lambda(double, double)#1}::operator()(double, double) const",
+   "original": "  const auto snap = [&](double s, double c) { return s + std::floor((c - s) / increment + 0.5) * increment; };",
+   "mutated": "  const auto snap = [&](double s, double c) { return s + std::floor((c - s) / increment + 1.0) * increment; };",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: start (1,2,3) increment 2: (4.9, 2, 0) -> (5, 2, 1) (-1.5 steps rounds up to -1)",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 348,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "original": "  return Point3d(snap(start.x, current.x), snap(start.y, current.y), snap(start.z, current.z));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: start (1,2,3) increment 2: (4.9, 2, 0) -> (5, 2, 1) (-1.5 steps rounds up to -1)",
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_sq17.cpp :: dino8::kernel::(anonymous namespace)::NeedFinite(ON_3dPoint const&, char const*)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_sq17.cpp :: dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_sq17.cpp :: dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)::{lambda(double, double)#1}::operator()(double, double) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 15.2,
+  "per_mutant_wall": 1.7,
+  "per_mutant_worker_mean": 1.7,
+  "build_mean": 1.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 39,
+   "function": "dino8::kernel::(anonymous namespace)::NeedFinite(ON_3dPoint const&, char const*)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) throw std::invalid_argument(what);",
+   "mutated": "  if (!std::isfinite(p.x) && !std::isfinite(p.y) || !std::isfinite(p.z)) throw std::invalid_argument(what);",
+   "build_seconds": 1.74,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an increment of 0, -1, NaN or infinity, and a start or point that is not finite, are refused",
+   "test_seconds": 0.01,
+   "seconds": 1.75
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 39,
+   "function": "dino8::kernel::(anonymous namespace)::NeedFinite(ON_3dPoint const&, char const*)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) throw std::invalid_argument(what);",
+   "mutated": "  if (!std::isfinite(p.x) || !std::isfinite(p.y) || std::isfinite(p.z)) throw std::invalid_argument(what);",
+   "build_seconds": 1.26,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart threw an uncaught exception instead of completing (dino8::kernel::SnapToIncrement: the start must be finite)",
+   "test_seconds": 0.01,
+   "seconds": 1.27
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 344,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  NeedFinite(start, \"dino8::kernel::SnapToIncrement: the start must be finite\");",
+   "mutated": "  ;",
+   "build_seconds": 1.72,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an increment of 0, -1, NaN or infinity, and a start or point that is not finite, are refused",
+   "test_seconds": 0.01,
+   "seconds": 1.74
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 345,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  NeedFinite(current, \"dino8::kernel::SnapToIncrement: the point must be finite\");",
+   "mutated": "  ;",
+   "build_seconds": 1.68,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an increment of 0, -1, NaN or infinity, and a start or point that is not finite, are refused",
+   "test_seconds": 0.01,
+   "seconds": 1.69
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 346,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(std::isfinite(increment) && increment > 0.0)) throw std::invalid_argument(\"dino8::kernel::SnapToIncrement: the increment must be finite and positive\");",
+   "mutated": "  if (!(std::isfinite(increment) && increment >= 0.0)) throw std::invalid_argument(\"dino8::kernel::SnapToIncrement: the increment must be finite and positive\");",
+   "build_seconds": 1.76,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an increment of 0, -1, NaN or infinity, and a start or point that is not finite, are refused",
+   "test_seconds": 0.01,
+   "seconds": 1.78
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 346,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(std::isfinite(increment) && increment > 0.0)) throw std::invalid_argument(\"dino8::kernel::SnapToIncrement: the increment must be finite and positive\");",
+   "mutated": "  if (!(std::isfinite(increment) && increment > 1.0)) throw std::invalid_argument(\"dino8::kernel::SnapToIncrement: the increment must be finite and positive\");",
+   "build_seconds": 1.91,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart threw an uncaught exception instead of completing (dino8::kernel::SnapToIncrement: the increment must be finite and positive)",
+   "test_seconds": 0.01,
+   "seconds": 1.93
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 347,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)::{lambda(double, double)#1}::operator()(double, double) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const auto snap = [&](double s, double c) { return s + std::floor((c - s) / increment + 0.5) * increment; };",
+   "mutated": "  const auto snap = [&](double s, double c) { return s + std::floor((c - s) / increment - 0.5) * increment; };",
+   "build_seconds": 1.97,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: start (1,2,3) increment 2: (4.9, 2, 0) -> (5, 2, 1) (-1.5 steps rounds up to -1)",
+   "test_seconds": 0.02,
+   "seconds": 1.99
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 347,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)::{lambda(double, double)#1}::operator()(double, double) const",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  const auto snap = [&](double s, double c) { return s + std::floor((c - s) / increment + 0.5) * increment; };",
+   "mutated": "  const auto snap = [&](double s, double c) { return s + std::floor((c - s) / increment + 1.0) * increment; };",
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: start (1,2,3) increment 2: (4.9, 2, 0) -> (5, 2, 1) (-1.5 steps rounds up to -1)",
+   "test_seconds": 0.01,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 348,
+   "function": "dino8::kernel::SnapToIncrement(ON_3dPoint const&, ON_3dPoint const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return Point3d(snap(start.x, current.x), snap(start.y, current.y), snap(start.z, current.z));",
+   "mutated": "  return {};",
+   "build_seconds": 1.34,
+   "killed_by": "extra::Sq17SnapToIncrementRoundsTheMoveFromTheStart",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: start (1,2,3) increment 2: (4.9, 2, 0) -> (5, 2, 1) (-1.5 steps rounds up to -1)",
+   "test_seconds": 0.01,
+   "seconds": 1.35
+  }
+ ]
+}

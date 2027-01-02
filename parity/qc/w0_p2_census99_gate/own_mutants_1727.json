@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 42,
+"original": "MkSwitch(\"view.overlay.face_orientation\", false),",
+"mutated": "MkSwitch(\"view.overlay.face_orientation\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 42,
+"original": "MkSwitch(\"view.overlay.face_orientation\", false),",
+"mutated": "MkSwitch(\"view.overlay.face_orientationx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

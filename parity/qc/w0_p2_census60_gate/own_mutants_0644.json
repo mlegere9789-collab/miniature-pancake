@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 80,
+"original": "ms::MkSwitch(\"print.black_and_white\", false),",
+"mutated": "ms::MkSwitch(\"print.black_and_white\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 80,
+"original": "ms::MkSwitch(\"print.black_and_white\", false),",
+"mutated": "ms::MkSwitch(\"print.black_and_whitex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

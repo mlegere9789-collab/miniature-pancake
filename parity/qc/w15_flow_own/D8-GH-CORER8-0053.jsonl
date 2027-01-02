@@ -1,0 +1,21 @@
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "inch factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "foot factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "mile factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "nautical mile factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "mil factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "micron factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "yard factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "kilometre factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "centimetre factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "short yd factor", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "plural s not stripped", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "case not folded", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "factor inverted", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "Factor output inverted", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default From foot", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default To metre", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "non-number value accepted", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "trim keeps the last blank", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "trim keeps leading blanks", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "plural from three letters", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}
+{"row": "D8-GH-CORER8-0053", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "plural from five letters", "result": "killed", "killed_by": "extra::Sq24FlowConvertUnitsExactDefinitions"}

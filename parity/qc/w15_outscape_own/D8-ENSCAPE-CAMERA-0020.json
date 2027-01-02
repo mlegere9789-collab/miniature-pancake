@@ -1,0 +1,49 @@
+{
+ "row": "D8-ENSCAPE-CAMERA-0020",
+ "tests": [
+  "extra::Sq21OutscapePanoramaFieldOfViewIsTheFullSphereAndIgnoresTheControl"
+ ],
+ "mutants": [
+  {
+   "name": "c20_pano_uses_control",
+   "status": "killed",
+   "detail": "FAILED: a panorama is 360 x 180 with the control 10 and aspect 1"
+  },
+  {
+   "name": "c20_pano_vertical",
+   "status": "killed",
+   "detail": "FAILED: a panorama is 360 x 180 with the control 10 and aspect 1"
+  },
+  {
+   "name": "c20_pano_horizontal",
+   "status": "killed",
+   "detail": "FAILED: a panorama is 360 x 180 with the control 10 and aspect 1"
+  },
+  {
+   "name": "c20_vertical_aspect",
+   "status": "killed",
+   "detail": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high"
+  },
+  {
+   "name": "c20_range_inclusive",
+   "status": "killed",
+   "detail": "FAILED: a perspective control of 180 is refused"
+  },
+  {
+   "name": "c20_zero_ok",
+   "status": "killed",
+   "detail": "FAILED: a perspective control of 0 is refused"
+  },
+  {
+   "name": "c20_aspect_check",
+   "status": "killed",
+   "detail": "FAILED: an aspect of 0 is refused"
+  },
+  {
+   "name": "c20_return_control",
+   "status": "killed",
+   "detail": "FAILED: perspective 90 degrees at 16:9 is 58.7155 degrees high"
+  }
+ ],
+ "justified_equivalent": {}
+}

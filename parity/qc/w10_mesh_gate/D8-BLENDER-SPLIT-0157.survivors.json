@@ -1,0 +1,72 @@
+{
+ "row": "D8-BLENDER-SPLIT-0157",
+ "gate_json": "parity/qc/w10_mesh_gate/D8-BLENDER-SPLIT-0157.json",
+ "survivors": [
+  {
+   "survivor": "subd.cpp:705:1u -> 0u",
+   "original": "if (e->FaceCount() != 2 || e->Vertex(0u) == nullptr || e->Vertex(1u) == nullptr) continue;",
+   "mutated": "if (e->FaceCount() != 2 || e->Vertex(0u) == nullptr || e->Vertex(0u) == nullptr) continue;",
+   "justification": null
+  },
+  {
+   "survivor": "subd.cpp:722:!= -> ==",
+   "original": "for (const ON_SubDVertex* v = vit.FirstVertex(); v != nullptr; v = vit.NextVertex()) {",
+   "mutated": "for (const ON_SubDVertex* v = vit.FirstVertex(); v == nullptr; v = vit.NextVertex()) {",
+   "justification": null
+  },
+  {
+   "survivor": "subd.cpp:733:false -> true",
+   "original": "bool changed = false;",
+   "mutated": "bool changed = true;",
+   "justification": null
+  },
+  {
+   "survivor": "subd.cpp:753:if (cond) -> if (!(cond))",
+   "original": "if (changed) {",
+   "mutated": "if (!(changed)) {",
+   "justification": null
+  },
+  {
+   "survivor": "subd.cpp:770:remove !",
+   "original": "bool all_on = !face.on_plane.empty();",
+   "mutated": "bool all_on = face.on_plane.empty();",
+   "justification": null
+  },
+  {
+   "survivor": "subd.cpp:774:if (cond) -> if (!(cond))",
+   "original": "if (has_in_plane_face) {",
+   "mutated": "if (!(has_in_plane_face)) {",
+   "justification": null
+  },
+  {
+   "survivor": "subd.cpp:844:return <expr> -> return {}",
+   "original": "return nullptr;",
+   "mutated": "return {};",
+   "justification": "a value-initialised pointer is nullptr, the same value"
+  },
+  {
+   "survivor": "subd.cpp:900:< -> <=",
+   "original": "for (unsigned int i = 0; i < count; ++i) {",
+   "mutated": "for (unsigned int i = 0; i <= count; ++i) {",
+   "justification": "one past the end of the mirrored vertex list (undefined behaviour), not observable by an assertion"
+  },
+  {
+   "survivor": "subd.cpp:901:continue -> break",
+   "original": "if (!mirrored_on_plane[i]) continue;",
+   "mutated": "if (!mirrored_on_plane[i]) break;",
+   "justification": null
+  },
+  {
+   "survivor": "subd.cpp:908:+ -> -",
+   "original": "const unsigned int i1 = (i + 1) % count;",
+   "mutated": "const unsigned int i1 = (i - 1) % count;",
+   "justification": "(i - 1) % count walks the same cyclic set of neighbouring pairs as (i + 1) % count, only in the other order"
+  },
+  {
+   "survivor": "subd.cpp:768:false -> true",
+   "original": "bool has_in_plane_face = false;",
+   "mutated": "bool has_in_plane_face = true;",
+   "justification": null
+  }
+ ]
+}

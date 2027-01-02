@@ -1,0 +1,194 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq10BimRoomLimitOffsets"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/bim3_calc.h:450-454"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim3_calc.h"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 2,
+ "candidate_mutants": 8,
+ "baseline": {
+  "extra::Sq10BimRoomLimitOffsets": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10BimRoomLimitOffsets"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 452,
+   "function": "dino8::kernel::bim3::RoomLimits::Height() const",
+   "original": "  double Height() const { return (limit_level + limit_offset) - (base_level + base_offset); }",
+   "mutated": "  double Height() const { return (limit_level - limit_offset) - (base_level + base_offset); }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: room: base +0.1, limit -0.2 under 3.0: height 2.7 m, volume 54 m3",
+   "killed_by": "extra::Sq10BimRoomLimitOffsets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 452,
+   "function": "dino8::kernel::bim3::RoomLimits::Height() const",
+   "original": "  double Height() const { return (limit_level + limit_offset) - (base_level + base_offset); }",
+   "mutated": "  double Height() const { return (limit_level + limit_offset) + (base_level + base_offset); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: room: base +0.1, limit -0.2 under 3.0: height 2.7 m, volume 54 m3",
+   "killed_by": "extra::Sq10BimRoomLimitOffsets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 454,
+   "function": "dino8::kernel::bim3::RoomVolume(double, dino8::kernel::bim3::RoomLimits const&)",
+   "original": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() > 0 ? area * l.Height() : 0.0; }",
+   "mutated": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() > 0 ? area * l.Height() : 1.0; }",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: room: a limit below the base (height -0.1) has volume 0",
+   "killed_by": "extra::Sq10BimRoomLimitOffsets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 454,
+   "function": "dino8::kernel::bim3::RoomVolume(double, dino8::kernel::bim3::RoomLimits const&)",
+   "original": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() > 0 ? area * l.Height() : 0.0; }",
+   "mutated": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() < 0 ? area * l.Height() : 0.0; }",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: room: base +0.1, limit -0.2 under 3.0: height 2.7 m, volume 54 m3",
+   "killed_by": "extra::Sq10BimRoomLimitOffsets"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bim3_calc.h :: dino8::kernel::bim3::RoomLimits::Height() const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim3_calc.h :: dino8::kernel::bim3::RoomVolume(double, dino8::kernel::bim3::RoomLimits const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 9.2,
+  "per_mutant_wall": 2.3,
+  "per_mutant_worker_mean": 2.3,
+  "build_mean": 2.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 452,
+   "function": "dino8::kernel::bim3::RoomLimits::Height() const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  double Height() const { return (limit_level + limit_offset) - (base_level + base_offset); }",
+   "mutated": "  double Height() const { return (limit_level - limit_offset) - (base_level + base_offset); }",
+   "build_seconds": 3.1,
+   "killed_by": "extra::Sq10BimRoomLimitOffsets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: room: base +0.1, limit -0.2 under 3.0: height 2.7 m, volume 54 m3",
+   "test_seconds": 0.01,
+   "seconds": 3.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 452,
+   "function": "dino8::kernel::bim3::RoomLimits::Height() const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  double Height() const { return (limit_level + limit_offset) - (base_level + base_offset); }",
+   "mutated": "  double Height() const { return (limit_level + limit_offset) + (base_level + base_offset); }",
+   "build_seconds": 2.67,
+   "killed_by": "extra::Sq10BimRoomLimitOffsets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: room: base +0.1, limit -0.2 under 3.0: height 2.7 m, volume 54 m3",
+   "test_seconds": 0.01,
+   "seconds": 2.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 454,
+   "function": "dino8::kernel::bim3::RoomVolume(double, dino8::kernel::bim3::RoomLimits const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() > 0 ? area * l.Height() : 0.0; }",
+   "mutated": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() > 0 ? area * l.Height() : 1.0; }",
+   "build_seconds": 2.04,
+   "killed_by": "extra::Sq10BimRoomLimitOffsets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: room: a limit below the base (height -0.1) has volume 0",
+   "test_seconds": 0.01,
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 454,
+   "function": "dino8::kernel::bim3::RoomVolume(double, dino8::kernel::bim3::RoomLimits const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() > 0 ? area * l.Height() : 0.0; }",
+   "mutated": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() < 0 ? area * l.Height() : 0.0; }",
+   "build_seconds": 1.29,
+   "killed_by": "extra::Sq10BimRoomLimitOffsets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: room: base +0.1, limit -0.2 under 3.0: height 2.7 m, volume 54 m3",
+   "test_seconds": 0.01,
+   "seconds": 1.31
+  }
+ ]
+}

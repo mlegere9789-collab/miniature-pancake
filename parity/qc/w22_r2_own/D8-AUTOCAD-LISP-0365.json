@@ -1,0 +1,101 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "return TrimBoth(\"vl-string-trim\", a, true, true);",
+  "new": "return TrimBoth(\"vl-string-trim\", a, true, false);",
+  "why": "only the left side trimmed",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \" \\t\\n\" \" \\t\\n STR \\n\\t \") -> string \"STR\"   [got \"STR \\n\t \" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "return TrimBoth(\"vl-string-trim\", a, true, true);",
+  "new": "return TrimBoth(\"vl-string-trim\", a, false, false);",
+  "why": "nothing trimmed",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \" \\t\\n\" \" \\t\\n STR \\n\\t \") -> string \"STR\"   [got \" \t\\n STR \\n\t \" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "NeedArgs(name, a, 2, 2);\n    const std::vector<uint32_t> chars",
+  "new": "NeedArgs(name, a, 2, 3);\n    const std::vector<uint32_t> chars",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \"a\" \"b\" \"c\") -> an error   [got \"b\" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "auto in_set = [&](uint32_t c) { return std::find(chars.begin(), chars.end(), c) != chars.end(); };",
+  "new": "auto in_set = [&](uint32_t c) { return std::find(chars.begin(), chars.end(), c) == chars.end(); };",
+  "why": "set membership inverted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \" \\t\\n\" \" \\t\\n STR \\n\\t \") -> string \"STR\"   [got \" \t\\n STR \\n\t \" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "const std::vector<uint32_t> chars = Utf8Decode(NeedStr(name, a[0]));",
+  "new": "const std::vector<uint32_t> chars = Utf8Decode(a[0].s);",
+  "why": "set type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim 1 \"a\") -> an error   [got \"a\" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "const std::vector<uint32_t> s = Utf8Decode(NeedStr(name, a[1]));",
+  "new": "const std::vector<uint32_t> s = Utf8Decode(a[1].s);",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \"a\" 1) -> an error   [got \"\" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "return Str(Utf8Encode(s, b, e));",
+  "new": "return Str(Utf8Encode(s, b, e > b ? e - 1 : e));",
+  "why": "last character always cut",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \" \\t\\n\" \" \\t\\n STR \\n\\t \") -> string \"STR\"   [got \"ST\" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "return Str(Utf8Encode(s, b, e));",
+  "new": "return Str(Utf8Encode(s, b + (b < e ? 1 : 0), e));",
+  "why": "first character always cut",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \" \\t\\n\" \" \\t\\n STR \\n\\t \") -> string \"STR\"   [got \"TR\" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "NeedArgs(name, a, 2, 2);\n    const std::vector<uint32_t> chars",
+  "new": "NeedArgs(name, a, 1, 2);\n    const std::vector<uint32_t> chars",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP arity: (vl-string-left-trim \"x\") is the error 'too few arguments' [got error: bad argument type: stringp: nil in vl-string-left-trim]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "if (left) while (b < e && in_set(s[b])) ++b;",
+  "new": "if (left) while (b + 1 < e && in_set(s[b])) ++b;",
+  "why": "left trim keeps the last character of an all-set string",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "if (right) while (e > b && in_set(s[e - 1])) --e;",
+  "new": "if (right) while (e > b + 1 && in_set(s[e - 1])) --e;",
+  "why": "right trim keeps the first character of an all-set string",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ }
+]

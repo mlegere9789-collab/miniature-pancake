@@ -1,0 +1,305 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0001",
+ "tests": [
+  "extra::Sq9DraftingRunningObjectSnap"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 14,
+  "killed_first_pass": 13,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 1,
+  "unresolved": 0,
+  "first_pass_rate": 0.9285714285714286,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   14,
+   13
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   649,
+   "return <expr> -> return {}",
+   "returning {} for an int is 0, the same value as the original"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 652,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapOn(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SnapBit)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline bool RunningSnapOn(const Store& s, SnapBit bit) { return (RunningSnapMask(s) & bit) != 0; }",
+   "mutated": "inline bool RunningSnapOn(const Store& s, SnapBit bit) { return (RunningSnapMask(s) & bit) == 0; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 650,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapMask(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return m & 16383;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 649,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapMask(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (m & kSnapSuppressAll) return 0;",
+   "mutated": "  if (m & kSnapSuppressAll) return {};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 200,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "literal-int",
+   "desc": "4133 -> 4132",
+   "original": "      MkInt(\"OSMODE\", 4133).Min(0).Max(32767).Saved(),",
+   "mutated": "      MkInt(\"OSMODE\", 4132).Min(0).Max(32767).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 652,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapOn(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SnapBit)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline bool RunningSnapOn(const Store& s, SnapBit bit) { return (RunningSnapMask(s) & bit) != 0; }",
+   "mutated": "inline bool RunningSnapOn(const Store& s, SnapBit bit) { return (RunningSnapMask(s) & bit) != 1; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 650,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapMask(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "literal-int",
+   "desc": "16383 -> 16384",
+   "original": "  return m & 16383;",
+   "mutated": "  return m & 16384;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 649,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapMask(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (m & kSnapSuppressAll) return 0;",
+   "mutated": "  if (!(m & kSnapSuppressAll)) return 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 200,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4133",
+   "original": "      MkInt(\"OSMODE\", 4133).Min(0).Max(32767).Saved(),",
+   "mutated": "      MkInt(\"OSMODE\", -4133).Min(0).Max(32767).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 650,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapMask(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 16383",
+   "original": "  return m & 16383;",
+   "mutated": "  return m & -16383;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 649,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapMask(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (m & kSnapSuppressAll) return 0;",
+   "mutated": "  if (m & kSnapSuppressAll) return 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 200,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "literal-int",
+   "desc": "32767 -> 32768",
+   "original": "      MkInt(\"OSMODE\", 4133).Min(0).Max(32767).Saved(),",
+   "mutated": "      MkInt(\"OSMODE\", 4133).Min(0).Max(32768).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 650,
+   "function": "dino8::kernel::cad2d::sv::RunningSnapMask(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "literal-int",
+   "desc": "16383 -> 16382",
+   "original": "  return m & 16383;",
+   "mutated": "  return m & 16382;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 200,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "literal-int",
+   "desc": "4133 -> 4134",
+   "original": "      MkInt(\"OSMODE\", 4133).Min(0).Max(32767).Saved(),",
+   "mutated": "      MkInt(\"OSMODE\", 4134).Min(0).Max(32767).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 200,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"OSMODE\", 4133).Min(0).Max(32767).Saved(),",
+   "mutated": "      MkInt(\"OSMODE\", 4133).Min(1).Max(32767).Saved(),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingRunningObjectSnap",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "kSnapTangent = 256, kSnapNearest = 512",
+   "new": "kSnapTangent = 512, kSnapNearest = 256",
+   "desc": "tangent and nearest bits swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: snap bit 8 has the value 256"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingRunningObjectSnap",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (m & kSnapSuppressAll) return 0;",
+   "new": "if (false) return 0;",
+   "desc": "suppress bit ignored",
+   "status": "KILLED",
+   "first": [
+    "FAILED: OSMODE 16385: bit 16384 suppresses every running snap"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingRunningObjectSnap",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return m & 16383;",
+   "new": "return m & 8191;",
+   "desc": "parallel bit dropped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: OSMODE 8192 turns on exactly one snap"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingRunningObjectSnap",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"OSMODE\", 4133).Min(0).Max(32767).Saved(),",
+   "new": "MkInt(\"OSMODE\", 4133).Min(0).Max(16383).Saved(),",
+   "desc": "suppress values refused",
+   "status": "KILLED",
+   "first": [
+    "FAILED: OSMODE: upper end 32767.000000 accepted"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingRunningObjectSnap",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "kSnapExtension = 4096, kSnapParallel = 8192",
+   "new": "kSnapExtension = 8192, kSnapParallel = 4096",
+   "desc": "extension and parallel swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: snap bit 12 has the value 4096"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingRunningObjectSnap",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"OSMODE\", 4133).Min(0).Max(32767).Saved(),",
+   "new": "MkInt(\"OSMODE\", 4133).Min(0).Max(32767),",
+   "desc": "OSMODE not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: OSMODE is written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0001",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingRunningObjectSnap",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "kSnapQuadrant = 16, kSnapIntersection = 32",
+   "new": "kSnapQuadrant = 32, kSnapIntersection = 16",
+   "desc": "quadrant and intersection swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: snap bit 4 has the value 16"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

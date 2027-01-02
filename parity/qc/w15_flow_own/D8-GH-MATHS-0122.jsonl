@@ -1,0 +1,9 @@
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Larger inclusive", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Larger Or Equal strict", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "text for B accepted", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "a non-finite B accepted", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "tolerance sign flipped", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "negative tolerance accepted", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default tolerance 1e-3", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "outputs swapped", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}
+{"row": "D8-GH-MATHS-0122", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Larger compares B - A", "result": "killed", "killed_by": "extra::Sq26FlowLargerThanWithTolerance"}

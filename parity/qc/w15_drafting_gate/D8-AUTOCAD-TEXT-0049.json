@@ -1,0 +1,108 @@
+{
+ "row": "D8-AUTOCAD-TEXT-0049",
+ "group_run": "shape_group.json",
+ "tests": [
+  "extra::Sq23ShpCodesMovesPenScaleEnd",
+  "extra::Sq23ShpCodesStackSubshapeFlag",
+  "extra::Sq23ShpCodesArcs",
+  "extra::Sq23ShpFontReadsShapeZeroAndCharacterShapes",
+  "extra::Sq23ShpFontLineFeedSetsLineSpacing",
+  "extra::Sq23ShpPenShiftAndScaleMakeSuperscripts",
+  "extra::Sq23ShpMakeShapeBytesAndIgnoredGeometry",
+  "extra::Sq23ShpMakeShapeSplitsAtTheSizeLimit"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h"
+ ],
+ "commit": "7b0edb24bad2f7399a041d6d5fb478ec89459191",
+ "mutants_valid": 45,
+ "killed": 43,
+ "equivalent": 2,
+ "raw_killed": 36,
+ "raw_survived": 9,
+ "kill_rate_raw": 0.8,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::sq23::shp_detail::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b < e && (s[b] == ' ' || s[b] == '\\t' || s[b] == '\\r')) ++b;",
+   "mutated": "  while (b <= e && (s[b] == ' ' || s[b] == '\\t' || s[b] == '\\r')) ++b;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 75,
+   "function": "dino8::kernel::cad2d::sq23::shp_detail::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s.substr(b, e - b);",
+   "mutated": "  return s.substr(b, e + b);",
+   "operator": "arith",
+   "desc": "- -> +"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 120,
+   "function": "dino8::kernel::cad2d::sq23::ParseShpSource(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<int, dino8::kernel::cad2d::sq23::ShpDef, std::less<int>, std::allocator<std::pair<int const, dino8::kernel::cad2d::sq23::ShpDef> > >&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)::{lambda()#1}::operator()() const",
+   "original": "    cur.on = false;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 201,
+   "function": "dino8::kernel::cad2d::sq23::shp_detail::Machine::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 220,
+   "function": "dino8::kernel::cad2d::sq23::shp_detail::Machine::Arc(dino8::kernel::cad2d::P2, double, double, double)",
+   "original": "      p.a = from;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 221,
+   "function": "dino8::kernel::cad2d::sq23::shp_detail::Machine::Arc(dino8::kernel::cad2d::P2, double, double, double)",
+   "original": "      p.b = st.pos;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 376,
+   "function": "dino8::kernel::cad2d::sq23::InterpretShape(std::map<int, dino8::kernel::cad2d::sq23::ShpDef, std::less<int>, std::allocator<std::pair<int const, dino8::kernel::cad2d::sq23::ShpDef> > > const&, int, dino8::kernel::cad2d::sq23::ShpState&)",
+   "original": "    run.pos = st.pos;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 387,
+   "function": "dino8::kernel::cad2d::sq23::ShpStart(bool)",
+   "original": "inline ShpState ShpStart(bool vertical = false) {",
+   "mutated": "inline ShpState ShpStart(bool vertical = true) {",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_shape.h",
+   "line": 508,
+   "function": "dino8::kernel::cad2d::sq23::MakeShapeFromStrokes(std::vector<std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> >, std::allocator<std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > > > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, unsigned long)::{lambda(bool, int, int)#1}::operator()(bool, int, int) const",
+   "original": "      const int sy = dy > 127 ? 127 : dy < -127 ? -127 : dy;",
+   "mutated": "      const int sy = dy > 127 ? 127 : dy < -127 ? -126 : dy;",
+   "operator": "literal-int",
+   "desc": "127 -> 126"
+  }
+ ],
+ "equivalent_notes": "first run 45 mutants, 36 killed, 9 survived: line 73 Trim (b <= e) reads the terminating place of the string, which is no blank; line 120 (cur.on = false, also set to true) is not needed because the parser resets the open shape at the next header and closes once at the end; the other seven survivors (lines 75, 201, 220, 221, 376, 387, 508) are killed by new assertions in sq23_drafting_shape_codes_tests.cpp and sq23_drafting_shape_font_tests.cpp (re-run of the gate restricted to those lines, seed 1: 15 mutants, 12 killed, 3 survivors: lines 73 and 120, equivalent)"
+}

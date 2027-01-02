@@ -1,0 +1,471 @@
+[
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "if (view3d && std::fabs(dz) > std::fabs(best))",
+  "new": "if (false && std::fabs(dz) > std::fabs(best))",
+  "note": "3D up/down axis dropped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "const double dx = Dot(d, u.x), dy = Dot(d, u.y), dz = Dot(d, u.z);",
+  "new": "const double dx = d.x, dy = d.y, dz = d.z;",
+  "note": "world axes instead of UCS axes",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "input == CursorInput::Typed || override_active",
+  "new": "override_active",
+  "note": "typed coordinates not ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "input == CursorInput::Typed || override_active",
+  "new": "input == CursorInput::Typed",
+  "note": "override not ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "return base + best * axis;",
+  "new": "return base + std::fabs(best) * axis;",
+  "note": "direction sign lost",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "if (view3d && std::fabs(dz) > std::fabs(best))",
+  "new": "if (view3d && std::fabs(dz) >= std::fabs(best))",
+  "note": "Z wins a tie",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "on = !on;",
+  "new": "on = on;",
+  "note": "toggle does nothing",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "if (std::fabs(dy) > std::fabs(best))",
+  "new": "if (std::fabs(dy) >= std::fabs(best))",
+  "note": "Y wins a tie",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0047",
+  "tests": [
+   "extra::Sq11DraftingOrthoCursor"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "V3 axis = u.x;\n  double best = dx;",
+  "new": "V3 axis = u.x;\n  double best = 0;",
+  "note": "X component dropped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0049",
+  "tests": [
+   "extra::Sq11DraftingOsnapZProjection"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "const double z = osnapz == 1 ? 0.0 : elev;",
+  "new": "const double z = 0.0;",
+  "note": "mode 2 ignores ELEV",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0049",
+  "tests": [
+   "extra::Sq11DraftingOsnapZProjection"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "const double z = osnapz == 1 ? 0.0 : elev;",
+  "new": "const double z = elev;",
+  "note": "mode 1 uses ELEV",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0049",
+  "tests": [
+   "extra::Sq11DraftingOsnapZProjection"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "+ z * u.z;",
+  "new": "+ V3{0, 0, z};",
+  "note": "projection along world Z",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0049",
+  "tests": [
+   "extra::Sq11DraftingOsnapZProjection"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "if (osnapz != 1 && osnapz != 2) return snap;",
+  "new": "if (osnapz != 1 && osnapz != 2 && osnapz != 0) return snap;",
+  "note": "mode 0 projects too",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0049",
+  "tests": [
+   "extra::Sq11DraftingOsnapZProjection"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "if (v < 0 || v > 2) return false;",
+  "new": "if (v < 0 || v > 3) return false;",
+  "note": "OSNAPZ 3 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0049",
+  "tests": [
+   "extra::Sq11DraftingOsnapZProjection"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "  osnapz = v;\n  return true;",
+  "new": "  return true;",
+  "note": "value not stored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0049",
+  "tests": [
+   "extra::Sq11DraftingOsnapZProjection"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "return u.origin + Dot(d, u.x) * u.x + Dot(d, u.y) * u.y",
+  "new": "return u.origin + Dot(d, u.y) * u.x + Dot(d, u.x) * u.y",
+  "note": "local x and y swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "{\"ZCENTER\", kZCenter}",
+  "new": "{\"ZCENTER\", kZKnot}",
+  "note": "center and knot bits swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "return word.size() >= 3 &&",
+  "new": "return word.size() >= 2 &&",
+  "note": "two-letter abbreviation accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "      if (items.size() != 1) return false;\n",
+  "new": "",
+  "note": "NONE next to others accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "if (w.empty()) return false;",
+  "new": "if (w.empty()) continue;",
+  "note": "empty item skipped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "if (!found) return false;",
+  "new": "if (!found) { mask = out; return false; }",
+  "note": "mask changed on refusal",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "      mask = 0;\n",
+  "new": "      mask = 63;\n",
+  "note": "NONE sets all modes",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "{\"ZNEAREST\", kZNearest}",
+  "new": "{\"ZNEAREST\", kZPerpendicular}",
+  "note": "nearest takes the perpendicular bit",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "full.compare(0, word.size(), word) == 0",
+  "new": "full.compare(0, word.size(), word) != 0",
+  "note": "prefix test inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0034",
+  "tests": [
+   "extra::Sq11DraftingOsnap3dList"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "if (prefix_of(w, \"NONE\")) {",
+  "new": "if (prefix_of(w, \"NONE\") && false) {",
+  "note": "NONE not recognised",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "a * sx, a * sy",
+  "new": "a * sx, sy",
+  "note": "multiple of the snap interval only in X",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "SetPoint(\"GRIDUNIT\", sx, sy)",
+  "new": "SetPoint(\"GRIDUNIT\", sy, sx)",
+  "note": "SNAP option swaps x and y",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "SetPoint(\"GRIDUNIT\", a, b)",
+  "new": "SetPoint(\"GRIDUNIT\", b, a)",
+  "note": "ASPECT swaps x and y",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "    if (isometric_snap) return GridRes::NotForIsometric;\n",
+  "new": "",
+  "note": "ASPECT allowed with isometric snap",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "n < 1) return GridRes::Refused;",
+  "new": "n < 0) return GridRes::Refused;",
+  "note": "MAJOR 0 accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "SetNumber(\"GRIDMODE\", 1)",
+  "new": "SetNumber(\"GRIDMODE\", 0)",
+  "note": "ON switches off",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "    ex.adaptive = v;",
+  "new": "    ex.subdivision = v;",
+  "note": "ADAPTIVE sets subdivision",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "  if (subdivision)\n",
+  "new": "  if (!subdivision)\n",
+  "note": "subdivision inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "out.push_back({p, k % major == 0});",
+  "new": "out.push_back({p, k % major == 1});",
+  "note": "major line index off by one",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "const double p = origin + static_cast<double>(k) * spacing;",
+  "new": "const double p = static_cast<double>(k) * spacing;",
+  "note": "origin ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "sp *= major;",
+  "new": "sp *= 2;",
+  "note": "zoomed-out step always doubles",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "is_opt(\"ON\", 2)",
+  "new": "is_opt(\"ON\", 1)",
+  "note": "O accepted as ON",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-SNAP-0038",
+  "tests": [
+   "extra::Sq11DraftingGridCommand",
+   "extra::Sq11DraftingGridLinesAndDensity"
+  ],
+  "tu": "sq11_drafting_snap.cpp",
+  "header": "cad2d_sq11_snap.h",
+  "old": "is_opt(\"MAJOR\", 1)",
+  "new": "is_opt(\"MAJOR\", 2)",
+  "note": "M no longer MAJOR",
+  "status": "killed"
+ }
+]

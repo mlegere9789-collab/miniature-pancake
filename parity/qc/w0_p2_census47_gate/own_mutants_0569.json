@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 43,
+"original": "ms::MkWhole(\"api.port\", 19723, 1024, 65535),",
+"mutated": "ms::MkWhole(\"api.port\", 19724, 1024, 65535),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 43,
+"original": "ms::MkWhole(\"api.port\", 19723, 1024, 65535),",
+"mutated": "ms::MkWhole(\"api.portx\", 19723, 1024, 65535),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 43,
+"original": "ms::MkWhole(\"api.port\", 19723, 1024, 65535),",
+"mutated": "ms::MkWhole(\"api.port\", 19723, 1025, 65535),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 43,
+"original": "ms::MkWhole(\"api.port\", 19723, 1024, 65535),",
+"mutated": "ms::MkWhole(\"api.port\", 19723, 1023, 65535),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 43,
+"original": "ms::MkWhole(\"api.port\", 19723, 1024, 65535),",
+"mutated": "ms::MkWhole(\"api.port\", 19723, 1024, 65536),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 43,
+"original": "ms::MkWhole(\"api.port\", 19723, 1024, 65535),",
+"mutated": "ms::MkWhole(\"api.port\", 19723, 1024, 65534),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

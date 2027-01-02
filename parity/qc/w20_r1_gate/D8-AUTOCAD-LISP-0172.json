@@ -1,0 +1,272 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0172Fix"
+ ],
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "lines": [
+  "Lisp.cpp:2141-2146"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 4,
+ "candidate_mutants": 23,
+ "baseline": {
+  "extra::Sq8ScriptLisp0172Fix": {
+   "seconds": 0.01,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0172Fix"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2142,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"fix\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"fix\", a, 1, -1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 1 2) -> an error   [got 1 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0172Fix"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2142,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"fix\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"fix\", a, 2, 1);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3.7) -> integer 3   [got error: too few arguments to fix]",
+   "killed_by": "extra::Sq8ScriptLisp0172Fix"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2143,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const double x = std::trunc(NeedNum(\"fix\", a[0]));",
+   "mutated": "      const double x = std::trunc(NeedNum(\"fix\", a[1]));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3.7) -> integer 3   [got error: bad argument type: numberp:  in fix]",
+   "killed_by": "extra::Sq8ScriptLisp0172Fix"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2144,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (x > 2147483647.0 || x < -2147483648.0) return Real(x);",
+   "mutated": "      if (x > 2147483647.0 || x > -2147483648.0) return Real(x);",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3.7) -> integer 3   [got 3.0 (type 3)]",
+   "killed_by": "extra::Sq8ScriptLisp0172Fix"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2145,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      return Int(a[0].t == Value::T::Int ? a[0].i : static_cast<long long>(x));",
+   "mutated": "      return Int(a[0].t == Value::T::Int ? a[1].i : static_cast<long long>(x));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3) -> integer 3   [got 113 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0172Fix"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2145,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      return Int(a[0].t == Value::T::Int ? a[0].i : static_cast<long long>(x));",
+   "mutated": "      return Int(a[0].t != Value::T::Int ? a[0].i : static_cast<long long>(x));",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3.7) -> integer 3   [got 0 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0172Fix"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2144,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      if (x > 2147483647.0 || x < -2147483648.0) return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2144:58: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 190.2,
+  "per_mutant_wall": 27.2,
+  "per_mutant_worker_mean": 27.2,
+  "build_mean": 27.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2142,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      NeedArgs(\"fix\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"fix\", a, 1, -1);",
+   "build_seconds": 31.93,
+   "killed_by": "extra::Sq8ScriptLisp0172Fix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 1 2) -> an error   [got 1 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 31.97
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2142,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      NeedArgs(\"fix\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"fix\", a, 2, 1);",
+   "build_seconds": 34.34,
+   "killed_by": "extra::Sq8ScriptLisp0172Fix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3.7) -> integer 3   [got error: too few arguments to fix]",
+   "test_seconds": 0.01,
+   "seconds": 34.38
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2143,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const double x = std::trunc(NeedNum(\"fix\", a[0]));",
+   "mutated": "      const double x = std::trunc(NeedNum(\"fix\", a[1]));",
+   "build_seconds": 28.93,
+   "killed_by": "extra::Sq8ScriptLisp0172Fix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3.7) -> integer 3   [got error: bad argument type: numberp:  in fix]",
+   "test_seconds": 0.01,
+   "seconds": 28.97
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2144,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      if (x > 2147483647.0 || x < -2147483648.0) return Real(x);",
+   "mutated": "      if (x > 2147483647.0 || x > -2147483648.0) return Real(x);",
+   "build_seconds": 29.74,
+   "killed_by": "extra::Sq8ScriptLisp0172Fix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3.7) -> integer 3   [got 3.0 (type 3)]",
+   "test_seconds": 0.01,
+   "seconds": 29.78
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2144,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (x > 2147483647.0 || x < -2147483648.0) return Real(x);",
+   "mutated": "      if (x > 2147483647.0 || x < -2147483648.0) return {};",
+   "build_seconds": 4.72,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2144:58: error: returning initializer list",
+   "seconds": 4.75
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2145,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      return Int(a[0].t == Value::T::Int ? a[0].i : static_cast<long long>(x));",
+   "mutated": "      return Int(a[0].t == Value::T::Int ? a[1].i : static_cast<long long>(x));",
+   "build_seconds": 29.29,
+   "killed_by": "extra::Sq8ScriptLisp0172Fix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3) -> integer 3   [got 113 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 29.32
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2145,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#21}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      return Int(a[0].t == Value::T::Int ? a[0].i : static_cast<long long>(x));",
+   "mutated": "      return Int(a[0].t != Value::T::Int ? a[0].i : static_cast<long long>(x));",
+   "build_seconds": 31.04,
+   "killed_by": "extra::Sq8ScriptLisp0172Fix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0172 fix: (fix 3.7) -> integer 3   [got 0 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 31.05
+  }
+ ]
+}

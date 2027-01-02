@@ -1,0 +1,5 @@
+{"row": "D8-GH-SETS-0001", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "one too many", "result": "killed", "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"}
+{"row": "D8-GH-SETS-0001", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "every length at path {0}", "result": "killed", "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"}
+{"row": "D8-GH-SETS-0001", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "empty list has length 1", "result": "killed", "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"}
+{"row": "D8-GH-SETS-0001", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "back to a single-branch list", "result": "killed", "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"}
+{"row": "D8-GH-SETS-0001", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "length is a Number port", "result": "killed", "killed_by": "extra::Sq21FlowListLengthCountsTheItemsOfEachBranch"}

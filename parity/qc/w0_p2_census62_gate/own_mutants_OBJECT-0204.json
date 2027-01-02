@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 41,
+"original": "{\"object.speaker_add\", \"speaker\", \"Speaker\"},",
+"mutated": "{\"object.speaker_add~\", \"speaker\", \"Speaker\"},",
+"status": "killed",
+"literal": "\"object.speaker_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 41,
+"original": "{\"object.speaker_add\", \"speaker\", \"Speaker\"},",
+"mutated": "{\"object.speaker_add\", \"speaker~\", \"Speaker\"},",
+"status": "killed",
+"literal": "\"speaker\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 41,
+"original": "{\"object.speaker_add\", \"speaker\", \"Speaker\"},",
+"mutated": "{\"object.speaker_add\", \"speaker\", \"Speaker~\"},",
+"status": "killed",
+"literal": "\"Speaker\""
+}
+]

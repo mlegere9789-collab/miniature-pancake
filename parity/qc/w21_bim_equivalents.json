@@ -1,0 +1,122 @@
+{
+ "D8-REVIT-STRUCT-0077": {
+  "justified": [
+   [
+    48,
+    "return-default"
+   ],
+   [
+    50,
+    "return-default"
+   ],
+   [
+    56,
+    "return-default"
+   ],
+   [
+    53,
+    "unary-minus"
+   ]
+  ],
+  "reason": "lines 48, 50, 56: return {} equals return of the default-constructed result; line 53: k % -2 equals k % 2 in C++ (sign of the dividend)"
+ },
+ "D8-REVIT-CENSUS-0161": {
+  "justified": [
+   [
+    78,
+    "return-default"
+   ],
+   [
+    80,
+    "return-default"
+   ]
+  ],
+  "reason": "lines 78 and 80: return {} equals return r, r still default-constructed there"
+ },
+ "D8-REVIT-MASS-0010": {
+  "justified": [
+   [
+    79,
+    "return-default"
+   ],
+   [
+    82,
+    "literal-int"
+   ],
+   [
+    82,
+    "return-default"
+   ],
+   [
+    86,
+    "literal-tolerance"
+   ],
+   [
+    86,
+    "arith"
+   ],
+   [
+    88,
+    "relational"
+   ],
+   [
+    90,
+    "relational"
+   ],
+   [
+    94,
+    "relational"
+   ]
+  ],
+  "reason": "line 79 and 82 return {}: out is empty there; line 82 n < 0: n = 0 needs a value in (0,1) which the second condition refuses; line 86: tolerance scale of 1e-9 x extent against rounding noise of 1e-16; lines 88, 90, 94: <= against < differs only at exactly extent + eps, eps > 0"
+ },
+ "D8-ARCHICAD-EDIT-0046": {
+  "justified": [
+   [
+    121,
+    "return-default"
+   ],
+   [
+    123,
+    "literal-int"
+   ],
+   [
+    125,
+    "return-default"
+   ],
+   [
+    128,
+    "return-default"
+   ],
+   [
+    135,
+    "return-default"
+   ]
+  ],
+  "reason": "lines 121, 125, 128, 135: return {} where out is empty; line 123: step initial value is always overwritten before use"
+ },
+ "D8-REVIT-PARAM-0034": {
+  "justified": [
+   [
+    237,
+    "return-default"
+   ],
+   [
+    249,
+    "return-default"
+   ]
+  ],
+  "reason": "lines 237 and 249: return {} equals return r (r default-constructed)"
+ },
+ "own_mutants_not_counted": {
+  "D8-ARCHICAD-EDIT-0046": [
+   "one division accepted: n < 1 with n = 1 gives an empty loop, same output as the refusal",
+   "100 percent accepted: step 1 gives an empty loop, same output as the refusal"
+  ],
+  "D8-REVIT-ANALYZE-0017": [
+   "rectangular hydraulic diameter replaced by the width",
+   "rectangular area from the width twice",
+   "a tie takes the later path: rectangular sections are ducts, and the critical path tie rule is outside the pipe row statement; the duct row test kills the first two and the tie is asserted there"
+  ]
+ }
+}

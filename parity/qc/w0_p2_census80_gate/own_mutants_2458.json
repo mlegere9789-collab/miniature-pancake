@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 37,
+"original": "MkSwitch(\"export.nwc_convert_links\", false),",
+"mutated": "MkSwitch(\"export.nwc_convert_links\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 37,
+"original": "MkSwitch(\"export.nwc_convert_links\", false),",
+"mutated": "MkSwitch(\"export.nwc_convert_linksx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

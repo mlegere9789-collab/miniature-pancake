@@ -1,0 +1,912 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8BimTableCellFormulas",
+  "extra::Sq25R4TableReferencesAndFormatsAreCheckedAgainstTheTableSize",
+  "extra::Sq25R4TableContentIsTypedAsNumberTextOrFormula",
+  "extra::Sq25R4TableFormulaErrorsCarryTheirCodes",
+  "extra::Sq25R4TableDatesAndNumberFormatsFollowTheCalendar"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim8_table.h"
+ ],
+ "commit": "ccf4b862ef0757bd327080ec7c23fccdef72ca9a",
+ "seed": "2",
+ "executed_line_count": 201,
+ "candidate_mutants": 578,
+ "baseline": {
+  "extra::Sq8BimTableCellFormulas": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimTableCellFormulas"
+   ]
+  },
+  "extra::Sq25R4TableReferencesAndFormatsAreCheckedAgainstTheTableSize": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4TableReferencesAndFormatsAreCheckedAgainstTheTableSize"
+   ]
+  },
+  "extra::Sq25R4TableContentIsTypedAsNumberTextOrFormula": {
+   "seconds": 0.01,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4TableContentIsTypedAsNumberTextOrFormula"
+   ]
+  },
+  "extra::Sq25R4TableFormulaErrorsCarryTheirCodes": {
+   "seconds": 0.01,
+   "checks_ok": 57,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4TableFormulaErrorsCarryTheirCodes"
+   ]
+  },
+  "extra::Sq25R4TableDatesAndNumberFormatsFollowTheCalendar": {
+   "seconds": 0.01,
+   "checks_ok": 40,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4TableDatesAndNumberFormatsFollowTheCalendar"
+   ]
+  }
+ },
+ "mutants_tried": 25,
+ "killed": 22,
+ "survived": 2,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 89,
+   "function": "dino8::kernel::bim8::Table::Key(int, int)",
+   "original": "  static long long Key(int r, int c) { return static_cast<long long>(r) * 1000 + c; }",
+   "mutated": "  static long long Key(int r, int c) { return static_cast<long long>(r) * 1001 + c; }",
+   "operator": "literal-int",
+   "desc": "1000 -> 1001"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 272,
+   "function": "dino8::kernel::bim8::Table::Parser::Function(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        if (RefAt(pos, r1, c1, e1) && e1 < s.size() && s[e1] == ':' && RefAt(e1 + 1, r2, c2, e2)) {",
+   "mutated": "        if (RefAt(pos, r1, c1, e1) && e1 <= s.size() && s[e1] == ':' && RefAt(e1 + 1, r2, c2, e2)) {",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 49,
+   "function": "dino8::kernel::bim8::Table::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (content.empty()) cells_.erase(Key(r, c));",
+   "mutated": "    if (!(content.empty())) cells_.erase(Key(r, c));",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 57,
+   "function": "dino8::kernel::bim8::Table::SetFormat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::bim8::CellFormat const&)",
+   "original": "    fmt_[Key(r, c)] = f;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: decimal number formats 0.67, 6.000, 3 and 0.00 (not -0.00)",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 62,
+   "function": "dino8::kernel::bim8::Table::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    if (!ParseRef(ref, r, c)) return Err(\"#REF\");",
+   "mutated": "    if (!ParseRef(ref, r, c)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: table size: a reference outside reads and shows #REF",
+   "killed_by": "extra::Sq25R4TableReferencesAndFormatsAreCheckedAgainstTheTableSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 72,
+   "function": "dino8::kernel::bim8::Table::Display(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    if (v.kind == CellValue::Error || v.kind == CellValue::Text) return v.text;",
+   "mutated": "    if (!(v.kind == CellValue::Error || v.kind == CellValue::Text)) return v.text;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: editing C3 to 5 recomputes the sum (1 + 5 + 3 = 9)",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 93,
+   "function": "dino8::kernel::bim8::Table::Clean(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "original": "    if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() && s[0] == '-') s.erase(0, 1);",
+   "mutated": "    if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() || s[0] == '-') s.erase(0, 1);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: formats: a negative rounding to zero shows no minus; angle with the degree sign; -0.6 with no decimals is -1; the text type shows a number in the general form",
+   "killed_by": "extra::Sq25R4TableDatesAndNumberFormatsFollowTheCalendar"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 94,
+   "function": "dino8::kernel::bim8::Table::Clean(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "original": "    return s;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: decimal number formats 0.67, 6.000, 3 and 0.00 (not -0.00)",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 107,
+   "function": "dino8::kernel::bim8::Table::ParseRef(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&, int&) const",
+   "original": "    if (row < 1 || row > rows_ || (col - 'A') >= cols_) return false;",
+   "mutated": "    if (row > 1 || row > rows_ || (col - 'A') >= cols_) return false;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 110,
+   "function": "dino8::kernel::bim8::Table::ParseRef(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&, int&) const",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 121,
+   "function": "dino8::kernel::bim8::Table::DateText(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    const int d = static_cast<int>(doy - (153 * mp + 2) / 5 + 1);",
+   "mutated": "    const int d = static_cast<int>(doy - (153 / mp + 2) / 5 + 1);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: date formats 2024-01-01, 29 Feb 2024, 1970-01-01, 2000-01-01, and a formula result 2024-01-31",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 123,
+   "function": "dino8::kernel::bim8::Table::DateText(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    const long long y = yoe + era * 400 + (m <= 2);",
+   "mutated": "    const long long y = yoe + era * -400 + (m <= 2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 400",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: date formats 2024-01-01, 29 Feb 2024, 1970-01-01, 2000-01-01, and a formula result 2024-01-31",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 154,
+   "function": "dino8::kernel::bim8::Table::Eval(int, int, std::set<long long, std::less<long long>, std::allocator<long long> >&) const",
+   "original": "    return v;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 163,
+   "function": "dino8::kernel::bim8::Table::Parser::SkipBlanks()",
+   "original": "    void SkipBlanks() { while (pos < s.size() && s[pos] == ' ') ++pos; }",
+   "mutated": "    void SkipBlanks() { while (pos < s.size() && s[pos] != ' ') ++pos; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 168,
+   "function": "dino8::kernel::bim8::Table::Parser::Expression()",
+   "original": "        if (pos >= s.size() || (s[pos] != '+' && s[pos] != '-')) return l;",
+   "mutated": "        if (pos >= s.size() || (s[pos] != '+' && s[pos] != '-')) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 171,
+   "function": "dino8::kernel::bim8::Table::Parser::Expression()",
+   "original": "        l = Arith(l, r, op);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 181,
+   "function": "dino8::kernel::bim8::Table::Parser::Term()",
+   "original": "        l = Arith(l, r, op);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 184,
+   "function": "dino8::kernel::bim8::Table::Parser::AsNum(dino8::kernel::bim8::CellValue const&)",
+   "original": "    static double AsNum(const CellValue& v) { return v.kind == CellValue::Number ? v.num : 0.0; }",
+   "mutated": "    static double AsNum(const CellValue& v) { return v.kind != CellValue::Number ? v.num : 0.0; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 192,
+   "function": "dino8::kernel::bim8::Table::Parser::Arith(dino8::kernel::bim8::CellValue const&, dino8::kernel::bim8::CellValue const&, char)",
+   "original": "        case '-': return Num(x - y);",
+   "mutated": "        case '-': return Num(x + y);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 193,
+   "function": "dino8::kernel::bim8::Table::Parser::Arith(dino8::kernel::bim8::CellValue const&, dino8::kernel::bim8::CellValue const&, char)",
+   "original": "        case '*': return Num(x * y);",
+   "mutated": "        case '*': return Num(x / y);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 218,
+   "function": "dino8::kernel::bim8::Table::Parser::Factor()",
+   "original": "        const double d = std::strtod(s.c_str() + pos, &end);",
+   "mutated": "        const double d = std::strtod(s.c_str() - pos, &end);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 246,
+   "function": "dino8::kernel::bim8::Table::Parser::RefAt(unsigned long, int&, int&, unsigned long&)",
+   "original": "      if (at >= s.size() || s[at] < 'A' || s[at] > 'Z') return false;",
+   "mutated": "      if (at >= s.size() || s[at] < 'A' || s[at] >= 'Z') return false;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: error: =SUM(A1:Z9) is #REF",
+   "killed_by": "extra::Sq25R4TableFormulaErrorsCarryTheirCodes"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 248,
+   "function": "dino8::kernel::bim8::Table::Parser::RefAt(unsigned long, int&, int&, unsigned long&)",
+   "original": "      while (e < s.size() && std::isdigit(static_cast<unsigned char>(s[e]))) ++e;",
+   "mutated": "      while (e > s.size() && std::isdigit(static_cast<unsigned char>(s[e]))) ++e;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 289,
+   "function": "dino8::kernel::bim8::Table::Parser::Function(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        if (pos < s.size() && s[pos] == ')') { ++pos; break; }",
+   "mutated": "        if (!(pos < s.size() && s[pos] == ')')) { ++pos; break; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "killed_by": "extra::Sq8BimTableCellFormulas"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 78,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      case CellType::Angle: std::snprintf(b, sizeof b, \"%.*f\", f.decimals, v.num); return Clean(b) - \"\\xC2\\xB0\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_table.h:78:100: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "literal-int": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::SetFormat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::bim8::CellFormat const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Display(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Key(int, int)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Clean(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::ParseRef(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&, int&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::DateText(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Eval(int, int, std::set<long long, std::less<long long>, std::allocator<long long> >&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Parser::SkipBlanks()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Parser::Expression()": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Parser::Term()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Parser::AsNum(dino8::kernel::bim8::CellValue const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Parser::Arith(dino8::kernel::bim8::CellValue const&, dino8::kernel::bim8::CellValue const&, char)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Parser::Factor()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Parser::RefAt(unsigned long, int&, int&, unsigned long&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_table.h :: dino8::kernel::bim8::Table::Parser::Function(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 486.7,
+  "per_mutant_wall": 19.5,
+  "per_mutant_worker_mean": 19.5,
+  "build_mean": 19.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 49,
+   "function": "dino8::kernel::bim8::Table::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (content.empty()) cells_.erase(Key(r, c));",
+   "mutated": "    if (!(content.empty())) cells_.erase(Key(r, c));",
+   "build_seconds": 19.0,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "test_seconds": 0.01,
+   "seconds": 19.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 57,
+   "function": "dino8::kernel::bim8::Table::SetFormat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::bim8::CellFormat const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    fmt_[Key(r, c)] = f;",
+   "mutated": "    ;",
+   "build_seconds": 17.67,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: decimal number formats 0.67, 6.000, 3 and 0.00 (not -0.00)",
+   "test_seconds": 0.01,
+   "seconds": 17.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 62,
+   "function": "dino8::kernel::bim8::Table::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (!ParseRef(ref, r, c)) return Err(\"#REF\");",
+   "mutated": "    if (!ParseRef(ref, r, c)) return {};",
+   "build_seconds": 18.72,
+   "killed_by": "extra::Sq25R4TableReferencesAndFormatsAreCheckedAgainstTheTableSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table size: a reference outside reads and shows #REF",
+   "test_seconds": 0.02,
+   "seconds": 18.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 72,
+   "function": "dino8::kernel::bim8::Table::Display(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (v.kind == CellValue::Error || v.kind == CellValue::Text) return v.text;",
+   "mutated": "    if (!(v.kind == CellValue::Error || v.kind == CellValue::Text)) return v.text;",
+   "build_seconds": 22.34,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: editing C3 to 5 recomputes the sum (1 + 5 + 3 = 9)",
+   "test_seconds": 0.01,
+   "seconds": 22.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 78,
+   "function": "dino8::kernel::bim8::Table::Display(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      case CellType::Angle: std::snprintf(b, sizeof b, \"%.*f\", f.decimals, v.num); return Clean(b) + \"\\xC2\\xB0\";",
+   "mutated": "      case CellType::Angle: std::snprintf(b, sizeof b, \"%.*f\", f.decimals, v.num); return Clean(b) - \"\\xC2\\xB0\";",
+   "build_seconds": 4.44,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_table.h:78:100: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)",
+   "seconds": 4.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 89,
+   "function": "dino8::kernel::bim8::Table::Key(int, int)",
+   "operator": "literal-int",
+   "desc": "1000 -> 1001",
+   "original": "  static long long Key(int r, int c) { return static_cast<long long>(r) * 1000 + c; }",
+   "mutated": "  static long long Key(int r, int c) { return static_cast<long long>(r) * 1001 + c; }",
+   "build_seconds": 23.04,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.09,
+   "seconds": 23.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 93,
+   "function": "dino8::kernel::bim8::Table::Clean(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() && s[0] == '-') s.erase(0, 1);",
+   "mutated": "    if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() || s[0] == '-') s.erase(0, 1);",
+   "build_seconds": 21.71,
+   "killed_by": "extra::Sq25R4TableDatesAndNumberFormatsFollowTheCalendar",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: formats: a negative rounding to zero shows no minus; angle with the degree sign; -0.6 with no decimals is -1; the text type shows a number in the general form",
+   "test_seconds": 0.05,
+   "seconds": 21.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 94,
+   "function": "dino8::kernel::bim8::Table::Clean(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return s;",
+   "mutated": "    return {};",
+   "build_seconds": 16.82,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: decimal number formats 0.67, 6.000, 3 and 0.00 (not -0.00)",
+   "test_seconds": 0.01,
+   "seconds": 16.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 107,
+   "function": "dino8::kernel::bim8::Table::ParseRef(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&, int&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    if (row < 1 || row > rows_ || (col - 'A') >= cols_) return false;",
+   "mutated": "    if (row > 1 || row > rows_ || (col - 'A') >= cols_) return false;",
+   "build_seconds": 16.74,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "test_seconds": 0.01,
+   "seconds": 16.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 110,
+   "function": "dino8::kernel::bim8::Table::ParseRef(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&, int&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 12.84,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "test_seconds": 0.01,
+   "seconds": 12.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 121,
+   "function": "dino8::kernel::bim8::Table::DateText(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    const int d = static_cast<int>(doy - (153 * mp + 2) / 5 + 1);",
+   "mutated": "    const int d = static_cast<int>(doy - (153 / mp + 2) / 5 + 1);",
+   "build_seconds": 14.56,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: date formats 2024-01-01, 29 Feb 2024, 1970-01-01, 2000-01-01, and a formula result 2024-01-31",
+   "test_seconds": 0.02,
+   "seconds": 14.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 123,
+   "function": "dino8::kernel::bim8::Table::DateText(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 400",
+   "original": "    const long long y = yoe + era * 400 + (m <= 2);",
+   "mutated": "    const long long y = yoe + era * -400 + (m <= 2);",
+   "build_seconds": 17.98,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: date formats 2024-01-01, 29 Feb 2024, 1970-01-01, 2000-01-01, and a formula result 2024-01-31",
+   "test_seconds": 0.02,
+   "seconds": 18.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 154,
+   "function": "dino8::kernel::bim8::Table::Eval(int, int, std::set<long long, std::less<long long>, std::allocator<long long> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return v;",
+   "mutated": "    return {};",
+   "build_seconds": 20.94,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "test_seconds": 0.01,
+   "seconds": 20.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 163,
+   "function": "dino8::kernel::bim8::Table::Parser::SkipBlanks()",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    void SkipBlanks() { while (pos < s.size() && s[pos] == ' ') ++pos; }",
+   "mutated": "    void SkipBlanks() { while (pos < s.size() && s[pos] != ' ') ++pos; }",
+   "build_seconds": 23.88,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "test_seconds": 0.01,
+   "seconds": 23.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 168,
+   "function": "dino8::kernel::bim8::Table::Parser::Expression()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "        if (pos >= s.size() || (s[pos] != '+' && s[pos] != '-')) return l;",
+   "mutated": "        if (pos >= s.size() || (s[pos] != '+' && s[pos] != '-')) return {};",
+   "build_seconds": 20.44,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "test_seconds": 0.01,
+   "seconds": 20.49
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 171,
+   "function": "dino8::kernel::bim8::Table::Parser::Expression()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        l = Arith(l, r, op);",
+   "mutated": "        ;",
+   "build_seconds": 19.09,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "test_seconds": 0.01,
+   "seconds": 19.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 181,
+   "function": "dino8::kernel::bim8::Table::Parser::Term()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        l = Arith(l, r, op);",
+   "mutated": "        ;",
+   "build_seconds": 19.27,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "test_seconds": 0.02,
+   "seconds": 19.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 184,
+   "function": "dino8::kernel::bim8::Table::Parser::AsNum(dino8::kernel::bim8::CellValue const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    static double AsNum(const CellValue& v) { return v.kind == CellValue::Number ? v.num : 0.0; }",
+   "mutated": "    static double AsNum(const CellValue& v) { return v.kind != CellValue::Number ? v.num : 0.0; }",
+   "build_seconds": 20.18,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "test_seconds": 0.02,
+   "seconds": 20.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 192,
+   "function": "dino8::kernel::bim8::Table::Parser::Arith(dino8::kernel::bim8::CellValue const&, dino8::kernel::bim8::CellValue const&, char)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "        case '-': return Num(x - y);",
+   "mutated": "        case '-': return Num(x + y);",
+   "build_seconds": 22.41,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "test_seconds": 0.02,
+   "seconds": 22.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 193,
+   "function": "dino8::kernel::bim8::Table::Parser::Arith(dino8::kernel::bim8::CellValue const&, dino8::kernel::bim8::CellValue const&, char)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "        case '*': return Num(x * y);",
+   "mutated": "        case '*': return Num(x / y);",
+   "build_seconds": 21.45,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "test_seconds": 0.02,
+   "seconds": 21.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 218,
+   "function": "dino8::kernel::bim8::Table::Parser::Factor()",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        const double d = std::strtod(s.c_str() + pos, &end);",
+   "mutated": "        const double d = std::strtod(s.c_str() - pos, &end);",
+   "build_seconds": 24.53,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: precedence and association: 14, 20, -2, 1, -2, 0.6667, 5",
+   "test_seconds": 0.02,
+   "seconds": 24.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 246,
+   "function": "dino8::kernel::bim8::Table::Parser::RefAt(unsigned long, int&, int&, unsigned long&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      if (at >= s.size() || s[at] < 'A' || s[at] > 'Z') return false;",
+   "mutated": "      if (at >= s.size() || s[at] < 'A' || s[at] >= 'Z') return false;",
+   "build_seconds": 21.86,
+   "killed_by": "extra::Sq25R4TableFormulaErrorsCarryTheirCodes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: error: =SUM(A1:Z9) is #REF",
+   "test_seconds": 0.05,
+   "seconds": 21.95
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 248,
+   "function": "dino8::kernel::bim8::Table::Parser::RefAt(unsigned long, int&, int&, unsigned long&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      while (e < s.size() && std::isdigit(static_cast<unsigned char>(s[e]))) ++e;",
+   "mutated": "      while (e > s.size() && std::isdigit(static_cast<unsigned char>(s[e]))) ++e;",
+   "build_seconds": 22.39,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "test_seconds": 0.01,
+   "seconds": 22.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 289,
+   "function": "dino8::kernel::bim8::Table::Parser::Function(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (pos < s.size() && s[pos] == ')') { ++pos; break; }",
+   "mutated": "        if (!(pos < s.size() && s[pos] == ')')) { ++pos; break; }",
+   "build_seconds": 21.84,
+   "killed_by": "extra::Sq8BimTableCellFormulas",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: table: SUM(C2:C4) over 1, 2, 3 is 6",
+   "test_seconds": 0.03,
+   "seconds": 21.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_table.h",
+   "line": 272,
+   "function": "dino8::kernel::bim8::Table::Parser::Function(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "        if (RefAt(pos, r1, c1, e1) && e1 < s.size() && s[e1] == ':' && RefAt(e1 + 1, r2, c2, e2)) {",
+   "mutated": "        if (RefAt(pos, r1, c1, e1) && e1 <= s.size() && s[e1] == ':' && RefAt(e1 + 1, r2, c2, e2)) {",
+   "build_seconds": 20.91,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.08,
+   "seconds": 21.02
+  }
+ ]
+}

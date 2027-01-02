@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 60,
+"original": "MkChoice(\"input.ndof_rotate_method\", {\"turntable\", \"trackball\"}, \"trackball\"),",
+"mutated": "MkChoice(\"input.ndof_rotate_method\", {\"turntable\", \"trackball\"}, \"turntable\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 60,
+"original": "MkChoice(\"input.ndof_rotate_method\", {\"turntable\", \"trackball\"}, \"trackball\"),",
+"mutated": "MkChoice(\"input.ndof_rotate_methodx\", {\"turntable\", \"trackball\"}, \"trackball\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 60,
+"original": "MkChoice(\"input.ndof_rotate_method\", {\"turntable\", \"trackball\"}, \"trackball\"),",
+"mutated": "MkChoice(\"input.ndof_rotate_method\", {\"turntablez\", \"trackball\"}, \"trackball\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 60,
+"original": "MkChoice(\"input.ndof_rotate_method\", {\"turntable\", \"trackball\"}, \"trackball\"),",
+"mutated": "MkChoice(\"input.ndof_rotate_method\", {\"trackball\"}, \"trackball\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

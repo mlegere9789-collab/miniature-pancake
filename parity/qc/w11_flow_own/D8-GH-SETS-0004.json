@@ -1,0 +1,37 @@
+[
+ {
+  "row": "D8-GH-SETS-0004",
+  "test": "extra::Sq11FlowReverseListOrder",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "no reversal",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0004",
+  "test": "extra::Sq11FlowReverseListOrder",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "first item kept in place",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0004",
+  "test": "extra::Sq11FlowReverseListOrder",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "last item kept in place",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0004",
+  "test": "extra::Sq11FlowReverseListOrder",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "rotated by one instead of reversed",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0004",
+  "test": "extra::Sq11FlowReverseListOrder",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "why": "last item dropped",
+  "result": "killed"
+ }
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 89,
+"original": "ms::MkChoice(\"visibility.hide_scope\", {\"selection\", \"type\"}, \"selection\"),",
+"mutated": "ms::MkChoice(\"visibility.hide_scope\", {\"selection\", \"type\"}, \"type\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 89,
+"original": "ms::MkChoice(\"visibility.hide_scope\", {\"selection\", \"type\"}, \"selection\"),",
+"mutated": "ms::MkChoice(\"visibility.hide_scopex\", {\"selection\", \"type\"}, \"selection\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 89,
+"original": "ms::MkChoice(\"visibility.hide_scope\", {\"selection\", \"type\"}, \"selection\"),",
+"mutated": "ms::MkChoice(\"visibility.hide_scope\", {\"selectionz\", \"type\"}, \"selection\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 89,
+"original": "ms::MkChoice(\"visibility.hide_scope\", {\"selection\", \"type\"}, \"selection\"),",
+"mutated": "ms::MkChoice(\"visibility.hide_scope\", {\"selection\"}, \"selection\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 89,
+"original": "ms::MkChoice(\"visibility.hide_scope\", {\"selection\", \"type\"}, \"selection\"),",
+"mutated": "ms::MkChoice(\"visibility.hide_scope\", {\"selection\", \"type\", \"zz\"}, \"selection\"),",
+"status": "killed",
+"round": "word added"
+}
+]

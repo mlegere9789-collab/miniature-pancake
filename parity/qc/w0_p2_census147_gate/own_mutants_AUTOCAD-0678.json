@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 38,
+"original": "ms::MkSwitch(\"tile.check_state\", false),",
+"mutated": "ms::MkSwitch(\"tile.check_state\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 38,
+"original": "ms::MkSwitch(\"tile.check_state\", false),",
+"mutated": "ms::MkSwitch(\"tile.check_statex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

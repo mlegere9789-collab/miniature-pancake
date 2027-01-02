@@ -1,0 +1,27 @@
+{
+ "label": "r0289",
+ "tests": [
+  "Sq9ScriptLisp0289Strcat"
+ ],
+ "ranges": "cov:108-126,1911-1911",
+ "seed": 1,
+ "killed": 1,
+ "survived": 1,
+ "compile_failed": 2,
+ "survivors": [
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  }
+ ],
+ "kills": [
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0289Strcat"
+  }
+ ]
+}

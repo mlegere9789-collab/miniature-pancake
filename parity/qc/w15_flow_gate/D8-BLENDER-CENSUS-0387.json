@@ -1,0 +1,189 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq17Flow.cpp:133-146"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq17Flow.cpp"
+ ],
+ "commit": "65fa1954ad48cac555c430b287b6504eebe435dd",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 6,
+ "baseline": {
+  "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly": {
+   "seconds": 0.01,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 139,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.In(0).kind != Kind::Text) { c.Fail(\"String needs text\"); return; }",
+   "mutated": "      if (c.In(0).kind == Kind::Text) { c.Fail(\"String needs text\"); return; }",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: String of 0 bytes starting (empty) [solved]: the text comes out exactly",
+   "killed_by": "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 139,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.In(0).kind != Kind::Text) { c.Fail(\"String needs text\"); return; }",
+   "mutated": "      if (c.In(1).kind != Kind::Text) { c.Fail(\"String needs text\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: String of 0 bytes starting (empty) [solved]: the text comes out exactly",
+   "killed_by": "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 140,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Text(c.In(0).text));",
+   "mutated": "      c.Out(0, Value::Text(c.In(1).text));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: String of 5 bytes starting 104 [solved]: the text comes out exactly",
+   "killed_by": "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 140,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Text(c.In(0).text));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: String of 0 bytes starting (empty) [solved]: the text comes out exactly",
+   "killed_by": "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq17Flow.cpp :: dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 23.4,
+  "per_mutant_wall": 5.9,
+  "per_mutant_worker_mean": 5.9,
+  "build_mean": 5.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 139,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (c.In(0).kind != Kind::Text) { c.Fail(\"String needs text\"); return; }",
+   "mutated": "      if (c.In(0).kind == Kind::Text) { c.Fail(\"String needs text\"); return; }",
+   "build_seconds": 6.15,
+   "killed_by": "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String of 0 bytes starting (empty) [solved]: the text comes out exactly",
+   "test_seconds": 0.02,
+   "seconds": 6.19
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 139,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (c.In(0).kind != Kind::Text) { c.Fail(\"String needs text\"); return; }",
+   "mutated": "      if (c.In(1).kind != Kind::Text) { c.Fail(\"String needs text\"); return; }",
+   "build_seconds": 6.09,
+   "killed_by": "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String of 0 bytes starting (empty) [solved]: the text comes out exactly",
+   "test_seconds": 0.01,
+   "seconds": 6.12
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 140,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Text(c.In(0).text));",
+   "mutated": "      c.Out(0, Value::Text(c.In(1).text));",
+   "build_seconds": 5.05,
+   "killed_by": "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String of 5 bytes starting 104 [solved]: the text comes out exactly",
+   "test_seconds": 0.01,
+   "seconds": 5.08
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq17Flow.cpp",
+   "line": 140,
+   "function": "dino8::flow::RegisterSq17FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Text(c.In(0).text));",
+   "mutated": "      ;",
+   "build_seconds": 6.01,
+   "killed_by": "extra::Sq17FlowStringNodeKeepsTheTypedTextExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String of 0 bytes starting (empty) [solved]: the text comes out exactly",
+   "test_seconds": 0.01,
+   "seconds": 6.05
+  }
+ ]
+}

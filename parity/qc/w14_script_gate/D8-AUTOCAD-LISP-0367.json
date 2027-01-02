@@ -1,0 +1,34 @@
+{
+ "row": "D8-AUTOCAD-LISP-0367",
+ "test": "extra::Sq16ScriptLisp0367VlSymbolValue",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1499,
+   "operator": "literal-int",
+   "original": "    NeedArgs(\"vl-symbol-value\", a, 1, 1);",
+   "mutated": "    NeedArgs(\"vl-symbol-value\", a, 2, 1);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1501,
+   "operator": "literal-int",
+   "original": "    if (a[0].t == Value::T::True) return True();",
+   "mutated": "    if (a[1].t == Value::T::True) return True();",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1502,
+   "operator": "literal-int",
+   "original": "    const std::string& n = NeedSymName(\"vl-symbol-value\", a[0]);",
+   "mutated": "    const std::string& n = NeedSymName(\"vl-symbol-value\", a[1]);",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

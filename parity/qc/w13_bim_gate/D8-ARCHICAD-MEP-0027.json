@@ -1,0 +1,816 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13AccumulatedFlowsAndLoops"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "e2de388e4f734d3925d1ca936b5850bb7a6107d3",
+ "seed": "1",
+ "executed_line_count": 59,
+ "candidate_mutants": 108,
+ "baseline": {
+  "extra::Sq13AccumulatedFlowsAndLoops": {
+   "seconds": 0.01,
+   "checks_ok": 14,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13AccumulatedFlowsAndLoops"
+   ]
+  }
+ },
+ "mutants_tried": 60,
+ "killed": 54,
+ "survived": 6,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 4,
+ "kill_rate": 0.9,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 126,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  std::vector<int> parentEdge(n, -1), order;",
+   "mutated": "  std::vector<int> parentEdge(n, -0), order;",
+   "operator": "literal-int",
+   "desc": "1 -> 0"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 126,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  std::vector<int> parentEdge(n, -1), order;",
+   "mutated": "  std::vector<int> parentEdge(n, 1), order;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 129,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  seen[start] = 1;",
+   "mutated": "  seen[start] = -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 135,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      usedEdge[ei] = 1;",
+   "mutated": "      usedEdge[ei] = -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 140,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "        continue;",
+   "mutated": "        break;",
+   "operator": "break-continue",
+   "desc": "continue -> break"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 142,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      seen[v] = 1;",
+   "mutated": "      seen[v] = -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 36,
+   "function": "dino8::kernel::sq13bim::Velocity(dino8::kernel::sq13bim::Run const&)",
+   "original": "  if (!(r.diameter > 0)) return 0.0;",
+   "mutated": "  if (!(r.diameter >= 0)) return 0.0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: an edge without a diameter has flow but velocity 0",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 36,
+   "function": "dino8::kernel::sq13bim::Velocity(dino8::kernel::sq13bim::Run const&)",
+   "original": "  if (!(r.diameter > 0)) return 0.0;",
+   "mutated": "  if (!(r.diameter > 1)) return 0.0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: velocity is 4Q/(pi D^2) per edge (1.7825 and 4.0744 m/s)",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 37,
+   "function": "dino8::kernel::sq13bim::Velocity(dino8::kernel::sq13bim::Run const&)",
+   "original": "  return 4.0 * r.flow / (kPi * r.diameter * r.diameter);",
+   "mutated": "  return 4.0 * r.flow / (kPi * r.diameter / r.diameter);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: velocity is 4Q/(pi D^2) per edge (1.7825 and 4.0744 m/s)",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 37,
+   "function": "dino8::kernel::sq13bim::Velocity(dino8::kernel::sq13bim::Run const&)",
+   "original": "  return 4.0 * r.flow / (kPi * r.diameter * r.diameter);",
+   "mutated": "  return -4.0 * r.flow / (kPi * r.diameter * r.diameter);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: velocity is 4Q/(pi D^2) per edge (1.7825 and 4.0744 m/s)",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 110,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  out.edgeFlow.assign(edges.size(), 0.0);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 110,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  out.edgeFlow.assign(edges.size(), 0.0);",
+   "mutated": "  out.edgeFlow.assign(edges.size(), 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: a refused system reports no flows",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 111,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  out.edgeVelocity.assign(edges.size(), 0.0);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 111,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  out.edgeVelocity.assign(edges.size(), 0.0);",
+   "mutated": "  out.edgeVelocity.assign(edges.size(), 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: a refused system reports no velocities",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 112,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  if (start < 0 || start >= n) {",
+   "mutated": "  if (start < 0 || start <= n) {",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 112,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  if (start < 0 || start >= n) {",
+   "mutated": "  if (start < 1 || start >= n) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 113,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    out.error = \"start node out of range\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: a start outside the system is refused with its reason",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 114,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    return out;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: a start outside the system is refused with its reason",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 117,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (size_t i = 0; i < edges.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < edges.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 117,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (size_t i = 0; i < edges.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i <= edges.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 119,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    if (e.from < 0 || e.from >= n || e.to < 0 || e.to >= n) {",
+   "mutated": "    if (e.from < 0 || e.from <= n || e.to < 0 || e.to >= n) {",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 120,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      out.error = \"edge node out of range\";",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: an edge naming a missing node is refused with its reason",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 121,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      return out;",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: an edge naming a missing node is refused with its reason",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 123,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    adj[e.from].push_back(static_cast<int>(i));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 124,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    adj[e.to].push_back(static_cast<int>(i));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 127,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  std::vector<char> seen(n, 0), usedEdge(edges.size(), 0);",
+   "mutated": "  std::vector<char> seen(n, 1), usedEdge(edges.size(), 0);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 127,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  std::vector<char> seen(n, 0), usedEdge(edges.size(), 0);",
+   "mutated": "  std::vector<char> seen(n, 0), usedEdge(edges.size(), 1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 130,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (size_t qi = 0; qi < queue.size(); ++qi) {",
+   "mutated": "  for (size_t qi = 0; qi > queue.size(); ++qi) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 130,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (size_t qi = 0; qi < queue.size(); ++qi) {",
+   "mutated": "  for (size_t qi = 0; qi + 1 < queue.size(); ++qi) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 132,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    order.push_back(u);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 134,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      if (usedEdge[ei]) continue;",
+   "mutated": "      if (usedEdge[ei]) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 134,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      if (usedEdge[ei]) continue;",
+   "mutated": "      if (!(usedEdge[ei])) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 135,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      usedEdge[ei] = 1;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 137,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      const int v = (e.from == u) ? e.to : e.from;",
+   "mutated": "      const int v = (e.from != u) ? e.to : e.from;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 138,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      if (seen[v]) {",
+   "mutated": "      if (!(seen[v])) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 139,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "        out.loopEdges.push_back(ei);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: a refused system reports no flows",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 142,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      seen[v] = 1;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: a refused system reports no flows",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 143,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      parentEdge[v] = ei;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 144,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      queue.push_back(v);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 147,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  if (!out.loopEdges.empty()) {",
+   "mutated": "  if (out.loopEdges.empty()) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 148,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    out.error = \"loop in the network\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: a refused system reports no flows",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 149,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    return out;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: a refused system reports no flows",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 151,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (size_t i = 0; i < edges.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i <= edges.size(); ++i)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 151,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (size_t i = 0; i < edges.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i + 1 < edges.size(); ++i)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: an edge that cannot be reached from the start is refused with its reason",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 152,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    if (!usedEdge[i]) {",
+   "mutated": "    if (usedEdge[i]) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 153,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      out.error = \"an edge is not connected to the start\";",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: an edge that cannot be reached from the start is refused with its reason",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 154,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "      return out;",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: an edge that cannot be reached from the start is refused with its reason",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 157,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (int k = static_cast<int>(order.size()) - 1; k > 0; --k) {",
+   "mutated": "  for (int k = static_cast<int>(order.size()) - 1; k > 1; --k) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 157,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (int k = static_cast<int>(order.size()) - 1; k > 0; --k) {",
+   "mutated": "  for (int k = static_cast<int>(order.size()) - 1; k < 0; --k) {",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 160,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    out.edgeFlow[ei] = sub[v];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 161,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    const int up = (edges[ei].from == v) ? edges[ei].to : edges[ei].from;",
+   "mutated": "    const int up = (edges[ei].from != v) ? edges[ei].to : edges[ei].from;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 162,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    sub[up] += sub[v];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 162,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    sub[up] += sub[v];",
+   "mutated": "    sub[up] -= sub[v];",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 164,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (size_t i = 0; i < edges.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < edges.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: velocity is 4Q/(pi D^2) per edge (1.7825 and 4.0744 m/s)",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 164,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  for (size_t i = 0; i < edges.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < edges.size(); ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: velocity is 4Q/(pi D^2) per edge (1.7825 and 4.0744 m/s)",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 166,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    r.flow = out.edgeFlow[i];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: velocity is 4Q/(pi D^2) per edge (1.7825 and 4.0744 m/s)",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 167,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "    out.edgeVelocity[i] = Velocity(r);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: velocity is 4Q/(pi D^2) per edge (1.7825 and 4.0744 m/s)",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 169,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  out.total = sub[start];",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 170,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  out.ok = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 171,
+   "function": "dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: accumulate: from start 0 the edges carry 5 and 2 L/s",
+   "killed_by": "extra::Sq13AccumulatedFlowsAndLoops"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 7,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 20,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::Velocity(dino8::kernel::sq13bim::Run const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::AccumulateFlows(std::vector<dino8::kernel::sq13bim::NetEdge, std::allocator<dino8::kernel::sq13bim::NetEdge> > const&, std::vector<double, std::allocator<double> > const&, int)": {
+   "killed": 50,
+   "survived": 6,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 293.0,
+  "per_mutant_wall": 4.9,
+  "per_mutant_worker_mean": 4.9,
+  "build_mean": 4.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

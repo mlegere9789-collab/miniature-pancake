@@ -1,0 +1,44 @@
+{
+ "row": "D8-ENSCAPE-DECAL-0005",
+ "tests": [
+  "extra::Sq21OutscapeLaterDecalsDrawAboveEarlierOnesInAStableOrder"
+ ],
+ "mutants": [
+  {
+   "name": "d5_order_desc",
+   "status": "killed",
+   "detail": "FAILED: red then blue gives (0.45, 0.15, 0.475)"
+  },
+  {
+   "name": "d5_id_desc",
+   "status": "killed",
+   "detail": "FAILED: equal order keys: id 2 draws above id 1, whatever the list order"
+  },
+  {
+   "name": "d5_no_tiebreak",
+   "status": "killed",
+   "detail": "FAILED: equal order keys: id 2 draws above id 1, whatever the list order"
+  },
+  {
+   "name": "d5_not_accumulating",
+   "status": "killed",
+   "detail": "FAILED: red then blue gives (0.45, 0.15, 0.475)"
+  },
+  {
+   "name": "d5_alpha_ignored",
+   "status": "killed",
+   "detail": "FAILED: red then blue gives (0.45, 0.15, 0.475)"
+  },
+  {
+   "name": "d5_opacity_ignored",
+   "status": "killed",
+   "detail": "FAILED: a layer's opacity counts: red at opacity 0.5 over the surface gives (0.6, 0.2, 0.3)"
+  },
+  {
+   "name": "d5_no_sort",
+   "status": "killed",
+   "detail": "FAILED: the list order does not matter: blue listed first is still drawn second"
+  }
+ ],
+ "justified_equivalent": {}
+}

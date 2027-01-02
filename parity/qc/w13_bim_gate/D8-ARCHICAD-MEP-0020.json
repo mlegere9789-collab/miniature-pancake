@@ -1,0 +1,235 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13ElbowAndTransitionGeometry"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "ab227667bb03c90f5f37d4f2869f6c07667f9c3c",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 46,
+ "baseline": {
+  "extra::Sq13ElbowAndTransitionGeometry": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13ElbowAndTransitionGeometry"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 822,
+   "function": "dino8::kernel::sq13bim::ElbowCentreRadius(double, double)",
+   "original": "double ElbowCentreRadius(double diameter, double bendFactor) { return bendFactor * diameter; }",
+   "mutated": "double ElbowCentreRadius(double diameter, double bendFactor) { return bendFactor / diameter; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: elbow: radius = bend factor x diameter",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 824,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "double ElbowArcLength(double diameter, double bendFactor, double turnDeg) { return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0; }",
+   "mutated": "double ElbowArcLength(double diameter, double bendFactor, double turnDeg) { return ElbowCentreRadius(diameter, bendFactor) / turnDeg * kPi / 180.0; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: elbow: arc length R x turn angle",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 824,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "double ElbowArcLength(double diameter, double bendFactor, double turnDeg) { return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0; }",
+   "mutated": "double ElbowArcLength(double diameter, double bendFactor, double turnDeg) { return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 360.0; }",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: elbow: arc length R x turn angle",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 827,
+   "function": "dino8::kernel::sq13bim::ElbowTangentLength(double, double, double)",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -0.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: elbow: a turn of 0, 180 or less than 0 degrees has no tangent",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 827,
+   "function": "dino8::kernel::sq13bim::ElbowTangentLength(double, double, double)",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg < 0 && turnDeg < 180.0)) return -1.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: elbow: tangent length R tan(turn/2)",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 828,
+   "function": "dino8::kernel::sq13bim::ElbowTangentLength(double, double, double)",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * std::tan(turnDeg * kPi / 360.0);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: elbow: tangent length R tan(turn/2)",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 828,
+   "function": "dino8::kernel::sq13bim::ElbowTangentLength(double, double, double)",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * std::tan(turnDeg * kPi / 360.0);",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * std::tan(turnDeg * kPi / 720.0);",
+   "operator": "literal-float",
+   "desc": "360.0 -> 720.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: elbow: tangent length R tan(turn/2)",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::TransitionLength(double, double, double)",
+   "original": "  if (!(alphaDeg > 0 && alphaDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(alphaDeg > 0 || alphaDeg < 180.0)) return -1.0;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: transition: an included angle outside (0, 180) is refused",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::TransitionLength(double, double, double)",
+   "original": "  if (!(alphaDeg > 0 && alphaDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(alphaDeg > 1 && alphaDeg < 180.0)) return -1.0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: transition: a gentle 0.5 degree transition is 11.4591 m long",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 833,
+   "function": "dino8::kernel::sq13bim::TransitionLength(double, double, double)",
+   "original": "  return std::fabs(d2 - d1) / (2.0 * std::tan(alphaDeg * kPi / 360.0));",
+   "mutated": "  return std::fabs(d2 - d1) * (2.0 * std::tan(alphaDeg * kPi / 360.0));",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: transition: 0.2 -> 0.3 is 0.18660 m at 30 degrees, 0.08660 m at 60",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 833,
+   "function": "dino8::kernel::sq13bim::TransitionLength(double, double, double)",
+   "original": "  return std::fabs(d2 - d1) / (2.0 * std::tan(alphaDeg * kPi / 360.0));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: transition: 0.2 -> 0.3 is 0.18660 m at 30 degrees, 0.08660 m at 60",
+   "killed_by": "extra::Sq13ElbowAndTransitionGeometry"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ElbowCentreRadius(double, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ElbowArcLength(double, double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ElbowTangentLength(double, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::TransitionLength(double, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 72.3,
+  "per_mutant_wall": 6.6,
+  "per_mutant_worker_mean": 6.6,
+  "build_mean": 6.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

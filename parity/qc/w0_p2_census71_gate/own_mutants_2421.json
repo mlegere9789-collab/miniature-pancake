@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 57,
+"original": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"mutated": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"by_category\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 57,
+"original": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"mutated": "MkChoice(\"dwg.export_layer_mappingx\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 57,
+"original": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"mutated": "MkChoice(\"dwg.export_layer_mapping\", {\"keepz\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 57,
+"original": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"mutated": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\"}, \"keep\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 153,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (seen.find(\"\\x01\" + sp->key + \"\\x01\") == std::string::npos) { seen += \"\\x01\" + sp->key + \"\\x01\"; values_[sp->key] = canon; }",
+"status": "killed",
+"round": "Load first line of a key wins (seen list)"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 153,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "Load first non-default line of a key wins"
+}
+]

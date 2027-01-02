@@ -1,0 +1,949 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26OsmFootprintMassing",
+  "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+  "extra::Sq26OsmXmlParserAndProjection"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq26_bim_calc.cpp",
+  "dino8-kernel/src/sq26_bim_osm.cpp"
+ ],
+ "commit": "08f059eb5954350d8cd360581f9e4450506cc728",
+ "seed": "1",
+ "executed_line_count": 354,
+ "candidate_mutants": 659,
+ "baseline": {
+  "extra::Sq26OsmFootprintMassing": {
+   "seconds": 0.01,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26OsmFootprintMassing"
+   ]
+  },
+  "extra::Sq26OsmXmlBuildingsFromWaysAndRelations": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+   ]
+  },
+  "extra::Sq26OsmXmlParserAndProjection": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26OsmXmlParserAndProjection"
+   ]
+  }
+ },
+ "mutants_tried": 27,
+ "killed": 24,
+ "survived": 2,
+ "compile_failed": 1,
+ "timeout_killed": 1,
+ "crash_killed": 1,
+ "kill_rate": 0.9231,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 213,
+   "function": "dino8::kernel::(anonymous namespace)::ParsePlain(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  in.imbue(std::locale::classic());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 91,
+   "function": "dino8::kernel::(anonymous namespace)::Number(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, double&)",
+   "original": "  in.imbue(std::locale::classic());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 194,
+   "function": "dino8::kernel::ParseOsmLength(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  } else if (!t.empty() && t.back() == 'm') {",
+   "mutated": "  } else if (!t.empty() || t.back() == 'm') {",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm: height 12 on 180 m2 (courtyard subtracted): volume 2160, source height tag",
+   "killed_by": "extra::Sq26OsmFootprintMassing"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 215,
+   "function": "dino8::kernel::(anonymous namespace)::ParsePlain(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  const bool read = !in.fail();",
+   "mutated": "  const bool read = in.fail();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm: levels 4 at 3 m give 12 m, source levels tag",
+   "killed_by": "extra::Sq26OsmFootprintMassing"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 231,
+   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "    twice += a.first * b.second - b.first * a.second;",
+   "mutated": "    twice += a.first * b.second + b.first * a.second;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm: height 12 on 180 m2 (courtyard subtracted): volume 2160, source height tag",
+   "killed_by": "extra::Sq26OsmFootprintMassing"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 233,
+   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "  return std::fabs(twice) * 0.5;",
+   "mutated": "  return std::fabs(twice) * 1.0;",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm: height 12 on 180 m2 (courtyard subtracted): volume 2160, source height tag",
+   "killed_by": "extra::Sq26OsmFootprintMassing"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 283,
+   "function": "dino8::kernel::BuildOsmMassing(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&, std::vector<std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >, std::allocator<std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > > > const&, dino8::kernel::OsmTags const&, dino8::kernel::OsmDefaults const&)",
+   "original": "    b.error = \"the base is at or above the top\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm refused: the exact messages (settings, outer ring, flat courtyard, courtyard too large, courtyards that fill the footprint, base at the top)",
+   "killed_by": "extra::Sq26OsmFootprintMassing"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 21,
+   "function": "dino8::kernel::(anonymous namespace)::Decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (s[i] == '&') {",
+   "mutated": "    if (!(s[i] == '&')) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: xml: a way with refs, entity-decoded tag values, and a '>' inside a quoted value",
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 26,
+   "function": "dino8::kernel::(anonymous namespace)::Decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "          i += name.size();",
+   "mutated": "          ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 62,
+   "function": "dino8::kernel::(anonymous namespace)::ParseTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::(anonymous namespace)::Tag&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    const std::string key = body.substr(k, i - k);",
+   "mutated": "    const std::string key = body.substr(k, i + k);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 72,
+   "function": "dino8::kernel::(anonymous namespace)::ParseTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::(anonymous namespace)::Tag&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "      return false;",
+   "mutated": "      return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: <osm><node id=1 lat=\"60\" lon=\"10\"/></osm> -> a node needs a numeric id, lat and lon",
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 95,
+   "function": "dino8::kernel::(anonymous namespace)::Number(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, double&)",
+   "original": "  return in.eof() && std::isfinite(v);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 99,
+   "function": "dino8::kernel::(anonymous namespace)::Integer(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, long long&)",
+   "original": "  if (!Number(a, key, d) || d != std::floor(d)) return false;",
+   "mutated": "  if (!(!Number(a, key, d) || d != std::floor(d))) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 100,
+   "function": "dino8::kernel::(anonymous namespace)::Integer(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, long long&)",
+   "original": "  v = static_cast<long long>(d);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 106,
+   "function": "dino8::kernel::(anonymous namespace)::Inside(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&, std::pair<double, double> const&)",
+   "original": "  bool in = false;",
+   "mutated": "  bool in = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm relation 200: outer 1483.72 minus the inner courtyard 247.29 = 1236.43 m2 (the inner way outside the outer ring is ignored), 20 m -> 24728.69 m3",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 109,
+   "function": "dino8::kernel::(anonymous namespace)::Inside(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&, std::pair<double, double> const&)",
+   "original": "    if ((yi > pt.second) != (yj > pt.second) && pt.first < (xj - xi) * (pt.second - yi) / (yj - yi) + xi) in = !in;",
+   "mutated": "    if ((yi > pt.second) != (yj > pt.second) && pt.first < (xj - xi) / (pt.second - yi) / (yj - yi) + xi) in = !in;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm relation 205: a triangular outer ring (18 unit areas of 61.82 m2) with the inner triangle inside it (2) subtracted and the one outside it ignored: 989.1477 m2, 10 m -> 9891.477 m3",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 159,
+   "function": "dino8::kernel::ParseOsmXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      return d;",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: <osm><node id=1 lat=\"60\" lon=\"10\"/></osm> ->",
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 189,
+   "function": "dino8::kernel::ParseOsmXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      d.ways.push_back(w);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 233,
+   "function": "dino8::kernel::OsmToLocal(double, double, double, double)",
+   "original": "  return {kR * (lon - lon0) * std::cos(lat0 * rad) * rad, kR * (lat - lat0) * rad};",
+   "mutated": "  return {kR * (lon - lon0) / std::cos(lat0 * rad) * rad, kR * (lat - lat0) * rad};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm way 100: 4 x 2 units = 494.5738 m2, height 12 -> 5934.886 m3",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 249,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#1}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const",
+   "original": "    return it != tags.end() && it->second != \"no\";",
+   "mutated": "    return it != tags.end() && it->second == \"no\";",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 259,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#2}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const",
+   "original": "    t.levels = get(\"building:levels\");",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm way 101: a triangle of 370.93 m2, 3 levels of 3 m -> 9 m, 3338.373 m3",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 260,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#2}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const",
+   "original": "    t.min_level = get(\"building:min_level\");",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: min_height 5 under height 15 extrudes 10 m; min_level 2 under 5 levels extrudes 9 m from 6 m",
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 268,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(dino8::kernel::OsmWay const&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)#1}::operator()(dino8::kernel::OsmWay const&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) const",
+   "original": "        return false;",
+   "mutated": "        return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import refused: a way with a missing node, a relation with a missing way, bad XML",
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 274,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(dino8::kernel::OsmWay const&)#1}::operator()(dino8::kernel::OsmWay const&) const",
+   "original": "  auto closed = [](const OsmWay& w) { return w.refs.size() >= 4 && w.refs.front() == w.refs.back(); };",
+   "mutated": "  auto closed = [](const OsmWay& w) { return w.refs.size() >= 4 || w.refs.front() == w.refs.back(); };",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: a way of three refs is not a closed ring (needs four): skipped",
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 285,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)",
+   "original": "    if (!closed(w)) {",
+   "mutated": "    if (closed(w)) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations"
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 185,
+   "function": "dino8::kernel::ParseOsmLength(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  while (e > b && text[e - 1] == ' ') --e;",
+   "mutated": "  while (e > b && text[e - 0] == ' ') --e;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm length: spaces after the unit and around the number are ignored",
+   "killed_by": "extra::Sq26OsmFootprintMassing"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 255,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-kernel/src/sq26_bim_osm.cpp:255:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 6,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq26_bim_calc.cpp :: dino8::kernel::ParseOsmLength(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_calc.cpp :: dino8::kernel::(anonymous namespace)::ParsePlain(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_calc.cpp :: dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_calc.cpp :: dino8::kernel::BuildOsmMassing(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&, std::vector<std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >, std::allocator<std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > > > const&, dino8::kernel::OsmTags const&, dino8::kernel::OsmDefaults const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::(anonymous namespace)::Decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::(anonymous namespace)::ParseTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::(anonymous namespace)::Tag&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::(anonymous namespace)::Number(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, double&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::(anonymous namespace)::Integer(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, long long&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::(anonymous namespace)::Inside(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&, std::pair<double, double> const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::ParseOsmXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::OsmToLocal(double, double, double, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#1}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#2}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const::{lambda(char const*)#1}::operator()(char const*) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#2}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(dino8::kernel::OsmWay const&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)#1}::operator()(dino8::kernel::OsmWay const&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(dino8::kernel::OsmWay const&)#1}::operator()(dino8::kernel::OsmWay const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq26_bim_osm.cpp :: dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 88.2,
+  "per_mutant_wall": 3.3,
+  "per_mutant_worker_mean": 3.3,
+  "build_mean": 2.5,
+  "test_mean": 0.8,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 26,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 194,
+   "function": "dino8::kernel::ParseOsmLength(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  } else if (!t.empty() && t.back() == 'm') {",
+   "mutated": "  } else if (!t.empty() || t.back() == 'm') {",
+   "build_seconds": 2.4,
+   "killed_by": "extra::Sq26OsmFootprintMassing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm: height 12 on 180 m2 (courtyard subtracted): volume 2160, source height tag",
+   "test_seconds": 0.01,
+   "seconds": 2.41
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 213,
+   "function": "dino8::kernel::(anonymous namespace)::ParsePlain(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  in.imbue(std::locale::classic());",
+   "mutated": "  ;",
+   "build_seconds": 2.1,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 2.15
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 215,
+   "function": "dino8::kernel::(anonymous namespace)::ParsePlain(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  const bool read = !in.fail();",
+   "mutated": "  const bool read = in.fail();",
+   "build_seconds": 3.21,
+   "killed_by": "extra::Sq26OsmFootprintMassing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm: levels 4 at 3 m give 12 m, source levels tag",
+   "test_seconds": 0.02,
+   "seconds": 3.23
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 231,
+   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    twice += a.first * b.second - b.first * a.second;",
+   "mutated": "    twice += a.first * b.second + b.first * a.second;",
+   "build_seconds": 3.55,
+   "killed_by": "extra::Sq26OsmFootprintMassing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm: height 12 on 180 m2 (courtyard subtracted): volume 2160, source height tag",
+   "test_seconds": 0.01,
+   "seconds": 3.56
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 233,
+   "function": "dino8::kernel::(anonymous namespace)::RingArea(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  return std::fabs(twice) * 0.5;",
+   "mutated": "  return std::fabs(twice) * 1.0;",
+   "build_seconds": 2.34,
+   "killed_by": "extra::Sq26OsmFootprintMassing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm: height 12 on 180 m2 (courtyard subtracted): volume 2160, source height tag",
+   "test_seconds": 0.01,
+   "seconds": 2.35
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 283,
+   "function": "dino8::kernel::BuildOsmMassing(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&, std::vector<std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >, std::allocator<std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > > > const&, dino8::kernel::OsmTags const&, dino8::kernel::OsmDefaults const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    b.error = \"the base is at or above the top\";",
+   "mutated": "    ;",
+   "build_seconds": 3.64,
+   "killed_by": "extra::Sq26OsmFootprintMassing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm refused: the exact messages (settings, outer ring, flat courtyard, courtyard too large, courtyards that fill the footprint, base at the top)",
+   "test_seconds": 0.01,
+   "seconds": 3.65
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 21,
+   "function": "dino8::kernel::(anonymous namespace)::Decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (s[i] == '&') {",
+   "mutated": "    if (!(s[i] == '&')) {",
+   "build_seconds": 2.52,
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: xml: a way with refs, entity-decoded tag values, and a '>' inside a quoted value",
+   "test_seconds": 0.04,
+   "seconds": 2.56
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 26,
+   "function": "dino8::kernel::(anonymous namespace)::Decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "          i += name.size();",
+   "mutated": "          ;",
+   "build_seconds": 2.53,
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.16,
+   "seconds": 22.7
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 62,
+   "function": "dino8::kernel::(anonymous namespace)::ParseTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::(anonymous namespace)::Tag&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    const std::string key = body.substr(k, i - k);",
+   "mutated": "    const std::string key = body.substr(k, i + k);",
+   "build_seconds": 2.92,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "test_seconds": 0.03,
+   "seconds": 2.95
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 72,
+   "function": "dino8::kernel::(anonymous namespace)::ParseTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::(anonymous namespace)::Tag&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      return false;",
+   "mutated": "      return true;",
+   "build_seconds": 2.84,
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: <osm><node id=1 lat=\"60\" lon=\"10\"/></osm> -> a node needs a numeric id, lat and lon",
+   "test_seconds": 0.03,
+   "seconds": 2.88
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 91,
+   "function": "dino8::kernel::(anonymous namespace)::Number(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  in.imbue(std::locale::classic());",
+   "mutated": "  ;",
+   "build_seconds": 2.46,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 2.49
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 95,
+   "function": "dino8::kernel::(anonymous namespace)::Number(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, double&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return in.eof() && std::isfinite(v);",
+   "mutated": "  return {};",
+   "build_seconds": 2.12,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "test_seconds": 0.01,
+   "seconds": 2.13
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 99,
+   "function": "dino8::kernel::(anonymous namespace)::Integer(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, long long&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!Number(a, key, d) || d != std::floor(d)) return false;",
+   "mutated": "  if (!(!Number(a, key, d) || d != std::floor(d))) return false;",
+   "build_seconds": 2.43,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "test_seconds": 0.04,
+   "seconds": 2.47
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 100,
+   "function": "dino8::kernel::(anonymous namespace)::Integer(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, char const*, long long&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  v = static_cast<long long>(d);",
+   "mutated": "  ;",
+   "build_seconds": 3.14,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "test_seconds": 0.02,
+   "seconds": 3.17
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 106,
+   "function": "dino8::kernel::(anonymous namespace)::Inside(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&, std::pair<double, double> const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool in = false;",
+   "mutated": "  bool in = true;",
+   "build_seconds": 2.57,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm relation 200: outer 1483.72 minus the inner courtyard 247.29 = 1236.43 m2 (the inner way outside the outer ring is ignored), 20 m -> 24728.69 m3",
+   "test_seconds": 0.03,
+   "seconds": 2.6
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 109,
+   "function": "dino8::kernel::(anonymous namespace)::Inside(std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&, std::pair<double, double> const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    if ((yi > pt.second) != (yj > pt.second) && pt.first < (xj - xi) * (pt.second - yi) / (yj - yi) + xi) in = !in;",
+   "mutated": "    if ((yi > pt.second) != (yj > pt.second) && pt.first < (xj - xi) / (pt.second - yi) / (yj - yi) + xi) in = !in;",
+   "build_seconds": 2.68,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm relation 205: a triangular outer ring (18 unit areas of 61.82 m2) with the inner triangle inside it (2) subtracted and the one outside it ignored: 989.1477 m2, 10 m -> 9891.477 m3",
+   "test_seconds": 0.03,
+   "seconds": 2.71
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 159,
+   "function": "dino8::kernel::ParseOsmXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return d;",
+   "mutated": "      return {};",
+   "build_seconds": 1.73,
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: <osm><node id=1 lat=\"60\" lon=\"10\"/></osm> ->",
+   "test_seconds": 0.02,
+   "seconds": 1.75
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 189,
+   "function": "dino8::kernel::ParseOsmXml(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      d.ways.push_back(w);",
+   "mutated": "      ;",
+   "build_seconds": 2.09,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 2.11
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 233,
+   "function": "dino8::kernel::OsmToLocal(double, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {kR * (lon - lon0) * std::cos(lat0 * rad) * rad, kR * (lat - lat0) * rad};",
+   "mutated": "  return {kR * (lon - lon0) / std::cos(lat0 * rad) * rad, kR * (lat - lat0) * rad};",
+   "build_seconds": 2.0,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm way 100: 4 x 2 units = 494.5738 m2, height 12 -> 5934.886 m3",
+   "test_seconds": 0.03,
+   "seconds": 2.03
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 249,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#1}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    return it != tags.end() && it->second != \"no\";",
+   "mutated": "    return it != tags.end() && it->second == \"no\";",
+   "build_seconds": 2.53,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "test_seconds": 0.03,
+   "seconds": 2.56
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 255,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#2}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const::{lambda(char const*)#1}::operator()(char const*) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return it == tags.end() ? std::string() : it->second;",
+   "mutated": "      return {};",
+   "build_seconds": 1.7,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/sq26_bim_osm.cpp:255:15: error: returning initializer list",
+   "seconds": 1.7
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 259,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#2}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    t.levels = get(\"building:levels\");",
+   "mutated": "    ;",
+   "build_seconds": 2.26,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm way 101: a triangle of 370.93 m2, 3 levels of 3 m -> 9 m, 3338.373 m3",
+   "test_seconds": 0.02,
+   "seconds": 2.27
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 260,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)#2}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    t.min_level = get(\"building:min_level\");",
+   "mutated": "    ;",
+   "build_seconds": 2.48,
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: min_height 5 under height 15 extrudes 10 m; min_level 2 under 5 levels extrudes 9 m from 6 m",
+   "test_seconds": 0.03,
+   "seconds": 2.51
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 268,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(dino8::kernel::OsmWay const&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)#1}::operator()(dino8::kernel::OsmWay const&, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "        return false;",
+   "mutated": "        return true;",
+   "build_seconds": 2.15,
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import refused: a way with a missing node, a relation with a missing way, bad XML",
+   "test_seconds": 0.03,
+   "seconds": 2.18
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 274,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)::{lambda(dino8::kernel::OsmWay const&)#1}::operator()(dino8::kernel::OsmWay const&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  auto closed = [](const OsmWay& w) { return w.refs.size() >= 4 && w.refs.front() == w.refs.back(); };",
+   "mutated": "  auto closed = [](const OsmWay& w) { return w.refs.size() >= 4 || w.refs.front() == w.refs.back(); };",
+   "build_seconds": 2.32,
+   "killed_by": "extra::Sq26OsmXmlParserAndProjection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: a way of three refs is not a closed ring (needs four): skipped",
+   "test_seconds": 0.03,
+   "seconds": 2.35
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_osm.cpp",
+   "line": 285,
+   "function": "dino8::kernel::ImportOsmBuildings(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double, double, dino8::kernel::OsmDefaults const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!closed(w)) {",
+   "mutated": "    if (closed(w)) {",
+   "build_seconds": 2.42,
+   "killed_by": "extra::Sq26OsmXmlBuildingsFromWaysAndRelations",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm import: 2 closed ways, a relation with one outer, one with two outers and a triangular one give 6 buildings; 2 are skipped (open way, relation with no outer)",
+   "test_seconds": 0.02,
+   "seconds": 2.44
+  },
+  {
+   "file": "dino8-kernel/src/sq26_bim_calc.cpp",
+   "line": 185,
+   "function": "dino8::kernel::ParseOsmLength(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  while (e > b && text[e - 1] == ' ') --e;",
+   "mutated": "  while (e > b && text[e - 0] == ' ') --e;",
+   "build_seconds": 2.27,
+   "killed_by": "extra::Sq26OsmFootprintMassing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: osm length: spaces after the unit and around the number are ignored",
+   "test_seconds": 0.01,
+   "seconds": 2.29
+  }
+ ]
+}

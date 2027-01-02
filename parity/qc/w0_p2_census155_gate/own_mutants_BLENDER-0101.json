@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"console.language\", {\"python\", \"plain\"}, \"python\"),",
+"mutated": "ms::MkChoice(\"console.language\", {\"python\", \"plain\"}, \"plain\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"console.language\", {\"python\", \"plain\"}, \"python\"),",
+"mutated": "ms::MkChoice(\"console.languagex\", {\"python\", \"plain\"}, \"python\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"console.language\", {\"python\", \"plain\"}, \"python\"),",
+"mutated": "ms::MkChoice(\"console.language\", {\"pythonz\", \"plain\"}, \"python\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"console.language\", {\"python\", \"plain\"}, \"python\"),",
+"mutated": "ms::MkChoice(\"console.language\", {\"python\"}, \"python\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"console.language\", {\"python\", \"plain\"}, \"python\"),",
+"mutated": "ms::MkChoice(\"console.language\", {\"python\", \"plain\", \"zz\"}, \"python\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 47,
+"original": "ms::MkSwitch(\"scene.keep_axes_location\", true),",
+"mutated": "ms::MkSwitch(\"scene.keep_axes_location\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 47,
+"original": "ms::MkSwitch(\"scene.keep_axes_location\", true),",
+"mutated": "ms::MkSwitch(\"scene.keep_axes_locationx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

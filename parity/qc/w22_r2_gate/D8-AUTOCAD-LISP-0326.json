@@ -1,0 +1,193 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0326FileDirectoryP",
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:3012-3016"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "f331eac008a16a1a89146c9d4a448a9b9ea659b9",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 9,
+ "baseline": {
+  "extra::Sq8ScriptLisp0326FileDirectoryP": {
+   "seconds": 0.03,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0326FileDirectoryP"
+   ]
+  },
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3013,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#145}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-file-directory-p\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-directory-p\", a, 1, 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"sub\") -> T   [got error: too many arguments to vl-file-directory-p]",
+   "killed_by": "extra::Sq8ScriptLisp0326FileDirectoryP"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3013,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#145}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-file-directory-p\", a, 1, 1);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8ScriptLisp0326FileDirectoryP"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3015,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#145}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+   "mutated": "      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[1])), ec));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"sub\") -> T   [got error: bad argument type: stringp: nil in vl-file-directory-p]",
+   "killed_by": "extra::Sq8ScriptLisp0326FileDirectoryP"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3015,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3015:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#145}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 122.4,
+  "per_mutant_wall": 30.6,
+  "per_mutant_worker_mean": 30.6,
+  "build_mean": 30.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3013,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#145}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      NeedArgs(\"vl-file-directory-p\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-directory-p\", a, 1, 0);",
+   "build_seconds": 34.06,
+   "killed_by": "extra::Sq8ScriptLisp0326FileDirectoryP",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"sub\") -> T   [got error: too many arguments to vl-file-directory-p]",
+   "test_seconds": 0.03,
+   "seconds": 34.12
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3013,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#145}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      NeedArgs(\"vl-file-directory-p\", a, 1, 1);",
+   "mutated": "      ;",
+   "build_seconds": 34.42,
+   "killed_by": "extra::Sq8ScriptLisp0326FileDirectoryP",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 34.45
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3015,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#145}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+   "mutated": "      return {};",
+   "build_seconds": 6.41,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3015:15: error: returning initializer list",
+   "seconds": 6.44
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3015,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#145}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+   "mutated": "      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[1])), ec));",
+   "build_seconds": 47.35,
+   "killed_by": "extra::Sq8ScriptLisp0326FileDirectoryP",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"sub\") -> T   [got error: bad argument type: stringp: nil in vl-file-directory-p]",
+   "test_seconds": 0.03,
+   "seconds": 47.41
+  }
+ ]
+}

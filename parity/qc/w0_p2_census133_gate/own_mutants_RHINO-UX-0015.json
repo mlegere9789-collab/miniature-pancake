@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 68,
+"original": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 1, 20),",
+"mutated": "ms::MkWhole(\"toolbar.edit_max_clicks\", 4, 1, 20),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 68,
+"original": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 1, 20),",
+"mutated": "ms::MkWhole(\"toolbar.edit_max_clicksx\", 3, 1, 20),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 68,
+"original": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 1, 20),",
+"mutated": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 2, 20),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 68,
+"original": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 1, 20),",
+"mutated": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 0, 20),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 68,
+"original": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 1, 20),",
+"mutated": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 1, 21),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 68,
+"original": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 1, 20),",
+"mutated": "ms::MkWhole(\"toolbar.edit_max_clicks\", 3, 1, 19),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

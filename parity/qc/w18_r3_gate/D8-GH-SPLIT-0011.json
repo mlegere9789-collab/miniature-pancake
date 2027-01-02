@@ -1,0 +1,128 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6SplFlowVectorReverseListAndTree"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesRows3.cpp:19-99"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 1,
+ "candidate_mutants": 5,
+ "baseline": {
+  "extra::Sq6SplFlowVectorReverseListAndTree": {
+   "seconds": 0.01,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6SplFlowVectorReverseListAndTree"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, v.y, -v.z))); };",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Reverse on a list of four vectors: every vector negated, one branch [y is -1, expected 1]",
+   "killed_by": "extra::Sq6SplFlowVectorReverseListAndTree"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(1); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Reverse on a list of four vectors: every vector negated, one branch [x is -0, expected -1]",
+   "killed_by": "extra::Sq6SplFlowVectorReverseListAndTree"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 11.6,
+  "per_mutant_wall": 5.8,
+  "per_mutant_worker_mean": 5.8,
+  "build_mean": 5.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, v.y, -v.z))); };",
+   "build_seconds": 5.7,
+   "killed_by": "extra::Sq6SplFlowVectorReverseListAndTree",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Reverse on a list of four vectors: every vector negated, one branch [y is -1, expected 1]",
+   "test_seconds": 0.01,
+   "seconds": 5.73
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(1); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "build_seconds": 5.87,
+   "killed_by": "extra::Sq6SplFlowVectorReverseListAndTree",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Vector Reverse on a list of four vectors: every vector negated, one branch [x is -0, expected -1]",
+   "test_seconds": 0.01,
+   "seconds": 5.9
+  }
+ ]
+}

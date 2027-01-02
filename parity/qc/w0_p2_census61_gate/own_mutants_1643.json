@@ -1,0 +1,44 @@
+[
+ {
+  "round": "dim_up",
+  "line": 60,
+  "original": "{\"cuboid_corners\", \"P:a P:b\", 3},",
+  "mutated": "{\"cuboid_corners\", \"P:a P:b\", 4},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 60,
+  "original": "{\"cuboid_corners\", \"P:a P:b\", 3},",
+  "mutated": "{\"cuboid_corners\", \"P:a P:b\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 60,
+  "original": "{\"cuboid_corners\", \"P:a P:b\", 3},",
+  "mutated": "{\"cuboid_cornersx\", \"P:a P:b\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 60,
+  "original": "{\"cuboid_corners\", \"P:a P:b\", 3},",
+  "mutated": "{\"cuboid_corners\", \"R:a P:b\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 60,
+  "original": "{\"cuboid_corners\", \"P:a P:b\", 3},",
+  "mutated": "{\"cuboid_corners\", \"P:ax P:bx\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 60,
+  "original": "{\"cuboid_corners\", \"P:a P:b\", 3},",
+  "mutated": "{\"cuboid_corners\", \"P:b\", 3},",
+  "status": "killed"
+ }
+]

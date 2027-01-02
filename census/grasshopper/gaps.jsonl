@@ -1,0 +1,255 @@
+{"name": "Swap Rows", "category": "Maths > Matrix", "kind": "component", "note": "exchange two matrix rows"}
+{"name": "Power of 10", "category": "Maths > Polynomials", "kind": "component", "note": "ten raised to a number"}
+{"name": "Construct Exotic Date", "category": "Maths > Time", "kind": "component", "note": "build a date in other calendars"}
+{"name": "Construct Smooth Time", "category": "Maths > Time", "kind": "component", "note": "time from fractional values"}
+{"name": "Blur Numbers", "category": "Maths > Util", "kind": "component", "note": "smooth a list by neighbour averaging"}
+{"name": "Symmetric Difference", "category": "Sets > Sets", "kind": "component", "note": "items in exactly one of two sets"}
+{"name": "Delete Consecutive", "category": "Sets > Sets", "kind": "component", "note": "remove adjacent repeated items"}
+{"name": "Replace Members", "category": "Sets > Sets", "kind": "component", "note": "substitute members in a list"}
+{"name": "Set Majority", "category": "Sets > Sets", "kind": "component", "note": "most frequent item in a set"}
+{"name": "Sub Set", "category": "Sets > Sets", "kind": "component", "note": "test whether one set is within another"}
+{"name": "Split Tree", "category": "Sets > Tree", "kind": "component", "note": "split tree by path mask"}
+{"name": "Stream Filter", "category": "Sets > Tree", "kind": "component", "note": "select one of several input streams"}
+{"name": "Stream Gate", "category": "Sets > Tree", "kind": "component", "note": "route data to one of several outputs"}
+{"name": "Interpolate (t)", "category": "Curve > Spline", "kind": "component", "note": "interpolating curve with end tangents"}
+{"name": "Blend Curve Pt", "category": "Curve > Spline", "kind": "component", "note": "blend through a point"}
+{"name": "Catenary Ex", "category": "Curve > Spline", "kind": "component", "note": "hanging chain with extended controls"}
+{"name": "PolyArc", "category": "Curve > Spline", "kind": "component", "note": "polyline with arcs"}
+{"name": "Fillet Distance", "category": "Curve > Util", "kind": "component", "note": "fillet by distance"}
+{"name": "Dimensions", "category": "Surface > Analysis", "kind": "component", "note": "surface size in U and V"}
+{"name": "Edges From Directions", "category": "Surface > Analysis", "kind": "component", "note": "select brep edges by direction"}
+{"name": "Edges From Faces", "category": "Surface > Analysis", "kind": "component", "note": "select brep edges by face"}
+{"name": "Edges From Length", "category": "Surface > Analysis", "kind": "component", "note": "select brep edges by length"}
+{"name": "Edges From Points", "category": "Surface > Analysis", "kind": "component", "note": "select brep edges by nearby points"}
+{"name": "Surface Frames", "category": "Surface > Analysis", "kind": "component", "note": "frames across a surface grid"}
+{"name": "Fragment Patch", "category": "Surface > Freeform", "kind": "component", "note": "patch fitting several boundary fragments"}
+{"name": "Loft Options", "category": "Surface > Freeform", "kind": "component", "note": "loft with style options"}
+{"name": "Rail Revolution", "category": "Surface > Freeform", "kind": "component", "note": "revolution guided by a rail curve"}
+{"name": "Cap Holes Ex", "category": "Surface > Util", "kind": "component", "note": "cap holes with continuity options"}
+{"name": "Copy Trim", "category": "Surface > Util", "kind": "component", "note": "copy trimming from one surface to another"}
+{"name": "Offset Surface Loose", "category": "Surface > Util", "kind": "component", "note": "fast surface offset"}
+{"name": "Fillet Edge", "category": "Surface > Util", "kind": "component", "note": "round brep edges"}
+{"name": "Chamfer Edge", "category": "Surface > Util", "kind": "component", "note": "bevel brep edges"}
+{"name": "SubD Box", "category": "Surface > SubD", "kind": "component", "note": "SubD box primitive"}
+{"name": "Face Circles", "category": "Mesh > Analysis", "kind": "component", "note": "circumscribed circles of faces"}
+{"name": "Facet Dome", "category": "Mesh > Triangulation", "kind": "component", "note": "dome mesh from triangles on a surface"}
+{"name": "Disjoint Mesh", "category": "Mesh > Util", "kind": "component", "note": "separate disconnected mesh islands"}
+{"name": "Collision One|Many", "category": "Intersect > Physical", "kind": "component", "note": "collision test of one geometry against many"}
+{"name": "Collision Many|Many", "category": "Intersect > Physical", "kind": "component", "note": "collision test among many geometries"}
+{"name": "Trim With Region", "category": "Intersect > Region", "kind": "component", "note": "trim curves with a region curve"}
+{"name": "Move To Plane", "category": "Transform > Euclidean", "kind": "component", "note": "translate geometry onto a plane"}
+{"name": "Rotate Direction", "category": "Transform > Euclidean", "kind": "component", "note": "rotate to align one vector with another"}
+{"name": "Camera Obscura", "category": "Transform > Affine", "kind": "component", "note": "flip geometry through a pinhole camera"}
+{"name": "Blend Box", "category": "Transform > Morph", "kind": "component", "note": "box blended between two surfaces"}
+{"name": "Maelstrom", "category": "Transform > Morph", "kind": "component", "note": "swirl deformation around a point"}
+{"name": "Splop", "category": "Transform > Morph", "kind": "component", "note": "surface-to-surface deformation preserving orientation"}
+{"name": "Sporph", "category": "Transform > Morph", "kind": "component", "note": "surface morph for geometry on surfaces"}
+{"name": "Surface Box", "category": "Transform > Morph", "kind": "component", "note": "box following a surface"}
+{"name": "Compound Transform", "category": "Transform > Util", "kind": "component", "note": "combine several transforms"}
+{"name": "Symbol (Simple)", "category": "Display > Preview", "kind": "component", "note": "draw simple symbols"}
+{"name": "Symbol (Advanced)", "category": "Display > Preview", "kind": "component", "note": "draw symbols with full style control"}
+{"name": "Cloud Display", "category": "Display > Preview", "kind": "component", "note": "draw point clouds with colours"}
+{"name": "New Document", "category": "Menu > File", "kind": "command", "note": "open a blank definition"}
+{"name": "Open Document", "category": "Menu > File", "kind": "command", "note": "open a saved definition"}
+{"name": "Open Recent Documents", "category": "Menu > File", "kind": "command", "note": "reopen from the recent files list"}
+{"name": "Save Document", "category": "Menu > File", "kind": "command", "note": "save the current definition"}
+{"name": "Save Document As", "category": "Menu > File", "kind": "command", "note": "save under a new name or format"}
+{"name": "Export Hi-res Image", "category": "Menu > File", "kind": "command", "note": "render the canvas to a large raster image"}
+{"name": "Special Folders", "category": "Menu > File", "kind": "command", "note": "shortcuts to settings, components and user object folders"}
+{"name": "Components Folder", "category": "Menu > File", "kind": "command", "note": "open the folder holding plug-in assemblies"}
+{"name": "User Object Folder", "category": "Menu > File", "kind": "command", "note": "open the folder holding user objects"}
+{"name": "Settings Folder", "category": "Menu > File", "kind": "command", "note": "open the folder holding settings files"}
+{"name": "Preferences", "category": "Menu > File", "kind": "command", "note": "open the settings fly-out"}
+{"name": "Cut", "category": "Menu > Edit", "kind": "command", "note": "remove selection to clipboard"}
+{"name": "Delete", "category": "Menu > Edit", "kind": "command", "note": "delete selected objects"}
+{"name": "Select All", "category": "Menu > Edit", "kind": "command", "note": "select every object on the canvas"}
+{"name": "Zoom Extents", "category": "Menu > View", "kind": "command", "note": "fit all objects in the window"}
+{"name": "Zoom Selected", "category": "Menu > View", "kind": "command", "note": "fit the selection in the window"}
+{"name": "Zoom Region", "category": "Menu > View", "kind": "command", "note": "zoom to a dragged rectangle"}
+{"name": "Named Views", "category": "Menu > View", "kind": "command", "note": "save and recall canvas views"}
+{"name": "Canvas Toolbar", "category": "Menu > View", "kind": "command", "note": "toggle the floating canvas toolbar"}
+{"name": "Draw Icons", "category": "Menu > Display", "kind": "setting", "note": "show icons instead of names on components"}
+{"name": "Draw Full Names", "category": "Menu > Display", "kind": "setting", "note": "show full names on components"}
+{"name": "Draw Fancy Wires", "category": "Menu > Display", "kind": "setting", "note": "draw wires with shaded styling"}
+{"name": "Preview Off", "category": "Menu > Display", "kind": "setting", "note": "disable geometry preview in Rhino"}
+{"name": "Wireframe Preview", "category": "Menu > Display", "kind": "setting", "note": "preview geometry as wireframe"}
+{"name": "Shaded Preview", "category": "Menu > Display", "kind": "setting", "note": "preview geometry as shaded"}
+{"name": "Preview Selected", "category": "Menu > Display", "kind": "setting", "note": "limit preview to selected objects"}
+{"name": "Canvas Widgets", "category": "Menu > Display", "kind": "setting", "note": "toggle on-canvas widgets"}
+{"name": "Recompute", "category": "Menu > Solution", "kind": "command", "note": "force the whole solution to expire and recompute"}
+{"name": "About Grasshopper", "category": "Menu > Help", "kind": "command", "note": "show version information"}
+{"name": "Developer Settings", "category": "Preferences", "kind": "setting", "note": "options for plug-in developers"}
+{"name": "Radial Menu", "category": "Canvas > Interaction", "kind": "feature", "note": "pie-style quick menu on the canvas"}
+{"name": "Rubber Band Selection", "category": "Canvas > Interaction", "kind": "feature", "note": "drag to select objects in a window"}
+{"name": "Crossing Selection", "category": "Canvas > Interaction", "kind": "feature", "note": "right-to-left drag selects touched objects"}
+{"name": "Wire Add", "category": "Canvas > Interaction", "kind": "feature", "note": "shift-drag to attach extra wires"}
+{"name": "Wire Remove", "category": "Canvas > Interaction", "kind": "feature", "note": "control-drag to detach a wire"}
+{"name": "Ungroup", "category": "Canvas > Interaction", "kind": "feature", "note": "dissolve a group"}
+{"name": "Rename", "category": "Canvas > Object Menu", "kind": "feature", "note": "change an object's display name"}
+{"name": "Unitize", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "normalise incoming vectors"}
+{"name": "Set One Point", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "pick a single point in Rhino"}
+{"name": "Set Multiple Points", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "pick many points in Rhino"}
+{"name": "Manage Collection", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "edit stored data items"}
+{"name": "Clear Values", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "clear persistent data"}
+{"name": "Extract Parameter", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "create a parameter wired to an input"}
+{"name": "Slider Integer Mode", "category": "Canvas > Number Slider", "kind": "feature", "note": "slider returns whole numbers"}
+{"name": "Slider Floating Point Mode", "category": "Canvas > Number Slider", "kind": "feature", "note": "slider returns decimals"}
+{"name": "Slider Even Mode", "category": "Canvas > Number Slider", "kind": "feature", "note": "slider returns only even numbers"}
+{"name": "Slider Odd Mode", "category": "Canvas > Number Slider", "kind": "feature", "note": "slider returns only odd numbers"}
+{"name": "Slider Limits", "category": "Canvas > Number Slider", "kind": "feature", "note": "lower and upper bounds"}
+{"name": "Slider Digits", "category": "Canvas > Number Slider", "kind": "feature", "note": "displayed precision"}
+{"name": "Slider Animate", "category": "Canvas > Number Slider", "kind": "feature", "note": "animate slider across its range"}
+{"name": "Slider Edit Dialog", "category": "Canvas > Number Slider", "kind": "feature", "note": "double-click edit of value, limits and type"}
+{"name": "Panel Multiline Data", "category": "Canvas > Panel", "kind": "feature", "note": "show lists on multiple lines"}
+{"name": "Panel Wrap Items", "category": "Canvas > Panel", "kind": "feature", "note": "wrap long text"}
+{"name": "Panel Draw Indices", "category": "Canvas > Panel", "kind": "feature", "note": "show item indices"}
+{"name": "Panel Draw Paths", "category": "Canvas > Panel", "kind": "feature", "note": "show branch paths"}
+{"name": "Panel Special Codes", "category": "Canvas > Panel", "kind": "feature", "note": "interpret escape codes in text"}
+{"name": "Value List Dropdown Mode", "category": "Canvas > Value List", "kind": "feature", "note": "choose one value from a drop-down"}
+{"name": "Value List Checklist Mode", "category": "Canvas > Value List", "kind": "feature", "note": "tick multiple values"}
+{"name": "Value List Sequence Mode", "category": "Canvas > Value List", "kind": "feature", "note": "step through values"}
+{"name": "Value List Cycle Mode", "category": "Canvas > Value List", "kind": "feature", "note": "loop through values"}
+{"name": "Value List Edit Items", "category": "Canvas > Value List", "kind": "feature", "note": "edit names and values"}
+{"name": "Explode Cluster", "category": "Special > Cluster", "kind": "feature", "note": "unpack cluster contents back to the canvas"}
+{"name": "Cluster Input Description", "category": "Special > Cluster", "kind": "feature", "note": "describe a cluster input"}
+{"name": "Cluster Output Setup", "category": "Special > Cluster", "kind": "feature", "note": "name and describe cluster outputs"}
+{"name": "Cluster Document Properties", "category": "Special > Cluster", "kind": "feature", "note": "name, description, icon of a cluster"}
+{"name": "User Object Name", "category": "Special > User Objects", "kind": "feature", "note": "set user object display name"}
+{"name": "User Object Category", "category": "Special > User Objects", "kind": "feature", "note": "set tab for a user object"}
+{"name": "User Object Subcategory", "category": "Special > User Objects", "kind": "feature", "note": "set panel for a user object"}
+{"name": "User Object Icon", "category": "Special > User Objects", "kind": "feature", "note": "set icon for a user object"}
+{"name": "User Object Exposure", "category": "Special > User Objects", "kind": "feature", "note": "set visibility in the toolbar"}
+{"name": "User Object Description", "category": "Special > User Objects", "kind": "feature", "note": "set tooltip text"}
+{"name": "Hops Local Compute", "category": "Core > Hops", "kind": "feature", "note": "run Hops functions in a local Rhino.Compute process"}
+{"name": "Hops Async", "category": "Core > Hops", "kind": "feature", "note": "run Hops calls without blocking the canvas"}
+{"name": "Hops Input Definition", "category": "Core > Hops", "kind": "feature", "note": "define Hops function inputs"}
+{"name": "Hops Output Definition", "category": "Core > Hops", "kind": "feature", "note": "define Hops function outputs"}
+{"name": "Script Add Input", "category": "Core > Scripting", "kind": "feature", "note": "add an input parameter to a script component"}
+{"name": "Script Add Output", "category": "Core > Scripting", "kind": "feature", "note": "add an output parameter to a script component"}
+{"name": "Solver (Kangaroo2)", "category": "Plugin Kangaroo2 > Solver", "kind": "component", "note": "physics solver that iterates goals to equilibrium"}
+{"name": "Anchor (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal fixing points in place"}
+{"name": "Angle (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal driving the angle between three points"}
+{"name": "Length (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal driving the distance between two points"}
+{"name": "Length (Line) (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "length goal taking line inputs"}
+{"name": "Hinge (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal driving the fold angle between two faces"}
+{"name": "Pressure (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal inflating a closed mesh"}
+{"name": "Collider (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal preventing particles from overlapping"}
+{"name": "On Plane (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal holding points on a plane"}
+{"name": "On Curve (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal holding points on a curve"}
+{"name": "On Mesh (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal holding points on a mesh"}
+{"name": "Show (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal displaying force vectors"}
+{"name": "Smooth (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal relaxing curves or meshes toward smoothness"}
+{"name": "Soap Film (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal for minimal surface area on meshes"}
+{"name": "Spring From Line (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal making springs from lines"}
+{"name": "Unary Force (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal applying a constant force to points"}
+{"name": "Line to Beam (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "convert lines to beam elements"}
+{"name": "Mesh to Shell (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "convert meshes to shell elements"}
+{"name": "Assemble Model (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "combine elements, supports and loads into a model"}
+{"name": "Analyze (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "first order linear structural analysis"}
+{"name": "Analyze ThII (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "second order analysis"}
+{"name": "Large Deformation Analysis (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "nonlinear geometric analysis"}
+{"name": "Eigen Modes (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "natural vibration modes of a model"}
+{"name": "Buckling Modes (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "buckling modes of a model"}
+{"name": "Support (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "define fixed or pinned supports"}
+{"name": "Model View (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "display analysed model results"}
+{"name": "Beam View (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "display beam results such as utilisation"}
+{"name": "Shell View (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "display shell results"}
+{"name": "Disassemble Model (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "split a model into its parts"}
+{"name": "Disassemble Element (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "read element data from a model"}
+{"name": "Cross Section Selector (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "choose a cross section from the library"}
+{"name": "Cross Section Range Selector (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "offer a range of sections for optimisation"}
+{"name": "Optimize Cross Section (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "size cross sections to stress limits"}
+{"name": "Material Selection (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "choose a material from the library"}
+{"name": "Material Properties (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "define material values"}
+{"name": "Point Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "load applied at a point"}
+{"name": "Gravity Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "self weight load"}
+{"name": "Mesh Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "load distributed over a mesh"}
+{"name": "Uniform Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "load distributed along beams"}
+{"name": "Pre-Stress Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "prestress load on elements"}
+{"name": "Temperature Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "thermal load on elements"}
+{"name": "LB Import EPW", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "load a weather file"}
+{"name": "LB Download Weather", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "fetch a weather file by location"}
+{"name": "LB Sunpath", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "draw a sun path for a location"}
+{"name": "LB Wind Rose", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "plot wind speed and direction"}
+{"name": "LB Monthly Chart", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "chart of monthly data"}
+{"name": "LB Hourly Plot", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "heat map of hourly annual data"}
+{"name": "LB Psychrometric Chart", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "psychrometric chart of air state"}
+{"name": "LB Radiation Rose", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "plot radiation by direction"}
+{"name": "LB Sky Matrix", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "sky radiance matrix for a location"}
+{"name": "LB Cumulative Sky Matrix", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "radiation summed over a period"}
+{"name": "LB Incident Radiation", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "radiation falling on surfaces"}
+{"name": "LB Direct Sun Hours", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "hours of direct sun on surfaces"}
+{"name": "LB Outdoor Solar MRT", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "mean radiant temperature outdoors"}
+{"name": "LB PMV Comfort", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "predicted mean vote comfort calculation"}
+{"name": "LB Analysis Period", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "define a time range for analysis"}
+{"name": "LB Legend Parameters", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "control legend appearance"}
+{"name": "LB Spatial Heatmap", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "colour a mesh by data values"}
+{"name": "LB Construct Data", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "build a data collection"}
+{"name": "LB Deconstruct Data", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "split a data collection"}
+{"name": "LB Average Data", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "average a data collection"}
+{"name": "LB Generate Point Grid", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "grid of test points on geometry"}
+{"name": "LB Calculate HOY", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "convert date to hour of year"}
+{"name": "HB Room", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a room from faces"}
+{"name": "HB Face", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a face with boundary condition"}
+{"name": "HB Aperture", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a window"}
+{"name": "HB Door", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a door"}
+{"name": "HB Shade", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a shading element"}
+{"name": "HB Model", "category": "Plugin Honeybee > Model", "kind": "component", "note": "assemble rooms into a model"}
+{"name": "HB Add Subface", "category": "Plugin Honeybee > Model", "kind": "component", "note": "add apertures or doors to a face"}
+{"name": "HB Apertures by Ratio", "category": "Plugin Honeybee > Model", "kind": "component", "note": "glazing set by area ratio"}
+{"name": "HB Louver Shades", "category": "Plugin Honeybee > Model", "kind": "component", "note": "louvred shading for apertures"}
+{"name": "HB Room From Solid", "category": "Plugin Honeybee > Model", "kind": "component", "note": "convert a closed brep to a room"}
+{"name": "HB Ideal Air System", "category": "Plugin Honeybee > Model", "kind": "component", "note": "ideal air HVAC definition"}
+{"name": "HB Opaque Construction", "category": "Plugin Honeybee > Model", "kind": "component", "note": "wall construction definition"}
+{"name": "HB Window Construction", "category": "Plugin Honeybee > Model", "kind": "component", "note": "glazing construction definition"}
+{"name": "HB Opaque Material", "category": "Plugin Honeybee > Model", "kind": "component", "note": "opaque material definition"}
+{"name": "Wasp Basic Part", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "define a discrete part with connections"}
+{"name": "Wasp Advanced Part", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "define a part with attributes and collider"}
+{"name": "Wasp Connection From Direction", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "connection defined by a direction"}
+{"name": "Wasp Rule Generator", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "generate rules from connections"}
+{"name": "Wasp Stochastic Aggregation", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "random growth by rules"}
+{"name": "Wasp Field-Driven Aggregation", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "growth guided by a scalar field"}
+{"name": "Wasp Deconstruct Part", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "read part data"}
+{"name": "Wasp Mesh Constraint", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "restrict growth to a mesh"}
+{"name": "Loop Start (Anemone)", "category": "Plugin Anemone > Loops", "kind": "component", "note": "begin a feedback loop"}
+{"name": "Loop End (Anemone)", "category": "Plugin Anemone > Loops", "kind": "component", "note": "close a feedback loop"}
+{"name": "Quad Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "rectangular panelling of a surface"}
+{"name": "Diamond Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "diamond panelling of a surface"}
+{"name": "Triangle Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "triangular panelling of a surface"}
+{"name": "Hexagon Cells", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "hexagonal cell panelling of a surface"}
+{"name": "Diagrid Structure", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "diagonal grid structure on a surface"}
+{"name": "Zig-Zag Quad Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "alternating quad panelling"}
+{"name": "Random Quad Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "quad panelling with random offsets"}
+{"name": "Staggered Quad Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "brick offset quad panelling"}
+{"name": "Excel Reader", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "read spreadsheet cells"}
+{"name": "Excel Writer", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "write spreadsheet cells"}
+{"name": "Weaverbird's Catmull-Clark Subdivision", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "smooth subdivision of quad meshes"}
+{"name": "Weaverbird's Loop Subdivision", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "smooth subdivision of triangle meshes"}
+{"name": "Weaverbird's Mesh Thicken", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "give a mesh thickness"}
+{"name": "Weaverbird's Picture Frame", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "inset frame on faces"}
+{"name": "Weaverbird's Windowing", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "open windows in faces"}
+{"name": "Weaverbird's Split Quad", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "subdivide quads"}
+{"name": "Weaverbird's Split Triangle", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "subdivide triangles"}
+{"name": "Weaverbird's Midedge Subdivision", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "midpoint edge subdivision"}
+{"name": "Weaverbird's Laplacian Smoothing", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "relax mesh with Laplacian smoothing"}
+{"name": "Hoopsnake", "category": "Plugin Solvers and Others", "kind": "component", "note": "feedback loop that feeds output back to input"}
+{"name": "Octopus", "category": "Plugin Solvers and Others", "kind": "component", "note": "multi-objective evolutionary solver"}
+{"name": "Biomorpher", "category": "Plugin Solvers and Others", "kind": "component", "note": "interactive evolutionary design solver"}
+{"name": "Opossum", "category": "Plugin Solvers and Others", "kind": "component", "note": "model-based optimisation solver"}
+{"name": "Wallacei X", "category": "Plugin Solvers and Others", "kind": "component", "note": "multi-objective solver with analytics"}
+{"name": "Uno Arduino Read (Firefly)", "category": "Plugin Solvers and Others", "kind": "component", "note": "read sensor data from an Arduino"}
+{"name": "Uno Arduino Write (Firefly)", "category": "Plugin Solvers and Others", "kind": "component", "note": "send commands to an Arduino"}
+{"name": "Fologram Sync", "category": "Plugin Solvers and Others", "kind": "component", "note": "stream geometry to mixed reality devices"}
+{"name": "Graph Mapper Bezier", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "bezier curve mapping function"}
+{"name": "Graph Mapper Conic", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "conic section mapping function"}
+{"name": "Graph Mapper Gaussian", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "bell curve mapping function"}
+{"name": "Graph Mapper Linear", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "straight line mapping function"}
+{"name": "Graph Mapper Parabola", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "parabolic mapping function"}
+{"name": "Graph Mapper Perlin", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "noise based mapping function"}
+{"name": "Graph Mapper Power", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "power law mapping function"}
+{"name": "Graph Mapper Sinc", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "sinc mapping function"}
+{"name": "Graph Mapper Sine", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "sine mapping function"}
+{"name": "Graph Mapper Sine Summation", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "summed sine waves mapping function"}
+{"name": "Graph Mapper Square Root", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "square root mapping function"}
+{"name": "Set One Geometry", "category": "Canvas > Set From Rhino", "kind": "feature", "note": "pick one object of any type from Rhino"}
+{"name": "Set Multiple Geometries", "category": "Canvas > Set From Rhino", "kind": "feature", "note": "pick many objects of any type from Rhino"}

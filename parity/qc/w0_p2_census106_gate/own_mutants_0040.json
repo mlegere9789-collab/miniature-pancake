@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 30,
+"original": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"mutated": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\"}, \"butt\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 30,
+"original": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"mutated": "MkChoice(\"wall.join_stylex\", {\"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 30,
+"original": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"mutated": "MkChoice(\"wall.join_style\", {\"miterz\", \"butt\", \"square_off\"}, \"miter\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 30,
+"original": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"mutated": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\"}, \"miter\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 30,
+"original": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"mutated": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\", \"auto\"}, \"miter\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 30,
+"original": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"mutated": "MkChoice(\"wall.join_style\", {\"none\", \"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 30,
+"original": "MkChoice(\"wall.join_style\", {\"miter\", \"butt\", \"square_off\"}, \"miter\"),",
+"mutated": "MkChoice(\"wall.join_style\", {\"square_off\", \"butt\", \"miter\"}, \"miter\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 64,
+"original": "ms::MkWhole(\"view_range.offset_mm\", 0, -10000, 10000),",
+"mutated": "ms::MkWhole(\"view_range.offset_mm\", 1, -10000, 10000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 64,
+"original": "ms::MkWhole(\"view_range.offset_mm\", 0, -10000, 10000),",
+"mutated": "ms::MkWhole(\"view_range.offset_mmx\", 0, -10000, 10000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 64,
+"original": "ms::MkWhole(\"view_range.offset_mm\", 0, -10000, 10000),",
+"mutated": "ms::MkWhole(\"view_range.offset_mm\", 0, -9999, 10000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 64,
+"original": "ms::MkWhole(\"view_range.offset_mm\", 0, -10000, 10000),",
+"mutated": "ms::MkWhole(\"view_range.offset_mm\", 0, -10001, 10000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 64,
+"original": "ms::MkWhole(\"view_range.offset_mm\", 0, -10000, 10000),",
+"mutated": "ms::MkWhole(\"view_range.offset_mm\", 0, -10000, 10001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 64,
+"original": "ms::MkWhole(\"view_range.offset_mm\", 0, -10000, 10000),",
+"mutated": "ms::MkWhole(\"view_range.offset_mm\", 0, -10000, 9999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

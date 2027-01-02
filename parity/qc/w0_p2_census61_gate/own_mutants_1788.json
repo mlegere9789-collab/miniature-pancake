@@ -1,0 +1,58 @@
+[
+ {
+  "round": "dim_up",
+  "line": 54,
+  "original": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 2},",
+  "mutated": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 54,
+  "original": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 2},",
+  "mutated": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 54,
+  "original": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 2},",
+  "mutated": "{\"floor_outlinex\", \"Q:outline:3 L:thickness\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "length_to_real",
+  "line": 54,
+  "original": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 2},",
+  "mutated": "{\"floor_outline\", \"Q:outline:3 R:thickness\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "list_min_up",
+  "line": 54,
+  "original": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 2},",
+  "mutated": "{\"floor_outline\", \"Q:outline:4 L:thickness\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "list_min_down",
+  "line": 54,
+  "original": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 2},",
+  "mutated": "{\"floor_outline\", \"Q:outline:2 L:thickness\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 54,
+  "original": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 2},",
+  "mutated": "{\"floor_outline\", \"Q:outlinex:3 L:thicknessx\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 54,
+  "original": "{\"floor_outline\", \"Q:outline:3 L:thickness\", 2},",
+  "mutated": "{\"floor_outline\", \"L:thickness\", 2},",
+  "status": "killed"
+ }
+]

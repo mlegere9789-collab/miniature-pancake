@@ -1,0 +1,114 @@
+[
+ {
+  "id": "d1",
+  "row": "D8-GH-CURVE-0037",
+  "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+  "old": "In(\"Seam\", Kind::Number, Access::Item, Value::Null(), true)};\n    d.outputs = {Out(\"Dashes\", Kind::Curve)};",
+  "new": "In(\"Seam\", Kind::Number, Access::Item, Value::Null(), false)};\n    d.outputs = {Out(\"Dashes\", Kind::Curve)};",
+  "desc": "seam input not optional",
+  "tests": [
+   "extra::Sq6NodesDashPatternAlongLength",
+   "extra::Sq20R3DashPatternOnShortCurvesAndAtTheDashLimit",
+   "extra::Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches",
+   "extra::Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve"
+  ]
+ },
+ {
+  "id": "d2",
+  "row": "D8-GH-CURVE-0037",
+  "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+  "old": "if (c.Has(2)) {\n        const double seam = c.Num(2, std::nan(\"\"));",
+  "new": "if (c.Has(1)) {\n        const double seam = c.Num(2, std::nan(\"\"));",
+  "desc": "seam read although none is given",
+  "tests": [
+   "extra::Sq6NodesDashPatternAlongLength",
+   "extra::Sq20R3DashPatternOnShortCurvesAndAtTheDashLimit",
+   "extra::Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches",
+   "extra::Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve"
+  ]
+ },
+ {
+  "id": "d3",
+  "row": "D8-GH-CURVE-0037",
+  "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+  "old": "if (c.count > 1) c.path.push_back(c.index);",
+  "new": "if (c.count < 1) c.path.push_back(c.index);",
+  "desc": "no sub-branch for several curves",
+  "tests": [
+   "extra::Sq6NodesDashPatternAlongLength",
+   "extra::Sq20R3DashPatternOnShortCurvesAndAtTheDashLimit",
+   "extra::Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches",
+   "extra::Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve"
+  ]
+ },
+ {
+  "id": "d4",
+  "row": "D8-GH-CURVE-0037",
+  "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+  "old": "if (c.count > 1) c.path.push_back(c.index);",
+  "new": "if (c.count > -1) c.path.push_back(c.index);",
+  "desc": "a sub-branch for every curve",
+  "tests": [
+   "extra::Sq6NodesDashPatternAlongLength",
+   "extra::Sq20R3DashPatternOnShortCurvesAndAtTheDashLimit",
+   "extra::Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches",
+   "extra::Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve"
+  ]
+ },
+ {
+  "id": "d5",
+  "row": "D8-GH-CURVE-0037",
+  "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+  "old": "if (c.count > 1) c.path.push_back(c.index);",
+  "new": "if (c.count > 0) c.path.push_back(c.index);",
+  "desc": "a sub-branch for a lone curve",
+  "tests": [
+   "extra::Sq6NodesDashPatternAlongLength",
+   "extra::Sq20R3DashPatternOnShortCurvesAndAtTheDashLimit",
+   "extra::Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches",
+   "extra::Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve"
+  ]
+ },
+ {
+  "id": "d6",
+  "row": "D8-GH-CURVE-0037",
+  "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+  "old": "if (!crv.raw().IsClosed()) { c.Fail(\"Dash Pattern: a seam needs a closed curve\"); return; }",
+  "new": "if (crv.raw().IsClosed()) { c.Fail(\"Dash Pattern: a seam needs a closed curve\"); return; }",
+  "desc": "seam on a closed curve refused",
+  "tests": [
+   "extra::Sq6NodesDashPatternAlongLength",
+   "extra::Sq20R3DashPatternOnShortCurvesAndAtTheDashLimit",
+   "extra::Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches",
+   "extra::Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve"
+  ]
+ },
+ {
+  "id": "d7",
+  "row": "D8-GH-CURVE-0037",
+  "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+  "old": "if (!(seam >= d0.min && seam <= d0.max))",
+  "new": "if (!(seam > d0.min && seam <= d0.max))",
+  "desc": "seam at the domain start refused",
+  "tests": [
+   "extra::Sq6NodesDashPatternAlongLength",
+   "extra::Sq20R3DashPatternOnShortCurvesAndAtTheDashLimit",
+   "extra::Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches",
+   "extra::Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve"
+  ]
+ },
+ {
+  "id": "d8",
+  "row": "D8-GH-CURVE-0037",
+  "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+  "old": "seam > d0.min && seam < d0.max && !crv.raw().ChangeClosedCurveSeam(seam)",
+  "new": "seam > d0.min && seam < d0.max && crv.raw().ChangeClosedCurveSeam(seam)",
+  "desc": "seam not moved",
+  "tests": [
+   "extra::Sq6NodesDashPatternAlongLength",
+   "extra::Sq20R3DashPatternOnShortCurvesAndAtTheDashLimit",
+   "extra::Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches",
+   "extra::Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve"
+  ]
+ }
+]

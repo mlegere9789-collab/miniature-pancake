@@ -1,0 +1,364 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0004",
+ "tests": [
+  "extra::Sq9DraftingGridSnapPerViewport"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 20,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   20
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 537,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (g.x == 0) g.x = n.x;",
+   "mutated": "  if (!(g.x == 0)) g.x = n.x;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 535,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.GetPoint(\"GRIDUNIT\", g.x, g.y);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 536,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.GetPoint(\"SNAPUNIT\", n.x, n.y);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 538,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (g.y == 0) g.y = n.y;",
+   "mutated": "  if (!(g.y == 0)) g.y = n.y;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 539,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return g;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"GRIDMODE\", 1).Min(0).Max(1).PerVp().Saved(),",
+   "mutated": "      MkInt(\"GRIDMODE\", 1).Min(1).Max(1).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-int",
+   "desc": "10 -> 11",
+   "original": "      MkPt(\"SNAPUNIT\", 0.5, 0.5).MetricPt(10, 10).MinExcl(0).PerVp().Saved(),",
+   "mutated": "      MkPt(\"SNAPUNIT\", 0.5, 0.5).MetricPt(10, 11).MinExcl(0).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10",
+   "original": "      MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(10, 10).Min(0).PerVp().Saved(),",
+   "mutated": "      MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(10, -10).Min(0).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 174,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"SNAPMODE\", 0).Min(0).Max(1).PerVp().Saved(),",
+   "mutated": "      MkInt(\"SNAPMODE\", 0).Min(0).Max(0).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 537,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (g.x == 0) g.x = n.x;",
+   "mutated": "  if (g.x == 1) g.x = n.x;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 538,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (g.y == 0) g.y = n.y;",
+   "mutated": "  if (g.y != 0) g.y = n.y;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"GRIDMODE\", 1).Min(0).Max(1).PerVp().Saved(),",
+   "mutated": "      MkInt(\"GRIDMODE\", -1).Min(0).Max(1).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "      MkPt(\"SNAPUNIT\", 0.5, 0.5).MetricPt(10, 10).MinExcl(0).PerVp().Saved(),",
+   "mutated": "      MkPt(\"SNAPUNIT\", -0.5, 0.5).MetricPt(10, 10).MinExcl(0).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-int",
+   "desc": "10 -> 11",
+   "original": "      MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(10, 10).Min(0).PerVp().Saved(),",
+   "mutated": "      MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(11, 10).Min(0).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 174,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"SNAPMODE\", 0).Min(0).Max(1).PerVp().Saved(),",
+   "mutated": "      MkInt(\"SNAPMODE\", 0).Min(0).Max(-1).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 537,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (g.x == 0) g.x = n.x;",
+   "mutated": "  if (g.x != 0) g.x = n.x;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 538,
+   "function": "dino8::kernel::cad2d::sv::EffectiveGridSpacing(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (g.y == 0) g.y = n.y;",
+   "mutated": "  if (g.y == 1) g.y = n.y;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 173,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"GRIDMODE\", 1).Min(0).Max(1).PerVp().Saved(),",
+   "mutated": "      MkInt(\"GRIDMODE\", 1).Min(0).Max(2).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 176,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "      MkPt(\"SNAPUNIT\", 0.5, 0.5).MetricPt(10, 10).MinExcl(0).PerVp().Saved(),",
+   "mutated": "      MkPt(\"SNAPUNIT\", 0.5, 1.0).MetricPt(10, 10).MinExcl(0).PerVp().Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 175,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "      MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(10, 10).Min(0).PerVp().Saved(),",
+   "mutated": "      MkPt(\"GRIDUNIT\", 1.0, 0.5).MetricPt(10, 10).Min(0).PerVp().Saved(),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingGridSnapPerViewport",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "  if (g.x == 0) g.x = n.x;\n  if (g.y == 0) g.y = n.y;",
+   "new": "  if (g.x == 0 && g.y == 0) { g.x = n.x; g.y = n.y; }",
+   "desc": "grid follows only when both zero",
+   "status": "KILLED",
+   "first": [
+    "FAILED: grid 2,0 shows 2 and the snap spacing 6"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingGridSnapPerViewport",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"GRIDMODE\", 1).Min(0).Max(1).PerVp().Saved(),",
+   "new": "MkInt(\"GRIDMODE\", 1).Min(0).Max(1).Saved(),",
+   "desc": "GRIDMODE not per viewport",
+   "status": "KILLED",
+   "first": [
+    "FAILED: viewport 2 still has the defaults after viewport 1 was changed"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingGridSnapPerViewport",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MetricPt(10, 10).MinExcl(0).PerVp().Saved(),",
+   "new": "MetricPt(10, 10).Min(0).PerVp().Saved(),",
+   "desc": "SNAPUNIT may be zero",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SNAPUNIT: a zero or negative spacing on either axis is refused"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingGridSnapPerViewport",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(10, 10)",
+   "new": "MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(10, 5)",
+   "desc": "metric GRIDUNIT 10,5",
+   "status": "KILLED",
+   "first": [
+    "FAILED: metric default grid and snap spacing 10 x 10"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingGridSnapPerViewport",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "s.GetPoint(\"SNAPUNIT\", n.x, n.y);",
+   "new": "s.GetPoint(\"GRIDUNIT\", n.x, n.y);",
+   "desc": "follows itself",
+   "status": "KILLED",
+   "first": [
+    "FAILED: grid 0,0 follows snap 4,6"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingGridSnapPerViewport",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"SNAPMODE\", 0).Min(0).Max(1).PerVp().Saved(),",
+   "new": "MkInt(\"SNAPMODE\", 1).Min(0).Max(1).PerVp().Saved(),",
+   "desc": "SNAPMODE on at start",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SNAPMODE: imperial default 0.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0004",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingGridSnapPerViewport",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(10, 10).Min(0).PerVp().Saved(),",
+   "new": "MkPt(\"GRIDUNIT\", 0.5, 0.5).MetricPt(10, 10).Min(0).PerVp(),",
+   "desc": "GRIDUNIT not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: viewport 2 settings come back from the drawing"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

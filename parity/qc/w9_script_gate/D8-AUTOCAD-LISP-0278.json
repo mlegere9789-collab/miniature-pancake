@@ -1,0 +1,24 @@
+{
+ "label": "r0278",
+ "tests": [
+  "Sq9ScriptLisp0278Sqrt"
+ ],
+ "ranges": "cov:108-126,1757-1757",
+ "seed": 1,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "survivors": [],
+ "kills": [
+  {
+   "line": 1757,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0278Sqrt"
+  },
+  {
+   "line": 1757,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0278Sqrt"
+  }
+ ]
+}

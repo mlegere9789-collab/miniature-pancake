@@ -1,0 +1,49 @@
+{
+ "row": "D8-ENSCAPE-DECAL-0004",
+ "tests": [
+  "extra::Sq21OutscapeDecalSizeKeepsTheImageProportions"
+ ],
+ "mutants": [
+  {
+   "name": "d4_mul_aspect",
+   "status": "killed",
+   "detail": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 1 x 2)"
+  },
+  {
+   "name": "d4_div_aspect",
+   "status": "killed",
+   "detail": "FAILED: image 200 x 100 with nan, 0.3 gives 0.6 x 0.3 (got 0.15 x 0.3)"
+  },
+  {
+   "name": "d4_default_square",
+   "status": "killed",
+   "detail": "FAILED: image 200 x 100 with nan, nan gives 1 x 0.5 (got 1 x 1)"
+  },
+  {
+   "name": "d4_both_or",
+   "status": "killed",
+   "detail": "FAILED: image 200 x 100 with 1, nan gives 1 x 0.5 (got 1 x nan)"
+  },
+  {
+   "name": "d4_zero_width_given",
+   "status": "killed",
+   "detail": "FAILED: image 200 x 100 with 0, 0.3 gives 0.6 x 0.3 (got 0 x 0.3)"
+  },
+  {
+   "name": "d4_int_aspect",
+   "status": "killed",
+   "detail": "FAILED: image 100 x 300 with 1, nan gives 1 x 3 (got 1 x inf)"
+  },
+  {
+   "name": "d4_bad_image_ok",
+   "status": "killed",
+   "detail": "FAILED: image 0 x 100 with 1, nan gives 0 x 0 (got 1 x inf)"
+  },
+  {
+   "name": "d4_nan_height_given",
+   "status": "killed",
+   "detail": "FAILED: image 200 x 100 with 1, inf gives 1 x 0.5 (got 1 x inf)"
+  }
+ ],
+ "justified_equivalent": {}
+}

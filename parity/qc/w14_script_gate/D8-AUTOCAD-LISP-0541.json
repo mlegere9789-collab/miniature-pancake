@@ -1,0 +1,225 @@
+{
+ "row": "D8-AUTOCAD-LISP-0541",
+ "test": "extra::Sq16ScriptLisp0541AcetStrReplace",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 30,
+ "killed": 29,
+ "survived": 1,
+ "survivors_justified": 1,
+ "kills": [
+  {
+   "line": 2100,
+   "operator": "literal-int",
+   "original": "      NeedArgs(\"acet-str-replace\", a, 3, 6);",
+   "mutated": "      NeedArgs(\"acet-str-replace\", a, 2, 6);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2101,
+   "operator": "literal-int",
+   "original": "      const std::string pat = NeedStr(\"acet-str-replace\", a[0]);",
+   "mutated": "      const std::string pat = NeedStr(\"acet-str-replace\", a[1]);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2105,
+   "operator": "literal-int",
+   "original": "      const bool rx = a.size() > 4 && Truthy(a[4]);",
+   "mutated": "      const bool rx = a.size() > 5 && Truthy(a[4]);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2107,
+   "operator": "literal-int",
+   "original": "      if (a.size() > 5 && !IsNil(a[5])) {",
+   "mutated": "      if (a.size() > 5 && !IsNil(a[6])) {",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2109,
+   "operator": "literal-int",
+   "original": "        if (limit < 0) Fail(\"bad argument value: the count of acet-str-replace must not be negative\");",
+   "mutated": "        if (limit < 1) Fail(\"bad argument value: the count of acet-str-replace must not be negative\");",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2113,
+   "operator": "literal-int",
+   "original": "      long long done = 0;",
+   "mutated": "      long long done = 1;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2115,
+   "operator": "negation",
+   "original": "      if (!rx) {",
+   "mutated": "      if (rx) {",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2120,
+   "operator": "negation",
+   "original": "          if (f == std::string::npos) break;",
+   "mutated": "          if (!(f == std::string::npos)) break;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2121,
+   "operator": "delete-statement",
+   "original": "          out.append(src, at, f - at);",
+   "mutated": "          ;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2126,
+   "operator": "delete-statement",
+   "original": "        out.append(src, at, std::string::npos);",
+   "mutated": "        ;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2123,
+   "operator": "arith",
+   "original": "          at = f + nee.size();",
+   "mutated": "          at = f - nee.size();",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2131,
+   "operator": "delete-statement",
+   "original": "        re = std::regex(pat, icase ? std::regex::ECMAScript | std::regex::icase : std::regex::ECMAScript);",
+   "mutated": "        ;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2133,
+   "operator": "delete-statement",
+   "original": "        Fail(\"bad argument value: the pattern of acet-str-replace is not a regular expression\");",
+   "mutated": "        ;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2139,
+   "operator": "literal-int",
+   "original": "        const size_t len = static_cast<size_t>(m.length(0));",
+   "mutated": "        const size_t len = static_cast<size_t>(m.length(1));",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2137,
+   "operator": "arith",
+   "original": "        if (!std::regex_search(src.begin() + static_cast<long>(at), src.end(), m, re, at > 0 ? std::regex_constants::match_prev_avail : std::regex_constants::match_default)) break;",
+   "mutated": "        if (!std::regex_search(src.begin() - static_cast<long>(at), src.end(), m, re, at > 0 ? std::regex_constants::match_prev_avail : std::regex_constants::match_default)) break;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2142,
+   "operator": "arith",
+   "original": "          out.append(src, at, f - at + 1);",
+   "mutated": "          out.append(src, at, f + at + 1);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2140,
+   "operator": "relational",
+   "original": "        if (len == 0) {   // an empty match replaces nothing: copy one character and go on",
+   "mutated": "        if (len != 0) {   // an empty match replaces nothing: copy one character and go on",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2144,
+   "operator": "break-continue",
+   "original": "          continue;",
+   "mutated": "          break;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2146,
+   "operator": "delete-statement",
+   "original": "        out.append(src, at, f - at);",
+   "mutated": "        ;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2149,
+   "operator": "delete-statement",
+   "original": "        ++done;",
+   "mutated": "        ;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2143,
+   "operator": "arith",
+   "original": "          at = f + 1;",
+   "mutated": "          at = f - 1;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2102,
+   "operator": "literal-int",
+   "original": "      const std::string rep = NeedStr(\"acet-str-replace\", a[1]);",
+   "mutated": "      const std::string rep = NeedStr(\"acet-str-replace\", a[2]);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2103,
+   "operator": "literal-int",
+   "original": "      const std::string src = NeedStr(\"acet-str-replace\", a[2]);",
+   "mutated": "      const std::string src = NeedStr(\"acet-str-replace\", a[3]);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2106,
+   "operator": "literal-int",
+   "original": "      long long limit = 0;",
+   "mutated": "      long long limit = 1;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2108,
+   "operator": "literal-int",
+   "original": "        limit = NeedWhole(\"acet-str-replace\", a[5]);",
+   "mutated": "        limit = NeedWhole(\"acet-str-replace\", a[6]);",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2124,
+   "operator": "delete-statement",
+   "original": "          ++done;",
+   "mutated": "          ;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2118,
+   "operator": "logical",
+   "original": "        while (at < src.size() && (limit == 0 || done < limit)) {",
+   "mutated": "        while (at < src.size() || (limit == 0 || done < limit)) {",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2147,
+   "operator": "delete-statement",
+   "original": "        out += m.format(rep);",
+   "mutated": "        ;",
+   "gate": "sq16_g6.json"
+  },
+  {
+   "line": 2138,
+   "operator": "literal-int",
+   "original": "        const size_t f = at + static_cast<size_t>(m.position(0));",
+   "mutated": "        const size_t f = at + static_cast<size_t>(m.position(1));",
+   "gate": "sq16_g6.json"
+  }
+ ],
+ "survivors": [
+  {
+   "line": 2136,
+   "operator": "loop-bound",
+   "original": "      while (at <= src.size() && (limit == 0 || done < limit)) {",
+   "mutated": "      while (at + 1 <= src.size() && (limit == 0 || done < limit)) {",
+   "gate": "sq16_g6.json",
+   "justification": "with at at the end of the string only an empty match is possible and an empty match replaces nothing, so the extra pass changes nothing"
+  }
+ ]
+}

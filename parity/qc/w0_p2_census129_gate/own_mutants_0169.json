@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 115,
+  "original": "if (!Positive(young)) return \"Young's modulus must be a number above 0\";",
+  "mutated": "if (!Positive(young)) return \"Young's modulus must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 115,
+  "original": "if (!Positive(young)) return \"Young's modulus must be a number above 0\";",
+  "mutated": "if (!Positive(young)) return \"Zoung's modulus must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 116,
+  "original": "if (!Positive(area)) return \"area must be a number above 0\";",
+  "mutated": "if (!Positive(area)) return \"area must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 116,
+  "original": "if (!Positive(area)) return \"area must be a number above 0\";",
+  "mutated": "if (!Positive(area)) return \"Zrea must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 117,
+  "original": "if (!Good(alpha)) return \"expansion coefficient must be a finite number\";",
+  "mutated": "if (!Good(alpha)) return \"expansion coefficient must be a finite numberx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 117,
+  "original": "if (!Good(alpha)) return \"expansion coefficient must be a finite number\";",
+  "mutated": "if (!Good(alpha)) return \"Zxpansion coefficient must be a finite number\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 118,
+  "original": "if (!Good(deltaT)) return \"temperature change must be a finite number\";",
+  "mutated": "if (!Good(deltaT)) return \"temperature change must be a finite numberx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 118,
+  "original": "if (!Good(deltaT)) return \"temperature change must be a finite number\";",
+  "mutated": "if (!Good(deltaT)) return \"Zemperature change must be a finite number\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

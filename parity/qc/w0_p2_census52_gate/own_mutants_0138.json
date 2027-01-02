@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 71,
+"original": "ms::MkSwitch(\"curtain.auto_embed\", false),",
+"mutated": "ms::MkSwitch(\"curtain.auto_embed\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 71,
+"original": "ms::MkSwitch(\"curtain.auto_embed\", false),",
+"mutated": "ms::MkSwitch(\"curtain.auto_embedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

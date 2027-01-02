@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 30,
+"original": "MkSwitch(\"duplicate.lattice\", false),",
+"mutated": "MkSwitch(\"duplicate.lattice\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 30,
+"original": "MkSwitch(\"duplicate.lattice\", false),",
+"mutated": "MkSwitch(\"duplicate.latticex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

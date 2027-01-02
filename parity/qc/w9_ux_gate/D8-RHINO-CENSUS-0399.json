@@ -1,0 +1,32 @@
+{
+ "row": "D8-RHINO-CENSUS-0399",
+ "group": "snaps",
+ "group_file": "parity/qc/w9_ux_gate/snaps.json",
+ "tests": [
+  "extra::Sq9UxSnapBetween"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "mutants_tried": 60,
+ "killed": 58,
+ "survived": 2,
+ "compile_failed": 0,
+ "kill_rate": 0.9667,
+ "seed": 1,
+ "survivors": [
+  {
+   "file": "ux_snap.cpp",
+   "line": 25,
+   "original": "if (best == nullptr) return std::nullopt;",
+   "mutated": "if (best == nullptr) return {};"
+  },
+  {
+   "file": "ux_snap.cpp",
+   "line": 72,
+   "original": "double last = 0.0;",
+   "mutated": "double last = 1.0;"
+  }
+ ],
+ "survivors_note": "equivalent: return {} equals std::nullopt; the initial value of `last` is never read because `have` is false"
+}

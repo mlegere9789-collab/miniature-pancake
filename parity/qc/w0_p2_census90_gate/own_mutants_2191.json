@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 74,
+"original": "MkSwitch(\"render.eevee.legacy_reflections\", false),",
+"mutated": "MkSwitch(\"render.eevee.legacy_reflections\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 74,
+"original": "MkSwitch(\"render.eevee.legacy_reflections\", false),",
+"mutated": "MkSwitch(\"render.eevee.legacy_reflectionsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

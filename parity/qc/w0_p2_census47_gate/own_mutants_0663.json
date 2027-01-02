@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 58,
+"original": "ms::MkSwitch(\"model.skin_separators\", true),",
+"mutated": "ms::MkSwitch(\"model.skin_separators\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 58,
+"original": "ms::MkSwitch(\"model.skin_separators\", true),",
+"mutated": "ms::MkSwitch(\"model.skin_separatorsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

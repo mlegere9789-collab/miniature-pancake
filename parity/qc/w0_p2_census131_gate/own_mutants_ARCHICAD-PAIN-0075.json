@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 61,
+"original": "ms::MkWhole(\"render.still_seconds\", 20, 1, 3600),",
+"mutated": "ms::MkWhole(\"render.still_seconds\", 21, 1, 3600),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 61,
+"original": "ms::MkWhole(\"render.still_seconds\", 20, 1, 3600),",
+"mutated": "ms::MkWhole(\"render.still_secondsx\", 20, 1, 3600),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 61,
+"original": "ms::MkWhole(\"render.still_seconds\", 20, 1, 3600),",
+"mutated": "ms::MkWhole(\"render.still_seconds\", 20, 2, 3600),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 61,
+"original": "ms::MkWhole(\"render.still_seconds\", 20, 1, 3600),",
+"mutated": "ms::MkWhole(\"render.still_seconds\", 20, 0, 3600),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 61,
+"original": "ms::MkWhole(\"render.still_seconds\", 20, 1, 3600),",
+"mutated": "ms::MkWhole(\"render.still_seconds\", 20, 1, 3601),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 61,
+"original": "ms::MkWhole(\"render.still_seconds\", 20, 1, 3600),",
+"mutated": "ms::MkWhole(\"render.still_seconds\", 20, 1, 3599),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

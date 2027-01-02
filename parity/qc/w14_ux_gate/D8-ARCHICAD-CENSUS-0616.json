@@ -1,0 +1,28 @@
+{
+ "row": "D8-ARCHICAD-CENSUS-0616",
+ "tests": [
+  "extra::Sq19UxRelativePolarInputFromTheLastPoint"
+ ],
+ "group_run": "gate_G4b.json",
+ "files": [
+  "dino8-kernel/src/ux_sq16.cpp"
+ ],
+ "commit": "be2b56bcb57c6ab24829c62dd9a51eedee8a93c2",
+ "seed": "1",
+ "gate_mutants": 33,
+ "gate_killed": 32,
+ "gate_survived": 1,
+ "kill_rate": 0.9697,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 22,
+   "function": "dino8::kernel::ux::(anonymous namespace)::TrimBlanks(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "if (b == std::string::npos) return \"\";",
+   "mutated": "if (b == std::string::npos) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is the empty string for a string result"
+  }
+ ]
+}

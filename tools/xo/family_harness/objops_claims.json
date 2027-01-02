@@ -1,0 +1,66 @@
+{
+ "file": "dino8-kernel/src/objops_sq29.cpp",
+ "note": "Claimed code: every line of src/objops_sq29.cpp that holds code lies in one of the four gated ranges (lines 1-8 are includes and namespace openers, 107, 199 and 274 are blank). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip.",
+ "tests_run": "all thirty FamObjOps tests against every range",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_objops_gate/basic.json",
+   "lines": "9-106",
+   "what": "shared helpers (Refuse, CheckSize, CheckFinite, CheckEdges, CheckGraph, CheckChains, Combine, CheckPoints, SplitMix) and SelectAllElements, SelectMoreElements, SelectLessElements",
+   "relied_on_by": "every row (helpers)",
+   "rows": [
+    "D8-BLENDER-OBJECT-0164",
+    "D8-BLENDER-CURVE-0025",
+    "D8-BLENDER-OBJECT-0172",
+    "D8-BLENDER-CURVE-0029",
+    "D8-BLENDER-OBJECT-0169",
+    "D8-BLENDER-CURVE-0026"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+   "lines": "108-198",
+   "what": "SelectRandomElements, SelectSimilarElements, MirrorPartners, SelectMirrorElements, CheckVisibility, HideElements, RevealElements",
+   "rows": [
+    "D8-BLENDER-OBJECT-0174",
+    "D8-BLENDER-CURVE-0033",
+    "D8-BLENDER-OBJECT-0170",
+    "D8-BLENDER-CURVE-0035",
+    "D8-BLENDER-ARMATURE-0043",
+    "D8-BLENDER-OBJECT-0171",
+    "D8-BLENDER-ARMATURE-0041",
+    "D8-BLENDER-OBJECT-0065",
+    "D8-BLENDER-CURVE-0013",
+    "D8-BLENDER-OBJECT-0064",
+    "D8-BLENDER-CURVE-0024"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+   "lines": "200-273",
+   "what": "SelectChainNeighbours, ToggleChainEnds, CheckerDeselectElements, SelectHierarchyElements",
+   "rows": [
+    "D8-BLENDER-CURVE-0030",
+    "D8-BLENDER-CURVE-0032",
+    "D8-BLENDER-CURVE-0002",
+    "D8-BLENDER-CURVE-0003",
+    "D8-BLENDER-CURVE-0031",
+    "D8-BLENDER-ARMATURE-0037"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_objops_gate/uv_picks_path.json",
+   "lines": "275-399",
+   "what": "BoxSelectPoints, CircleSelectPoints, LassoSelectPoints, SelectFacesByWinding, SelectTilePoints, SelectSplitCorners, ShortestPathElements",
+   "rows": [
+    "D8-BLENDER-UV-0031",
+    "D8-BLENDER-UV-0033",
+    "D8-BLENDER-UV-0035",
+    "D8-BLENDER-UV-0032",
+    "D8-BLENDER-UV-0046",
+    "D8-BLENDER-UV-0045",
+    "D8-BLENDER-MESH-0146"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "row": "D8-RHINO-CENSUS-0390",
+ "group": "mid",
+ "group_file": "parity/qc/w10_ux_gate/mid_group.json",
+ "tests": [
+  "extra::Sq10UxSnapMidpoint"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "mutants_tried": 28,
+ "killed": 25,
+ "survived": 3,
+ "compile_failed": 0,
+ "kill_rate": 0.8929,
+ "seed": "1",
+ "survivors_note": "equivalent: return {} equals std::nullopt; the failure branch of Trim is never taken; the arc-length solver tolerance 1e-7 against 1e-10 moves the point by less than the 1e-9 the test can resolve"
+}

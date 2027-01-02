@@ -1,0 +1,389 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/mesh_edit.cpp:2073-2085"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "commit": "df1508ff8469a543b7b92ed3d35d61800ebef6a1",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2077,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "  for (size_t fi = 0; fi < s.f.size(); ++fi) {",
+   "mutated": "  for (size_t fi = 0; fi + 1 < s.f.size(); ++fi) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: one wall in a box: only the wall (edges of exactly 3 faces) is interior",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2077,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "  for (size_t fi = 0; fi < s.f.size(); ++fi) {",
+   "mutated": "  for (size_t fi = 0; fi > s.f.size(); ++fi) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2079,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "    bool all = true;",
+   "mutated": "    bool all = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2080,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "    for (size_t k = 0; k < poly.size(); ++k)",
+   "mutated": "    for (size_t k = 0; k <= poly.size(); ++k)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls threw an uncaught exception instead of completing (map::at)",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2080,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "    for (size_t k = 0; k < poly.size(); ++k)",
+   "mutated": "    for (size_t k = 0; k + 1 < poly.size(); ++k)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: one edge of the wall on only two faces: the wall is not interior (every edge counts, the last one too)",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2081,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "      if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all = false;",
+   "mutated": "      if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() > 3) all = false;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2081,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "      if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all = false;",
+   "mutated": "      if (!(ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3)) all = false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2082,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "    if (all) out.push_back(static_cast<int>(fi));",
+   "mutated": "    if (!(all)) out.push_back(static_cast<int>(fi));",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2084,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "loop-bound": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 13.7,
+  "per_mutant_wall": 1.5,
+  "per_mutant_worker_mean": 1.5,
+  "build_mean": 1.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2077,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t fi = 0; fi < s.f.size(); ++fi) {",
+   "mutated": "  for (size_t fi = 0; fi + 1 < s.f.size(); ++fi) {",
+   "build_seconds": 1.42,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: one wall in a box: only the wall (edges of exactly 3 faces) is interior",
+   "test_seconds": 0.01,
+   "seconds": 1.46
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2077,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t fi = 0; fi < s.f.size(); ++fi) {",
+   "mutated": "  for (size_t fi = 0; fi > s.f.size(); ++fi) {",
+   "build_seconds": 1.5,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "test_seconds": 0.01,
+   "seconds": 1.52
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2079,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    bool all = true;",
+   "mutated": "    bool all = false;",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "test_seconds": 0.01,
+   "seconds": 1.65
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2080,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    for (size_t k = 0; k < poly.size(); ++k)",
+   "mutated": "    for (size_t k = 0; k <= poly.size(); ++k)",
+   "build_seconds": 1.38,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls threw an uncaught exception instead of completing (map::at)",
+   "test_seconds": 0.01,
+   "seconds": 1.4
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2080,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (size_t k = 0; k < poly.size(); ++k)",
+   "mutated": "    for (size_t k = 0; k + 1 < poly.size(); ++k)",
+   "build_seconds": 1.58,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: one edge of the wall on only two faces: the wall is not interior (every edge counts, the last one too)",
+   "test_seconds": 0.01,
+   "seconds": 1.61
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2081,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all = false;",
+   "mutated": "      if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() > 3) all = false;",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "test_seconds": 0.01,
+   "seconds": 1.52
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2081,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all = false;",
+   "mutated": "      if (!(ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3)) all = false;",
+   "build_seconds": 1.48,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "test_seconds": 0.01,
+   "seconds": 1.51
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2082,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (all) out.push_back(static_cast<int>(fi));",
+   "mutated": "    if (!(all)) out.push_back(static_cast<int>(fi));",
+   "build_seconds": 1.5,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "test_seconds": 0.02,
+   "seconds": 1.54
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2084,
+   "function": "dino8::kernel::InteriorMeshFaces(dino8::kernel::Mesh const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq13MeshSelectInteriorFacesFindsTheInnerWalls",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the two coincident wall faces 4 and 9 are interior",
+   "test_seconds": 0.01,
+   "seconds": 1.51
+  }
+ ],
+ "own_mutants": [
+  {
+   "name": "interior-any-edge",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: the two coincident wall faces 4 and 9 are interior"
+   ],
+   "justification": null
+  },
+  {
+   "name": "interior-two-faces-ok",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: the two coincident wall faces 4 and 9 are interior"
+   ],
+   "justification": null
+  },
+  {
+   "name": "interior-four-faces-needed",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: one wall in a box: only the wall (edges of exactly 3 faces) is interior"
+   ],
+   "justification": null
+  },
+  {
+   "name": "interior-first-edge-only",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: the two coincident wall faces 4 and 9 are interior"
+   ],
+   "justification": null
+  },
+  {
+   "name": "interior-exactly-three",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: the two coincident wall faces 4 and 9 are interior"
+   ],
+   "justification": null
+  }
+ ],
+ "gate_summary": {
+  "valid_mutants": 9,
+  "killed": 9,
+  "survivors": 0,
+  "equivalent_survivors_justified": 0,
+  "raw_kill_rate": 1.0,
+  "adjusted_kill_rate": 1.0
+ }
+}

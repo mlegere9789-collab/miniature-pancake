@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 56,
+"original": "MkSwitch(\"sysvar.drawing_writable\", true),",
+"mutated": "MkSwitch(\"sysvar.drawing_writable\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 56,
+"original": "MkSwitch(\"sysvar.drawing_writable\", true),",
+"mutated": "MkSwitch(\"sysvar.drawing_writablex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

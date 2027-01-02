@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 252,
+"original": "{\"F2\", \"text_window_toggle\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"text_window_toggle\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 252,
+"original": "{\"F2\", \"text_window_toggle\"},",
+"mutated": "{\"F2\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 252,
+"original": "{\"F2\", \"text_window_toggle\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

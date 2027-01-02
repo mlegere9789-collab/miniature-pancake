@@ -1,0 +1,427 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_post.h"
+ ],
+ "commit": "f2a10795010f9c1c5bda3dd792e683b38dfbf702",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 12,
+ "baseline": {
+  "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite": {
+   "seconds": 0.02,
+   "checks_ok": 1212,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(0.0, std::max(0.0, x));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(-1.0, std::max(0.0, x));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(2.0, std::max(0.0, x));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: values beyond 0..1 are limited",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(1.0, std::max(1.0, x));",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!std::isfinite(brightness) || brightness != 0.0) return v;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!std::isfinite(brightness) || brightness == 0.0) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: brightness 0 is the identity at 0.1",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!std::isfinite(brightness) && brightness == 0.0) return v;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: an unknown brightness counts as 0",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (std::isfinite(brightness) || brightness == 0.0) return v;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!std::isfinite(brightness) || brightness == 1.0) return v;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!(!std::isfinite(brightness) || brightness == 0.0)) return v;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  return std::pow(v, std::exp2(-brightness));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "original": "  return std::pow(v, std::exp2(-brightness));",
+   "mutated": "  return std::pow(v, std::exp2(brightness));",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_post.h :: dino8::kernel::outscape::BrightnessCurve(double, double)": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 45.7,
+  "per_mutant_wall": 3.8,
+  "per_mutant_worker_mean": 3.8,
+  "build_mean": 3.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(0.0, std::max(0.0, x));",
+   "build_seconds": 4.5,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 4.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(-1.0, std::max(0.0, x));",
+   "build_seconds": 3.67,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 3.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(2.0, std::max(0.0, x));",
+   "build_seconds": 3.64,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: values beyond 0..1 are limited",
+   "test_seconds": 0.01,
+   "seconds": 3.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(1.0, std::max(1.0, x));",
+   "build_seconds": 3.98,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 3.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!std::isfinite(brightness) || brightness != 0.0) return v;",
+   "build_seconds": 4.37,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 4.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!std::isfinite(brightness) || brightness == 0.0) return {};",
+   "build_seconds": 4.08,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: brightness 0 is the identity at 0.1",
+   "test_seconds": 0.02,
+   "seconds": 4.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!std::isfinite(brightness) && brightness == 0.0) return v;",
+   "build_seconds": 3.91,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an unknown brightness counts as 0",
+   "test_seconds": 0.01,
+   "seconds": 3.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (std::isfinite(brightness) || brightness == 0.0) return v;",
+   "build_seconds": 3.25,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 3.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!std::isfinite(brightness) || brightness == 1.0) return v;",
+   "build_seconds": 3.52,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 3.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 71,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!std::isfinite(brightness) || brightness == 0.0) return v;",
+   "mutated": "  if (!(!std::isfinite(brightness) || brightness == 0.0)) return v;",
+   "build_seconds": 3.47,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 3.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::pow(v, std::exp2(-brightness));",
+   "mutated": "  return {};",
+   "build_seconds": 3.57,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 3.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::BrightnessCurve(double, double)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  return std::pow(v, std::exp2(-brightness));",
+   "mutated": "  return std::pow(v, std::exp2(brightness));",
+   "build_seconds": 3.47,
+   "killed_by": "extra::Sq15OutscapeBrightnessRaisesAndLowersWithoutMovingBlackOrWhite",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.5 at brightness +1 is 0.70711",
+   "test_seconds": 0.01,
+   "seconds": 3.49
+  }
+ ],
+ "survivor_justifications": []
+}

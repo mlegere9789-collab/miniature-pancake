@@ -1,0 +1,11 @@
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "radii swapped", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "the plane is ignored (world XY)", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "radius inputs swapped", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "X radius 0 accepted", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "an infinite X radius accepted", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "a negative Y radius accepted", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "an infinite Y radius accepted", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "default X radius 1", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "text accepted for the plane", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "the ellipse is 1 percent too large", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}
+{"row": "D8-REVIT-CENSUS-1568", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "the Y radius is reported as X", "result": "killed", "killed_by": "extra::Sq26FlowEllipseByRadii"}

@@ -1,0 +1,146 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_typex\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"point\"),",
+  "status": "killed",
+  "round": "word fixed removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixedx\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixedx\"),",
+  "status": "killed",
+  "round": "word fixed renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word point removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"pointx\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word point renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word hinge removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hingex\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word hinge renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word slider removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"sliderx\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word slider renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word piston removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"pistonx\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word piston renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word generic removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"genericx\", \"generic_spring\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word generic renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word generic_spring removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_springx\"}, \"fixed\"),",
+  "status": "killed",
+  "round": "word generic_spring renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 48,
+  "original": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"fixed\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.constraint_type\", {\"fixed\", \"point\", \"hinge\", \"slider\", \"piston\", \"generic\", \"generic_spring\"}, \"point\"),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: first valid line wins"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: a later line equal to the default is ignored"
+ }
+]

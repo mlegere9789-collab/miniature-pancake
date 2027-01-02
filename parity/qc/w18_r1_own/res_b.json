@@ -1,0 +1,5032 @@
+{
+ "D8-ENSCAPE-CAMERA-0018#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: the default sensor width is 36 mm"
+    ]
+   ]
+  },
+  "old": "constexpr double kDefaultSensorWidthMm = 36.0;",
+  "new": "constexpr double kDefaultSensorWidthMm = 35.0;",
+  "why": "default 35 mm",
+  "sec": 1.2
+ },
+ "D8-ENSCAPE-CAMERA-0018#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: the default sensor width is 36 mm"
+    ]
+   ]
+  },
+  "old": "double sensorWidthMm = kDefaultSensorWidthMm;",
+  "new": "double sensorWidthMm = 24.0;",
+  "why": "struct default not the constant",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-CAMERA-0018#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: 18 mm on the default sensor is 90 deg"
+    ]
+   ]
+  },
+  "old": "c.sensorWidthMm / (2.0 * c.focalMm)",
+  "new": "c.sensorWidthMm / c.focalMm",
+  "why": "half sensor forgotten",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-CAMERA-0018#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: a 24 mm sensor at 18 mm gives 67.3801 deg (focal length read against the sensor in use)"
+    ]
+   ]
+  },
+  "old": "c.sensorWidthMm / (2.0 * c.focalMm)",
+  "new": "kDefaultSensorWidthMm / (2.0 * c.focalMm)",
+  "why": "ignores the sensor in use",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-CAMERA-0018#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: 18 mm on the default sensor is 90 deg"
+    ]
+   ]
+  },
+  "old": "return 2.0 * std::atan(c.sensorWidthMm",
+  "new": "return std::atan(c.sensorWidthMm",
+  "why": "full angle -> half angle",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-CAMERA-0018#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: a 3:2 frame has a 24 mm sensor height, 36.8699 deg vertical at 36 mm"
+    ]
+   ]
+  },
+  "old": "std::tan(horizontalFov / 2.0) / aspect); }\ninline double HorizontalFovFromVertical",
+  "new": "std::tan(horizontalFov / 2.0) * aspect); }\ninline double HorizontalFovFromVertical",
+  "why": "sensor height by multiplying the aspect",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-CAMERA-0018#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: a 3:2 frame has a 24 mm sensor height, 36.8699 deg vertical at 36 mm"
+    ]
+   ]
+  },
+  "old": "VerticalFovFromHorizontal(HorizontalFov(c), c.aspect)",
+  "new": "VerticalFovFromHorizontal(HorizontalFov(c), 1.0)",
+  "why": "sensor height = width",
+  "sec": 1.2
+ },
+ "D8-ENSCAPE-CAMERA-0018#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: a 3:2 frame has a 24 mm sensor height, 36.8699 deg vertical at 36 mm"
+    ]
+   ]
+  },
+  "old": "return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect);",
+  "new": "return 2.0 * std::atan(std::tan(horizontalFov) / aspect);",
+  "why": "tan of full angle",
+  "sec": 1.2
+ },
+ "D8-ENSCAPE-CAMERA-0018#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0018",
+  "kills": {
+   "extra::Sq8OutscapeDefaultSensorWidth36mm": [
+    true,
+    [
+     "FAILED: sensor: 18 mm on the default sensor is 90 deg"
+    ]
+   ]
+  },
+  "old": "c.sensorWidthMm / (2.0 * c.focalMm)",
+  "new": "c.sensorWidthMm / (2.0 * c.focalMm) + 0.001",
+  "why": "offset",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0019#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: on a 2:1 frame the radius is measured to the half diagonal sqrt(5): r^2 = 0.8, factor 0.84"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the point (0, 1) is 1 half height out, r^2 = 0.2, factor 0.96"
+    ]
+   ]
+  },
+  "old": "std::sqrt(aspect * aspect + 1.0);",
+  "new": "std::sqrt(aspect + 1.0);",
+  "why": "half diagonal of a non-square frame",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0019#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: on a 2:1 frame the radius is measured to the half diagonal sqrt(5): r^2 = 0.8, factor 0.84"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the frame corner is radius 1, so it scales by 1 + k1 + k2 = 1.3"
+    ]
+   ]
+  },
+  "old": "ndcX * aspect / halfDiag",
+  "new": "ndcX / halfDiag",
+  "why": "x not in half-height units",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0019#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    false,
+    []
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the point (0, 1) is 1 half height out, r^2 = 0.2, factor 0.96"
+    ]
+   ]
+  },
+  "old": "uy = ndcY / halfDiag;",
+  "new": "uy = ndcY * aspect / halfDiag;",
+  "why": "y scaled by the aspect (only visible off the x axis of a non-square frame)",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0019#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: the frame corner (radius 1) scales by 1 + k1 + k2"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the point (0, 1) is 1 half height out, r^2 = 0.2, factor 0.96"
+    ]
+   ]
+  },
+  "old": "const double r2 = ux * ux + uy * uy;",
+  "new": "const double r2 = ux * ux;",
+  "why": "y ignored in the radius",
+  "sec": 0.7
+ },
+ "D8-ENSCAPE-CAMERA-0019#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: the k2 term alone gives the r^4 factor 1.0078125"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: with k2 = 0.5 the factor at r^2 = 0.2 is 1 - 0.04 + 0.02 = 0.98"
+    ]
+   ]
+  },
+  "old": "k1 * r2 + k2 * r2 * r2;",
+  "new": "k1 * r2 + k2 * r2;",
+  "why": "k2 on r^2",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-CAMERA-0019#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the point (0, 1) is 1 half height out, r^2 = 0.2, factor 0.96"
+    ]
+   ]
+  },
+  "old": "k1 * r2 + k2 * r2 * r2;",
+  "new": "k1 * std::sqrt(r2) + k2 * r2 * r2;",
+  "why": "k1 on r",
+  "sec": 1.4
+ },
+ "D8-ENSCAPE-CAMERA-0019#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the frame corner is radius 1, so it scales by 1 + k1 + k2 = 1.3"
+    ]
+   ]
+  },
+  "old": "*outX = ndcX * f;",
+  "new": "*outX = ndcX;",
+  "why": "x not distorted",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-CAMERA-0019#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: the frame corner (radius 1) scales by 1 + k1 + k2"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the point (0, 1) is 1 half height out, r^2 = 0.2, factor 0.96"
+    ]
+   ]
+  },
+  "old": "*outY = ndcY * f;",
+  "new": "*outY = ndcY;",
+  "why": "y not distorted",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-CAMERA-0019#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: the frame corner (radius 1) scales by 1 + k1 + k2"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the point (0, 1) is 1 half height out, r^2 = 0.2, factor 0.96"
+    ]
+   ]
+  },
+  "old": "*outY = ndcY * f;",
+  "new": "*outY = ndcY * f * f;",
+  "why": "y distorted twice (displacement not radial)",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0019#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the point (0, 1) is 1 half height out, r^2 = 0.2, factor 0.96"
+    ]
+   ]
+  },
+  "old": "const double f = 1.0 + k1",
+  "new": "const double f = 2.0 + k1",
+  "why": "factor offset (centre not fixed)",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-CAMERA-0019#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-CAMERA-0019",
+  "kills": {
+   "extra::Sq8OutscapeRadialDistortionBarrelPincushion": [
+    true,
+    [
+     "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875"
+    ]
+   ],
+   "extra::Sq18R1DistortionOnNonSquareFrames": [
+    true,
+    [
+     "FAILED: distortion 2:1: the point (0, 1) is 1 half height out, r^2 = 0.2, factor 0.96"
+    ]
+   ]
+  },
+  "old": "k1 * r2 + k2 * r2 * r2;",
+  "new": "-k1 * r2 + k2 * r2 * r2;",
+  "why": "sign of k1 swapped",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-PANO-0001#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: pixel (4, 2) of 8 x 4 looks 22.5 deg right and 22.5 deg down"
+    ]
+   ]
+  },
+  "old": "const double lon = ((px + 0.5) / widthPx - 0.5) * 2.0 * kPi;",
+  "new": "const double lon = (px / (double)widthPx - 0.5) * 2.0 * kPi;",
+  "why": "pixel corner instead of centre (longitude)",
+  "sec": 0.6
+ },
+ "D8-ENSCAPE-PANO-0001#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: pixel (4, 2) of 8 x 4 looks 22.5 deg right and 22.5 deg down"
+    ]
+   ]
+  },
+  "old": "const double lat = (0.5 - (py + 0.5) / heightPx) * kPi;",
+  "new": "const double lat = (0.5 - py / (double)heightPx) * kPi;",
+  "why": "pixel corner instead of centre (latitude)",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-PANO-0001#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: pixel (4, 2) of 8 x 4 looks 22.5 deg right and 22.5 deg down"
+    ]
+   ]
+  },
+  "old": "const double lat = (0.5 - (py + 0.5) / heightPx) * kPi;",
+  "new": "const double lat = ((py + 0.5) / heightPx - 0.5) * kPi;",
+  "why": "latitude grows downward",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-PANO-0001#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: pixel (4, 2) of 8 x 4 looks 22.5 deg right and 22.5 deg down"
+    ]
+   ]
+  },
+  "old": "return {std::sin(lon) * std::cos(lat), std::sin(lat),",
+  "new": "return {-std::sin(lon) * std::cos(lat), std::sin(lat),",
+  "why": "longitude grows to the left",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-PANO-0001#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: pixel (4, 2) of 8 x 4 looks 22.5 deg right and 22.5 deg down"
+    ]
+   ]
+  },
+  "old": "return {std::sin(lon) * std::cos(lat), std::sin(lat), std::cos(lon) * std::cos(lat)};",
+  "new": "return {std::sin(lon) * std::cos(lat), std::sin(lat), std::cos(lon)};",
+  "why": "z without latitude cosine",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-PANO-0001#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: pixel (4, 2) of 8 x 4 looks 22.5 deg right and 22.5 deg down"
+    ]
+   ]
+  },
+  "old": "- 0.5) * 2.0 * kPi;\n  const double lat",
+  "new": "- 0.5) * kPi;\n  const double lat",
+  "why": "only 180 degrees of longitude",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-PANO-0001#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: the view direction is the exact centre of the image"
+    ]
+   ]
+  },
+  "old": "const double lon = std::atan2(d.x, d.z);",
+  "new": "const double lon = std::atan2(d.z, d.x);",
+  "why": "longitude from the wrong axes",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-PANO-0001#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: straight up is the top edge"
+    ]
+   ]
+  },
+  "old": "const double lat = std::asin(d.y / len);",
+  "new": "const double lat = std::asin(d.y);",
+  "why": "direction not normalised",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-PANO-0001#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: +x (90 deg right) is at three quarters of the width on the horizon row"
+    ]
+   ]
+  },
+  "old": "*px = (lon / (2.0 * kPi) + 0.5) * widthPx;",
+  "new": "*px = (lon / kPi + 0.5) * widthPx;",
+  "why": "inverse spans 180 degrees",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-PANO-0001#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: straight up is the top edge"
+    ]
+   ]
+  },
+  "old": "*py = (0.5 - lat / kPi) * heightPx;",
+  "new": "*py = (0.5 + lat / kPi) * heightPx;",
+  "why": "inverse latitude sign",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-PANO-0001#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0001",
+  "kills": {
+   "extra::Sq8OutscapeEquirectangularDirections": [
+    true,
+    [
+     "FAILED: equirect: pixel (4, 2) of 8 x 4 looks 22.5 deg right and 22.5 deg down"
+    ]
+   ]
+  },
+  "old": "const double lat = (0.5 - (py + 0.5) / heightPx) * kPi;",
+  "new": "const double lat = (0.5 - (py + 0.5) / heightPx) * 2.0 * kPi;",
+  "why": "360 degrees of latitude",
+  "sec": 0.9
+ },
+ "D8-ENSCAPE-PANO-0002#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0002",
+  "kills": {
+   "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": [
+    true,
+    [
+     "FAILED: panorama size: height 1024 gives 2048 x 1024"
+    ]
+   ]
+  },
+  "old": "PanoSize{2 * heightPx, heightPx}",
+  "new": "PanoSize{heightPx, heightPx}",
+  "why": "square panorama",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-PANO-0002#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0002",
+  "kills": {
+   "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": [
+    true,
+    [
+     "FAILED: panorama size: height 1024 gives 2048 x 1024"
+    ]
+   ]
+  },
+  "old": "PanoSize{2 * heightPx, heightPx}",
+  "new": "PanoSize{2 * heightPx, 2 * heightPx}",
+  "why": "height doubled too",
+  "sec": 1.2
+ },
+ "D8-ENSCAPE-PANO-0002#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0002",
+  "kills": {
+   "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": [
+    true,
+    [
+     "FAILED: panorama size: height 1024 gives 2048 x 1024"
+    ]
+   ]
+  },
+  "old": "PanoSize{2 * heightPx, heightPx}",
+  "new": "PanoSize{3 * heightPx, heightPx}",
+  "why": "three times as wide",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-PANO-0002#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0002",
+  "kills": {
+   "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": [
+    true,
+    [
+     "FAILED: panorama size: height 1024 gives 2048 x 1024"
+    ]
+   ]
+  },
+  "old": "PanoSize{2 * heightPx, heightPx}",
+  "new": "PanoSize{2 * heightPx + 1, heightPx}",
+  "why": "width off by one",
+  "sec": 1.0
+ },
+ "D8-ENSCAPE-PANO-0002#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0002",
+  "kills": {
+   "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": [
+    true,
+    [
+     "FAILED: panorama size: height 1024 gives 2048 x 1024"
+    ]
+   ]
+  },
+  "old": "PanoSize{2 * heightPx, heightPx}",
+  "new": "PanoSize{2 * heightPx, heightPx + 1}",
+  "why": "height off by one",
+  "sec": 1.2
+ },
+ "D8-ENSCAPE-PANO-0002#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0002",
+  "kills": {
+   "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": [
+    true,
+    [
+     "FAILED: panorama size: height 1024 gives 2048 x 1024"
+    ]
+   ]
+  },
+  "old": "PanoSize{2 * heightPx, heightPx}",
+  "new": "PanoSize{heightPx, 2 * heightPx}",
+  "why": "width and height swapped",
+  "sec": 1.1
+ },
+ "D8-ENSCAPE-PANO-0002#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0002",
+  "kills": {
+   "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": [
+    true,
+    [
+     "FAILED: panorama size: a non-positive height is refused"
+    ]
+   ]
+  },
+  "old": "heightPx > 0 ? PanoSize",
+  "new": "heightPx != 0 ? PanoSize",
+  "why": "negative height not refused",
+  "sec": 1.3
+ },
+ "D8-ENSCAPE-PANO-0002#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-PANO-0002",
+  "kills": {
+   "extra::Sq8OutscapePanoramaIsTwiceAsWideAsTall": [
+    true,
+    [
+     "FAILED: panorama size: a non-positive height is refused"
+    ]
+   ]
+  },
+  "old": ": PanoSize{}; }",
+  "new": ": PanoSize{1, 1}; }",
+  "why": "refusal returns a 1x1 panorama",
+  "sec": 0.8
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: a time constant of zero (or less) adapts at once, even for a zero step"
+    ]
+   ]
+  },
+  "old": "if (tauSeconds <= 0.0) return target;",
+  "new": "if (tauSeconds < 0.0) return target;",
+  "why": "tau = 0 not instant",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: a time constant of zero (or less) adapts at once, even for a zero step"
+    ]
+   ]
+  },
+  "old": "if (tauSeconds <= 0.0) return target;",
+  "new": "if (tauSeconds <= 0.0) return current;",
+  "why": "instant adaptation keeps the old value",
+  "sec": 3.0
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: a time constant of zero (or less) adapts at once, even for a zero step"
+    ]
+   ]
+  },
+  "old": "if (tauSeconds <= 0.0) return target;",
+  "new": "",
+  "why": "no instant branch",
+  "sec": 2.6
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: a zero or negative step changes nothing"
+    ]
+   ]
+  },
+  "old": "if (dtSeconds <= 0.0) return current;",
+  "new": "if (dtSeconds <= 0.0) return target;",
+  "why": "zero step jumps to target",
+  "sec": 2.7
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)"
+    ]
+   ]
+  },
+  "old": "std::exp(-dtSeconds / tauSeconds)",
+  "new": "std::exp(-dtSeconds * tauSeconds)",
+  "why": "tau as a rate",
+  "sec": 3.0
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)"
+    ]
+   ]
+  },
+  "old": "std::exp(-dtSeconds / tauSeconds)",
+  "new": "std::exp(dtSeconds / tauSeconds)",
+  "why": "growing exponential",
+  "sec": 3.2
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)"
+    ]
+   ]
+  },
+  "old": "std::exp(-dtSeconds / tauSeconds)",
+  "new": "(1.0 - dtSeconds / tauSeconds)",
+  "why": "linear ramp",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)"
+    ]
+   ]
+  },
+  "old": "return target + (current - target) * std::exp",
+  "new": "return current + (target - current) * std::exp",
+  "why": "decays the step instead of the gap",
+  "sec": 2.6
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)"
+    ]
+   ]
+  },
+  "old": "return target + (current - target) * std::exp",
+  "new": "return target + (target - current) * std::exp",
+  "why": "gap sign",
+  "sec": 2.9
+ },
+ "D8-ENSCAPE-EXPOSURE-0009#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0009",
+  "kills": {
+   "extra::Sq8OutscapeExposureAdaptsExponentially": [
+    true,
+    [
+     "FAILED: adaptation: after one time constant the gap is 1/e (3 - 2/e = 2.264241)"
+    ]
+   ]
+  },
+  "old": "std::exp(-dtSeconds / tauSeconds)",
+  "new": "std::exp(-dtSeconds / (2.0 * tauSeconds))",
+  "why": "time constant doubled",
+  "sec": 2.8
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: the bounds work in either order"
+    ]
+   ]
+  },
+  "old": "const double lo = std::min(evMin, evMax), hi = std::max(evMin, evMax);",
+  "new": "const double lo = evMin, hi = evMax;",
+  "why": "bounds not ordered",
+  "sec": 3.1
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "const double lo = std::min(evMin, evMax), hi = std::max(evMin, evMax);",
+  "new": "const double lo = std::max(evMin, evMax), hi = std::min(evMin, evMax);",
+  "why": "bounds swapped",
+  "sec": 2.6
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return std::min(hi, std::max(lo, ev));",
+  "new": "return std::max(lo, ev);",
+  "why": "no upper limit",
+  "sec": 3.0
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return std::min(hi, std::max(lo, ev));",
+  "new": "return std::min(hi, ev);",
+  "why": "no lower limit",
+  "sec": 3.0
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return std::min(hi, std::max(lo, ev));",
+  "new": "return std::max(hi, std::min(lo, ev));",
+  "why": "min and max exchanged",
+  "sec": 3.0
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMax);",
+  "new": "return Ev100ForAverageLuminance(averageLuminance);",
+  "why": "automatic exposure unlimited",
+  "sec": 2.6
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMax);",
+  "new": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMax, evMax);",
+  "why": "minimum ignored",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMax);",
+  "new": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMin);",
+  "why": "maximum ignored",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMax);",
+  "new": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin + 1.0, evMax);",
+  "why": "minimum off by one stop",
+  "sec": 2.8
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMax);",
+  "new": "return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMax - 1.0);",
+  "why": "maximum off by one stop",
+  "sec": 2.4
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: inside the range the meter value is used (3), on the limit it is the limit"
+    ]
+   ]
+  },
+  "old": "return std::log2(averageLuminance * 100.0 / calibrationK);",
+  "new": "return std::log2(averageLuminance * 100.0 / (calibrationK * 2.0));",
+  "why": "meter constant K doubled",
+  "sec": 2.8
+ },
+ "D8-ENSCAPE-EXPOSURE-0012#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0012",
+  "kills": {
+   "extra::Sq8OutscapeAutoExposureLimits": [
+    true,
+    [
+     "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16"
+    ]
+   ]
+  },
+  "old": "return std::log2(averageLuminance * 100.0 / calibrationK);",
+  "new": "return std::log2(averageLuminance / calibrationK);",
+  "why": "ISO 100 forgotten",
+  "sec": 2.8
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9"
+    ]
+   ]
+  },
+  "old": "const double k = std::exp2(contrast);",
+  "new": "const double k = std::exp(contrast);",
+  "why": "base e instead of 2",
+  "sec": 2.6
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9"
+    ]
+   ]
+  },
+  "old": "const double k = std::exp2(contrast);",
+  "new": "const double k = std::exp2(contrast * 2.0);",
+  "why": "contrast doubled",
+  "sec": 3.1
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: inputs outside 0..1 are clamped"
+    ]
+   ]
+  },
+  "old": "const double v = std::min(1.0, std::max(0.0, x));",
+  "new": "const double v = x;",
+  "why": "input not clamped",
+  "sec": 2.8
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: inputs outside 0..1 are clamped"
+    ]
+   ]
+  },
+  "old": "const double v = std::min(1.0, std::max(0.0, x));",
+  "new": "const double v = std::max(0.0, x);",
+  "why": "no upper input clamp",
+  "sec": 2.9
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: inputs outside 0..1 are clamped"
+    ]
+   ]
+  },
+  "old": "const double v = std::min(1.0, std::max(0.0, x));",
+  "new": "const double v = std::min(1.0, x);",
+  "why": "no lower input clamp",
+  "sec": 2.7
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9"
+    ]
+   ]
+  },
+  "old": "return mid * std::pow(v / mid, k);",
+  "new": "return mid * std::pow(v / mid, 1.0 / k);",
+  "why": "lower part inverse curve",
+  "sec": 2.9
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9"
+    ]
+   ]
+  },
+  "old": "std::pow((1.0 - v) / (1.0 - mid), k);",
+  "new": "std::pow((1.0 - v) / (1.0 - mid), 1.0 / k);",
+  "why": "upper part inverse curve",
+  "sec": 3.0
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9"
+    ]
+   ]
+  },
+  "old": "return 1.0 - (1.0 - mid) * std::pow(",
+  "new": "return 1.0 - mid * std::pow(",
+  "why": "upper part scale mid instead of 1-mid",
+  "sec": 2.9
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9"
+    ]
+   ]
+  },
+  "old": "double contrast, double mid = 0.18)",
+  "new": "double contrast, double mid = 0.5)",
+  "why": "pivot at 0.5",
+  "sec": 2.7
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9"
+    ]
+   ]
+  },
+  "old": "return mid * std::pow(v / mid, k);",
+  "new": "return mid * std::pow(v / mid, k) + 0.001;",
+  "why": "offset below middle grey",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9"
+    ]
+   ]
+  },
+  "old": "return 1.0 - (1.0 - mid) * std::pow((1.0 - v) / (1.0 - mid), k);",
+  "new": "return (1.0 - mid) * std::pow((1.0 - v) / (1.0 - mid), k);",
+  "why": "upper part not mirrored",
+  "sec": 2.7
+ },
+ "D8-ENSCAPE-EXPOSURE-0016#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0016",
+  "kills": {
+   "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": [
+    true,
+    [
+     "FAILED: contrast: middle grey, black and white are fixed for every setting"
+    ]
+   ]
+  },
+  "old": "if (v <= mid) return",
+  "new": "if (v <= 0.5 * mid) return",
+  "why": "lower branch too narrow (switch point moved)",
+  "sec": 3.0
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)"
+    ]
+   ]
+  },
+  "old": "const double y = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;",
+  "new": "const double y = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;",
+  "why": "BT.601 weights",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)"
+    ]
+   ]
+  },
+  "old": "const double y = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;",
+  "new": "const double y = 0.0722 * c.r + 0.7152 * c.g + 0.2126 * c.b;",
+  "why": "red and blue weights swapped",
+  "sec": 2.7
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)"
+    ]
+   ]
+  },
+  "old": "const double y = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;",
+  "new": "const double y = (c.r + c.g + c.b) / 3.0;",
+  "why": "plain average",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)"
+    ]
+   ]
+  },
+  "old": "return {y + (c.r - y) * saturation,",
+  "new": "return {c.r * saturation,",
+  "why": "red scaled instead of mixed",
+  "sec": 2.6
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0.5 is halfway to the grey"
+    ]
+   ]
+  },
+  "old": "y + (c.g - y) * saturation,",
+  "new": "y + (c.g - y) * saturation * saturation,",
+  "why": "green with squared amount",
+  "sec": 2.2
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)"
+    ]
+   ]
+  },
+  "old": "y + (c.b - y) * saturation};",
+  "new": "y + (c.b - y)};",
+  "why": "blue ignores the setting",
+  "sec": 2.9
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0.5 is halfway to the grey"
+    ]
+   ]
+  },
+  "old": "y + (c.g - y) * saturation,",
+  "new": "y + (c.r - y) * saturation,",
+  "why": "green from red",
+  "sec": 2.4
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0.5 is halfway to the grey"
+    ]
+   ]
+  },
+  "old": "y + (c.b - y) * saturation};",
+  "new": "y + (c.g - y) * saturation};",
+  "why": "blue from green",
+  "sec": 2.7
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)"
+    ]
+   ]
+  },
+  "old": "const double y = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;",
+  "new": "const double y = 0.2126 * c.r + 0.7152 * c.g;",
+  "why": "blue weight missing",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)"
+    ]
+   ]
+  },
+  "old": "return {y + (c.r - y) * saturation,",
+  "new": "return {y + (c.r - y) * saturation + 0.01,",
+  "why": "offset on red",
+  "sec": 2.4
+ },
+ "D8-ENSCAPE-EXPOSURE-0017#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-EXPOSURE-0017",
+  "kills": {
+   "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": [
+    true,
+    [
+     "FAILED: saturation: 0.5 is halfway to the grey"
+    ]
+   ]
+  },
+  "old": "y + (c.g - y) * saturation,",
+  "new": "y - (c.g - y) * saturation,",
+  "why": "sign of the green deviation",
+  "sec": 2.5
+ },
+ "D8-ENSCAPE-FOG-0005#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: sigma d = 3 fades to (0.8652, 0.7801, 0.6100)"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: with sigma 0 a distant surface keeps its own colour exactly"
+    ]
+   ]
+  },
+  "old": "const double o = FogOpacity(sigma, distance), t = 1.0 - o;",
+  "new": "const double o = FogOpacity(sigma, distance), t = o;",
+  "why": "weights equal",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-FOG-0005#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: half transmittance gives the mean of surface and fog colour"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: opacity 0.5 blends the surface and the fog colour to the midpoint (0.65, 0.3, 0.7)"
+    ]
+   ]
+  },
+  "old": "surface.r * t + fogColour.r * o",
+  "new": "surface.r * t + fogColour.g * o",
+  "why": "red fog from green",
+  "sec": 3.8
+ },
+ "D8-ENSCAPE-FOG-0005#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: half transmittance gives the mean of surface and fog colour"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: opacity 0.5 blends the surface and the fog colour to the midpoint (0.65, 0.3, 0.7)"
+    ]
+   ]
+  },
+  "old": "surface.g * t + fogColour.g * o",
+  "new": "surface.g * t + fogColour.r * o",
+  "why": "green fog from red",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-FOG-0005#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: half transmittance gives the mean of surface and fog colour"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: with sigma 0 a distant surface keeps its own colour exactly"
+    ]
+   ]
+  },
+  "old": "surface.b * t + fogColour.b * o}",
+  "new": "surface.b * t + fogColour.b}",
+  "why": "blue fog without opacity",
+  "sec": 3.8
+ },
+ "D8-ENSCAPE-FOG-0005#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: half transmittance gives the mean of surface and fog colour"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: opacity 0.5 blends the surface and the fog colour to the midpoint (0.65, 0.3, 0.7)"
+    ]
+   ]
+  },
+  "old": "surface.r * t + fogColour.r * o",
+  "new": "surface.r + fogColour.r * o",
+  "why": "red surface not attenuated",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-FOG-0005#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: sigma d = 3 fades to (0.8652, 0.7801, 0.6100)"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: at distance 0 there is no fog whatever the density"
+    ]
+   ]
+  },
+  "old": "return sigma <= 0.0 ? 0.0 : 1.0 - std::exp(-sigma * std::max(distance, 0.0));",
+  "new": "return sigma <= 0.0 ? 0.0 : std::exp(-sigma * std::max(distance, 0.0));",
+  "why": "transmittance as opacity",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-FOG-0005#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: half transmittance gives the mean of surface and fog colour"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: opacity 0.5 blends the surface and the fog colour to the midpoint (0.65, 0.3, 0.7)"
+    ]
+   ]
+  },
+  "old": "1.0 - std::exp(-sigma * std::max(distance, 0.0))",
+  "new": "1.0 - std::exp(-sigma * sigma * std::max(distance, 0.0))",
+  "why": "sigma squared",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-FOG-0005#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: half transmittance gives the mean of surface and fog colour"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: opacity 0.5 blends the surface and the fog colour to the midpoint (0.65, 0.3, 0.7)"
+    ]
+   ]
+  },
+  "old": "1.0 - std::exp(-sigma * std::max(distance, 0.0))",
+  "new": "1.0 - std::exp(-sigma * std::max(distance, 0.0) * 2.0)",
+  "why": "twice the path",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-FOG-0005#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: half transmittance gives the mean of surface and fog colour"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    false,
+    []
+   ]
+  },
+  "old": "surface.g * t + fogColour.g * o",
+  "new": "surface.g * t - fogColour.g * o",
+  "why": "fog subtracted",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-FOG-0005#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    false,
+    []
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: no extinction (zero or negative sigma) gives opacity 0 at every distance"
+    ]
+   ]
+  },
+  "old": "return sigma <= 0.0 ? 0.0 :",
+  "new": "return sigma <= 0.0 ? 1.0 :",
+  "why": "no extinction means full fog",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-FOG-0005#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0005",
+  "kills": {
+   "extra::Sq8OutscapeFogHasItsOwnColour": [
+    true,
+    [
+     "FAILED: fog colour: half transmittance gives the mean of surface and fog colour"
+    ]
+   ],
+   "extra::Sq18R1FogWithoutExtinction": [
+    true,
+    [
+     "FAILED: fog: opacity 0.5 blends the surface and the fog colour to the midpoint (0.65, 0.3, 0.7)"
+    ]
+   ]
+  },
+  "old": "surface.b * t + fogColour.b * o}",
+  "new": "surface.b * t + surface.b * o}",
+  "why": "blue fog is the surface colour",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-FOG-0012#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "const Rgb3 beyond = ApplyFog(surface, farLayer.colour, farLayer.sigma, farLayer.length);",
+  "new": "const Rgb3 beyond = ApplyFog(surface, nearLayer.colour, nearLayer.sigma, nearLayer.length);",
+  "why": "near layer applied twice",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-FOG-0012#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "return ApplyFog(beyond, nearLayer.colour, nearLayer.sigma, nearLayer.length);",
+  "new": "return ApplyFog(beyond, farLayer.colour, farLayer.sigma, farLayer.length);",
+  "why": "far layer applied twice",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-FOG-0012#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "return ApplyFog(beyond, nearLayer.colour, nearLayer.sigma, nearLayer.length);",
+  "new": "return ApplyFog(surface, nearLayer.colour, nearLayer.sigma, nearLayer.length);",
+  "why": "far layer ignored",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-FOG-0012#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "const Rgb3 beyond = ApplyFog(surface, farLayer.colour, farLayer.sigma, farLayer.length);",
+  "new": "const Rgb3 beyond = surface;",
+  "why": "far layer dropped",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-FOG-0012#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "return ApplyFog(beyond, nearLayer.colour, nearLayer.sigma, nearLayer.length);",
+  "new": "return beyond;",
+  "why": "near layer dropped",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-FOG-0012#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "farLayer.colour, farLayer.sigma, farLayer.length);",
+  "new": "farLayer.colour, nearLayer.sigma, farLayer.length);",
+  "why": "far layer uses near sigma",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-FOG-0012#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: a layer with zero density changes nothing"
+    ]
+   ]
+  },
+  "old": "nearLayer.colour, nearLayer.sigma, nearLayer.length);",
+  "new": "nearLayer.colour, nearLayer.sigma, farLayer.length);",
+  "why": "near layer uses far length",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-FOG-0012#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "nearLayer.colour, nearLayer.sigma, nearLayer.length);",
+  "new": "farLayer.colour, nearLayer.sigma, nearLayer.length);",
+  "why": "near layer uses far colour",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-FOG-0012#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "const double o = FogOpacity(sigma, distance), t = 1.0 - o;",
+  "new": "const double o = FogOpacity(sigma, distance), t = 1.0;",
+  "why": "surface not attenuated",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-FOG-0012#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-FOG-0012",
+  "kills": {
+   "extra::Sq8OutscapeTwoFogLayersCompositeInOrder": [
+    true,
+    [
+     "FAILED: two fog layers: near over far gives (0.6, 0.6125, 0.625)"
+    ]
+   ]
+  },
+  "old": "farLayer.colour, farLayer.sigma, farLayer.length);",
+  "new": "farLayer.colour, farLayer.sigma, 0.0);",
+  "why": "far layer of zero length",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-GLASS-0003#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: the reference thickness gives the measured colour, zero thickness is clear"
+    ]
+   ]
+  },
+  "old": "if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, -1.0, -1.0};",
+  "new": "if (!(referenceThickness > 0.0) || thickness <= 0.0) return {-1.0, -1.0, -1.0};",
+  "why": "zero thickness refused",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-GLASS-0003#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: a negative thickness or a non-positive reference thickness is refused"
+    ]
+   ]
+  },
+  "old": "if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, -1.0, -1.0};",
+  "new": "if (referenceThickness < 0.0 || thickness < 0.0) return {-1.0, -1.0, -1.0};",
+  "why": "zero reference thickness accepted",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-GLASS-0003#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: a negative thickness or a non-positive reference thickness is refused"
+    ]
+   ]
+  },
+  "old": "if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, -1.0, -1.0};",
+  "new": "if (!(referenceThickness > 0.0)) return {-1.0, -1.0, -1.0};",
+  "why": "negative thickness accepted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-GLASS-0003#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: twice the thickness squares the colour"
+    ]
+   ]
+  },
+  "old": "const double k = thickness / referenceThickness;",
+  "new": "const double k = referenceThickness / thickness;",
+  "why": "ratio inverted",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-GLASS-0003#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: twice the thickness squares the colour"
+    ]
+   ]
+  },
+  "old": "std::pow(c, k); };",
+  "new": "std::pow(c, 1.0 / k); };",
+  "why": "exponent inverted",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-GLASS-0003#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: twice the thickness squares the colour"
+    ]
+   ]
+  },
+  "old": "std::pow(c, k); };",
+  "new": "std::pow(c, k * k); };",
+  "why": "exponent squared",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-GLASS-0003#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: an opaque channel stays opaque for t > 0, a clear channel stays clear"
+    ]
+   ]
+  },
+  "old": "(k > 0.0 ? 0.0 : 1.0)",
+  "new": "(k > 0.0 ? 1.0 : 0.0)",
+  "why": "opaque channel swapped",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-GLASS-0003#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: an opaque channel stays opaque for t > 0, a clear channel stays clear"
+    ]
+   ]
+  },
+  "old": "(k > 0.0 ? 0.0 : 1.0)",
+  "new": "(k >= 0.0 ? 0.0 : 1.0)",
+  "why": "opaque channel at zero thickness",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-GLASS-0003#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: twice the thickness squares the colour"
+    ]
+   ]
+  },
+  "old": "f(tintAtReference.g), f(tintAtReference.b)}",
+  "new": "f(tintAtReference.r), f(tintAtReference.b)}",
+  "why": "green from red",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0003#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: twice the thickness squares the colour"
+    ]
+   ]
+  },
+  "old": "f(tintAtReference.b)};\n}\n// Unpolarised",
+  "new": "f(tintAtReference.g)};\n}\n// Unpolarised",
+  "why": "blue from green",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0003#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0003",
+  "kills": {
+   "extra::Sq8OutscapeGlassTintDeepensWithThickness": [
+    true,
+    [
+     "FAILED: glass tint: a negative thickness or a non-positive reference thickness is refused"
+    ]
+   ]
+  },
+  "old": "return {-1.0, -1.0, -1.0};",
+  "new": "return {-1.0, -1.0, 1.0};",
+  "why": "refusal blue channel",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-GLASS-0006#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: a slab of zero thickness shifts nothing and a 0.5 thick one by 0.16457 (thin slabs are valid)"
+    ]
+   ]
+  },
+  "old": "if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "if (thickness <= 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "why": "zero thickness NaN",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-GLASS-0006#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: no refracted path past the critical angle, negative thickness or n <= 0 give NaN"
+    ]
+   ]
+  },
+  "old": "if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "if (!(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "why": "negative thickness accepted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-GLASS-0006#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ]
+  },
+  "old": "if (!solid) return 0.0;",
+  "new": "if (solid) return 0.0;",
+  "why": "solid flag inverted",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-GLASS-0006#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ]
+  },
+  "old": "std::sin(incidenceAngle) / ior;",
+  "new": "std::sin(incidenceAngle) * ior;",
+  "why": "Snell inverted",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-GLASS-0006#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ]
+  },
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle - r);",
+  "why": "no 1/cos r",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-GLASS-0006#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ]
+  },
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle - r) / std::cos(incidenceAngle);",
+  "why": "cos i for cos r",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-GLASS-0006#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ]
+  },
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::tan(incidenceAngle - r);",
+  "why": "tan instead of sin / cos r",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-GLASS-0006#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ]
+  },
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle + r) / std::cos(r);",
+  "why": "i + r",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-GLASS-0006#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ]
+  },
+  "old": "const double r = std::asin(sinR);",
+  "new": "const double r = std::atan(sinR);",
+  "why": "refraction angle by atan",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-GLASS-0006#10": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    false,
+    []
+   ]
+  },
+  "old": "if (std::fabs(sinR) > 1.0) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "",
+  "why": "no critical-angle guard (asin gives NaN anyway: expected equivalent)",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-GLASS-0006#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ]
+  },
+  "old": "const double sinR = std::sin(incidenceAngle) / ior;",
+  "new": "const double sinR = std::sin(incidenceAngle) / ior / 2.0;",
+  "why": "refraction halved",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-GLASS-0013#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: no interface is transparent, a negative count is refused"
+    ]
+   ]
+  },
+  "old": "if (count < 0) return {-1.0, -1.0};",
+  "new": "if (count <= 0) return {-1.0, -1.0};",
+  "why": "zero interfaces refused",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-GLASS-0013#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: no interface is transparent, a negative count is refused"
+    ]
+   ]
+  },
+  "old": "if (count < 0) return {-1.0, -1.0};",
+  "new": "",
+  "why": "negative count accepted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-GLASS-0013#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy"
+    ]
+   ]
+  },
+  "old": "for (int i = 0; i < count; ++i) {",
+  "new": "for (int i = 0; i <= count; ++i) {",
+  "why": "one interface too many",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0013#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy"
+    ]
+   ]
+  },
+  "old": "for (int i = 0; i < count; ++i) {",
+  "new": "for (int i = 1; i < count; ++i) {",
+  "why": "one interface too few",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0013#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy"
+    ]
+   ]
+  },
+  "old": "const double den = 1.0 - rt.reflected * r;",
+  "new": "const double den = 1.0 - r;",
+  "why": "inter-reflection of the stack lost",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-GLASS-0013#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy"
+    ]
+   ]
+  },
+  "old": "rt.reflected + rt.transmitted * rt.transmitted * r / den;",
+  "new": "rt.reflected + rt.transmitted * r / den;",
+  "why": "T^2 -> T",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-GLASS-0013#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy"
+    ]
+   ]
+  },
+  "old": "rt.transmitted * (1.0 - r) / den;",
+  "new": "rt.transmitted * (1.0 - r);",
+  "why": "transmittance without the bounce term",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-GLASS-0013#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy"
+    ]
+   ]
+  },
+  "old": "double reflected = 0.0, transmitted = 1.0; };",
+  "new": "double reflected = 0.0, transmitted = 0.0; };",
+  "why": "no interface transmits nothing",
+  "sec": 5.3
+ },
+ "D8-ENSCAPE-GLASS-0013#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: r 0.04 and 0.25 combine to 3/11 reflected, 8/11 transmitted, in either order"
+    ]
+   ]
+  },
+  "old": "return r1 + (1.0 - r1) * (1.0 - r1) * r2 / (1.0 - r1 * r2); }",
+  "new": "return r1 + (1.0 - r1) * (1.0 - r1) * r2; }",
+  "why": "two-interface reflectance without bounces",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-GLASS-0013#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: r 0.04 and 0.25 combine to 3/11 reflected, 8/11 transmitted, in either order"
+    ]
+   ]
+  },
+  "old": "return r1 + (1.0 - r1) * (1.0 - r1) * r2 / (1.0 - r1 * r2); }",
+  "new": "return r1 + (1.0 - r1) * r2 / (1.0 - r1 * r2); }",
+  "why": "two-interface reflectance with (1-r1) once",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0013#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: r 0.04 and 0.25 combine to 3/11 reflected, 8/11 transmitted, in either order"
+    ]
+   ]
+  },
+  "old": "return (1.0 - r1) * (1.0 - r2) / (1.0 - r1 * r2); }",
+  "new": "return (1.0 - r1) * (1.0 - r2); }",
+  "why": "transmittance without bounces",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-GLASS-0013#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy"
+    ]
+   ]
+  },
+  "old": "const double nt = rt.transmitted * (1.0 - r) / den;",
+  "new": "const double nt = rt.transmitted * (1.0 - r) / (1.0 - r);",
+  "why": "transmittance of an interface forgotten",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0013#13": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0013",
+  "kills": {
+   "extra::Sq8OutscapeGlassUnitInterReflection": [
+    true,
+    [
+     "FAILED: glass unit: N = 1 .. 8 identical interfaces follow N r / (1 + (N-1) r) and conserve energy"
+    ]
+   ]
+  },
+  "old": "const double nr = rt.reflected + rt.transmitted * rt.transmitted * r / den;",
+  "new": "const double nr = rt.transmitted * rt.transmitted * r / den;",
+  "why": "earlier reflection dropped",
+  "sec": 4.9
+ },
+ "D8-ENSCAPE-LIGHT-0008#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: a dark disc gives 0 lux and a dim disc (L 0.5) gives 0.15708 lux (small luminances are not refused)"
+    ]
+   ]
+  },
+  "old": "if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "new": "if (luminance <= 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "why": "dark disc refused",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0008#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: touching the disc gives pi L, r = d gives pi L / 2"
+    ]
+   ]
+  },
+  "old": "if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "new": "if (luminance < 0.0 || !(radius > 0.0) || distance <= 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "why": "touching disc refused",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0008#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: negative luminance, zero radius and negative distance are refused"
+    ]
+   ]
+  },
+  "old": "if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "new": "if (luminance < 0.0 || !(radius >= 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "why": "zero radius accepted",
+  "sec": 4.9
+ },
+ "D8-ENSCAPE-LIGHT-0008#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: a dark disc gives 0 lux and a dim disc (L 0.5) gives 0.15708 lux (small luminances are not refused)"
+    ]
+   ]
+  },
+  "old": "if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "new": "if (luminance < 1.0 || !(radius > 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "why": "dim disc refused",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0008#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: negative luminance, zero radius and negative distance are refused"
+    ]
+   ]
+  },
+  "old": "if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "new": "if (!(radius > 0.0) || distance < 0.0) return -1.0;\n  return kShadePi * luminance * radius * radius / (radius",
+  "why": "negative luminance accepted",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-LIGHT-0008#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux"
+    ]
+   ]
+  },
+  "old": "/ (radius * radius + distance * distance);",
+  "new": "/ (radius * radius - distance * distance);",
+  "why": "denominator sign",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0008#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux"
+    ]
+   ]
+  },
+  "old": "/ (radius * radius + distance * distance);",
+  "new": "/ (radius + distance * distance);",
+  "why": "denominator without r^2",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-LIGHT-0008#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux"
+    ]
+   ]
+  },
+  "old": "/ (radius * radius + distance * distance);",
+  "new": "/ (radius * radius + distance);",
+  "why": "denominator d not squared",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0008#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux"
+    ]
+   ]
+  },
+  "old": "return kShadePi * luminance * radius * radius / (radius",
+  "new": "return kShadePi * luminance * radius / (radius",
+  "why": "numerator r not squared",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0008#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux"
+    ]
+   ]
+  },
+  "old": "return kShadePi * luminance * radius * radius / (radius",
+  "new": "return luminance * radius * radius / (radius",
+  "why": "pi forgotten",
+  "sec": 5.2
+ },
+ "D8-ENSCAPE-LIGHT-0008#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux"
+    ]
+   ]
+  },
+  "old": "return kShadePi * luminance * radius * radius / (radius",
+  "new": "return 2.0 * kShadePi * luminance * radius * radius / (radius",
+  "why": "twice the illuminance",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-LIGHT-0008#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0008",
+  "kills": {
+   "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": [
+    true,
+    [
+     "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux"
+    ]
+   ]
+  },
+  "old": "/ (radius * radius + distance * distance);",
+  "new": "/ (distance * distance);",
+  "why": "point source formula",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0009#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm"
+    ]
+   ]
+  },
+  "old": "{ return kShadePi * luminance * radius * radius; }",
+  "new": "{ return 4.0 * kShadePi * luminance * radius * radius; }",
+  "why": "surface area for projected area",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0009#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm"
+    ]
+   ]
+  },
+  "old": "{ return kShadePi * luminance * radius * radius; }",
+  "new": "{ return kShadePi * luminance * radius; }",
+  "why": "projected area linear in r",
+  "sec": 5.2
+ },
+ "D8-ENSCAPE-LIGHT-0009#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm"
+    ]
+   ]
+  },
+  "old": "4.0 * kShadePi * SphereLightIntensity(luminance, radius)",
+  "new": "2.0 * kShadePi * SphereLightIntensity(luminance, radius)",
+  "why": "hemisphere flux",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0009#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm"
+    ]
+   ]
+  },
+  "old": "4.0 * kShadePi * SphereLightIntensity(luminance, radius)",
+  "new": "kShadePi * SphereLightIntensity(luminance, radius)",
+  "why": "pi instead of 4 pi flux",
+  "sec": 4.9
+ },
+ "D8-ENSCAPE-LIGHT-0009#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: a distance at or inside the radius, a zero radius and a negative luminance are refused"
+    ]
+   ]
+  },
+  "old": "!(distance > radius)) return -1.0;",
+  "new": "!(distance >= radius)) return -1.0;",
+  "why": "receiver on the surface accepted",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0009#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: a distance at or inside the radius, a zero radius and a negative luminance are refused"
+    ]
+   ]
+  },
+  "old": "!(distance > radius)) return -1.0;",
+  "new": "!(distance > 0.0)) return -1.0;",
+  "why": "receiver inside the sphere accepted",
+  "sec": 5.2
+ },
+ "D8-ENSCAPE-LIGHT-0009#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere"
+    ]
+   ]
+  },
+  "old": "SphereLightIntensity(luminance, radius) / (distance * distance);",
+  "new": "SphereLightIntensity(luminance, radius) / distance;",
+  "why": "inverse law linear",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0009#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere"
+    ]
+   ]
+  },
+  "old": "SphereLightIntensity(luminance, radius) / (distance * distance);",
+  "new": "SphereLightFlux(luminance, radius) / (distance * distance);",
+  "why": "flux instead of intensity",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0009#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: a dark sphere gives 0 lux and a dim one (L 0.5) 0.062832 lux (small luminances are not refused)"
+    ]
+   ]
+  },
+  "old": "if (luminance < 0.0 || !(radius > 0.0) || !(distance > radius))",
+  "new": "if (luminance <= 0.0 || !(radius > 0.0) || !(distance > radius))",
+  "why": "dark sphere refused",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-LIGHT-0009#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: a distance at or inside the radius, a zero radius and a negative luminance are refused"
+    ]
+   ]
+  },
+  "old": "if (luminance < 0.0 || !(radius > 0.0) || !(distance > radius))",
+  "new": "if (luminance < 0.0 || !(radius >= 0.0) || !(distance > radius))",
+  "why": "zero radius accepted (distance > 0 = radius)",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0009#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: a distance at or inside the radius, a zero radius and a negative luminance are refused"
+    ]
+   ]
+  },
+  "old": "if (luminance < 0.0 || !(radius > 0.0) || !(distance > radius))",
+  "new": "if (!(radius > 0.0) || !(distance > radius))",
+  "why": "negative luminance accepted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0009#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0009",
+  "kills": {
+   "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": [
+    true,
+    [
+     "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere"
+    ]
+   ]
+  },
+  "old": "SphereLightIntensity(luminance, radius) / (distance * distance);",
+  "new": "SphereLightIntensity(luminance, radius) / (distance * distance - radius * radius);",
+  "why": "solid-angle correction wrongly applied",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-LIGHT-0013#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: watts times efficacy is lumens (100 W at 15 lm/W is 1500 lm)"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    false,
+    []
+   ]
+  },
+  "old": "(watts < 0.0 || !(efficacyLmPerW > 0.0)) ? -1.0 : watts * efficacyLmPerW;",
+  "new": "(watts <= 0.0 || !(efficacyLmPerW > 0.0)) ? -1.0 : watts * efficacyLmPerW;",
+  "why": "zero watts refused",
+  "sec": 3.8
+ },
+ "D8-ENSCAPE-LIGHT-0013#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: negative values, a zero or negative efficacy and a cone wider than 360 degrees are refused"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: negative watts, a cone beyond 360 degrees and a zero efficacy are refused for watts too"
+    ]
+   ]
+  },
+  "old": "(watts < 0.0 || !(efficacyLmPerW > 0.0)) ? -1.0 : watts * efficacyLmPerW;",
+  "new": "(watts < 0.0 || efficacyLmPerW < 0.0) ? -1.0 : watts * efficacyLmPerW;",
+  "why": "zero efficacy accepted",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0013#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: watts times efficacy is lumens (100 W at 15 lm/W is 1500 lm)"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: 60 W at 12 lm/W in a 60 degree cone is 720 lm / 0.84179 sr = 855.3 cd"
+    ]
+   ]
+  },
+  "old": "(watts < 0.0 || !(efficacyLmPerW > 0.0)) ? -1.0 : watts * efficacyLmPerW;",
+  "new": "(watts < 0.0 || !(efficacyLmPerW > 0.0)) ? -1.0 : watts / efficacyLmPerW;",
+  "why": "watts divided by efficacy",
+  "sec": 5.4
+ },
+ "D8-ENSCAPE-LIGHT-0013#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: watts times efficacy is lumens (100 W at 15 lm/W is 1500 lm)"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: 60 W at 12 lm/W in a 60 degree cone is 720 lm / 0.84179 sr = 855.3 cd"
+    ]
+   ]
+  },
+  "old": "(watts < 0.0 || !(efficacyLmPerW > 0.0)) ? -1.0 : watts * efficacyLmPerW;",
+  "new": "(watts < 0.0 || !(efficacyLmPerW > 0.0)) ? -1.0 : watts + efficacyLmPerW;",
+  "why": "watts plus efficacy",
+  "sec": 4.8
+ },
+ "D8-ENSCAPE-LIGHT-0013#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: zero strengths are valid (0 cd), small ones are not refused (0.5 W at 1 lm/W is 0.0398 cd), the sphere is the default spread"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    false,
+    []
+   ]
+  },
+  "old": "if (lumens < 0.0) return -1.0;",
+  "new": "if (lumens <= 0.0) return -1.0;",
+  "why": "zero lumens refused",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0013#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: 1500 lm over the sphere is 119.366 cd"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: the same watts without a cone use the whole sphere (79.577 cd)"
+    ]
+   ]
+  },
+  "old": "if (coneAngle <= 0.0) return lumens / (4.0 * kShadePi);",
+  "new": "if (coneAngle <= 0.0) return lumens / (2.0 * kShadePi);",
+  "why": "hemisphere for the bare lumen",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0013#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: 1500 lm over the sphere is 119.366 cd"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: the same watts without a cone use the whole sphere (79.577 cd)"
+    ]
+   ]
+  },
+  "old": "if (coneAngle <= 0.0) return lumens / (4.0 * kShadePi);",
+  "new": "if (coneAngle <= 0.0) return lumens / kShadePi;",
+  "why": "pi for the bare lumen",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0013#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: a 0.5 rad cone gives 511.957 cd per 100 lm, a 360 degree cone is the whole sphere, and watts without an efficacy are refused"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    false,
+    []
+   ]
+  },
+  "old": "if (coneAngle > 2.0 * kShadePi) return -1.0;",
+  "new": "if (coneAngle >= 2.0 * kShadePi) return -1.0;",
+  "why": "full sphere cone refused",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0013#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: negative values, a zero or negative efficacy and a cone wider than 360 degrees are refused"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: negative watts, a cone beyond 360 degrees and a zero efficacy are refused for watts too"
+    ]
+   ]
+  },
+  "old": "if (coneAngle > 2.0 * kShadePi) return -1.0;",
+  "new": "",
+  "why": "over-wide cone accepted",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0013#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: 800 lm in a 60 degree cone is 950.359 cd, 1000 lm in a hemisphere 159.155 cd"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: 60 W at 12 lm/W in a 60 degree cone is 720 lm / 0.84179 sr = 855.3 cd"
+    ]
+   ]
+  },
+  "old": "(1.0 - std::cos(coneAngle / 2.0))",
+  "new": "(1.0 - std::cos(coneAngle))",
+  "why": "full angle in the solid angle",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-LIGHT-0013#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: 800 lm in a 60 degree cone is 950.359 cd, 1000 lm in a hemisphere 159.155 cd"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: 60 W at 12 lm/W in a 60 degree cone is 720 lm / 0.84179 sr = 855.3 cd"
+    ]
+   ]
+  },
+  "old": "(1.0 - std::cos(coneAngle / 2.0))",
+  "new": "(1.0 + std::cos(coneAngle / 2.0))",
+  "why": "cap sign",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-LIGHT-0013#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: 800 lm in a 60 degree cone is 950.359 cd, 1000 lm in a hemisphere 159.155 cd"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: 60 W at 12 lm/W in a 60 degree cone is 720 lm / 0.84179 sr = 855.3 cd"
+    ]
+   ]
+  },
+  "old": "lumens / (2.0 * kShadePi * (1.0 - std::cos(coneAngle / 2.0)))",
+  "new": "lumens / (kShadePi * (1.0 - std::cos(coneAngle / 2.0)))",
+  "why": "solid angle without the 2",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0013#13": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: zero strengths are valid (0 cd), small ones are not refused (0.5 W at 1 lm/W is 0.0398 cd), the sphere is the default spread"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    false,
+    []
+   ]
+  },
+  "old": "if (value < 0.0) return -1.0;\n  switch",
+  "new": "if (value <= 0.0) return -1.0;\n  switch",
+  "why": "zero strength refused",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-LIGHT-0013#14": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: a candela value passes through unchanged"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    false,
+    []
+   ]
+  },
+  "old": "case StrengthUnit::Candela: return value;",
+  "new": "case StrengthUnit::Candela: return value / 2.0;",
+  "why": "candela halved",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-LIGHT-0013#15": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: zero strengths are valid (0 cd), small ones are not refused (0.5 W at 1 lm/W is 0.0398 cd), the sphere is the default spread"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    false,
+    []
+   ]
+  },
+  "old": "return lm < 0.0 ? -1.0 : CandelaFromLumens(lm, coneAngle);",
+  "new": "return lm <= 0.0 ? -1.0 : CandelaFromLumens(lm, coneAngle);",
+  "why": "zero watts refused",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0013#16": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: 800 lm in a 60 degree cone is 950.359 cd, 1000 lm in a hemisphere 159.155 cd"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    false,
+    []
+   ]
+  },
+  "old": "case StrengthUnit::Lumens: return CandelaFromLumens(value, coneAngle);",
+  "new": "case StrengthUnit::Lumens: return CandelaFromLumens(value);",
+  "why": "cone ignored for lumens",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-LIGHT-0013#17": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    false,
+    []
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: 60 W at 12 lm/W in a 60 degree cone is 720 lm / 0.84179 sr = 855.3 cd"
+    ]
+   ]
+  },
+  "old": "return lm < 0.0 ? -1.0 : CandelaFromLumens(lm, coneAngle);",
+  "new": "return lm < 0.0 ? -1.0 : CandelaFromLumens(lm);",
+  "why": "cone ignored for watts",
+  "sec": 3.8
+ },
+ "D8-ENSCAPE-LIGHT-0013#18": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    true,
+    [
+     "FAILED: units: 60 W at 12 lm/W is 720 lm = 180/pi = 57.2958 cd"
+    ]
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    true,
+    [
+     "FAILED: units: 60 W at 12 lm/W in a 60 degree cone is 720 lm / 0.84179 sr = 855.3 cd"
+    ]
+   ]
+  },
+  "old": "const double lm = LumensFromWatts(value, efficacyLmPerW);",
+  "new": "const double lm = LumensFromWatts(value, 1.0);",
+  "why": "efficacy ignored",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-LIGHT-0013#19": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-LIGHT-0013",
+  "kills": {
+   "extra::Sq8OutscapeLightStrengthUnits": [
+    false,
+    []
+   ],
+   "extra::Sq18R1WattsInAConeUse": [
+    false,
+    []
+   ]
+  },
+  "old": "return lm < 0.0 ? -1.0 : CandelaFromLumens(lm, coneAngle);",
+  "new": "return CandelaFromLumens(lm, coneAngle);",
+  "why": "refused watts not propagated",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-LIGHT-0014#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: values outside 0..100 are clamped"
+    ]
+   ]
+  },
+  "old": "std::min(100.0, std::max(0.0, percent))",
+  "new": "std::max(0.0, percent)",
+  "why": "no upper clamp",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-LIGHT-0014#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: values outside 0..100 are clamped"
+    ]
+   ]
+  },
+  "old": "std::min(100.0, std::max(0.0, percent))",
+  "new": "std::min(100.0, percent)",
+  "why": "no lower clamp",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0014#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: 0, 100, 50, 37.5 and 25 percent of 800 cd"
+    ]
+   ]
+  },
+  "old": "/ 100.0; }\n\n// Width",
+  "new": "/ 50.0; }\n\n// Width",
+  "why": "percent of 50",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-LIGHT-0014#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: 0, 100, 50, 37.5 and 25 percent of 800 cd"
+    ]
+   ]
+  },
+  "old": "return intensity * std::min(100.0, std::max(0.0, percent)) / 100.0;",
+  "new": "return intensity + std::min(100.0, std::max(0.0, percent)) / 100.0;",
+  "why": "additive",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-LIGHT-0014#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: 0, 100, 50, 37.5 and 25 percent of 800 cd"
+    ]
+   ]
+  },
+  "old": "return intensity * std::min(100.0, std::max(0.0, percent)) / 100.0;",
+  "new": "return intensity * std::min(100.0, std::max(0.0, percent)) * std::min(100.0, std::max(0.0, percent)) / 10000.0;",
+  "why": "squared curve",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-LIGHT-0014#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: 0, 100, 50, 37.5 and 25 percent of 800 cd"
+    ]
+   ]
+  },
+  "old": "std::max(0.0, percent)",
+  "new": "std::max(1.0, percent)",
+  "why": "floor at 1 percent",
+  "sec": 3.5
+ },
+ "D8-ENSCAPE-LIGHT-0014#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: 0, 100, 50, 37.5 and 25 percent of 800 cd"
+    ]
+   ]
+  },
+  "old": "std::min(100.0, std::max",
+  "new": "std::min(99.0, std::max",
+  "why": "cap at 99 percent",
+  "sec": 3.8
+ },
+ "D8-ENSCAPE-LIGHT-0014#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: values outside 0..100 are clamped"
+    ]
+   ]
+  },
+  "old": "std::min(100.0, std::max",
+  "new": "std::min(200.0, std::max",
+  "why": "cap at 200 percent",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-LIGHT-0014#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0014",
+  "kills": {
+   "extra::Sq8OutscapeDimmingIsLinear": [
+    true,
+    [
+     "FAILED: dimming: 0, 100, 50, 37.5 and 25 percent of 800 cd"
+    ]
+   ]
+  },
+  "old": "return intensity * std::min",
+  "new": "return std::min",
+  "why": "intensity not multiplied",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0016#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: a point source or a receiver at the occluder gives a hard edge (width 0)"
+    ]
+   ]
+  },
+  "old": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0",
+  "new": "if (distanceBehindOccluder <= 0.0 || angularSize < 0.0",
+  "why": "zero distance refused",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-LIGHT-0016#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: a point source or a receiver at the occluder gives a hard edge (width 0)"
+    ]
+   ]
+  },
+  "old": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0",
+  "new": "if (distanceBehindOccluder < 0.0 || angularSize <= 0.0",
+  "why": "point source refused",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-LIGHT-0016#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: negative distance, negative angle and angles of 180 degrees or more are refused"
+    ]
+   ]
+  },
+  "old": "!(angularSize < kShadePi)) return -1.0;",
+  "new": "!(angularSize <= kShadePi)) return -1.0;",
+  "why": "180 degrees accepted",
+  "sec": 3.4
+ },
+ "D8-ENSCAPE-LIGHT-0016#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: negative distance, negative angle and angles of 180 degrees or more are refused"
+    ]
+   ]
+  },
+  "old": "!(angularSize < kShadePi)) return -1.0;",
+  "new": "!(angularSize < 2.0 * kShadePi)) return -1.0;",
+  "why": "over 180 degrees accepted",
+  "sec": 3.6
+ },
+ "D8-ENSCAPE-LIGHT-0016#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: negative distance, negative angle and angles of 180 degrees or more are refused"
+    ]
+   ]
+  },
+  "old": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0",
+  "new": "if (angularSize < 0.0",
+  "why": "negative distance accepted",
+  "sec": 3.4
+ },
+ "D8-ENSCAPE-LIGHT-0016#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "why": "factor 2 missing",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-LIGHT-0016#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * std::tan(angularSize);",
+  "why": "full angle tangent",
+  "sec": 3.6
+ },
+ "D8-ENSCAPE-LIGHT-0016#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * std::sin(angularSize / 2.0);",
+  "why": "sine for tangent",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-LIGHT-0016#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * (angularSize / 2.0);",
+  "why": "small-angle approximation",
+  "sec": 3.5
+ },
+ "D8-ENSCAPE-LIGHT-0016#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 / distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "why": "distance inverted",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-LIGHT-0016#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-LIGHT-0016",
+  "kills": {
+   "extra::Sq8OutscapePenumbraWidthFromAngularSize": [
+    true,
+    [
+     "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 3.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "why": "factor 3",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-MATERIAL-0002#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: out-of-range codes (alpha too) clamp to 0 and 255"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    false,
+    []
+   ]
+  },
+  "old": "const double c = std::min(255, std::max(0, code)) / 255.0;",
+  "new": "const double c = std::max(0, code) / 255.0;",
+  "why": "code not clamped above",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0002#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: out-of-range codes (alpha too) clamp to 0 and 255"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    false,
+    []
+   ]
+  },
+  "old": "const double c = std::min(255, std::max(0, code)) / 255.0;",
+  "new": "const double c = std::min(255, code) / 255.0;",
+  "why": "code not clamped below",
+  "sec": 3.6
+ },
+ "D8-ENSCAPE-MATERIAL-0002#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a data texel (10, 128, 200, 90) is read as code / 255 in every channel, blue included"
+    ]
+   ]
+  },
+  "old": "if (kind == TextureKind::Data) return c;",
+  "new": "if (kind != TextureKind::Data) return c;",
+  "why": "kinds exchanged",
+  "sec": 3.8
+ },
+ "D8-ENSCAPE-MATERIAL-0002#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a colour texel (200, 128, 10, 90) decodes each channel in place and leaves alpha raw"
+    ]
+   ]
+  },
+  "old": "return c <= 0.04045 ? c / 12.92 :",
+  "new": "return c <= 0.04045 ? c / 12.0 :",
+  "why": "linear slope 12",
+  "sec": 3.5
+ },
+ "D8-ENSCAPE-MATERIAL-0002#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: code 11 is just past the linear toe and uses the power branch"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    false,
+    []
+   ]
+  },
+  "old": "return c <= 0.04045 ? c / 12.92 :",
+  "new": "return c <= 0.1 ? c / 12.92 :",
+  "why": "linear segment too long",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-MATERIAL-0002#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a colour texel (200, 128, 10, 90) decodes each channel in place and leaves alpha raw"
+    ]
+   ]
+  },
+  "old": "std::pow((c + 0.055) / 1.055, 2.4);",
+  "new": "std::pow(c, 2.2);",
+  "why": "gamma 2.2",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-MATERIAL-0002#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a colour texel (200, 128, 10, 90) decodes each channel in place and leaves alpha raw"
+    ]
+   ]
+  },
+  "old": "std::pow((c + 0.055) / 1.055, 2.4);",
+  "new": "std::pow((c + 0.055) / 1.055, 2.2);",
+  "why": "exponent 2.2",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-MATERIAL-0002#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a colour texel (200, 128, 10, 90) decodes each channel in place and leaves alpha raw"
+    ]
+   ]
+  },
+  "old": "std::pow((c + 0.055) / 1.055, 2.4);",
+  "new": "std::pow((c + 0.055) / 1.055, 1.0 / 2.4);",
+  "why": "encoding instead of decoding",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-MATERIAL-0002#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: alpha is coverage, not decoded"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a colour texel (200, 128, 10, 90) decodes each channel in place and leaves alpha raw"
+    ]
+   ]
+  },
+  "old": "std::min(255, std::max(0, a)) / 255.0};",
+  "new": "TexelChannelToShading(a, kind)};",
+  "why": "alpha decoded as colour",
+  "sec": 3.6
+ },
+ "D8-ENSCAPE-MATERIAL-0002#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a colour texel (200, 128, 10, 90) decodes each channel in place and leaves alpha raw"
+    ]
+   ]
+  },
+  "old": "TexelChannelToShading(g, kind)",
+  "new": "TexelChannelToShading(g, TextureKind::Data)",
+  "why": "green always raw",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-MATERIAL-0002#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a data texel (10, 128, 200, 90) is read as code / 255 in every channel, blue included"
+    ]
+   ]
+  },
+  "old": "TexelChannelToShading(r, kind)",
+  "new": "TexelChannelToShading(b, kind)",
+  "why": "red from blue",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-MATERIAL-0002#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    false,
+    []
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a data texel (10, 128, 200, 90) is read as code / 255 in every channel, blue included"
+    ]
+   ]
+  },
+  "old": "TexelChannelToShading(b, kind)",
+  "new": "TexelChannelToShading(b, TextureKind::Colour)",
+  "why": "blue always decoded",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-MATERIAL-0002#13": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0002",
+  "kills": {
+   "extra::Sq8OutscapeColourTexturesDecodedDataTexturesRaw": [
+    true,
+    [
+     "FAILED: texture: colour codes 128, 10 and 200 decode to 0.215861, 0.003035 and 0.577580"
+    ]
+   ],
+   "extra::Sq18R1TextureKindsApplyToEveryChannel": [
+    true,
+    [
+     "FAILED: texture: a colour texel (200, 128, 10, 90) decodes each channel in place and leaves alpha raw"
+    ]
+   ]
+  },
+  "old": "std::pow((c + 0.055) / 1.055, 2.4);",
+  "new": "std::pow((c + 0.055) / 1.055, 2.4) * 0.99;",
+  "why": "decode gain",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0003#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a * tint.r}",
+  "why": "alpha tinted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0003#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r + tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "why": "red added",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0003#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r, t.g * tint.r, t.b * tint.b, t.a}",
+  "why": "green by red tint",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0003#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r, t.g * tint.g, t.b * tint.g, t.a}",
+  "why": "blue by green tint",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0003#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "why": "red untinted",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-MATERIAL-0003#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: each channel has its own factor"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r, t.g, t.b * tint.b, t.a}",
+  "why": "green untinted",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-MATERIAL-0003#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r, t.g * tint.g, t.b, t.a}",
+  "why": "blue untinted",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0003#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, 1.0}",
+  "why": "alpha reset",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0003#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a * 0.5}",
+  "why": "alpha halved",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-MATERIAL-0003#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: each channel has its own factor"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r, t.g * tint.g, t.b * tint.b * tint.b, t.a}",
+  "why": "blue tint squared",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0003#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0003",
+  "kills": {
+   "extra::Sq8OutscapeTintMultipliesTexturePerChannel": [
+    true,
+    [
+     "FAILED: tint: (0.8, 0.5, 0.25) times (0.5, 1, 0) is (0.4, 0.5, 0) with alpha 0.7"
+    ]
+   ]
+  },
+  "old": "{t.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "new": "{t.r * tint.r * tint.r, t.g * tint.g, t.b * tint.b, t.a}",
+  "why": "red tint squared",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-MATERIAL-0004#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: a black map gives 0, white times 1 gives 1, products above 1 clamp to 1, negative ones to 0"
+    ]
+   ]
+  },
+  "old": "const double p = SafeClamp01(roughnessValue * roughnessMap);",
+  "new": "const double p = roughnessValue * roughnessMap;",
+  "why": "no clamp",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0004#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: 0.5 x 0.8 gives alpha 0.16, 1 x 0.5 gives 0.25, 0.6 x white gives 0.36"
+    ]
+   ]
+  },
+  "old": "const double p = SafeClamp01(roughnessValue * roughnessMap);",
+  "new": "const double p = SafeClamp01(roughnessValue + roughnessMap);",
+  "why": "sum for product",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0004#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: 0.5 x 0.8 gives alpha 0.16, 1 x 0.5 gives 0.25, 0.6 x white gives 0.36"
+    ]
+   ]
+  },
+  "old": "const double p = SafeClamp01(roughnessValue * roughnessMap);",
+  "new": "const double p = SafeClamp01(roughnessValue);",
+  "why": "map ignored",
+  "sec": 5.3
+ },
+ "D8-ENSCAPE-MATERIAL-0004#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: 0.5 x 0.8 gives alpha 0.16, 1 x 0.5 gives 0.25, 0.6 x white gives 0.36"
+    ]
+   ]
+  },
+  "old": "const double p = SafeClamp01(roughnessValue * roughnessMap);",
+  "new": "const double p = SafeClamp01(roughnessMap);",
+  "why": "value ignored",
+  "sec": 6.2
+ },
+ "D8-ENSCAPE-MATERIAL-0004#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: 0.5 x 0.8 gives alpha 0.16, 1 x 0.5 gives 0.25, 0.6 x white gives 0.36"
+    ]
+   ]
+  },
+  "old": "const double p = SafeClamp01(roughnessValue * roughnessMap);",
+  "new": "const double p = SafeClamp01(roughnessValue * roughnessValue);",
+  "why": "map replaced by the value",
+  "sec": 6.3
+ },
+ "D8-ENSCAPE-MATERIAL-0004#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: 0.5 x 0.8 gives alpha 0.16, 1 x 0.5 gives 0.25, 0.6 x white gives 0.36"
+    ]
+   ]
+  },
+  "old": "return p * p;\n}\n// Reflectance",
+  "new": "return p;\n}\n// Reflectance",
+  "why": "not squared",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0004#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: 0.5 x 0.8 gives alpha 0.16, 1 x 0.5 gives 0.25, 0.6 x white gives 0.36"
+    ]
+   ]
+  },
+  "old": "return p * p;\n}\n// Reflectance",
+  "new": "return p * p * p;\n}\n// Reflectance",
+  "why": "cubed",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0004#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: a black map gives 0, white times 1 gives 1, products above 1 clamp to 1, negative ones to 0"
+    ]
+   ]
+  },
+  "old": "return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);",
+  "new": "return v < 0.0 ? 0.0 : (v > 1.0 ? v : v);",
+  "why": "no upper clamp",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-MATERIAL-0004#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: a black map gives 0, white times 1 gives 1, products above 1 clamp to 1, negative ones to 0"
+    ]
+   ]
+  },
+  "old": "return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);",
+  "new": "return v < 0.0 ? v : (v > 1.0 ? 1.0 : v);",
+  "why": "no lower clamp",
+  "sec": 5.1
+ },
+ "D8-ENSCAPE-MATERIAL-0004#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: a black map gives 0, white times 1 gives 1, products above 1 clamp to 1, negative ones to 0"
+    ]
+   ]
+  },
+  "old": "return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);",
+  "new": "return v < 0.0 ? 0.0 : (v > 2.0 ? 1.0 : v);",
+  "why": "upper clamp threshold wrong",
+  "sec": 5.2
+ },
+ "D8-ENSCAPE-MATERIAL-0004#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0004",
+  "kills": {
+   "extra::Sq8OutscapeRoughnessValueMultipliesMapAndIsSquared": [
+    true,
+    [
+     "FAILED: roughness: a black map gives 0, white times 1 gives 1, products above 1 clamp to 1, negative ones to 0"
+    ]
+   ]
+  },
+  "old": "return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);",
+  "new": "return v < 0.0 ? 1.0 : (v > 1.0 ? 1.0 : v);",
+  "why": "negative clamps to 1",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0005#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: a value above 1 acts as 1 (0.08 for a non-metal)"
+    ]
+   ]
+  },
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.04 * SafeClamp01(specular);",
+  "why": "dielectric constant 0.04",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0005#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    false,
+    []
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: a value above 1 acts as 1 (0.08 for a non-metal)"
+    ]
+   ]
+  },
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.08 * specular;",
+  "why": "specular not clamped",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0005#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: a negative value acts as 0 (no reflectance)"
+    ]
+   ]
+  },
+  "old": "d = 0.08 * SafeClamp01(specular);",
+  "new": "d = 0.08;",
+  "why": "specular ignored",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-MATERIAL-0005#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: metallic outside 0..1 clamps"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    false,
+    []
+   ]
+  },
+  "old": "const double m = SafeClamp01(metallic)",
+  "new": "const double m = metallic",
+  "why": "metallic not clamped",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-MATERIAL-0005#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a non-metal reflects 4 percent in every channel regardless of its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: a value above 1 acts as 1 (0.08 for a non-metal)"
+    ]
+   ]
+  },
+  "old": "return {d * (1.0 - m) + baseColour.r * m,",
+  "new": "return {d * (1.0 - m) + baseColour.r,",
+  "why": "red metal not weighted",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0005#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a fully metallic surface reflects its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: half metallic at specular 1 blends 0.08 and the base colour to (0.49, 0.29, 0.14)"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.g * m,",
+  "new": "d * (1.0 - m) + baseColour.r * m,",
+  "why": "green from red",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-MATERIAL-0005#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a fully metallic surface reflects its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: half metallic at specular 1 blends 0.08 and the base colour to (0.49, 0.29, 0.14)"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.b * m};",
+  "new": "d + baseColour.b * m};",
+  "why": "blue dielectric not weighted",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-MATERIAL-0005#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a fully metallic surface reflects its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: a value above 1 acts as 1 (0.08 for a non-metal)"
+    ]
+   ]
+  },
+  "old": "return {d * (1.0 - m) + baseColour.r * m,",
+  "new": "return {d * m + baseColour.r * m,",
+  "why": "red dielectric weight m",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0005#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a fully metallic surface reflects its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: half metallic at specular 1 blends 0.08 and the base colour to (0.49, 0.29, 0.14)"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.b * m};",
+  "new": "d * (1.0 - m) + baseColour.g * m};",
+  "why": "blue from green",
+  "sec": 5.0
+ },
+ "D8-ENSCAPE-MATERIAL-0005#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a fully metallic surface reflects its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: half metallic at specular 1 blends 0.08 and the base colour to (0.49, 0.29, 0.14)"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.g * m,",
+  "new": "d * (1.0 - m) - baseColour.g * m,",
+  "why": "green metal subtracted",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0005#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0005",
+  "kills": {
+   "extra::Sq8OutscapeMetalReflectsBaseColourNonMetalFourPercent": [
+    true,
+    [
+     "FAILED: F0: a fully metallic surface reflects its base colour"
+    ]
+   ],
+   "extra::Sq18R1SpecularControlStaysInItsRange": [
+    true,
+    [
+     "FAILED: specular: a value above 1 acts as 1 (0.08 for a non-metal)"
+    ]
+   ]
+  },
+  "old": "d * (1.0 - m) + baseColour.g * m,",
+  "new": "d * m + baseColour.g * (1.0 - m),",
+  "why": "blend weights swapped",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-MATERIAL-0009#1": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    false,
+    []
+   ]
+  },
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "(2.0 * texel.r - 1.0)",
+  "why": "strength ignored on x",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0009#2": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    false,
+    []
+   ]
+  },
+  "old": "(2.0 * texel.g - 1.0) * strength",
+  "new": "(2.0 * texel.g - 1.0)",
+  "why": "strength ignored on y",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0009#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: the flat texel leaves the normal exactly unchanged"
+    ]
+   ]
+  },
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "texel.r * strength",
+  "why": "x not remapped",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0009#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: the flat texel leaves the normal exactly unchanged"
+    ]
+   ]
+  },
+  "old": "(2.0 * texel.g - 1.0) * strength",
+  "new": "texel.g * strength",
+  "why": "y not remapped",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0009#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: texel (0.8, 0.5, 0.9) tilts the normal 0.6 along the tangent"
+    ]
+   ]
+  },
+  "old": "2.0 * texel.b - 1.0};",
+  "new": "texel.b};",
+  "why": "z not remapped",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0009#6": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    false,
+    []
+   ]
+  },
+  "old": "2.0 * texel.b - 1.0};",
+  "new": "(2.0 * texel.b - 1.0) * strength};",
+  "why": "strength also on z",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-MATERIAL-0009#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: a degenerate (zero-length) texel falls back to the flat normal"
+    ]
+   ]
+  },
+  "old": "return {0.0, 0.0, 1.0};",
+  "new": "return {0.0, 0.0, 0.0};",
+  "why": "degenerate texel not flat",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0009#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: a green tilt moves the normal along the bitangent"
+    ]
+   ]
+  },
+  "old": "return {n.x / len, n.y / len, n.z / len};",
+  "new": "return {n.x / len, n.y / len, n.z};",
+  "why": "z not normalised",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0009#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: a green tilt moves the normal along the bitangent"
+    ]
+   ]
+  },
+  "old": "return {n.x / len, n.y / len, n.z / len};",
+  "new": "return {n.x, n.y, n.z};",
+  "why": "not normalised",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0009#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: texel (0.8, 0.5, 0.9) tilts the normal 0.6 along the tangent"
+    ]
+   ]
+  },
+  "old": "n.x * n.x + n.y * n.y + n.z * n.z",
+  "new": "n.x * n.x + n.y * n.y",
+  "why": "length without z",
+  "sec": 4.8
+ },
+ "D8-ENSCAPE-MATERIAL-0009#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: texel (0.8, 0.5, 0.9) tilts the normal 0.6 along the tangent"
+    ]
+   ]
+  },
+  "old": "if (!(len > 0.0)) return",
+  "new": "if (len > 0.0) return",
+  "why": "degenerate guard inverted",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-MATERIAL-0009#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: the flat texel leaves the normal exactly unchanged"
+    ]
+   ]
+  },
+  "old": "return {ts.x * t.x + ts.y * b.x + ts.z * n.x,",
+  "new": "return {ts.x * t.x + ts.y * b.x - ts.z * n.x,",
+  "why": "world x sign",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0009#13": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: a green tilt moves the normal along the bitangent"
+    ]
+   ]
+  },
+  "old": "ts.x * t.y + ts.y * b.y + ts.z * n.y,",
+  "new": "ts.x * t.y + ts.y * t.y + ts.z * n.y,",
+  "why": "world y bitangent",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-MATERIAL-0009#14": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    true,
+    [
+     "FAILED: normal map: the flat texel leaves the normal exactly unchanged"
+    ]
+   ]
+  },
+  "old": "ts.x * t.z + ts.y * b.z + ts.z * n.z};",
+  "new": "ts.x * t.z + ts.y * b.z + ts.z * b.z};",
+  "why": "world z normal",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0009#15": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-MATERIAL-0009",
+  "kills": {
+   "extra::Sq8OutscapeTangentSpaceNormalMap": [
+    false,
+    []
+   ]
+  },
+  "old": "(2.0 * texel.r - 1.0) * strength",
+  "new": "(2.0 * texel.r - 1.0) / strength",
+  "why": "strength inverted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0013#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: a 0.5 m tile repeats twice over 1 m"
+    ]
+   ]
+  },
+  "old": "return tileSize > 0.0 ? position / tileSize :",
+  "new": "return tileSize > 0.0 ? position * tileSize :",
+  "why": "tile size multiplied",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-MATERIAL-0013#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: a non-positive tile size is refused"
+    ]
+   ]
+  },
+  "old": "return tileSize > 0.0 ? position / tileSize :",
+  "new": "return tileSize >= 0.0 ? position / tileSize :",
+  "why": "zero tile size accepted",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-MATERIAL-0013#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: a 0.5 m tile repeats twice over 1 m"
+    ]
+   ]
+  },
+  "old": "return tileSize > 0.0 ? position / tileSize :",
+  "new": "return tileSize > 0.0 ? position - tileSize :",
+  "why": "tile size subtracted",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-MATERIAL-0013#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: a 0.5 m tile repeats twice over 1 m"
+    ]
+   ]
+  },
+  "old": "return tileSize > 0.0 ? position / tileSize :",
+  "new": "return tileSize > 0.0 ? position / (2.0 * tileSize) :",
+  "why": "tile size doubled",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-MATERIAL-0013#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: a non-positive tile size is refused"
+    ]
+   ]
+  },
+  "old": "position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+  "new": "position / tileSize : 0.0; }",
+  "why": "bad tile size gives 0",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0013#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: a non-positive tile size is refused"
+    ]
+   ]
+  },
+  "old": "position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+  "new": "position / tileSize : 1.0; }",
+  "why": "bad tile size gives 1",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0013#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: negative positions wrap into [0, 1)"
+    ]
+   ]
+  },
+  "old": "return u - std::floor(u); }",
+  "new": "return u - std::trunc(u); }",
+  "why": "negative coordinates not wrapped",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0013#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: the coordinate wraps with its fractional part"
+    ]
+   ]
+  },
+  "old": "return u - std::floor(u); }",
+  "new": "return u - std::ceil(u); }",
+  "why": "wrap into (-1, 0]",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-MATERIAL-0013#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: the coordinate wraps with its fractional part"
+    ]
+   ]
+  },
+  "old": "return u - std::floor(u); }",
+  "new": "return u; }",
+  "why": "no wrap",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0013#10": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: the coordinate wraps with its fractional part"
+    ]
+   ]
+  },
+  "old": "return u - std::floor(u); }",
+  "new": "return std::fabs(u - std::floor(u) - 0.5); }",
+  "why": "folded wrap",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0013#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0013",
+  "kills": {
+   "extra::Sq8OutscapeTextureScaleInModelUnits": [
+    true,
+    [
+     "FAILED: texture scale: the coordinate wraps with its fractional part"
+    ]
+   ]
+  },
+  "old": "return u - std::floor(u); }",
+  "new": "return u - std::floor(u + 0.5); }",
+  "why": "wrap into [-0.5, 0.5)",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0021#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: 0.49 discarded, 0.5 and 0.51 kept, 0 discarded, 1 kept at threshold 0.5"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return alpha > threshold; }",
+  "why": "pixel at the threshold discarded",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0021#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: 0.49 discarded, 0.5 and 0.51 kept, 0 discarded, 1 kept at threshold 0.5"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return !(alpha <= threshold); }",
+  "why": "pixel at the threshold discarded (<=)",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0021#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: 0.49 discarded, 0.5 and 0.51 kept, 0 discarded, 1 kept at threshold 0.5"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return alpha < threshold; }",
+  "why": "inverted",
+  "sec": 4.6
+ },
+ "D8-ENSCAPE-MATERIAL-0021#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: threshold 0 keeps every pixel"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return !(alpha < 0.5); }",
+  "why": "threshold ignored",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-MATERIAL-0021#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: 0.49 discarded, 0.5 and 0.51 kept, 0 discarded, 1 kept at threshold 0.5"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return !(alpha > threshold); }",
+  "why": "low alpha kept",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0021#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: 0.49 discarded, 0.5 and 0.51 kept, 0 discarded, 1 kept at threshold 0.5"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return true; }",
+  "why": "always kept",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-MATERIAL-0021#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: 0.49 discarded, 0.5 and 0.51 kept, 0 discarded, 1 kept at threshold 0.5"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return !(alpha < threshold + 0.01); }",
+  "why": "threshold shifted up",
+  "sec": 3.8
+ },
+ "D8-ENSCAPE-MATERIAL-0021#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: 0.49 discarded, 0.5 and 0.51 kept, 0 discarded, 1 kept at threshold 0.5"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return !(alpha < threshold - 0.01); }",
+  "why": "threshold shifted down",
+  "sec": 4.3
+ },
+ "D8-ENSCAPE-MATERIAL-0021#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-MATERIAL-0021",
+  "kills": {
+   "extra::Sq8OutscapeAlphaCutoutDiscardsBelowThreshold": [
+    true,
+    [
+     "FAILED: cutout: 0.49 discarded, 0.5 and 0.51 kept, 0 discarded, 1 kept at threshold 0.5"
+    ]
+   ]
+  },
+  "old": "return !(alpha < threshold); }",
+  "new": "return alpha >= threshold && alpha < 1.0; }",
+  "why": "opaque pixels discarded",
+  "sec": 4.8
+ },
+ "D8-ENSCAPE-SKY-0012#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: the default angular diameter is the published 0.533 degrees"
+    ]
+   ]
+  },
+  "old": "constexpr double kSunAngularDiameterDeg = 0.533;",
+  "new": "constexpr double kSunAngularDiameterDeg = 5.33;",
+  "why": "ten times the diameter",
+  "sec": 3.9
+ },
+ "D8-ENSCAPE-SKY-0012#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: the default angular diameter is the published 0.533 degrees"
+    ]
+   ]
+  },
+  "old": "constexpr double kSunAngularDiameterDeg = 0.533;",
+  "new": "constexpr double kSunAngularDiameterDeg = 0.0;",
+  "why": "hard shadows by default",
+  "sec": 3.8
+ },
+ "D8-ENSCAPE-SKY-0012#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: the default angular diameter is the published 0.533 degrees"
+    ]
+   ]
+  },
+  "old": "constexpr double kSunAngularDiameterDeg = 0.533;",
+  "new": "constexpr double kSunAngularDiameterDeg = 0.2665;",
+  "why": "radius for diameter",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-SKY-0012#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * std::tan(angularSize);",
+  "why": "full-angle tangent",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-SKY-0012#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "why": "factor 2 missing",
+  "sec": 3.7
+ },
+ "D8-ENSCAPE-SKY-0012#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: a 1 degree disc gives 0.1745 m"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * (angularSize / 2.0);",
+  "why": "small-angle tangent (1 degree case)",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-SKY-0012#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0) * (1.0 + angularSize);",
+  "why": "width grows faster than linear",
+  "sec": 3.6
+ },
+ "D8-ENSCAPE-SKY-0012#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m"
+    ]
+   ]
+  },
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0) + angularSize;",
+  "why": "hard shadow gets an offset",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-SKY-0012#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-SKY-0012",
+  "kills": {
+   "extra::Sq8OutscapeSunAngularDiameterSoftensShadows": [
+    true,
+    [
+     "FAILED: sun disc: doubling the diameter doubles the softness, zero diameter is hard"
+    ]
+   ]
+  },
+  "old": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0",
+  "new": "if (distanceBehindOccluder < 0.0 || angularSize <= 0.0",
+  "why": "zero diameter refused",
+  "sec": 4.2
+ }
+}

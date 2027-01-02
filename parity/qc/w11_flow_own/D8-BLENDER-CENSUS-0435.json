@@ -1,0 +1,51 @@
+[
+ {
+  "row": "D8-BLENDER-CENSUS-0435",
+  "test": "extra::Sq11FlowFormatStringFillsTheFields",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "{{ gives a closing brace",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0435",
+  "test": "extra::Sq11FlowFormatStringFillsTheFields",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "}} gives an opening brace",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0435",
+  "test": "extra::Sq11FlowFormatStringFillsTheFields",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "14 significant digits",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0435",
+  "test": "extra::Sq11FlowFormatStringFillsTheFields",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "booleans swapped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0435",
+  "test": "extra::Sq11FlowFormatStringFillsTheFields",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "empty field accepted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0435",
+  "test": "extra::Sq11FlowFormatStringFillsTheFields",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "six-digit fields refused",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0435",
+  "test": "extra::Sq11FlowFormatStringFillsTheFields",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "values taken from the end",
+  "result": "killed"
+ }
+]

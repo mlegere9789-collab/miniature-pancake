@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 46,
+"original": "MkWhole(\"input.drag_threshold\", 3, 0, 200),",
+"mutated": "MkWhole(\"input.drag_threshold\", 4, 0, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 46,
+"original": "MkWhole(\"input.drag_threshold\", 3, 0, 200),",
+"mutated": "MkWhole(\"input.drag_thresholdx\", 3, 0, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 46,
+"original": "MkWhole(\"input.drag_threshold\", 3, 0, 200),",
+"mutated": "MkWhole(\"input.drag_threshold\", 3, 1, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 46,
+"original": "MkWhole(\"input.drag_threshold\", 3, 0, 200),",
+"mutated": "MkWhole(\"input.drag_threshold\", 3, -1, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 46,
+"original": "MkWhole(\"input.drag_threshold\", 3, 0, 200),",
+"mutated": "MkWhole(\"input.drag_threshold\", 3, 0, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 46,
+"original": "MkWhole(\"input.drag_threshold\", 3, 0, 200),",
+"mutated": "MkWhole(\"input.drag_threshold\", 3, 0, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

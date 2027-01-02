@@ -1,0 +1,101 @@
+[
+ {
+  "gate": "wire",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 682,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "SizeWireByDrop: w is only written inside the loop right before its own return, so on the fall-through return it is still the default value and return {} is identical"
+ },
+ {
+  "gate": "plumbing",
+  "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+  "line": 86,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "CheckDrainRun: at this point nothing of the result c has been written yet, so c is the default DrainCheck and return {} gives the identical value"
+ },
+ {
+  "gate": "plumbing",
+  "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+  "line": 106,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "SlopeList::Add: a value of 0 (the only one with slope < 0 false and <= 0 true) is refused by the duplicate loop right after, because zero is always in the list (the constructor puts it there and Remove never removes it), so both versions refuse"
+ },
+ {
+  "gate": "plumbing",
+  "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+  "line": 115,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "SlopeList::Remove: element 0 of the list is always the value 0 (it is the smallest allowed value and cannot be removed); the loop is reached only for |slope| > 1e-12, so index 0 can never match and starting at 1 gives the same results"
+ },
+ {
+  "gate": "plumbing",
+  "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+  "line": 138,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "FlowFromFixtureUnits: the two versions differ only for total units exactly 0; the longer path then takes the first-segment branch (0 <= first point, which is positive after the table check) and gives flow = first flow * 0 / first units = 0 with ok true, the same as the early return"
+ },
+ {
+  "gate": "plumbing",
+  "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+  "line": 144,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "FlowFromFixtureUnits: the iteration i = 0 would test u <= demand[0].units, which is false at that point (the first-point branch above already handled it), so it has no effect, and it never reaches the at(i - 1) read"
+ },
+ {
+  "gate": "runs",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_revit_runs.h",
+  "line": 21,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "ElevationsFromReference: the result e is still the default value at this return, so return {} is identical"
+ },
+ {
+  "gate": "runs",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_revit_runs.h",
+  "line": 43,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "SlopeRun: the result r is still the default value at this return, so return {} is identical"
+ },
+ {
+  "gate": "runs",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_revit_runs.h",
+  "line": 66,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "ZShift: the result s is still the default value at this return, so return {} is identical"
+ },
+ {
+  "gate": "runs",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_revit_runs.h",
+  "line": 77,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "YShift: the result s is still the default value at this return, so return {} is identical"
+ },
+ {
+  "gate": "runs",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_revit_runs.h",
+  "line": 96,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "PlaceSection: the result p is still the default value at this return, so return {} is identical"
+ }
+]

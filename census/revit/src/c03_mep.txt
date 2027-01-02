@@ -1,0 +1,194 @@
+# Systems tab > HVAC and Mechanical @bim-struct-mep
+Mechanical Equipment | c | places air-handling, boiler, chiller or similar equipment with connectors
+Air Terminal | c | places a diffuser, grille or register on a duct system
+Duct | c | draws rigid duct with automatic fittings
+Duct Placeholder | c | draws a single-line duct run that is later converted to full duct
+Flex Duct | c | draws flexible duct between a main and a terminal
+Duct Fitting | c | places an elbow, tee, transition or other fitting on a duct
+Duct Accessory | c | places a damper, filter or other accessory in a duct run
+Duct Insulation | c | adds insulation to a duct run
+Duct Lining | c | adds an internal lining to a duct run
+Convert to Flex Duct | c | replaces rigid duct between a main and terminal with flex duct
+Mechanical Settings | s | opens the dialog that configures duct and pipe behaviour
+Duct Settings | s | settings group for duct fittings, sizes, segments and annotation
+Duct Type | s | system family type that defines duct routing preferences
+Duct System Type | s | classification of ducts as supply, return or exhaust air
+Routing Preferences | s | rules selecting segments and fittings for a pipe or duct type
+Pressure Loss Method | s | formula method used to compute pressure loss of fittings
+Duct Pressure Loss Report | c | reports pressure loss in a duct system
+Duct Sizing | c | sizes ducts by equal friction, velocity or other methods
+Check Duct Systems | c | checks duct systems for disconnected or unsized elements
+Show Disconnects | c | highlights unconnected connectors in MEP systems
+Duct Legend | c | adds a legend explaining colour fill of ducts
+Mechanical System | c | creates a duct system from selected equipment and terminals
+Generate Layout | c | automatically proposes duct or pipe routing for a system
+Layout Solutions | c | cycles through proposed layouts for a system
+Edit Layout | c | edits the generated layout path of a system
+Finish Layout | c | places duct or pipe from the selected layout
+Connect Into | c | connects a duct or pipe into another run
+Connect To | c | connects a duct or pipe to equipment
+Convert Placeholders | c | converts placeholder ducts or pipes to full elements
+Justify | c | aligns duct or pipe segments by their justification
+Middle Elevation | s | elevation of the duct centre
+Bottom Elevation | s | elevation of the duct bottom
+Top Elevation | s | elevation of the duct top
+Change Slope | c | changes the slope of a pipe or duct
+Slope Up | c | slopes a pipe run upward
+Slope Down | c | slopes a pipe run downward
+Slope Editor | c | specifies a slope value along a pipe run
+Break Into Components | c | splits a flex or insulated run into separate pieces
+Add Insulation | c | adds insulation to a pipe, duct or fitting
+Remove Insulation | c | removes insulation from a pipe, duct or fitting
+Edit Insulation | c | edits insulation thickness and type
+Insulation Type | s | defines insulation material and thickness options
+Lining Type | s | defines lining material and thickness
+Insulation Thickness | s | thickness of insulation on duct or pipe
+Lining Thickness | s | thickness of duct lining
+Duct Tag | c | tags a duct with size or system information
+Duct Fitting Tag | c | tags a duct fitting
+Duct Accessory Tag | c | tags a duct accessory
+Air Terminal Tag | c | tags an air terminal with flow
+Mechanical Equipment Tag | c | tags mechanical equipment
+# Systems tab > Plumbing and Piping @bim-struct-mep
+Pipe | c | draws rigid pipe with automatic fittings
+Pipe Placeholder | c | draws a single-line pipe run later converted to full pipe
+Parallel Pipes | c | draws multiple pipes parallel to an existing run
+Flex Pipe | c | draws flexible pipe between connectors
+Pipe Fitting | c | places an elbow, tee or other fitting on a pipe
+Pipe Accessory | c | places a valve or other accessory on a pipe run
+Pipe Insulation | c | adds insulation to a pipe run
+Plumbing Fixture | c | places a toilet, sink or other fixture with piping connectors
+Sprinkler | c | places a sprinkler head on a pipe system
+Pipe Settings | s | settings group for pipe fittings, sizes and segments
+Pipe Type | s | system family defining routing preferences for pipes
+Specify Angles | s | defines set of angles allowed when drawing duct or pipe
+Pipe Sizing | c | sizes pipes by flow and pressure loss criteria
+Pipe Pressure Loss Report | c | reports pressure loss in a piping system
+Check Pipe Systems | c | checks piping systems for disconnections and unsized parts
+Pipe Legend | c | adds a legend explaining colour fill of pipes
+Piping System | c | creates a piping system from selected elements
+Fluids | s | fluid table with temperature, viscosity and density
+Fixture Units | s | fixture unit value used to size plumbing pipes
+Pipe Tag | c | tags a pipe with diameter or system data
+Pipe Fitting Tag | c | tags a pipe fitting
+Pipe Accessory Tag | c | tags a pipe accessory
+Plumbing Fixture Tag | c | tags plumbing fixtures
+Sprinkler Tag | c | tags a sprinkler head
+# Systems tab > Fabrication @bim-struct-mep
+Place Fabrication Part | c | places a fabrication part from a service configuration
+Place Fabrication Hanger | c | places a hanger for fabrication parts
+Fabrication Settings | s | configures the fabrication part services and tables
+Fabrication Configuration | s | config file of fabrication services, materials and specs
+Fabrication Service | s | collection of fabrication parts and sizes assigned to a service
+# Systems tab > Electrical @bim-struct-mep
+Electrical Equipment | c | places panels, transformers and switchgear
+Device | c | places electrical devices such as receptacles and switches
+Electrical Fixture | c | places receptacles and switches as electrical fixtures
+Communication Device | c | places communication devices
+Data Device | c | places data devices
+Fire Alarm Device | c | places fire alarm devices
+Lighting Device | c | places lighting control devices
+Nurse Call Device | c | places nurse call devices
+Security Device | c | places security devices
+Telephone Device | c | places telephone devices
+Lighting Fixture | c | places a luminaire hosted on a ceiling, wall or face
+Wire | c | draws wiring between electrical connectors
+Arc Wire | c | draws a wire as an arc
+Spline Wire | c | draws a wire as a spline
+Chamfered Wire | c | draws a wire with a chamfered corner
+Wire Types | s | table of wire types with size and material data
+Wire Tag | c | tags a wire
+Voltage Drop | s | computed drop in voltage along a circuit
+Cable Tray | c | draws a cable tray run
+Cable Tray Fitting | c | places a fitting on a cable tray run
+Cable Tray Settings | s | settings for cable tray fittings and sizes
+Cable Tray Tag | c | tags a cable tray
+Cable Tray Fitting Tag | c | tags a cable tray fitting
+Conduit | c | draws a conduit run
+Parallel Conduits | c | draws multiple conduits parallel to an existing run
+Conduit Fitting | c | places a fitting on a conduit run
+Conduit Tag | c | tags a conduit
+Conduit Fitting Tag | c | tags a conduit fitting
+Conduit Settings | s | settings for conduit fittings, sizes and types
+Conduit Sizes | s | defines conduit sizes for a type
+Electrical Settings | s | opens the dialog that configures electrical systems
+Voltage Definitions | s | defines voltage ranges used by electrical equipment
+Distribution Systems | s | defines phase, wires and voltage of electrical distribution
+Load Classifications | s | classification of electrical loads with demand factors
+Demand Factors | s | factors applied to loads by classification
+Circuit Naming | s | settings for naming circuits of electrical panels
+Circuit Sequence | s | order of circuit numbers in a panel
+Circuit Path Mode | s | selects automatic, shortest distance or custom circuit paths
+Switch System | c | creates a switch system linking switches and lighting fixtures
+Select Panel | c | selects the panel that serves a circuit
+Edit Circuit | c | edits the members of a circuit
+Panel Schedules | c | creates schedules showing loads for each circuit of a panel
+Manage Templates | c | manages panel schedule templates
+Panel Schedule Templates | s | layouts defining how panel schedules look
+Electrical Equipment Tag | c | tags electrical equipment
+Electrical Fixture Tag | c | tags electrical fixtures
+Lighting Fixture Tag | c | tags lighting fixtures
+Zone | c | creates a thermal zone for HVAC analysis
+# Systems tab > Spaces and Zones @bim-struct-mep
+Space | c | places an MEP space for loads analysis
+Space Separator | c | draws a line that subdivides MEP spaces
+Space Tag | c | tags an MEP space
+Space Naming | c | batch names and numbers spaces
+Edit Zone | c | edits spaces included in a zone
+Building/Space Type Settings | s | defines building and space type defaults for loads
+Heating and Cooling Loads | c | calculates heating and cooling loads of spaces
+Heating and Cooling Loads Report | c | reports loads for spaces and zones
+Upper Limit | s | level to which a space extends upward
+Lower Limit | s | level to which a space extends downward
+Limit Offset | s | offset for an upper or lower limit
+System Browser | c | opens a hierarchical list of MEP systems and their elements
+System Inspector | c | inspects properties and flow of a selected system
+Check Circuits | c | checks electrical circuits for faults
+Rectangular Duct | s | duct system type family for rectangular section ducts
+Round Duct | s | duct system type family for round section ducts
+Oval Duct | s | duct system type family for oval section ducts
+Supply Air | s | duct system classification for supply air
+Return Air | s | duct system classification for return air
+Exhaust Air | s | duct system classification for exhaust air
+Rise/Drop | s | mechanical setting for symbols of vertical duct and pipe in single line
+Segments and Sizes | s | mechanical settings page listing pipe or duct materials and sizes
+Angles (Mechanical Settings) | s | mechanical settings page limiting angles of fittings
+Domestic Hot Water | s | piping system classification for hot water supply
+Domestic Cold Water | s | piping system classification for cold water supply
+Sanitary | s | piping system classification for waste and drainage
+Vent | s | piping system classification for plumbing vents
+Hydronic Supply | s | piping system classification for supply of heating or cooling water
+Hydronic Return | s | piping system classification for return of heating or cooling water
+Fire Protection Wet | s | piping system classification for wet sprinkler systems
+Fire Protection Dry | s | piping system classification for dry sprinkler systems
+Fire Protection Pre-Action | s | piping system classification for pre-action sprinkler systems
+Fire Protection Other | s | piping system classification for other fire protection
+Power Balanced | s | electrical system classification for balanced power circuits
+Power Unbalanced | s | electrical system classification for unbalanced power circuits
+Flow Direction | s | connector property giving in, out or bidirectional flow
+Flow Configuration | s | connector property choosing preset, calculated or system flow
+Loss Method | s | connector property choosing how fitting pressure loss is computed
+Flow Factor | s | connector property giving share of flow to a connector
+System Classification | s | connector property choosing the type of system it serves
+MEP Fabrication Ductwork | s | model category for fabrication duct parts
+MEP Fabrication Pipework | s | model category for fabrication pipe parts
+MEP Fabrication Containment | s | model category for fabrication containment parts
+MEP Fabrication Hangers | s | model category for fabrication hangers
+Cable Tray with Fittings | s | cable tray type that places fittings automatically
+Cable Tray without Fittings | s | cable tray type without automatic fittings
+Conduit with Fittings | s | conduit type that places fittings automatically
+Conduit without Fittings | s | conduit type without automatic fittings
+Power (Circuit) | c | creates a power circuit from selected devices
+Lighting (Circuit) | c | creates a lighting circuit from selected devices
+Edit Path (Circuit) | c | edits the route of a circuit path
+Light Source | c | adds a light source to a lighting family
+Photometric Web File | s | file describing the light distribution of a fixture
+Light Loss Factor | s | derating of light output over time
+Initial Intensity | s | starting luminous intensity of a light source
+Initial Color | s | starting colour temperature of a light source
+Emit from Shape | s | light source option that emits from a shape surface
+Duct Connector | tool | adds a duct connector to a family
+Pipe Connector | tool | adds a pipe connector to a family
+Electrical Connector | tool | adds an electrical connector to a family
+Cable Tray Connector | tool | adds a cable tray connector to a family
+Conduit Connector | tool | adds a conduit connector to a family

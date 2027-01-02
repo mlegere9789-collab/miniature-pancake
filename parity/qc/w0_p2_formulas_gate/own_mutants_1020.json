@@ -1,0 +1,113 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 64,
+  "original": "{\"usd\", Quantity::Currency, 1.0, \"$\", true, false},",
+  "mutated": "{\"usd\", Quantity::Currency, 1.0, \"$x\", true, false},",
+  "what": "symbol changed",
+  "quantity": "Currency",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 64,
+  "original": "{\"usd\", Quantity::Currency, 1.0, \"$\", true, false},",
+  "mutated": "{\"usd\", Quantity::Currency, 1.0, \"$\", true, true},",
+  "what": "space flag flipped",
+  "quantity": "Currency",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns on the prefix flag before it reads spaced, and every currency entry is a prefix entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 64,
+  "original": "{\"usd\", Quantity::Currency, 1.0, \"$\", true, false},",
+  "mutated": "{\"usd\", Quantity::Currency, 1.0, \"$\", false, false},",
+  "what": "prefix flag flipped",
+  "quantity": "Currency",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 64,
+  "original": "{\"usd\", Quantity::Currency, 1.0, \"$\", true, false},",
+  "mutated": "{\"usd\", Quantity::Number, 1.0, \"$\", true, false},",
+  "what": "quantity changed",
+  "quantity": "Currency",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 65,
+  "original": "{\"eur\", Quantity::Currency, 1.0, \"\\xE2\\x82\\xAC\", true, false},",
+  "mutated": "{\"eur\", Quantity::Currency, 1.0, \"\\xE2\\x82\\xACx\", true, false},",
+  "what": "symbol changed",
+  "quantity": "Currency",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 65,
+  "original": "{\"eur\", Quantity::Currency, 1.0, \"\\xE2\\x82\\xAC\", true, false},",
+  "mutated": "{\"eur\", Quantity::Currency, 1.0, \"\\xE2\\x82\\xAC\", true, true},",
+  "what": "space flag flipped",
+  "quantity": "Currency",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns on the prefix flag before it reads spaced, and every currency entry is a prefix entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 65,
+  "original": "{\"eur\", Quantity::Currency, 1.0, \"\\xE2\\x82\\xAC\", true, false},",
+  "mutated": "{\"eur\", Quantity::Currency, 1.0, \"\\xE2\\x82\\xAC\", false, false},",
+  "what": "prefix flag flipped",
+  "quantity": "Currency",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 65,
+  "original": "{\"eur\", Quantity::Currency, 1.0, \"\\xE2\\x82\\xAC\", true, false},",
+  "mutated": "{\"eur\", Quantity::Number, 1.0, \"\\xE2\\x82\\xAC\", true, false},",
+  "what": "quantity changed",
+  "quantity": "Currency",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 66,
+  "original": "{\"gbp\", Quantity::Currency, 1.0, \"\\xC2\\xA3\", true, false},",
+  "mutated": "{\"gbp\", Quantity::Currency, 1.0, \"\\xC2\\xA3x\", true, false},",
+  "what": "symbol changed",
+  "quantity": "Currency",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 66,
+  "original": "{\"gbp\", Quantity::Currency, 1.0, \"\\xC2\\xA3\", true, false},",
+  "mutated": "{\"gbp\", Quantity::Currency, 1.0, \"\\xC2\\xA3\", true, true},",
+  "what": "space flag flipped",
+  "quantity": "Currency",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns on the prefix flag before it reads spaced, and every currency entry is a prefix entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 66,
+  "original": "{\"gbp\", Quantity::Currency, 1.0, \"\\xC2\\xA3\", true, false},",
+  "mutated": "{\"gbp\", Quantity::Currency, 1.0, \"\\xC2\\xA3\", false, false},",
+  "what": "prefix flag flipped",
+  "quantity": "Currency",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 66,
+  "original": "{\"gbp\", Quantity::Currency, 1.0, \"\\xC2\\xA3\", true, false},",
+  "mutated": "{\"gbp\", Quantity::Number, 1.0, \"\\xC2\\xA3\", true, false},",
+  "what": "quantity changed",
+  "quantity": "Currency",
+  "status": "killed"
+ }
+]

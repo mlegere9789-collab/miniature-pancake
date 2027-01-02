@@ -1,0 +1,444 @@
+# View tab > Graphics @drafting-docs
+View Templates | c | manages and applies sets of view properties
+Apply Template Properties | c | applies a view template to the current view
+Create Template from View | c | saves current view settings as a new template
+Manage View Templates | c | opens the dialog to edit view templates
+View Template: V/G Overrides Model | s | include flag for model category overrides in template
+View Template: V/G Overrides Annotation | s | include flag for annotation overrides in template
+View Template: V/G Overrides Analytical Model | s | include flag for analytical overrides in template
+View Template: V/G Overrides Import | s | include flag for import overrides in template
+View Template: V/G Overrides Filters | s | include flag for filter overrides in template
+View Template: V/G Overrides Worksets | s | include flag for workset overrides in template
+View Template: V/G Overrides RVT Links | s | include flag for link overrides in template
+View Template: Model Display | s | include flag for model display in template
+View Template: Shadows | s | include flag for shadows in template
+View Template: Sketchy Lines | s | include flag for sketchy lines in template
+View Template: Lighting | s | include flag for lighting in template
+View Template: Photographic Exposure | s | include flag for exposure in template
+View Template: Depth Cueing | s | include flag for depth cueing in template
+View Template: Detail Level | s | include flag for detail level in template
+View Template: Scale | s | include flag for scale in template
+View Template: View Range | s | include flag for view range in template
+View Template: Phase Filter | s | include flag for phase filter in template
+View Template: Discipline | s | include flag for discipline in template
+View Template: Underlay Orientation | s | include flag for underlay orientation in template
+View Template: Far Clipping | s | include flag for far clip in template
+View Template: Parts Visibility | s | include flag for parts visibility in template
+View Template: Show Hidden Lines | s | include flag for hidden lines in template
+View Template: Color Scheme Location | s | include flag for colour scheme location in template
+View Template: Color Scheme | s | include flag for colour scheme in template
+View Template: System Color Schemes | s | include flag for system colours in template
+View Template: Default Analysis Display Style | s | include flag for analysis style in template
+View Template: Sun Path | s | include flag for sun path in template
+View Template: Orientation | s | include flag for orientation in template
+View Template: Visible in Option | s | include flag for visible in options in template
+Visibility/Graphics Overrides | c | opens the dialog for per-view category visibility and graphics
+Model Categories | s | tab of visibility dialog for model categories
+Annotation Categories | s | tab of visibility dialog for annotation categories
+Analytical Model Categories (V/G) | s | tab of visibility dialog for analytical categories
+Imported Categories | s | tab of visibility dialog for imported CAD
+Filters | c | defines rule-based filters for visibility and graphics
+Revit Links (V/G Tab) | s | tab of visibility dialog for linked models
+Worksets (V/G Tab) | s | tab of visibility dialog for worksets
+Design Options (V/G Tab) | s | tab of visibility dialog for design options
+Projection/Surface | s | graphic override area for projection lines and surface patterns
+Cut | s | graphic override area for cut lines and patterns
+Detail Level (V/G) | s | override detail level per category
+Halftone (V/G) | s | override halftone per category
+Transparency (V/G) | s | override surface transparency per category
+Load Filters | c | adds an existing filter to a view
+Add Filter | c | adds a filter to the visibility dialog
+Filter Rules | s | conditions that choose elements for a filter
+Filter Rule: Equals | s | filter condition comparing equal values
+Filter Rule: Does Not Equal | s | filter condition comparing unequal values
+Filter Rule: Is Greater Than | s | filter condition comparing numbers
+Filter Rule: Is Greater Than or Equal To | s | filter condition comparing numbers
+Filter Rule: Is Less Than | s | filter condition comparing numbers
+Filter Rule: Is Less Than or Equal To | s | filter condition comparing numbers
+Filter Rule: Contains | s | filter condition for text containing a string
+Filter Rule: Does Not Contain | s | filter condition for text not containing a string
+Filter Rule: Begins With | s | filter condition for text prefix
+Filter Rule: Does Not Begin With | s | filter condition for not prefix
+Filter Rule: Ends With | s | filter condition for text suffix
+Filter Rule: Does Not End With | s | filter condition for not suffix
+Filter Rule: Has Value | s | filter condition that tests for a value
+Filter Rule: Has No Value | s | filter condition that tests for no value
+Filter Rule: Is Associated With Global Parameter | s | filter condition tied to a global parameter
+Filter Rule: Wildcard | uncertain | s | uncertain
+Filter by Selection | c | creates a filter from selected elements
+Selection Filter | s | named set of selected elements
+Selection Filters | c | edit saved selection sets
+Save Selection | c | stores the current selection as a named set
+Load Selection | c | restores a saved selection
+Edit Selection | c | edits a saved selection set
+Thin Lines | c | toggles display of all lines at single pixel width
+Show Hidden Lines | c | shows hidden edges by element or category
+Remove Hidden Lines | c | restores removal of hidden lines
+Cut Profile | c | edits the profile of an element cut in a view
+Cut Profile: Face | s | cut profile mode that cuts a face
+Cut Profile: Boundary | s | cut profile mode that cuts a boundary
+Hidden Line Style | s | line style for hidden lines
+Graphic Display Options | c | opens settings for model display, shadows, lighting and depth cue
+Model Display | s | settings for edge display, silhouette and transparency
+Silhouette Edges | s | line style for edges drawn at silhouette
+Silhouettes | s | profile lines on shaded views
+Show Edges | s | draws edges of faces in shaded views
+Smooth Lines with Anti-aliasing | s | smooths line display
+Shadows | s | settings that control cast shadows and ambient shadows
+Cast Shadows | s | draws shadows cast by sun
+Show Ambient Shadows | s | draws ambient occlusion
+Show Ambient Shadows Toggle | uncertain | s | uncertain
+Sketchy Lines | s | makes lines look hand drawn in a view
+Jitter | s | sketchy lines setting for waviness
+Extension | s | sketchy lines setting for line overshoot
+Lighting (Graphic Display Options) | s | sun and artificial light settings for views
+Sun Setting (Lighting) | s | sun azimuth and altitude settings for views
+Sun Azimuth | s | compass direction of sun
+Sun Altitude | s | angle of sun above the horizon
+Sun Intensity | s | brightness of sun light
+Ambient Light | s | brightness of ambient light
+Shadow Intensity | s | darkness of shadows
+Photographic Exposure | s | exposure settings in a view
+Depth Cueing | s | fades lines with distance
+Background | s | background of the view as sky, gradient or image
+Background: Sky | s | view background showing sky
+Background: Gradient | s | view background shows colour gradient
+Background: Image | s | view background shows an image
+Background: Colour | s | view background shows a solid colour
+Show Sky Background | uncertain | s | uncertain
+Visual Style: Wireframe | s | shows edges only
+Visual Style: Hidden Line | s | shows edges with hidden lines removed
+Visual Style: Shaded | s | shows shaded faces with edges
+Visual Style: Consistent Colors | s | shows shaded faces with constant colouring regardless of light
+Visual Style: Realistic | s | shows materials and textures in the view
+Visual Style: Ray Trace | s | interactive ray traced view
+Visual Style: Graphics Display Options | s | opens graphic display options from the visual style menu
+Analysis Display Styles | c | opens the dialog for analysis display styles
+Apply Analysis Display Style | s | selects analysis display style used by the view
+# View tab > Presentation @render-anim
+Render | c | creates a photorealistic image of a 3D view
+Render in Cloud | c | renders a view using cloud service
+Render Gallery | c | views the cloud renderings
+Rendering Dialog | s | settings for quality, output, lighting, background and exposure
+Render: Quality Setting | s | draft to best quality presets
+Render: Output Settings | s | resolution and dpi of render
+Render: Lighting Scheme | s | choices for sun, artificial or both lighting
+Render: Sun Setting | s | sun options for render
+Render: Background | s | sky, colour or image option for render
+Render: Image Exposure | s | exposure options for render
+Render: Region | s | renders only part of the view
+Render: Save to Project | s | saves the render as a project view
+Render: Export | s | saves the render to a file
+Render: Show the Model | s | switches back to model after render
+Artificial Lights | s | dialog to group and dim artificial lights
+Light Groups | s | sets of lights controlled together in render
+Rendering Settings | s | quality and lighting settings
+Exposure Control | s | adjust exposure, highlights, shadows and white point
+Image Exposure | s | adjusts exposure after render
+Decal Rendering | uncertain | s | uncertain
+Render Appearance Library | s | library of appearances used for rendering
+Autodesk Raytracer | s | the render engine used by Revit
+Autodesk Raytracer Engine | uncertain | s | uncertain
+Cloud Rendering | c | uses cloud rendering service for views
+Rendering in Cloud Quality | uncertain | s | uncertain
+Interactive Ray Trace | c | live ray trace on the 3D view
+# View tab > Create @drafting-docs
+3D View: Default 3D View | c | opens or creates the default isometric view
+3D View: Camera | c | creates a perspective view from placed camera
+3D View: Walkthrough | c | creates a camera path animation
+Default 3D View | c | opens or creates the default isometric view
+Camera | c | places a camera that generates a perspective view
+Walkthrough | c | creates an animated path through the model
+Edit Walkthrough | c | edits the camera path and key frames of a walkthrough
+Walkthrough Frames | s | number of frames and speed of a walkthrough
+Walkthrough Path | s | camera path of a walkthrough
+Walkthrough Key Frame | s | keyed camera positions in a walkthrough
+Walkthrough Export | c | exports a walkthrough to AVI or images
+Export Walkthrough | c | exports a walkthrough as video or image sequence
+Section | c | creates a section view
+Section: Detail Type | s | section type created as detail
+Section: Building Section | s | section type for building
+Section: Wall Section | s | section type for wall
+Section Line | s | line indicating section cut
+Section Box | s | box that crops a 3D view
+Callout | c | creates a detail view from part of another view
+Callout: Rectangle | c | creates a rectangular callout
+Callout: Sketch | c | creates a callout from a sketched boundary
+Elevation | c | creates an elevation view marker
+Elevation: Elevation | c | creates a building elevation
+Elevation: Framing Elevation | c | creates an elevation view of structural framing
+Framing Elevation | c | creates an elevation view of structural framing
+Interior Elevation | uncertain | c | uncertain
+Elevation Tag | s | tag displayed for elevation views
+Plan Views | c | creates floor plans, ceiling plans, structural plans or area plans
+Floor Plan | c | creates a plan view for a level
+Ceiling Plan | c | creates a reflected ceiling plan
+Structural Plan | c | creates a structural plan for a level
+Area Plan | c | creates an area plan view
+Plan Region | c | creates a plan region with a different view range
+Reflected Ceiling Plan | c | creates a reflected ceiling plan for a level
+Drafting View | c | creates a 2D view not connected to the model
+Duplicate View | c | creates a copy of the current view
+Duplicate | c | creates a copy of a view with model elements only
+Duplicate with Detailing | c | copies a view including its annotations
+Duplicate as Dependent | c | creates a dependent view linked to a primary view
+Dependent View | s | view tied to a primary view with its own crop
+Primary View | s | main view of a dependent group
+Legends | c | creates a legend view
+Legend | c | creates a legend view for explanatory symbols
+Schedules | c | creates schedules, quantities and lists
+Schedule/Quantities | c | creates a schedule of elements
+Graphical Column Schedule | c | creates a schedule of column elevations
+Material Takeoff | c | creates schedule of material quantities
+Sheet List | c | creates a schedule of sheets
+Note Block | c | creates a schedule of note keys
+View List | c | creates a schedule of views
+Revision Schedule | uncertain | c | uncertain
+Scope Box (View) | c | creates a scope box to control view extents
+Title Block (View) | uncertain | c | uncertain
+Sheet | c | creates a new sheet
+New Sheet | c | creates a new sheet with title block
+Place View | c | adds a view to a sheet
+Add View | c | adds a view to a sheet
+Place Viewport | uncertain | c | uncertain
+Viewport | s | the placed instance of a view on a sheet
+Viewport Type | s | defines title style, line weight of viewports
+Viewport Title | s | label displayed beneath a viewport
+Viewport Label | s | label showing view name and number
+Viewport Crop | uncertain | s | uncertain
+Activate View | c | works in the view of a viewport on a sheet
+Deactivate View | c | returns from view-edit state on a sheet
+Guide Grid | c | adds a sheet alignment grid
+Guide Grid Properties | s | settings of guide grid extents and spacing
+Title Block | c | places a title block family on a sheet
+Revisions on Sheet | c | places revision information on a sheet
+Sheet Collection | s | named group of sheets
+Sheet Collections | s | named group of sheets
+Sheet Set | s | named subset of sheets
+View/Sheet Set | c | defines a named set for printing and export
+View/Sheet Sets | c | defines sets of views and sheets for printing and export
+Sheet Number | s | identifier of a sheet
+Sheet Name | s | title of a sheet
+Sheet Issue Date | s | date of issue of a sheet
+Current Revision | s | latest revision number on a sheet
+Approved By | s | title block field for approver
+Designed By | s | title block field for designer
+Checked By | s | title block field for checker
+Drawn By | s | title block field for draftsperson
+Appears In Sheet List | s | whether sheet appears in sheet list
+Sheet Visibility | uncertain | s | uncertain
+Reference Sheet | s | sheet that is not included in the sheet list
+Placeholder Sheet | c | sheet that has no views and is used for planning
+Sheet Placeholder | uncertain | c | uncertain
+Swap View on Sheet | c | replaces the view shown in a viewport
+Match Line | uncertain | c | uncertain
+Viewport: Rotate | s | rotates a view on a sheet
+Viewport: Rotation on Sheet | s | rotation property on a sheet
+Rotation on Sheet | s | rotation of viewport on sheet
+Show Title | s | whether viewport title is visible
+Title on Sheet | s | title text of view on sheet
+Detail Number | s | number of a detail on sheet
+Referencing Sheet | s | sheet that has a callout to this view
+Referencing Detail | s | detail that references a view
+Dependent Views | s | list of views that depend on a primary view
+Scope Box: Visible | s | scope box visibility per view
+Scope Box: Assigning | uncertain | s | uncertain
+# View tab > Windows @ux-access-i18n
+Switch Windows | c | brings a chosen open window to the front
+Close Hidden Windows | c | closes all windows not currently displayed
+Close Inactive | c | closes all windows other than the active one
+Tab Views | c | arranges open windows as tabs
+Tile Views | c | arranges open windows as tiles
+Cascade | c | arranges open windows cascaded
+Cascade Windows | c | arranges open windows cascaded
+Replicate Window | c | opens another window of the active view
+User Interface | c | toggles ribbon panels like Project Browser and Status Bar
+User Interface: Project Browser | s | toggle for project browser
+User Interface: Properties | s | toggle for properties palette
+User Interface: Status Bar | s | toggle for status bar
+User Interface: System Browser | s | toggle for system browser
+User Interface: Recent Files | s | toggle for recent files
+User Interface: Status Bar Worksets | uncertain | s | uncertain
+User Interface: Navigation Bar | s | toggle for navigation bar
+User Interface: ViewCube | s | toggle for ViewCube
+User Interface: Keyboard Shortcuts | s | opens the shortcuts dialog
+User Interface: Browser Organization | uncertain | s | uncertain
+User Interface: Status Bar Selection | uncertain | s | uncertain
+Navigation Bar | s | toolbar with wheels and zoom tools
+Steering Wheels | c | opens navigation wheels
+Full Navigation Wheel | s | steering wheel with zoom, rewind, pan, orbit, centre, walk, look, up/down
+Mini Full Navigation Wheel | s | compact version of the full navigation wheel
+Mini View Object Wheel | s | compact version of view object wheel
+Mini Tour Building Wheel | s | compact version of tour building wheel
+View Object Wheel | s | steering wheel with centre, zoom, rewind, orbit, up/down
+Tour Building Wheel | s | steering wheel with forward, look, rewind, up/down
+Wheel: Zoom | s | wheel tool for dolly in the view
+Wheel: Rewind | s | wheel tool that steps back through previous views
+Wheel: Pan | s | wheel tool for panning
+Wheel: Orbit | s | wheel tool for orbiting
+Wheel: Center | s | wheel tool for setting orbit centre
+Wheel: Walk | s | wheel tool for walking
+Wheel: Look | s | wheel tool for looking
+Wheel: Up/Down | s | wheel tool for moving vertically
+Wheel: Forward | s | wheel tool for forward moves
+Rewind | s | wheel tool restoring previous views
+Zoom Control | c | zooms in, out or to fit
+Zoom In Region | c | zooms in on a window region
+Zoom Out (2x) | c | zooms out by factor of two
+Zoom to Fit | c | zooms to show all elements
+Zoom All to Fit | c | zooms all open views to fit
+Zoom Sheet Size | c | zooms to show sheet at its printed size
+Zoom in Region | uncertain | c | uncertain
+Previous Pan/Zoom | c | returns to previous pan and zoom
+Next Pan/Zoom | c | moves forward in the pan and zoom history
+Pan | c | scrolls the view
+Orbit | c | rotates the 3D view
+Walk | c | walks through 3D view
+Look | c | pivots the camera in place
+Fly | uncertain | c | uncertain
+ViewCube | c | navigation widget for 3D views
+Home View | s | ViewCube preset for default orientation
+Orient to View | c | aligns a 3D view with a plan, elevation or section
+Orient to a Plane | c | aligns a 3D view with a chosen plane
+Orient to a Direction | c | aligns a 3D view along a chosen axis
+Save Orientation and Lock View | c | locks a 3D view so it cannot change
+Restore Orientation and Lock View | c | restores a locked 3D view
+Unlock View | c | unlocks a locked 3D view
+Unlocked 3D View | s | state where 3D view can be navigated
+Lock 3D View | s | state where a 3D view is saved
+Perspective Toggle | uncertain | s | uncertain
+Toggle Perspective | uncertain | c | uncertain
+Reset Target | c | resets camera target in perspective view
+Show Camera | c | shows camera position and target in plan view
+Edit Crop | uncertain | c | uncertain
+Crop View | s | enables cropping of a view to its crop region
+Show Crop Region | s | shows or hides the crop region
+Annotation Crop | s | cropping boundary for annotations
+Crop Region Size | s | sizes crop to view or annotation
+Crop Region Visible | s | shows crop region lines
+Reset Crop | c | resets crop region to original extents
+Edit Crop (Plan) | uncertain | c | uncertain
+Reset Crop (View Control) | uncertain | c | uncertain
+Crop Region Sizes | uncertain | s | uncertain
+Far Clip Active | s | enables far clipping in views
+Far Clip Offset | s | distance of far clip plane
+Far Clipping | s | cuts view at a far clip plane
+Far Clipping: No Clip | s | far clip setting for no clipping
+Far Clipping: Clip Without Line | s | far clip setting with no line
+Far Clipping: Clip with Line | s | far clip setting that draws a line
+View Range | s | defines top, cut plane, bottom and view depth of plan views
+Cut Plane | s | height at which plan elements are cut
+Top Clip Plane | s | upper limit of view range
+Bottom Clip Plane | s | lower limit of view range
+View Depth | s | lowest visible limit of view range
+Primary Range | s | view range between top and bottom
+View Range: Offset | s | offset from the associated level of a view range plane
+Associated Level | s | level associated with a plan view
+Underlay | s | shows a level under or over a view in halftone
+Underlay Orientation | s | looks up or down for underlay
+Range: Base Level | s | level of the lower plane
+Range: Top Level | s | level of the upper plane
+View Direction | s | sets down or up view of structural plan
+# View tab > Section and visibility commands @drafting-docs
+Hide in View | c | hides elements or categories in the current view
+Hide Elements | c | hides selected elements in a view
+Hide Category | c | hides all elements of a category in the view
+Hide by Filter | c | hides elements by filter in the view
+Override Graphics in View | c | overrides graphics by element, category or filter
+By Element | s | overrides graphics of selected elements
+By Category | s | overrides graphics of a category
+By Filter | s | overrides graphics by filter
+Reset Overrides | c | restores element graphics to defaults
+Temporary Hide/Isolate | c | hides or isolates elements for the active session
+Isolate Element | c | isolates selected elements
+Isolate Category | c | isolates selected category
+Hide Element (Temporary) | c | temporarily hides selected elements
+Hide Category (Temporary) | c | temporarily hides a category
+Reset Temporary Hide/Isolate | c | restores temporary hide and isolate state
+Apply Hide/Isolate to View | c | makes the temporary state permanent
+Reveal Hidden Elements | c | shows hidden elements in the view
+Unhide Element | c | unhides element hidden in view
+Unhide Category | c | unhides category hidden in view
+Toggle Reveal Hidden | uncertain | c | uncertain
+Temporary View Properties | c | applies view template or properties temporarily
+Enable Temporary View Properties | c | enables temporary view template properties
+Temporary View Template | c | applies a view template temporarily
+Restore View Properties | c | restores view properties after a temporary change
+Temporary Template Properties | uncertain | s | uncertain
+Show Rendering Dialog | c | shows the render dialog
+Highlight Displacement Sets | c | shows displaced elements with highlight
+Displace Elements | c | moves elements to display exploded views
+Displacement Set | s | named set of displaced elements
+Path (Displacement) | c | adds paths to show the origin of displaced elements
+Displacement Path | s | line that shows displaced element origin
+Reset Displacement | c | restores a displaced element to its original place
+Displacement Set Edit | uncertain | c | uncertain
+Edit Displacement Set | c | edits the contents of a displacement set
+Add Displaced Element | uncertain | c | uncertain
+Isolate in 3D | uncertain | c | uncertain
+Selection Box | c | creates a section box around selected elements
+Section Box (View) | s | box that clips the 3D view
+Auto Section Box | uncertain | c | uncertain
+Selection Box: Section | uncertain | c | uncertain
+Reveal Constraints | c | displays constraints in the view
+Analytical Model Visibility | s | shows or hides analytic model in the view
+Show Analytical Model | s | shows analytical elements in the view
+Show Reinforcement | uncertain | s | uncertain
+Show Rebar | uncertain | s | uncertain
+Parts Visibility | s | view property to show parts, original elements or both
+Show Parts | s | shows parts of divided elements
+Show Original | s | shows original elements of parts
+Show Both | s | shows parts and original elements
+Discipline | s | view property selecting architectural, structural, mechanical and similar
+Coordination Discipline | s | discipline mode that shows all
+Display Model | s | view property to show normal, halftone or do not display
+Display Model: Normal | s | model displays normally
+Display Model: Halftone | s | model displays in halftone
+Display Model: Do Not Display | s | model does not display
+Phase Filter | s | view property that chooses which phase statuses display
+Phase | s | view property that chooses the phase of the view
+Phase Created | s | element parameter for phase of creation
+Phase Demolished | s | element parameter for phase of demolition
+Phase Status | s | state of an element relative to the view phase
+Phase Status: New | s | element created in the current phase
+Phase Status: Existing | s | element created in an earlier phase
+Phase Status: Demolished | s | element demolished in current phase
+Phase Status: Temporary | s | element that is created and demolished in the same phase
+Phase Filter: Show All | s | built-in phase filter that shows all
+Phase Filter: Show Previous + Demo | s | built-in phase filter for demolition
+Phase Filter: Show Previous + New | s | built-in phase filter for previous and new
+Phase Filter: Show Complete | s | built-in phase filter for complete
+Phase Filter: Show New | s | built-in phase filter for new
+Phase Filter: Show Previous Phase | s | built-in phase filter for earlier phases
+Phase Filter: None | s | built-in phase filter that shows everything
+Graphic Overrides (Phase) | s | per-phase status graphic overrides
+Phases | c | defines phases and their sequence
+Phase Filters | c | defines phase filters
+Phase Graphic Overrides | c | defines graphics per phase status
+Combine Phases | c | merges phases into one
+Demolish | c | marks elements as demolished in the current phase
+Demolish Elements | c | marks elements as demolished
+Design Options | c | manages design option sets and options
+Design Option Set | s | group of alternative design options
+Design Option | s | one alternative of a design option set
+Add to Set | c | adds an option to a design option set
+Pick to Edit | c | enters an option to edit
+Edit Design Option | c | enters a design option for editing
+Finish Editing Design Option | c | exits the design option editing
+Make Primary | c | sets an option as the primary option
+Accept Primary | uncertain | c | uncertain
+Main Model | s | the part of a project not in any design option
+Option Set Required | uncertain | s | uncertain
+Primary Option | s | default option displayed in views
+Secondary Option | s | an alternative design option
+Design Options Visibility | s | selects the design option shown per view
+Design Option Visibility | s | selects the design option shown per view
+Exclusion Option | s | option excluding an element from a design option
+Exclude Options | s | status bar filter excluding design options
+Option Duplicate | uncertain | c | uncertain
+Duplicate Option Set | c | duplicates a design option set
+Duplicate Option | c | duplicates a design option
+Delete Design Option | uncertain | c | uncertain
+Accept Primary Option | c | merges the primary option into the main model
+Incorporate Design Option | c | merges an option into the main model
+Set Option as Primary | uncertain | c | uncertain

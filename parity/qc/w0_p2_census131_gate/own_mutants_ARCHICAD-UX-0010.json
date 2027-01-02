@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 83,
+"original": "ms::MkWhole(\"cursor.marker_px\", 12, 4, 64),",
+"mutated": "ms::MkWhole(\"cursor.marker_px\", 13, 4, 64),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 83,
+"original": "ms::MkWhole(\"cursor.marker_px\", 12, 4, 64),",
+"mutated": "ms::MkWhole(\"cursor.marker_pxx\", 12, 4, 64),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 83,
+"original": "ms::MkWhole(\"cursor.marker_px\", 12, 4, 64),",
+"mutated": "ms::MkWhole(\"cursor.marker_px\", 12, 5, 64),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 83,
+"original": "ms::MkWhole(\"cursor.marker_px\", 12, 4, 64),",
+"mutated": "ms::MkWhole(\"cursor.marker_px\", 12, 3, 64),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 83,
+"original": "ms::MkWhole(\"cursor.marker_px\", 12, 4, 64),",
+"mutated": "ms::MkWhole(\"cursor.marker_px\", 12, 4, 65),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 83,
+"original": "ms::MkWhole(\"cursor.marker_px\", 12, 4, 64),",
+"mutated": "ms::MkWhole(\"cursor.marker_px\", 12, 4, 63),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

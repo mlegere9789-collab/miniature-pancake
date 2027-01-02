@@ -1,0 +1,20 @@
+{
+ "row": "D8-AUTOCAD-LISP-0254",
+ "test": "extra::Sq16ScriptLisp0254Progn",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 3619,
+   "operator": "unary-minus",
+   "original": "  if (n == \"progn\") { Value r = Nil(); for (size_t k = 1; k < items.size(); ++k) r = Eval(items[k]); return r; }",
+   "mutated": "  if (n == \"progn\") { Value r = Nil(); for (size_t k = -1; k < items.size(); ++k) r = Eval(items[k]); return r; }",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

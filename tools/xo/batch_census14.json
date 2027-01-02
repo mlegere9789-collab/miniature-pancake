@@ -1,0 +1,349 @@
+{
+ "batch_id": "p2-census14",
+ "branch": "w0-p2-census14",
+ "scope_note": "These credits cover 10 Grasshopper census rows (matrix row swap, list blur, repeated neighbours, member replacement, majority, subset, gate routing, tree split by path mask, time from fractional parts, fillet by distance), each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "note": "Claimed code: the ten functions of gh_censusfourteen.cpp (lines 10-129), gated with every mutant the tool generates for those lines (--max-per-line 100, --max 3000, both above the candidate count 271, so nothing is sampled out), at the branch tip, seed 7719; earlier runs used seeds 6203, 4141 and 9157. Survivors are labelled in censusfourteen_survivor_labels.json. The header declares the functions and the small result types and holds no logic.",
+  "tests_run": "all 10 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census14_gate/lists.json",
+    "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+    "lines": "10-129",
+    "what": "SwapRows, BlurNumbers, DeleteConsecutive, ReplaceMembers, SetMajority, IsSubSet, StreamGate, SplitTree, SmoothTime, FilletByDistance",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-GH-CENSUS-0001",
+     "D8-GH-CENSUS-0004",
+     "D8-GH-CENSUS-0005",
+     "D8-GH-CENSUS-0007",
+     "D8-GH-CENSUS-0008",
+     "D8-GH-CENSUS-0009",
+     "D8-GH-CENSUS-0010",
+     "D8-GH-CENSUS-0011",
+     "D8-GH-CENSUS-0013",
+     "D8-GH-CENSUS-0018"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-GH-CENSUS-0001",
+   "tests": [
+    "extra::FamCensusFourteenSwapRows"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the two rows are exchanged whole"
+    },
+    {
+     "id": "c2",
+     "text": "the same row twice changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "an index out of range is refused and the matrix is unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7401"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0004",
+   "tests": [
+    "extra::FamCensusFourteenSmoothTime"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "whole parts in range"
+    },
+    {
+     "id": "c2",
+     "text": "fractional parts"
+    },
+    {
+     "id": "c3",
+     "text": "carries into minutes, hours and days"
+    },
+    {
+     "id": "c4",
+     "text": "a negative part cancelled by positive ones"
+    },
+    {
+     "id": "c5",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7402"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0005",
+   "tests": [
+    "extra::FamCensusFourteenBlurNumbers"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mean over the window in the interior"
+    },
+    {
+     "id": "c2",
+     "text": "ends use only existing places"
+    },
+    {
+     "id": "c3",
+     "text": "radius 0, huge radius, empty and constant lists"
+    },
+    {
+     "id": "c4",
+     "text": "negative radius refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7403"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0007",
+   "tests": [
+    "extra::FamCensusFourteenDeleteConsecutive"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "runs shrink to one item"
+    },
+    {
+     "id": "c2",
+     "text": "equal non-neighbours stay"
+    },
+    {
+     "id": "c3",
+     "text": "closed ring wrap"
+    },
+    {
+     "id": "c4",
+     "text": "empty, single and all-equal lists"
+    },
+    {
+     "id": "c5",
+     "text": "text equality by content, case counts"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7404"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0008",
+   "tests": [
+    "extra::FamCensusFourteenReplaceMembers"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "items placed at their places"
+    },
+    {
+     "id": "c2",
+     "text": "a place named twice ends with the later item"
+    },
+    {
+     "id": "c3",
+     "text": "refusals leave the list untouched"
+    },
+    {
+     "id": "c4",
+     "text": "no places"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7405"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0009",
+   "tests": [
+    "extra::FamCensusFourteenSetMajority"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the most frequent item"
+    },
+    {
+     "id": "c2",
+     "text": "ties go to the first appearing"
+    },
+    {
+     "id": "c3",
+     "text": "empty list refused"
+    },
+    {
+     "id": "c4",
+     "text": "case, single item, empty text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7406"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0010",
+   "tests": [
+    "extra::FamCensusFourteenSubSet"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "inside and equal"
+    },
+    {
+     "id": "c2",
+     "text": "empty, repeats and order"
+    },
+    {
+     "id": "c3",
+     "text": "not inside"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7407"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0011",
+   "tests": [
+    "extra::FamCensusFourteenSplitTree"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "exact paths"
+    },
+    {
+     "id": "c2",
+     "text": "-1 matches any number"
+    },
+    {
+     "id": "c3",
+     "text": "length must agree, empty mask"
+    },
+    {
+     "id": "c4",
+     "text": "input order and partition"
+    },
+    {
+     "id": "c5",
+     "text": "empty tree"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7408"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0013",
+   "tests": [
+    "extra::FamCensusFourteenStreamGate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "whole input to the gated output"
+    },
+    {
+     "id": "c2",
+     "text": "empty data and repeats"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7409"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0018",
+   "tests": [
+    "extra::FamCensusFourteenFilletDistance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "tangent points"
+    },
+    {
+     "id": "c2",
+     "text": "radius and centre"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census14_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-7410"
+   ]
+  }
+ ]
+}

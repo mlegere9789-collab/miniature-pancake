@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 67,
+"original": "MkSwitch(\"collab.show_seat_state_on_invite\", true),",
+"mutated": "MkSwitch(\"collab.show_seat_state_on_invite\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 67,
+"original": "MkSwitch(\"collab.show_seat_state_on_invite\", true),",
+"mutated": "MkSwitch(\"collab.show_seat_state_on_invitex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

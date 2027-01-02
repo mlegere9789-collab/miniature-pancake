@@ -1,0 +1,486 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesTextCaseUpperLowerTitle"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq6.cpp:329-356"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq6.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 12,
+ "candidate_mutants": 52,
+ "baseline": {
+  "extra::Sq6NodesTextCaseUpperLowerTitle": {
+   "seconds": 0.01,
+   "checks_ok": 25,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesTextCaseUpperLowerTitle"
+   ]
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 13,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.9286,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 346,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (size_t i = 0; i < s.size(); ++i) {",
+   "mutated": "      for (size_t i = 0; i <= s.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 338,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const std::string s = c.Text(0);",
+   "mutated": "      const std::string s = c.Text(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [][][])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 339,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.Text(1).empty()) {",
+   "mutated": "      if (!c.Text(-1).empty()) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [][][])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 339,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.Text(1).empty()) {",
+   "mutated": "      if (!c.Text(2).empty()) {",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [][][])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 346,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (size_t i = 0; i < s.size(); ++i) {",
+   "mutated": "      for (size_t i = 0; i + 1 < s.size(); ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][hello worlD][Hello WorlD])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 348,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (ch >= 'a' && ch <= 'z') up[i] = static_cast<char>(ch - 32);",
+   "mutated": "        if (ch <= 'a' && ch <= 'z') up[i] = static_cast<char>(ch - 32);",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [hello",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 348,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (ch >= 'a' && ch <= 'z') up[i] = static_cast<char>(ch - 32);",
+   "mutated": "        if (ch >= 'a' && ch <= 'z') up[i] = static_cast<char>(ch + 32);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [\ufffd\ufffd\ufffd\ufffd\ufffd WORLD][hello world][\ufffdello World])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 349,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (ch >= 'A' && ch <= 'Z') lo[i] = static_cast<char>(ch + 32);",
+   "mutated": "        if (ch >= 'A' && ch < 'Z') lo[i] = static_cast<char>(ch + 32);",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"azAZ@[`{ zZ\" [solved]: upper, lower and title as worked by hand (got [AZAZ@[`{ ZZ][azaZ@[`{ zZ][AzaZ@[`{ ZZ])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 349,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (ch >= 'A' && ch <= 'Z') lo[i] = static_cast<char>(ch + 32);",
+   "mutated": "        if (!(ch >= 'A' && ch <= 'Z')) lo[i] = static_cast<char>(ch + 32);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][\ufffd\ufffd\ufffd\ufffd\ufffd@WORLD][H\ufffd\ufffd\ufffd\ufffd WORLD])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 350,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const bool starts = i == 0 || !(IsAsciiLetter(s[i - 1]) || IsAsciiDigit(s[i - 1]) || s[i - 1] == '\\'');",
+   "mutated": "        const bool starts = i == 0 || !(IsAsciiLetter(s[i - 1]) || IsAsciiDigit(s[i - 1]) && s[i - 1] == '\\'');",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"o'neil-smith 2nd\" [solved]: upper, lower and title as worked by hand (got [O'NEIL-SMITH 2ND][o'neil-smith 2nd][O'Neil-Smith 2Nd])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 350,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const bool starts = i == 0 || !(IsAsciiLetter(s[i - 1]) || IsAsciiDigit(s[i - 1]) || s[i - 1] == '\\'');",
+   "mutated": "        const bool starts = i == 0 || !(IsAsciiLetter(s[i + 1]) || IsAsciiDigit(s[i - 1]) || s[i - 1] == '\\'');",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][hello world][HellO worlD])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 351,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (IsAsciiLetter(ch)) ti[i] = starts ? up[i] : lo[i];",
+   "mutated": "        if (!(IsAsciiLetter(ch))) ti[i] = starts ? up[i] : lo[i];",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][hello world][hello WORLD])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 353,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Text(up)); c.Out(1, Value::Text(lo)); c.Out(2, Value::Text(ti));",
+   "mutated": "      c.Out(0, Value::Text(up)); c.Out(2, Value::Text(lo)); c.Out(2, Value::Text(ti));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][][hello world|Hello World])",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 353,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Text(up)); c.Out(1, Value::Text(lo)); c.Out(2, Value::Text(ti));",
+   "mutated": "      c.Out(0, Value::Text(up)); c.Out(1, Value::Text(lo)); c.Out(-2, Value::Text(ti));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6",
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 13,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 62.3,
+  "per_mutant_wall": 4.5,
+  "per_mutant_worker_mean": 4.5,
+  "build_mean": 4.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 338,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string s = c.Text(0);",
+   "mutated": "      const std::string s = c.Text(1);",
+   "build_seconds": 1.6,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [][][])",
+   "test_seconds": 0.02,
+   "seconds": 1.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 339,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      if (!c.Text(1).empty()) {",
+   "mutated": "      if (!c.Text(-1).empty()) {",
+   "build_seconds": 1.66,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [][][])",
+   "test_seconds": 0.01,
+   "seconds": 1.72
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 339,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      if (!c.Text(1).empty()) {",
+   "mutated": "      if (!c.Text(2).empty()) {",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [][][])",
+   "test_seconds": 0.01,
+   "seconds": 1.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 346,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      for (size_t i = 0; i < s.size(); ++i) {",
+   "mutated": "      for (size_t i = 0; i <= s.size(); ++i) {",
+   "build_seconds": 1.84,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 1.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 346,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "      for (size_t i = 0; i < s.size(); ++i) {",
+   "mutated": "      for (size_t i = 0; i + 1 < s.size(); ++i) {",
+   "build_seconds": 1.67,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][hello worlD][Hello WorlD])",
+   "test_seconds": 0.01,
+   "seconds": 1.71
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 348,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "        if (ch >= 'a' && ch <= 'z') up[i] = static_cast<char>(ch - 32);",
+   "mutated": "        if (ch <= 'a' && ch <= 'z') up[i] = static_cast<char>(ch - 32);",
+   "build_seconds": 1.6,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [hello",
+   "test_seconds": 0.01,
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 348,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "        if (ch >= 'a' && ch <= 'z') up[i] = static_cast<char>(ch - 32);",
+   "mutated": "        if (ch >= 'a' && ch <= 'z') up[i] = static_cast<char>(ch + 32);",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [\ufffd\ufffd\ufffd\ufffd\ufffd WORLD][hello world][\ufffdello World])",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 349,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "        if (ch >= 'A' && ch <= 'Z') lo[i] = static_cast<char>(ch + 32);",
+   "mutated": "        if (ch >= 'A' && ch < 'Z') lo[i] = static_cast<char>(ch + 32);",
+   "build_seconds": 1.52,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"azAZ@[`{ zZ\" [solved]: upper, lower and title as worked by hand (got [AZAZ@[`{ ZZ][azaZ@[`{ zZ][AzaZ@[`{ ZZ])",
+   "test_seconds": 0.01,
+   "seconds": 1.55
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 349,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (ch >= 'A' && ch <= 'Z') lo[i] = static_cast<char>(ch + 32);",
+   "mutated": "        if (!(ch >= 'A' && ch <= 'Z')) lo[i] = static_cast<char>(ch + 32);",
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][\ufffd\ufffd\ufffd\ufffd\ufffd@WORLD][H\ufffd\ufffd\ufffd\ufffd WORLD])",
+   "test_seconds": 0.02,
+   "seconds": 1.55
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 350,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "        const bool starts = i == 0 || !(IsAsciiLetter(s[i - 1]) || IsAsciiDigit(s[i - 1]) || s[i - 1] == '\\'');",
+   "mutated": "        const bool starts = i == 0 || !(IsAsciiLetter(s[i - 1]) || IsAsciiDigit(s[i - 1]) && s[i - 1] == '\\'');",
+   "build_seconds": 2.14,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"o'neil-smith 2nd\" [solved]: upper, lower and title as worked by hand (got [O'NEIL-SMITH 2ND][o'neil-smith 2nd][O'Neil-Smith 2Nd])",
+   "test_seconds": 0.01,
+   "seconds": 2.18
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 350,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "        const bool starts = i == 0 || !(IsAsciiLetter(s[i - 1]) || IsAsciiDigit(s[i - 1]) || s[i - 1] == '\\'');",
+   "mutated": "        const bool starts = i == 0 || !(IsAsciiLetter(s[i + 1]) || IsAsciiDigit(s[i - 1]) || s[i - 1] == '\\'');",
+   "build_seconds": 1.77,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][hello world][HellO worlD])",
+   "test_seconds": 0.01,
+   "seconds": 1.8
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 351,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (IsAsciiLetter(ch)) ti[i] = starts ? up[i] : lo[i];",
+   "mutated": "        if (!(IsAsciiLetter(ch))) ti[i] = starts ? up[i] : lo[i];",
+   "build_seconds": 14.72,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][hello world][hello WORLD])",
+   "test_seconds": 0.01,
+   "seconds": 14.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 353,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      c.Out(0, Value::Text(up)); c.Out(1, Value::Text(lo)); c.Out(2, Value::Text(ti));",
+   "mutated": "      c.Out(0, Value::Text(up)); c.Out(2, Value::Text(lo)); c.Out(2, Value::Text(ti));",
+   "build_seconds": 13.81,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Text Case \"hello WORLD\" [solved]: upper, lower and title as worked by hand (got [HELLO WORLD][][hello world|Hello World])",
+   "test_seconds": 0.01,
+   "seconds": 13.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 353,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#7}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      c.Out(0, Value::Text(up)); c.Out(1, Value::Text(lo)); c.Out(2, Value::Text(ti));",
+   "mutated": "      c.Out(0, Value::Text(up)); c.Out(1, Value::Text(lo)); c.Out(-2, Value::Text(ti));",
+   "build_seconds": 14.62,
+   "killed_by": "extra::Sq6NodesTextCaseUpperLowerTitle",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 6",
+   "test_seconds": 0.02,
+   "seconds": 14.66
+  }
+ ]
+}

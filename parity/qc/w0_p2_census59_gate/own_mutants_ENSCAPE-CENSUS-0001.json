@@ -1,0 +1,146 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 87,
+"original": "static_cast<unsigned char>(c) < 0x20 || c == 0x7f || c == '='",
+"mutated": "static_cast<unsigned char>(c) < 0x1f || c == 0x7f || c == '='",
+"status": "killed",
+"round": "preset name: control bound 0x20 -> 0x1f"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 87,
+"original": "static_cast<unsigned char>(c) < 0x20 || c == 0x7f || c == '='",
+"mutated": "static_cast<unsigned char>(c) < 0x21 || c == 0x7f || c == '='",
+"status": "killed",
+"round": "preset name: control bound 0x20 -> 0x21"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 87,
+"original": "< 0x20 || c == 0x7f || c == '='",
+"mutated": "< 0x20 || c == '='",
+"status": "killed",
+"round": "preset name: delete refusal dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 87,
+"original": "< 0x20 || c == 0x7f || c == '='",
+"mutated": "< 0x20 || c == 0x7f",
+"status": "killed",
+"round": "preset name: equals sign allowed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 85,
+"original": "if (name.empty() || name.size() > 32) return false;",
+"mutated": "if (name.size() > 32) return false;",
+"status": "killed",
+"round": "preset name: empty allowed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 85,
+"original": "name.size() > 32) return false;",
+"mutated": "name.size() > 33) return false;",
+"status": "killed",
+"round": "preset name: limit 32 -> 33"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 85,
+"original": "name.size() > 32) return false;",
+"mutated": "name.size() > 31) return false;",
+"status": "killed",
+"round": "preset name: limit 32 -> 31"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 206,
+"original": "if (presets_.count(name)) { msg = name + \": a preset with this name exists\"; return false; }",
+"mutated": "presets_[name] = values_;",
+"status": "killed",
+"round": "preset save: duplicate name overwrites"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 204,
+"original": "const std::string name = ms::TrimBlanks(raw);",
+"mutated": "const std::string name = raw;",
+"status": "killed",
+"round": "preset save: name not trimmed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 213,
+"original": "if (it == presets_.end()) { msg = name + \": no such preset\"; return false; }",
+"mutated": "if (it == presets_.end()) return true;",
+"status": "killed",
+"round": "preset load: unknown name accepted silently"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 215,
+"original": "for (const auto& kv : it->second) {",
+"mutated": "for (const auto& kv : it->second) {",
+"status": "killed",
+"round": "preset load: not one undo step when unchanged"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 229,
+"original": "presets_.erase(from);",
+"mutated": "",
+"status": "killed",
+"round": "preset rename: old name kept"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 227,
+"original": "if (presets_.count(to)) { msg = to + \": a preset with this name exists\"; return false; }",
+"mutated": "presets_[to]",
+"status": "killed",
+"round": "preset rename: target not checked for existing"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 226,
+"original": "if (!PresetNameOk(to)) { msg = \"preset name: 1 to 32 characters without control characters or '='\"; return false; }",
+"mutated": "if (presets_.count(to))",
+"status": "killed",
+"round": "preset rename: target name not validated"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 223,
+"original": "from = ms::TrimBlanks(from_raw), to",
+"mutated": "from = from_raw, to",
+"status": "killed",
+"round": "preset rename: source not trimmed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 234,
+"original": "if (presets_.erase(name) == 0) { msg = name + \": no such preset\"; return false; }",
+"mutated": "presets_.erase(name);",
+"status": "killed",
+"round": "preset delete: unknown name accepted"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 233,
+"original": "const std::string name = ms::TrimBlanks(raw);",
+"mutated": "const std::string name = raw;",
+"status": "killed",
+"round": "preset delete: name not trimmed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 200,
+"original": "for (const auto& kv : presets_) out.push_back(kv.first);",
+"mutated": "for (const auto& kv : presets_) out.insert(out.begin(), kv.first);",
+"status": "killed",
+"round": "preset names listed in reverse"
+}
+]

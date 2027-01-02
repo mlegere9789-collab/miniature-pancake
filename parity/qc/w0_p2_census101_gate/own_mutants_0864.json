@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 57,
+"original": "MkSwitch(\"ui.ribbon_icon_resize\", true),",
+"mutated": "MkSwitch(\"ui.ribbon_icon_resize\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 57,
+"original": "MkSwitch(\"ui.ribbon_icon_resize\", true),",
+"mutated": "MkSwitch(\"ui.ribbon_icon_resizex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

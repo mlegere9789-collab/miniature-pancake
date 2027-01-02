@@ -1,0 +1,15 @@
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "white x factor dropped", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "white z factor dropped", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "a scaled by 1/250", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "b scaled by 1/300", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "a from sin", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "hue in half turns of 180", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "linear-Y threshold doubled", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "sRGB toe threshold raised", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "gamma 2.2", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "warning threshold raised to 1e-2", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "warning threshold lowered to 1e-4", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "negative chroma accepted", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "lightness not clamped", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "alpha not clamped", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}
+{"row": "D8-GH-DISPLAY-0028", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "channels not clamped before the curve", "result": "killed", "killed_by": "extra::Sq24FlowColourLchAgainstTheSrgbStandard"}

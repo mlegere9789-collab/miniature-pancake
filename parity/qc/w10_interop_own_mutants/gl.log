@@ -1,0 +1,13 @@
+KILLED gl-write-no-vflip |  | FAILED: round trip: texture coordinates agree within 1e-6 (g8)
+KILLED gl-write-linear-skipped |  | FAILED: round trip: every vertex colour comes back as the same three bytes (g8)
+KILLED gl-read-no-vflip |  | FAILED: read A: file (0,0) (1,0) (0,1) become mesh (0,1) (1,1) (0,0): v is 1 - v (g4)
+KILLED gl-read-srgb-truncate |  | FAILED: read A: linear (1,0,0) (0,1,0) (0.2159,0,1) become bytes (255,0,0) (0,255,0) (128,0,255) (g5)
+KILLED gl-read-vec4-as-vec3 |  | FAILED: read C: UNSIGNED_SHORT normalized uv and VEC4 colours load
+KILLED gl-read-uv-count-unchecked |  | FAILED: refusals: TEXCOORD_0 with two elements for three vertices is refused (g9)
+KILLED gl-read-col-count-unchecked |  | FAILED: refusals: COLOR_0 with two elements for three vertices is refused (g9)
+KILLED gl-read-colour-not-normalised-ok |  | FAILED: refusals: COLOR_0 of shorts that are not normalized is refused (g9)
+KILLED gl-write-uv-before-normals |  | FAILED: round trip: 258 vertices with uv and colours (g8)
+KILLED gl-write-colour-view-length |  | FAILED: gltf embedded: the buffer views tile the buffer without a gap or an overlap (g2)
+KILLED gl-read-srgb-threshold |  | FAILED: round trip: every vertex colour comes back as the same three bytes (g8)
+KILLED gl-read-lin-to-srgb-gamma |  | FAILED: read A: linear (1,0,0) (0,1,0) (0.2159,0,1) become bytes (255,0,0) (0,255,0) (128,0,255) (g5)
+summary 12 killed of 12

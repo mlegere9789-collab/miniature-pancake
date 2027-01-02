@@ -1,0 +1,282 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq16ScriptLisp0331FilenameDirectory"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/script/Lisp.cpp:1560-1566"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "7464f21ffbbcdbd4a157f6c87732d7636b3c09db",
+ "seed": "2",
+ "executed_line_count": 7,
+ "candidate_mutants": 19,
+ "baseline": {
+  "extra::Sq16ScriptLisp0331FilenameDirectory": {
+   "seconds": 0.0,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16ScriptLisp0331FilenameDirectory"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1561,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    NeedArgs(\"vl-filename-directory\", a, 1, 1);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1561,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    NeedArgs(\"vl-filename-directory\", a, 1, 1);",
+   "mutated": "    NeedArgs(\"vl-filename-directory\", a, -1, 1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"c:\\\\acadwin\\\\template.txt\") -> string \"c:\\acadwin\"   [got error: too few arguments to vl-filename-directory]",
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1562,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    const std::string& s = NeedStr(\"vl-filename-directory\", a[0]);",
+   "mutated": "    const std::string& s = NeedStr(\"vl-filename-directory\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"c:\\\\acadwin\\\\template.txt\") -> string \"c:\\acadwin\"   [got error: bad argument type: stringp: nil in vl-filename-directory]",
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1564,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    if (sep == std::string::npos) return Str(\"\");",
+   "mutated": "    if (!(sep == std::string::npos)) return Str(\"\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"c:\\\\acadwin\\\\template.txt\") -> string \"c:\\acadwin\"   [got \"\" (type 4)]",
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1564,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    if (sep == std::string::npos) return Str(\"\");",
+   "mutated": "    if (sep != std::string::npos) return Str(\"\");",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"c:\\\\acadwin\\\\template.txt\") -> string \"c:\\acadwin\"   [got \"\" (type 4)]",
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1565,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    return Str(FileCase(sep == 0 ? s.substr(0, 1) : s.substr(0, sep)));",
+   "mutated": "    return Str(FileCase(sep == 0 ? s.substr(1, 1) : s.substr(0, sep)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"/file.txt\") -> string \"/\"   [got \"f\" (type 4)]",
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1565,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "    return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1565:13: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 90.0,
+  "per_mutant_wall": 12.9,
+  "per_mutant_worker_mean": 12.9,
+  "build_mean": 12.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1561,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    NeedArgs(\"vl-filename-directory\", a, 1, 1);",
+   "mutated": "    ;",
+   "build_seconds": 15.16,
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.0,
+   "seconds": 15.18
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1561,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    NeedArgs(\"vl-filename-directory\", a, 1, 1);",
+   "mutated": "    NeedArgs(\"vl-filename-directory\", a, -1, 1);",
+   "build_seconds": 13.09,
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"c:\\\\acadwin\\\\template.txt\") -> string \"c:\\acadwin\"   [got error: too few arguments to vl-filename-directory]",
+   "test_seconds": 0.01,
+   "seconds": 13.1
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1562,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    const std::string& s = NeedStr(\"vl-filename-directory\", a[0]);",
+   "mutated": "    const std::string& s = NeedStr(\"vl-filename-directory\", a[1]);",
+   "build_seconds": 13.97,
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"c:\\\\acadwin\\\\template.txt\") -> string \"c:\\acadwin\"   [got error: bad argument type: stringp: nil in vl-filename-directory]",
+   "test_seconds": 0.01,
+   "seconds": 13.99
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1564,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (sep == std::string::npos) return Str(\"\");",
+   "mutated": "    if (!(sep == std::string::npos)) return Str(\"\");",
+   "build_seconds": 15.49,
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"c:\\\\acadwin\\\\template.txt\") -> string \"c:\\acadwin\"   [got \"\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 15.51
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1564,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (sep == std::string::npos) return Str(\"\");",
+   "mutated": "    if (sep != std::string::npos) return Str(\"\");",
+   "build_seconds": 15.86,
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"c:\\\\acadwin\\\\template.txt\") -> string \"c:\\acadwin\"   [got \"\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 15.88
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1565,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    return Str(FileCase(sep == 0 ? s.substr(0, 1) : s.substr(0, sep)));",
+   "mutated": "    return Str(FileCase(sep == 0 ? s.substr(1, 1) : s.substr(0, sep)));",
+   "build_seconds": 14.11,
+   "killed_by": "extra::Sq16ScriptLisp0331FilenameDirectory",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0331 vl-filename-directory: (vl-filename-directory \"/file.txt\") -> string \"/\"   [got \"f\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 14.12
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1565,
+   "function": "dino8::lisp::(anonymous namespace)::AddRw2(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#14}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Str(FileCase(sep == 0 ? s.substr(0, 1) : s.substr(0, sep)));",
+   "mutated": "    return {};",
+   "build_seconds": 2.25,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1565:13: error: returning initializer list",
+   "seconds": 2.26
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeDimmingIsLinear"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 1,
+ "candidate_mutants": 7,
+ "baseline": {
+  "extra::Sq8OutscapeDimmingIsLinear": {
+   "seconds": 0.02,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeDimmingIsLinear"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 76,
+   "function": "dino8::kernel::outscape::DimmedIntensity(double, double)",
+   "original": "inline double DimmedIntensity(double intensity, double percent) { return intensity * std::min(100.0, std::max(0.0, percent)) / 100.0; }",
+   "mutated": "inline double DimmedIntensity(double intensity, double percent) { return intensity * std::min(200.0, std::max(0.0, percent)) / 100.0; }",
+   "operator": "literal-float",
+   "desc": "100.0 -> 200.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimming: values outside 0..100 are clamped",
+   "killed_by": "extra::Sq8OutscapeDimmingIsLinear"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 76,
+   "function": "dino8::kernel::outscape::DimmedIntensity(double, double)",
+   "original": "inline double DimmedIntensity(double intensity, double percent) { return intensity * std::min(100.0, std::max(0.0, percent)) / 100.0; }",
+   "mutated": "inline double DimmedIntensity(double intensity, double percent) { return intensity * std::min(-100.0, std::max(0.0, percent)) / 100.0; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimming: 0, 100, 50, 37.5 and 25 percent of 800 cd",
+   "killed_by": "extra::Sq8OutscapeDimmingIsLinear"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::DimmedIntensity(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 70.0,
+  "per_mutant_wall": 35.0,
+  "per_mutant_worker_mean": 35.0,
+  "build_mean": 35.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 76,
+   "function": "dino8::kernel::outscape::DimmedIntensity(double, double)",
+   "operator": "literal-float",
+   "desc": "100.0 -> 200.0",
+   "original": "inline double DimmedIntensity(double intensity, double percent) { return intensity * std::min(100.0, std::max(0.0, percent)) / 100.0; }",
+   "mutated": "inline double DimmedIntensity(double intensity, double percent) { return intensity * std::min(200.0, std::max(0.0, percent)) / 100.0; }",
+   "build_seconds": 35.63,
+   "killed_by": "extra::Sq8OutscapeDimmingIsLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimming: values outside 0..100 are clamped",
+   "test_seconds": 0.01,
+   "seconds": 35.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 76,
+   "function": "dino8::kernel::outscape::DimmedIntensity(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100.0",
+   "original": "inline double DimmedIntensity(double intensity, double percent) { return intensity * std::min(100.0, std::max(0.0, percent)) / 100.0; }",
+   "mutated": "inline double DimmedIntensity(double intensity, double percent) { return intensity * std::min(-100.0, std::max(0.0, percent)) / 100.0; }",
+   "build_seconds": 34.35,
+   "killed_by": "extra::Sq8OutscapeDimmingIsLinear",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dimming: 0, 100, 50, 37.5 and 25 percent of 800 cd",
+   "test_seconds": 0.01,
+   "seconds": 34.37
+  }
+ ]
+}

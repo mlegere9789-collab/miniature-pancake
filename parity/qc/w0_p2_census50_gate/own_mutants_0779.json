@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 47,
+  "original": "ms::MkReal(\"eevee.light_threshold\", 0.01, 0, 1, true),",
+  "mutated": "ms::MkReal(\"eevee.light_thresholdx\", 0.01, 0, 1, true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 47,
+  "original": "ms::MkReal(\"eevee.light_threshold\", 0.01, 0, 1, true),",
+  "mutated": "ms::MkReal(\"evee.light_threshold\", 0.01, 0, 1, true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 47,
+  "original": "ms::MkReal(\"eevee.light_threshold\", 0.01, 0, 1, true),",
+  "mutated": "ms::MkReal(\"eevee.light_threshold\", 0.51, 0, 1, true),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 47,
+  "original": "ms::MkReal(\"eevee.light_threshold\", 0.01, 0, 1, true),",
+  "mutated": "ms::MkReal(\"eevee.light_threshold\", 0.01, 1, 1, true),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 47,
+  "original": "ms::MkReal(\"eevee.light_threshold\", 0.01, 0, 1, true),",
+  "mutated": "ms::MkReal(\"eevee.light_threshold\", 0.01, 0, 2, true),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 47,
+  "original": "ms::MkReal(\"eevee.light_threshold\", 0.01, 0, 1, true),",
+  "mutated": "ms::MkReal(\"eevee.light_threshold\", 0.01, 0, 1, false),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

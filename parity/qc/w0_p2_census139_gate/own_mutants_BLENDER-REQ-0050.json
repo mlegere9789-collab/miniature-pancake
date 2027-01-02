@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 82,
+"original": "ms::MkWhole(\"autosave.kept_generations\", 5, 1, 100),",
+"mutated": "ms::MkWhole(\"autosave.kept_generations\", 6, 1, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 82,
+"original": "ms::MkWhole(\"autosave.kept_generations\", 5, 1, 100),",
+"mutated": "ms::MkWhole(\"autosave.kept_generationsx\", 5, 1, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 82,
+"original": "ms::MkWhole(\"autosave.kept_generations\", 5, 1, 100),",
+"mutated": "ms::MkWhole(\"autosave.kept_generations\", 5, 2, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 82,
+"original": "ms::MkWhole(\"autosave.kept_generations\", 5, 1, 100),",
+"mutated": "ms::MkWhole(\"autosave.kept_generations\", 5, 0, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 82,
+"original": "ms::MkWhole(\"autosave.kept_generations\", 5, 1, 100),",
+"mutated": "ms::MkWhole(\"autosave.kept_generations\", 5, 1, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 82,
+"original": "ms::MkWhole(\"autosave.kept_generations\", 5, 1, 100),",
+"mutated": "ms::MkWhole(\"autosave.kept_generations\", 5, 1, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 88,
+"original": "ms::MkChoice(\"fillet.kind\", {\"constant\", \"variable\", \"setback\", \"corner\"}, \"constant\"),",
+"mutated": "ms::MkChoice(\"fillet.kind\", {\"constant\", \"variable\", \"setback\", \"corner\"}, \"variable\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 88,
+"original": "ms::MkChoice(\"fillet.kind\", {\"constant\", \"variable\", \"setback\", \"corner\"}, \"constant\"),",
+"mutated": "ms::MkChoice(\"fillet.kindx\", {\"constant\", \"variable\", \"setback\", \"corner\"}, \"constant\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 88,
+"original": "ms::MkChoice(\"fillet.kind\", {\"constant\", \"variable\", \"setback\", \"corner\"}, \"constant\"),",
+"mutated": "ms::MkChoice(\"fillet.kind\", {\"constantz\", \"variable\", \"setback\", \"corner\"}, \"constant\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 88,
+"original": "ms::MkChoice(\"fillet.kind\", {\"constant\", \"variable\", \"setback\", \"corner\"}, \"constant\"),",
+"mutated": "ms::MkChoice(\"fillet.kind\", {\"constant\", \"variable\", \"setback\"}, \"constant\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 88,
+"original": "ms::MkChoice(\"fillet.kind\", {\"constant\", \"variable\", \"setback\", \"corner\"}, \"constant\"),",
+"mutated": "ms::MkChoice(\"fillet.kind\", {\"constant\", \"variable\", \"setback\", \"corner\", \"zz\"}, \"constant\"),",
+"status": "killed",
+"round": "word added"
+}
+]

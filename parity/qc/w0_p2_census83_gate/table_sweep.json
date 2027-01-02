@@ -1,0 +1,201 @@
+{
+ "tool": "sweep_census83_table.py",
+ "mutants": 48,
+ "killed": 48,
+ "survived": 0,
+ "compile_failed": 0,
+ "records": [
+  {
+   "desc": "kParamTypes without generic",
+   "status": "killed"
+  },
+  {
+   "desc": "kParamTypes without number",
+   "status": "killed"
+  },
+  {
+   "desc": "kParamTypes without integer",
+   "status": "killed"
+  },
+  {
+   "desc": "kParamTypes without text",
+   "status": "killed"
+  },
+  {
+   "desc": "kParamTypes without point",
+   "status": "killed"
+  },
+  {
+   "desc": "kParamTypes without curve",
+   "status": "killed"
+  },
+  {
+   "desc": "kParamTypes without boolean",
+   "status": "killed"
+  },
+  {
+   "desc": "kAccessWords without item",
+   "status": "killed"
+  },
+  {
+   "desc": "kAccessWords without list",
+   "status": "killed"
+  },
+  {
+   "desc": "kAccessWords without tree",
+   "status": "killed"
+  },
+  {
+   "desc": "kFormats without text",
+   "status": "killed"
+  },
+  {
+   "desc": "kFormats without compact",
+   "status": "killed"
+  },
+  {
+   "desc": "kKinds without node",
+   "status": "killed"
+  },
+  {
+   "desc": "kKinds without script",
+   "status": "killed"
+  },
+  {
+   "desc": "kKinds without hops",
+   "status": "killed"
+  },
+  {
+   "desc": "kKinds without vlist",
+   "status": "killed"
+  },
+  {
+   "desc": "kKinds without cluster",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 2 of 'number Density 0.5 0 1'",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 3 of 'number Density 0.5 0 1'",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 4 of 'number Density 0.5 0 1'",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 2 of 'number MinimumEdgeLength 0.0001 0 1000000'",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 3 of 'number MinimumEdgeLength 0.0001 0 1000000'",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 4 of 'number MinimumEdgeLength 0.0001 0 1000000'",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 2 of 'number MaximumAngle 20 0 180'",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 3 of 'number MaximumAngle 20 0 180'",
+   "status": "killed"
+  },
+  {
+   "desc": "number: part 4 of 'number MaximumAngle 20 0 180'",
+   "status": "killed"
+  },
+  {
+   "desc": "toggle default flipped 'toggle RefineMesh on'",
+   "status": "killed"
+  },
+  {
+   "desc": "toggle default flipped 'toggle SimplePlanes off'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 2 of 'integer GridAspectRatio 6 0 100'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 3 of 'integer GridAspectRatio 6 0 100'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 4 of 'integer GridAspectRatio 6 0 100'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 2 of 'integer Level 2 0 6'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 3 of 'integer Level 2 0 6'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 4 of 'integer Level 2 0 6'",
+   "status": "killed"
+  },
+  {
+   "desc": "toggle default flipped 'toggle Smooth on'",
+   "status": "killed"
+  },
+  {
+   "desc": "toggle default flipped 'toggle ShowControlNet off'",
+   "status": "killed"
+  },
+  {
+   "desc": "choice 'choice Style shaded shaded|wire|ghosted': last word dropped",
+   "status": "killed"
+  },
+  {
+   "desc": "choice 'choice Style shaded shaded|wire|ghosted': other default",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 2 of 'integer AutosaveMinutes 20 1 1440'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 3 of 'integer AutosaveMinutes 20 1 1440'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 4 of 'integer AutosaveMinutes 20 1 1440'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 2 of 'integer UndoSteps 100 0 500'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 3 of 'integer UndoSteps 100 0 500'",
+   "status": "killed"
+  },
+  {
+   "desc": "integer: part 4 of 'integer UndoSteps 100 0 500'",
+   "status": "killed"
+  },
+  {
+   "desc": "choice 'choice Language en en|de|fr|es': last word dropped",
+   "status": "killed"
+  },
+  {
+   "desc": "choice 'choice Language en en|de|fr|es': other default",
+   "status": "killed"
+  },
+  {
+   "desc": "toggle default flipped 'toggle ShowGrid on'",
+   "status": "killed"
+  },
+  {
+   "desc": "colour default changed 'colour BackgroundColour #808080'",
+   "status": "killed"
+  }
+ ]
+}

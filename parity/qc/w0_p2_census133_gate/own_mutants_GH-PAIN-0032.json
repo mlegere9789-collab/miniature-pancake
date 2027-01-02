@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 77,
+"original": "ms::MkSwitch(\"file.run_solver_on_open\", false),",
+"mutated": "ms::MkSwitch(\"file.run_solver_on_open\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 77,
+"original": "ms::MkSwitch(\"file.run_solver_on_open\", false),",
+"mutated": "ms::MkSwitch(\"file.run_solver_on_openx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

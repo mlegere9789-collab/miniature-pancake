@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 46,
+  "original": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.05, 1, false),",
+  "mutated": "ms::MkReal(\"video.preview_fractionx\", 0.25, 0.05, 1, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 46,
+  "original": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.05, 1, false),",
+  "mutated": "ms::MkReal(\"ideo.preview_fraction\", 0.25, 0.05, 1, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 46,
+  "original": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.05, 1, false),",
+  "mutated": "ms::MkReal(\"video.preview_fraction\", 0.75, 0.05, 1, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 46,
+  "original": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.05, 1, false),",
+  "mutated": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.55, 1, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 46,
+  "original": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.05, 1, false),",
+  "mutated": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.05, 2, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 46,
+  "original": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.05, 1, false),",
+  "mutated": "ms::MkReal(\"video.preview_fraction\", 0.25, 0.05, 1, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

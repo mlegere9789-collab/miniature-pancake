@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 40,
+"original": "ms::MkColour(\"colour.true_colour\", \"#FFFFFF\"),",
+"mutated": "ms::MkColour(\"colour.true_colour\", \"#0FFFFF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 40,
+"original": "ms::MkColour(\"colour.true_colour\", \"#FFFFFF\"),",
+"mutated": "ms::MkColour(\"colour.true_colourx\", \"#FFFFFF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 64,
+"original": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\"}, \"bundle\"),",
+"mutated": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\"}, \"single\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 64,
+"original": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\"}, \"bundle\"),",
+"mutated": "MkChoice(\"download.bundle_modex\", {\"single\", \"bundle\"}, \"bundle\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 64,
+"original": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\"}, \"bundle\"),",
+"mutated": "MkChoice(\"download.bundle_mode\", {\"singlez\", \"bundle\"}, \"bundle\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 64,
+"original": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\"}, \"bundle\"),",
+"mutated": "MkChoice(\"download.bundle_mode\", {\"bundle\"}, \"bundle\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 64,
+"original": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\"}, \"bundle\"),",
+"mutated": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\", \"auto\"}, \"bundle\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 64,
+"original": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\"}, \"bundle\"),",
+"mutated": "MkChoice(\"download.bundle_mode\", {\"none\", \"single\", \"bundle\"}, \"bundle\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 64,
+"original": "MkChoice(\"download.bundle_mode\", {\"single\", \"bundle\"}, \"bundle\"),",
+"mutated": "MkChoice(\"download.bundle_mode\", {\"bundle\", \"single\"}, \"bundle\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

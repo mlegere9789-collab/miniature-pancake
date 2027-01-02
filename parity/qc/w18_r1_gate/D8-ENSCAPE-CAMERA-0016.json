@@ -1,0 +1,464 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_view.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 13,
+ "candidate_mutants": 35,
+ "baseline": {
+  "extra::Sq8OutscapeAspectPresetsAndPixelSize": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "original": "    case AspectPreset::k16x9: return 16.0 / 9.0;",
+   "mutated": "    case AspectPreset::k16x9: return 16.0 * 9.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "original": "    case AspectPreset::k3x2: return 3.0 / 2.0;",
+   "mutated": "    case AspectPreset::k3x2: return 3.0 * 2.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "original": "    case AspectPreset::k4x3: return 4.0 / 3.0;",
+   "mutated": "    case AspectPreset::k4x3: return 4.0 * 3.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "original": "    case AspectPreset::k5x4: return 5.0 / 4.0;",
+   "mutated": "    case AspectPreset::k5x4: return 5.0 * 4.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "original": "    case AspectPreset::k21x9: return 21.0 / 9.0;",
+   "mutated": "    case AspectPreset::k21x9: return 21.0 * 9.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 1:1 keeps the height, 21:9 at 1080 is 2520 and at 1000 rounds 2333.33 to 2333, 4:3 at 1000 rounds 1333.33 to 1333",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
+   "mutated": "  if (heightPx <= 0 || !(aspect >= 0.0) || !std::isfinite(aspect)) return 0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: a non-positive height or aspect (or NaN) is refused with 0",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
+   "mutated": "  if (heightPx <= 0 || !(aspect > 1.0) || !std::isfinite(aspect)) return 0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 1:1 keeps the height, 21:9 at 1080 is 2520 and at 1000 rounds 2333.33 to 2333, 4:3 at 1000 rounds 1333.33 to 1333",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "original": "  const double w = std::floor(aspect * heightPx + 0.5);",
+   "mutated": "  const double w = std::floor(aspect * heightPx - 0.5);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "original": "  const double w = std::floor(aspect * heightPx + 0.5);",
+   "mutated": "  const double w = std::floor(aspect * heightPx + -0.5);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
+   "mutated": "  return w < 1.0 ? 2 : static_cast<int>(w);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: a free ratio 2.39 gives 2390, 4.5 rounds half up to 5, at least one pixel",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::AspectOfSize(int, int)",
+   "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
+   "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 1.0; }",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: the aspect of a size is width over height (and 0 for a zero height)",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::AspectOfSize(int, int)",
+   "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
+   "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) * heightPx : 0.0; }",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: the aspect of a size is width over height (and 0 for a zero height)",
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::PixelWidthForHeight(int, double)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::AspectOfSize(int, int)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 93.5,
+  "per_mutant_wall": 7.2,
+  "per_mutant_worker_mean": 7.2,
+  "build_mean": 7.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    case AspectPreset::k16x9: return 16.0 / 9.0;",
+   "mutated": "    case AspectPreset::k16x9: return 16.0 * 9.0;",
+   "build_seconds": 6.97,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "test_seconds": 0.01,
+   "seconds": 7.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    case AspectPreset::k3x2: return 3.0 / 2.0;",
+   "mutated": "    case AspectPreset::k3x2: return 3.0 * 2.0;",
+   "build_seconds": 7.26,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "test_seconds": 0.01,
+   "seconds": 7.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    case AspectPreset::k4x3: return 4.0 / 3.0;",
+   "mutated": "    case AspectPreset::k4x3: return 4.0 * 3.0;",
+   "build_seconds": 6.81,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "test_seconds": 0.01,
+   "seconds": 6.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    case AspectPreset::k5x4: return 5.0 / 4.0;",
+   "mutated": "    case AspectPreset::k5x4: return 5.0 * 4.0;",
+   "build_seconds": 7.09,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "test_seconds": 0.01,
+   "seconds": 7.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 28,
+   "function": "dino8::kernel::outscape::AspectOfPreset(dino8::kernel::outscape::AspectPreset)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "    case AspectPreset::k21x9: return 21.0 / 9.0;",
+   "mutated": "    case AspectPreset::k21x9: return 21.0 * 9.0;",
+   "build_seconds": 7.62,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 1:1 keeps the height, 21:9 at 1080 is 2520 and at 1000 rounds 2333.33 to 2333, 4:3 at 1000 rounds 1333.33 to 1333",
+   "test_seconds": 0.01,
+   "seconds": 7.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
+   "mutated": "  if (heightPx <= 0 || !(aspect >= 0.0) || !std::isfinite(aspect)) return 0;",
+   "build_seconds": 10.43,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: a non-positive height or aspect (or NaN) is refused with 0",
+   "test_seconds": 0.01,
+   "seconds": 10.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (heightPx <= 0 || !(aspect > 0.0) || !std::isfinite(aspect)) return 0;",
+   "mutated": "  if (heightPx <= 0 || !(aspect > 1.0) || !std::isfinite(aspect)) return 0;",
+   "build_seconds": 6.4,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 1:1 keeps the height, 21:9 at 1080 is 2520 and at 1000 rounds 2333.33 to 2333, 4:3 at 1000 rounds 1333.33 to 1333",
+   "test_seconds": 0.01,
+   "seconds": 6.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const double w = std::floor(aspect * heightPx + 0.5);",
+   "mutated": "  const double w = std::floor(aspect * heightPx - 0.5);",
+   "build_seconds": 7.32,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "test_seconds": 0.01,
+   "seconds": 7.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "  const double w = std::floor(aspect * heightPx + 0.5);",
+   "mutated": "  const double w = std::floor(aspect * heightPx + -0.5);",
+   "build_seconds": 6.33,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "test_seconds": 0.01,
+   "seconds": 6.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
+   "mutated": "  return {};",
+   "build_seconds": 7.09,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: 16:9 at 1080 is 1920, 3:2 at 1000 is 1500, 4:3 at 1500 is 2000, 5:4 at 800 is 1000",
+   "test_seconds": 0.01,
+   "seconds": 7.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::PixelWidthForHeight(int, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  return w < 1.0 ? 1 : static_cast<int>(w);",
+   "mutated": "  return w < 1.0 ? 2 : static_cast<int>(w);",
+   "build_seconds": 6.66,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: a free ratio 2.39 gives 2390, 4.5 rounds half up to 5, at least one pixel",
+   "test_seconds": 0.01,
+   "seconds": 6.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::AspectOfSize(int, int)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
+   "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 1.0; }",
+   "build_seconds": 6.44,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: the aspect of a size is width over height (and 0 for a zero height)",
+   "test_seconds": 0.01,
+   "seconds": 6.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::AspectOfSize(int, int)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) / heightPx : 0.0; }",
+   "mutated": "inline double AspectOfSize(int widthPx, int heightPx) { return heightPx > 0 ? static_cast<double>(widthPx) * heightPx : 0.0; }",
+   "build_seconds": 6.74,
+   "killed_by": "extra::Sq8OutscapeAspectPresetsAndPixelSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: aspect: the aspect of a size is width over height (and 0 for a zero height)",
+   "test_seconds": 0.01,
+   "seconds": 6.77
+  }
+ ]
+}

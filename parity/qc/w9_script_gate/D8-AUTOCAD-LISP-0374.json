@@ -1,0 +1,338 @@
+{
+ "label": "r0374",
+ "tests": [
+  "Sq9ScriptLisp0374Wcmatch",
+  "Sq9ScriptLisp0374WcmatchLong"
+ ],
+ "ranges": "cov:108-126,1294-1360,1516-1519",
+ "seed": 1,
+ "killed": 49,
+ "survived": 11,
+ "compile_failed": 2,
+ "survivors": [
+  {
+   "line": 1300,
+   "new_line": "      for (size_t k = si; k < s.size(); ++k) if (WcOne(p, pi, s, k)) return true;",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "for (size_t k = si; k <= s.size(); ++k) if (WcOne(p, pi, s, k)) return true;"
+  },
+  {
+   "line": 1321,
+   "new_line": "      for (; k + 1 < close; ++k) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "for (; k < close; ++k) {"
+  },
+  {
+   "line": 1343,
+   "new_line": "    for (; c <= pattern.size(); ++c) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "for (; c < pattern.size(); ++c) {"
+  },
+  {
+   "line": 1316,
+   "new_line": "      const size_t close = p.find(']', pi + 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "const size_t close = p.find(']', pi + 1);"
+  },
+  {
+   "line": 1345,
+   "new_line": "      if (pattern[c] == '[') in_set = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (pattern[c] == '[') in_set = true;"
+  },
+  {
+   "line": 1324,
+   "new_line": "          k += 1;",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "k += 2;"
+  },
+  {
+   "line": 1349,
+   "new_line": "    std::string alt = pattern.substr(from, std::min(c, pattern.size()) + from);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "std::string alt = pattern.substr(from, std::min(c, pattern.size()) - from);"
+  },
+  {
+   "line": 1298,
+   "new_line": "      while (pi <= p.size() && p[pi] == '*') ++pi;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "while (pi < p.size() && p[pi] == '*') ++pi;"
+  },
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  },
+  {
+   "line": 1321,
+   "new_line": "      for (; k <= close; ++k) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "for (; k < close; ++k) {"
+  },
+  {
+   "line": 1346,
+   "new_line": "      else if (pattern[c] == ']') in_set = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "else if (pattern[c] == ']') in_set = false;"
+  }
+ ],
+ "kills": [
+  {
+   "line": 1303,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1319,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1295,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1330,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1346,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1339,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1517,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1317,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1350,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1518,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1307,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1325,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1334,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1297,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1309,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1329,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1351,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1338,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1306,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1314,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1344,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1342,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1301,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1318,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1323,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1337,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1305,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1308,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1320,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1353,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1310,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1328,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1354,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch (timeout)"
+  },
+  {
+   "line": 1299,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1311,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1327,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1347,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1313,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1322,
+   "operator": "arith",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1352,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1312,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1315,
+   "operator": "arith",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1303,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1319,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1295,
+   "operator": "loop-bound",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 109,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1343,
+   "operator": "loop-bound",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  },
+  {
+   "line": 1517,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0374Wcmatch"
+  }
+ ]
+}

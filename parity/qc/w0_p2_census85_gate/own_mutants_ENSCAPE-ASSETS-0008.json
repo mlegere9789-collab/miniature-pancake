@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 58,
+  "original": "ms::MkSwitch(\"asset.snap_to_ground\", false),",
+  "mutated": "ms::MkSwitch(\"asset.snap_to_groundx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 58,
+  "original": "ms::MkSwitch(\"asset.snap_to_ground\", false),",
+  "mutated": "ms::MkSwitch(\"sset.snap_to_ground\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 58,
+  "original": "ms::MkSwitch(\"asset.snap_to_ground\", false),",
+  "mutated": "ms::MkSwitch(\"asset.snap_to_ground\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

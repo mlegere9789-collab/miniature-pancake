@@ -1,0 +1,630 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq16UxDisplayInkByBackground"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/ux_sq16.cpp",
+  "dino8-kernel/src/ux_theme.cpp"
+ ],
+ "commit": "9a940147eded3a93848f6f3f6a862bb513870be0",
+ "seed": "1",
+ "executed_line_count": 16,
+ "candidate_mutants": 69,
+ "baseline": {
+  "extra::Sq16UxDisplayInkByBackground": {
+   "seconds": 0.05,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16UxDisplayInkByBackground"
+   ]
+  }
+ },
+ "mutants_tried": 19,
+ "killed": 15,
+ "survived": 1,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9375,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)",
+   "original": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "mutated": "  return c <= 0.0809 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "operator": "literal-float",
+   "desc": "0.04045 -> 0.0809"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 487,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "original": "  const double on_black = ContrastRatio(background, Rgb{0, 0, 0});",
+   "mutated": "  const double on_black = ContrastRatio(background, Rgb{0, 1, 0});",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: over 50653 colours, at least 5 of them within 0.2 percent of the switch, the ink is always the higher-contrast one",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 487,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "original": "  const double on_black = ContrastRatio(background, Rgb{0, 0, 0});",
+   "mutated": "  const double on_black = ContrastRatio(background, Rgb{0, 0, 1});",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: over 50653 colours, at least 5 of them within 0.2 percent of the switch, the ink is always the higher-contrast one",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 488,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "original": "  return on_white >= on_black ? Ink::White : Ink::Black;",
+   "mutated": "  return on_white <= on_black ? Ink::White : Ink::Black;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 488,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "original": "  return on_white >= on_black ? Ink::White : Ink::Black;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 491,
+   "function": "dino8::kernel::ux::InkRgb(dino8::kernel::ux::Ink)",
+   "original": "Rgb InkRgb(Ink ink) { return ink == Ink::White ? Rgb{255, 255, 255} : Rgb{0, 0, 0}; }",
+   "mutated": "Rgb InkRgb(Ink ink) { return ink == Ink::White ? Rgb{255, 255, 254} : Rgb{0, 0, 0}; }",
+   "operator": "literal-int",
+   "desc": "255 -> 254",
+   "tag": "check",
+   "first_failing_check": "FAILED: the ink colours are black (0, 0, 0) and white (255, 255, 255)",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 494,
+   "function": "dino8::kernel::ux::DisplayColoursFor(bool, dino8::kernel::ux::Rgb, dino8::kernel::ux::ElementColours const&)",
+   "original": "  if (!switch_by_background) return configured;",
+   "mutated": "  if (switch_by_background) return configured;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: switch on, white background: crosshair and dynamic draw are black",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 494,
+   "function": "dino8::kernel::ux::DisplayColoursFor(bool, dino8::kernel::ux::Rgb, dino8::kernel::ux::ElementColours const&)",
+   "original": "  if (!switch_by_background) return configured;",
+   "mutated": "  if (!switch_by_background) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: switch off: the configured colours, whatever the background",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 33,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)",
+   "original": "  const double c = v / 255.0;",
+   "mutated": "  const double c = v * 255.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: grey 117 (#757575) gets white ink and grey 118 (#767676) gets black ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 496,
+   "function": "dino8::kernel::ux::DisplayColoursFor(bool, dino8::kernel::ux::Rgb, dino8::kernel::ux::ElementColours const&)",
+   "original": "  return ElementColours{ink, ink};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: switch on, dark background: both are white",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 33,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)",
+   "original": "  const double c = v / 255.0;",
+   "mutated": "  const double c = v / -255.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)",
+   "original": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "mutated": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, -2.4);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.4",
+   "tag": "check",
+   "first_failing_check": "FAILED: grey 117 (#757575) gets white ink and grey 118 (#767676) gets black ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 77,
+   "function": "dino8::kernel::ux::RelativeLuminance(dino8::kernel::ux::Rgb)",
+   "original": "double RelativeLuminance(Rgb c) { return 0.2126 * Linear(c.r) + 0.7152 * Linear(c.g) + 0.0722 * Linear(c.b); }",
+   "mutated": "double RelativeLuminance(Rgb c) { return 0.2126 * Linear(c.r) + -0.7152 * Linear(c.g) + 0.0722 * Linear(c.b); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.7152",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 77,
+   "function": "dino8::kernel::ux::RelativeLuminance(dino8::kernel::ux::Rgb)",
+   "original": "double RelativeLuminance(Rgb c) { return 0.2126 * Linear(c.r) + 0.7152 * Linear(c.g) + 0.0722 * Linear(c.b); }",
+   "mutated": "double RelativeLuminance(Rgb c) { return 0.2126 / Linear(c.r) + 0.7152 * Linear(c.g) + 0.0722 * Linear(c.b); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 81,
+   "function": "dino8::kernel::ux::ContrastRatio(dino8::kernel::ux::Rgb, dino8::kernel::ux::Rgb)",
+   "original": "  return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);",
+   "mutated": "  return (std::max(la, lb) + 0.05) / (std::min(la, lb) + -0.05);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.05",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 81,
+   "function": "dino8::kernel::ux::ContrastRatio(dino8::kernel::ux::Rgb, dino8::kernel::ux::Rgb)",
+   "original": "  return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);",
+   "mutated": "  return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.1);",
+   "operator": "literal-float",
+   "desc": "0.05 -> 0.1",
+   "tag": "check",
+   "first_failing_check": "FAILED: grey 117 (#757575) gets white ink and grey 118 (#767676) gets black ink",
+   "killed_by": "extra::Sq16UxDisplayInkByBackground"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 486,
+   "operator": "literal-int",
+   "desc": "255 -> 256",
+   "mutated": "  const double on_white = ContrastRatio(background, Rgb{255, 255, 256});",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:486:67: error: narrowing conversion of \u2018256\u2019 from \u2018int\u2019 to \u2018uint8_t\u2019 {aka \u2018unsigned char\u2019} [-Wnarrowing]"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 486,
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255",
+   "mutated": "  const double on_white = ContrastRatio(background, Rgb{-255, 255, 255});",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:486:57: error: narrowing conversion of \u2018-255\u2019 from \u2018int\u2019 to \u2018uint8_t\u2019 {aka \u2018unsigned char\u2019} [-Wnarrowing]"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 491,
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255",
+   "mutated": "Rgb InkRgb(Ink ink) { return ink == Ink::White ? Rgb{-255, 255, 255} : Rgb{0, 0, 0}; }",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:491:54: error: narrowing conversion of \u2018-255\u2019 from \u2018int\u2019 to \u2018uint8_t\u2019 {aka \u2018unsigned char\u2019} [-Wnarrowing]"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "unary-minus": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_sq16.cpp :: dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/ux_sq16.cpp :: dino8::kernel::ux::InkRgb(dino8::kernel::ux::Ink)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_sq16.cpp :: dino8::kernel::ux::DisplayColoursFor(bool, dino8::kernel::ux::Rgb, dino8::kernel::ux::ElementColours const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_theme.cpp :: dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_theme.cpp :: dino8::kernel::ux::RelativeLuminance(dino8::kernel::ux::Rgb)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_theme.cpp :: dino8::kernel::ux::ContrastRatio(dino8::kernel::ux::Rgb, dino8::kernel::ux::Rgb)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 73.4,
+  "per_mutant_wall": 3.9,
+  "per_mutant_worker_mean": 7.6,
+  "build_mean": 7.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 486,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "operator": "literal-int",
+   "desc": "255 -> 256",
+   "original": "  const double on_white = ContrastRatio(background, Rgb{255, 255, 255});",
+   "mutated": "  const double on_white = ContrastRatio(background, Rgb{255, 255, 256});",
+   "build_seconds": 3.83,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:486:67: error: narrowing conversion of \u2018256\u2019 from \u2018int\u2019 to \u2018uint8_t\u2019 {aka \u2018unsigned char\u2019} [-Wnarrowing]",
+   "seconds": 3.85
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 486,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255",
+   "original": "  const double on_white = ContrastRatio(background, Rgb{255, 255, 255});",
+   "mutated": "  const double on_white = ContrastRatio(background, Rgb{-255, 255, 255});",
+   "build_seconds": 3.92,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:486:57: error: narrowing conversion of \u2018-255\u2019 from \u2018int\u2019 to \u2018uint8_t\u2019 {aka \u2018unsigned char\u2019} [-Wnarrowing]",
+   "seconds": 3.94
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 487,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  const double on_black = ContrastRatio(background, Rgb{0, 0, 0});",
+   "mutated": "  const double on_black = ContrastRatio(background, Rgb{0, 1, 0});",
+   "build_seconds": 11.5,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: over 50653 colours, at least 5 of them within 0.2 percent of the switch, the ink is always the higher-contrast one",
+   "test_seconds": 0.03,
+   "seconds": 11.56
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 487,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  const double on_black = ContrastRatio(background, Rgb{0, 0, 0});",
+   "mutated": "  const double on_black = ContrastRatio(background, Rgb{0, 0, 1});",
+   "build_seconds": 11.57,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: over 50653 colours, at least 5 of them within 0.2 percent of the switch, the ink is always the higher-contrast one",
+   "test_seconds": 0.06,
+   "seconds": 11.66
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 488,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  return on_white >= on_black ? Ink::White : Ink::Black;",
+   "mutated": "  return on_white <= on_black ? Ink::White : Ink::Black;",
+   "build_seconds": 17.9,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "test_seconds": 0.03,
+   "seconds": 17.97
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 488,
+   "function": "dino8::kernel::ux::InkForBackground(dino8::kernel::ux::Rgb)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return on_white >= on_black ? Ink::White : Ink::Black;",
+   "mutated": "  return {};",
+   "build_seconds": 17.9,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "test_seconds": 0.04,
+   "seconds": 17.98
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 491,
+   "function": "dino8::kernel::ux::InkRgb(dino8::kernel::ux::Ink)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255",
+   "original": "Rgb InkRgb(Ink ink) { return ink == Ink::White ? Rgb{255, 255, 255} : Rgb{0, 0, 0}; }",
+   "mutated": "Rgb InkRgb(Ink ink) { return ink == Ink::White ? Rgb{-255, 255, 255} : Rgb{0, 0, 0}; }",
+   "build_seconds": 4.74,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:491:54: error: narrowing conversion of \u2018-255\u2019 from \u2018int\u2019 to \u2018uint8_t\u2019 {aka \u2018unsigned char\u2019} [-Wnarrowing]",
+   "seconds": 4.79
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 491,
+   "function": "dino8::kernel::ux::InkRgb(dino8::kernel::ux::Ink)",
+   "operator": "literal-int",
+   "desc": "255 -> 254",
+   "original": "Rgb InkRgb(Ink ink) { return ink == Ink::White ? Rgb{255, 255, 255} : Rgb{0, 0, 0}; }",
+   "mutated": "Rgb InkRgb(Ink ink) { return ink == Ink::White ? Rgb{255, 255, 254} : Rgb{0, 0, 0}; }",
+   "build_seconds": 12.9,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the ink colours are black (0, 0, 0) and white (255, 255, 255)",
+   "test_seconds": 0.03,
+   "seconds": 12.95
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 494,
+   "function": "dino8::kernel::ux::DisplayColoursFor(bool, dino8::kernel::ux::Rgb, dino8::kernel::ux::ElementColours const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!switch_by_background) return configured;",
+   "mutated": "  if (switch_by_background) return configured;",
+   "build_seconds": 12.03,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: switch on, white background: crosshair and dynamic draw are black",
+   "test_seconds": 0.05,
+   "seconds": 12.1
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 494,
+   "function": "dino8::kernel::ux::DisplayColoursFor(bool, dino8::kernel::ux::Rgb, dino8::kernel::ux::ElementColours const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!switch_by_background) return configured;",
+   "mutated": "  if (!switch_by_background) return {};",
+   "build_seconds": 10.26,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: switch off: the configured colours, whatever the background",
+   "test_seconds": 0.04,
+   "seconds": 10.31
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 33,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double c = v / 255.0;",
+   "mutated": "  const double c = v * 255.0;",
+   "build_seconds": 3.23,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: grey 117 (#757575) gets white ink and grey 118 (#767676) gets black ink",
+   "test_seconds": 0.03,
+   "seconds": 3.28
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 496,
+   "function": "dino8::kernel::ux::DisplayColoursFor(bool, dino8::kernel::ux::Rgb, dino8::kernel::ux::ElementColours const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return ElementColours{ink, ink};",
+   "mutated": "  return {};",
+   "build_seconds": 10.32,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: switch on, dark background: both are white",
+   "test_seconds": 0.04,
+   "seconds": 10.39
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 33,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 255.0",
+   "original": "  const double c = v / 255.0;",
+   "mutated": "  const double c = v / -255.0;",
+   "build_seconds": 3.18,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "test_seconds": 0.03,
+   "seconds": 3.24
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)",
+   "operator": "literal-float",
+   "desc": "0.04045 -> 0.0809",
+   "original": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "mutated": "  return c <= 0.0809 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "build_seconds": 3.57,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.06,
+   "seconds": 3.67
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::Linear(unsigned char)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.4",
+   "original": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);",
+   "mutated": "  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, -2.4);",
+   "build_seconds": 2.5,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: grey 117 (#757575) gets white ink and grey 118 (#767676) gets black ink",
+   "test_seconds": 0.03,
+   "seconds": 2.55
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 77,
+   "function": "dino8::kernel::ux::RelativeLuminance(dino8::kernel::ux::Rgb)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.7152",
+   "original": "double RelativeLuminance(Rgb c) { return 0.2126 * Linear(c.r) + 0.7152 * Linear(c.g) + 0.0722 * Linear(c.b); }",
+   "mutated": "double RelativeLuminance(Rgb c) { return 0.2126 * Linear(c.r) + -0.7152 * Linear(c.g) + 0.0722 * Linear(c.b); }",
+   "build_seconds": 3.67,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "test_seconds": 0.04,
+   "seconds": 3.74
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 77,
+   "function": "dino8::kernel::ux::RelativeLuminance(dino8::kernel::ux::Rgb)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "double RelativeLuminance(Rgb c) { return 0.2126 * Linear(c.r) + 0.7152 * Linear(c.g) + 0.0722 * Linear(c.b); }",
+   "mutated": "double RelativeLuminance(Rgb c) { return 0.2126 / Linear(c.r) + 0.7152 * Linear(c.g) + 0.0722 * Linear(c.b); }",
+   "build_seconds": 3.84,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "test_seconds": 0.03,
+   "seconds": 3.91
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 81,
+   "function": "dino8::kernel::ux::ContrastRatio(dino8::kernel::ux::Rgb, dino8::kernel::ux::Rgb)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.05",
+   "original": "  return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);",
+   "mutated": "  return (std::max(la, lb) + 0.05) / (std::min(la, lb) + -0.05);",
+   "build_seconds": 3.03,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white background gets black ink, a black one gets white ink",
+   "test_seconds": 0.03,
+   "seconds": 3.08
+  },
+  {
+   "file": "dino8-kernel/src/ux_theme.cpp",
+   "line": 81,
+   "function": "dino8::kernel::ux::ContrastRatio(dino8::kernel::ux::Rgb, dino8::kernel::ux::Rgb)",
+   "operator": "literal-float",
+   "desc": "0.05 -> 0.1",
+   "original": "  return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);",
+   "mutated": "  return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.1);",
+   "build_seconds": 3.58,
+   "killed_by": "extra::Sq16UxDisplayInkByBackground",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: grey 117 (#757575) gets white ink and grey 118 (#767676) gets black ink",
+   "test_seconds": 0.03,
+   "seconds": 3.66
+  }
+ ]
+}

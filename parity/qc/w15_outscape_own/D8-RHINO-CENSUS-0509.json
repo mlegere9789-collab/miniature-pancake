@@ -1,0 +1,100 @@
+{
+ "row": "D8-RHINO-CENSUS-0509",
+ "tests": "Sq26OutscapeMarbleVeinsFollowTheSineOfTheTurbulence",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_noise.h",
+ "own_mutants": 13,
+ "own_killed": 13,
+ "results": [
+  {
+   "desc": "noise fade uses 3t^2-2t^3",
+   "old": "return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); };",
+   "new": "return t * t * (3.0 - 2.0 * t); };",
+   "status": "killed",
+   "by": "FAILED: strength 2, frequency 1/4, one octave at (3.14, 42, 7) uses the published noise value 0.13691995878400012"
+  },
+  {
+   "desc": "turbulence without abs",
+   "old": "t += std::fabs(ImprovedNoise(qx * f, qy * f, qz * f)) * amp;",
+   "new": "t += ImprovedNoise(qx * f, qy * f, qz * f) * amp;",
+   "status": "killed",
+   "by": "FAILED: where the noise is negative (-0.16791534423828125 at (0.25, 0.75, 0.5)) the turbulence takes its absolute value"
+  },
+  {
+   "desc": "octave amplitude not halved",
+   "old": "amp *= 0.5;",
+   "new": "amp *= 1.0;",
+   "status": "killed",
+   "by": "FAILED: two octaves add |noise(2q)| / 2 (0.3405650411520003 / 2) to the turbulence"
+  },
+  {
+   "desc": "octave frequency not doubled",
+   "old": "f *= 2.0;",
+   "new": "f *= 1.0;",
+   "status": "killed",
+   "by": "FAILED: two octaves add |noise(2q)| / 2 (0.3405650411520003 / 2) to the turbulence"
+  },
+  {
+   "desc": "frequency applied to y",
+   "old": "m.frequency * qx + m.strength * t",
+   "new": "m.frequency * qy + m.strength * t",
+   "status": "killed",
+   "by": "FAILED: straight bands: 0.5 at x = 0, 1 at 0.25, 0 at 0.75, 0.85355 at 0.125 whatever y and z are"
+  },
+  {
+   "desc": "strength ignored",
+   "old": "m.frequency * qx + m.strength * t",
+   "new": "m.frequency * qx + t",
+   "status": "killed",
+   "by": "FAILED: straight bands: 0.5 at x = 0, 1 at 0.25, 0 at 0.75, 0.85355 at 0.125 whatever y and z are"
+  },
+  {
+   "desc": "sine without 2 pi",
+   "old": "std::sin(2.0 * 3.14159265358979323846 * (m.frequency * qx + m.strength * t))",
+   "new": "std::sin(3.14159265358979323846 * (m.frequency * qx + m.strength * t))",
+   "status": "killed",
+   "by": "FAILED: straight bands: 0.5 at x = 0, 1 at 0.25, 0 at 0.75, 0.85355 at 0.125 whatever y and z are"
+  },
+  {
+   "desc": "vein mix swapped",
+   "old": "return {m.stone.r + (m.vein.r - m.stone.r) * s, m.stone.g + (m.vein.g - m.stone.g) * s, m.stone.b + (m.vein.b - m.stone.b) * s};",
+   "new": "return {m.vein.r + (m.stone.r - m.vein.r) * s, m.vein.g + (m.stone.g - m.vein.g) * s, m.vein.b + (m.stone.b - m.vein.b) * s};",
+   "status": "killed",
+   "by": "FAILED: the colour is the stone colour at value 0, the vein colour at 1 and their mean at 0.5"
+  },
+  {
+   "desc": "octaves below 1 give none",
+   "old": "std::max(m.octaves, 1)",
+   "new": "m.octaves",
+   "status": "killed",
+   "by": "FAILED: octaves 0 or below count as one octave"
+  },
+  {
+   "desc": "scale ignored",
+   "old": "const double qx = m.scale * x, qy = m.scale * y, qz = m.scale * z;",
+   "new": "const double qx = x, qy = y, qz = z;",
+   "status": "killed",
+   "by": "FAILED: scale 2 at p equals scale 1 at 2p"
+  },
+  {
+   "desc": "permutation entry altered",
+   "old": "151, 160, 137, 91,  90,  15,  131,",
+   "new": "151, 160, 137, 91,  90,  16,  131,",
+   "status": "killed",
+   "by": "FAILED: the permutation table holds each of 0..255 once"
+  },
+  {
+   "desc": "gradient sign h&1",
+   "old": "return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v);",
+   "new": "return ((h & 1) == 0 ? -u : u) + ((h & 2) == 0 ? v : -v);",
+   "status": "killed",
+   "by": "FAILED: two octaves add |noise(2q)| / 2 (0.3405650411520003 / 2) to the turbulence"
+  },
+  {
+   "desc": "lattice z mask 127",
+   "old": "static_cast<long long>(fz) & 255)",
+   "new": "static_cast<long long>(fz) & 127)",
+   "status": "killed",
+   "by": "FAILED: 40 points of a grid from -20 to 20 (all 16 gradient directions occur among their corners) equal the independent "
+  }
+ ]
+}

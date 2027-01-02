@@ -1,0 +1,1021 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23InteropGraphTextCanonical",
+  "extra::Sq23InteropGraphTextRefusals",
+  "extra::Sq23InteropGraphDiff",
+  "extra::Sq23InteropGraphMerge1000",
+  "extra::Sq23InteropGraphMergeConflicts"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/graph_text.cpp"
+ ],
+ "commit": "2e075f0a0cb16611d0b1b642ba67ebbf024e0a83",
+ "seed": "2",
+ "executed_line_count": 271,
+ "candidate_mutants": 551,
+ "baseline": {
+  "extra::Sq23InteropGraphTextCanonical": {
+   "seconds": 0.05,
+   "checks_ok": 14,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23InteropGraphTextCanonical"
+   ]
+  },
+  "extra::Sq23InteropGraphTextRefusals": {
+   "seconds": 0.01,
+   "checks_ok": 73,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23InteropGraphTextRefusals"
+   ]
+  },
+  "extra::Sq23InteropGraphDiff": {
+   "seconds": 0.93,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23InteropGraphDiff"
+   ]
+  },
+  "extra::Sq23InteropGraphMerge1000": {
+   "seconds": 10.97,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23InteropGraphMerge1000"
+   ]
+  },
+  "extra::Sq23InteropGraphMergeConflicts": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23InteropGraphMergeConflicts"
+   ]
+  }
+ },
+ "mutants_tried": 30,
+ "killed": 23,
+ "survived": 1,
+ "compile_failed": 6,
+ "timeout_killed": 4,
+ "crash_killed": 1,
+ "kill_rate": 0.9583,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 21,
+   "function": "dino8::kernel::(anonymous namespace)::Escape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      case '\\t': o += \"\\\\t\"; break;",
+   "mutated": "      case '\\t': o += \"\\\\t\"; continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 25,
+   "function": "dino8::kernel::(anonymous namespace)::Escape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "          std::snprintf(b, sizeof b, \"\\\\x%02x\", c);",
+   "mutated": "          ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: quote, backslash, LF, CR, tab, control bytes and DEL are escaped, UTF-8 is copied",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 42,
+   "function": "dino8::kernel::(anonymous namespace)::HexVal(char)",
+   "original": "  return -1;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph refusal: a non-hex escape is refused at line 2 and the document is untouched",
+   "killed_by": "extra::Sq23InteropGraphTextRefusals"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 52,
+   "function": "dino8::kernel::(anonymous namespace)::ReadQuoted(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (c == '\"') {",
+   "mutated": "    if (!(c == '\"')) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 58,
+   "function": "dino8::kernel::(anonymous namespace)::ReadQuoted(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "      continue;",
+   "mutated": "      break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 85,
+   "function": "dino8::kernel::(anonymous namespace)::ReadInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, int&)",
+   "original": "  while (p < line.size() && line[p] >= '0' && line[p] <= '9') {",
+   "mutated": "  while (p < line.size() && line[p] >= '0' && line[p] >= '9') {",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 92,
+   "function": "dino8::kernel::(anonymous namespace)::ReadInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, int&)",
+   "original": "  out = static_cast<int>(v);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 97,
+   "function": "dino8::kernel::(anonymous namespace)::SkipBlank(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)",
+   "original": "  while (p < line.size() && line[p] == ' ') ++p;",
+   "mutated": "  while (p > line.size() && line[p] == ' ') ++p;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 111,
+   "function": "dino8::kernel::(anonymous namespace)::HasCycle(dino8::kernel::GraphDoc const&)",
+   "original": "    if (kv.second == 0) q.push(kv.first);",
+   "mutated": "    if (kv.second != 0) q.push(kv.first);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 22s",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 115,
+   "function": "dino8::kernel::(anonymous namespace)::HasCycle(dino8::kernel::GraphDoc const&)",
+   "original": "    q.pop();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 141,
+   "function": "dino8::kernel::(anonymous namespace)::SplitKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    p = q + 1;",
+   "mutated": "    p = q + 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropGraphMerge1000 threw an uncaught exception instead of completing (std::bad_alloc)",
+   "killed_by": "extra::Sq23InteropGraphMerge1000"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 143,
+   "function": "dino8::kernel::(anonymous namespace)::SplitKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return parts;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq23InteropGraphMerge1000"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 157,
+   "function": "dino8::kernel::ValidateGraphDoc(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    if (error) *error = m;",
+   "mutated": "    if (!(error)) *error = m;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph refusal: a wire from a node to itself says so",
+   "killed_by": "extra::Sq23InteropGraphTextRefusals"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 162,
+   "function": "dino8::kernel::ValidateGraphDoc(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    if (n.first.find_first_of(std::string(\"\\0\\x1f\", 2)) != std::string::npos) return fail(\"the id \\\"\" + Escape(n.first) + \"\\\" has a NUL byte or the byte 0x1f\");",
+   "mutated": "    if (n.first.find_first_of(std::string(\"\\0\\x1f\", 1)) != std::string::npos) return fail(\"the id \\\"\" + Escape(n.first) + \"\\\" has a NUL byte or the byte 0x1f\");",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph write: an id with the byte 0x1f is refused",
+   "killed_by": "extra::Sq23InteropGraphTextRefusals"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 186,
+   "function": "dino8::kernel::GraphDocToText(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  out = std::move(t);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 22s",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 187,
+   "function": "dino8::kernel::GraphDocToText(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 21s",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 198,
+   "function": "dino8::kernel::GraphDocFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GraphDoc&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  bool header = false;",
+   "mutated": "  bool header = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 291,
+   "function": "dino8::kernel::DiffGraphDocs[abi:cxx11](dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph diff: a changed property is one line",
+   "killed_by": "extra::Sq23InteropGraphDiff"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 313,
+   "function": "dino8::kernel::MergeGraphDocs(dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&)",
+   "original": "    const auto it = d.nodes.find(k[1]);",
+   "mutated": "    const auto it = d.nodes.find(k[0]);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph merge: at least 95 of 100 two-author trials merge cleanly",
+   "killed_by": "extra::Sq23InteropGraphMerge1000"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 41,
+   "function": "dino8::kernel::(anonymous namespace)::HexVal(char)",
+   "original": "  if (c >= 'a' && c <= 'f') return c - 'a' + 10;",
+   "mutated": "  if (!(c >= 'a' && c <= 'f')) return c - 'a' + 10;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the escaped text reads back to the same document",
+   "killed_by": "extra::Sq23InteropGraphTextCanonical"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 127,
+   "function": "dino8::kernel::(anonymous namespace)::ToRecords(dino8::kernel::GraphDoc const&)",
+   "original": "    r[\"n\\x1f\" + n.first] = n.second.type;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph merge: at least 95 of 100 two-author trials merge cleanly",
+   "killed_by": "extra::Sq23InteropGraphMerge1000"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 248,
+   "function": "dino8::kernel::GraphDocFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GraphDoc&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  if (!header) return (line_no = 1, fail(\"the text is empty\"));",
+   "mutated": "  if (!header) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph refusal: an empty text is refused at line 1 and the document is untouched",
+   "killed_by": "extra::Sq23InteropGraphTextRefusals"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 264,
+   "function": "dino8::kernel::DiffGraphDocs[abi:cxx11](dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&)",
+   "original": "      out.push_back(\"- node \" + Escape(id) + \" \" + Escape(ia->second.type));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph diff: a removed node is one line plus the wires that went with it",
+   "killed_by": "extra::Sq23InteropGraphDiff"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 158,
+   "function": "dino8::kernel::ValidateGraphDoc(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph refusal: an empty type is refused at line 2 and the document is untouched",
+   "killed_by": "extra::Sq23InteropGraphTextRefusals"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 35,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "std::string Q(const std::string& s) { return \"\\\"\" - Escape(s) + \"\\\"\"; }",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:35:51: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [2]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 37,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "std::string WireText(const GraphDocWire& w) { return Escape(w.from) + \".\" + std::to_string(w.from_port) + \" -> \" + Escape(w.to) + \".\" - std::to_string(w.to_port); }",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:37:135: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 130,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  for (const GraphDocWire& w : d.wires) r[\"w\\x1f\" + w.from + \"\\x1f\" + std::to_string(w.from_port) + \"\\x1f\" + w.to + \"\\x1f\" - std::to_string(w.to_port)] = \"1\";",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:130:124: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 149,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  if (k[0] == \"p\") return \"prop \" + Escape(k[1]) + \".\" - Escape(k[2]);",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:149:56: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 193,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    if (error) *error = \"line \" - std::to_string(line_no) + \": \" + m;",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:193:33: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [6]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 150,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return \"wire \" + Escape(k[1]) + \".\" + k[2] + \" -> \" - Escape(k[3]) + \".\" + k[4];",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:150:55: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "break-continue": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 6
+  },
+  "return-default": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::Escape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::Q(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::WireText(dino8::kernel::GraphDocWire const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::HexVal(char)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::ReadQuoted(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::ReadInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, int&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::SkipBlank(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::HasCycle(dino8::kernel::GraphDoc const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::ToRecords(dino8::kernel::GraphDoc const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::SplitKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::(anonymous namespace)::KeyText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::ValidateGraphDoc(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::ValidateGraphDoc(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::GraphDocToText(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::GraphDocFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GraphDoc&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::GraphDocFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GraphDoc&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::DiffGraphDocs[abi:cxx11](dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/graph_text.cpp :: dino8::kernel::MergeGraphDocs(dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 357.2,
+  "per_mutant_wall": 11.9,
+  "per_mutant_worker_mean": 11.9,
+  "build_mean": 6.5,
+  "test_mean": 6.8,
+  "baseline_tests": 12.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 21,
+   "function": "dino8::kernel::(anonymous namespace)::Escape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      case '\\t': o += \"\\\\t\"; break;",
+   "mutated": "      case '\\t': o += \"\\\\t\"; continue;",
+   "build_seconds": 10.65,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 15.22,
+   "seconds": 25.91
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 25,
+   "function": "dino8::kernel::(anonymous namespace)::Escape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "          std::snprintf(b, sizeof b, \"\\\\x%02x\", c);",
+   "mutated": "          ;",
+   "build_seconds": 7.89,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: quote, backslash, LF, CR, tab, control bytes and DEL are escaped, UTF-8 is copied",
+   "test_seconds": 0.05,
+   "seconds": 7.97
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 35,
+   "function": "dino8::kernel::(anonymous namespace)::Q(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "std::string Q(const std::string& s) { return \"\\\"\" + Escape(s) + \"\\\"\"; }",
+   "mutated": "std::string Q(const std::string& s) { return \"\\\"\" - Escape(s) + \"\\\"\"; }",
+   "build_seconds": 1.5,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:35:51: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [2]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.51
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 37,
+   "function": "dino8::kernel::(anonymous namespace)::WireText(dino8::kernel::GraphDocWire const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "std::string WireText(const GraphDocWire& w) { return Escape(w.from) + \".\" + std::to_string(w.from_port) + \" -> \" + Escape(w.to) + \".\" + std::to_string(w.to_port); }",
+   "mutated": "std::string WireText(const GraphDocWire& w) { return Escape(w.from) + \".\" + std::to_string(w.from_port) + \" -> \" + Escape(w.to) + \".\" - std::to_string(w.to_port); }",
+   "build_seconds": 1.13,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:37:135: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.17
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 42,
+   "function": "dino8::kernel::(anonymous namespace)::HexVal(char)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return -1;",
+   "mutated": "  return {};",
+   "build_seconds": 10.56,
+   "killed_by": "extra::Sq23InteropGraphTextRefusals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph refusal: a non-hex escape is refused at line 2 and the document is untouched",
+   "test_seconds": 0.08,
+   "seconds": 10.67
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 52,
+   "function": "dino8::kernel::(anonymous namespace)::ReadQuoted(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (c == '\"') {",
+   "mutated": "    if (!(c == '\"')) {",
+   "build_seconds": 9.83,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "test_seconds": 0.03,
+   "seconds": 9.88
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 58,
+   "function": "dino8::kernel::(anonymous namespace)::ReadQuoted(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "      continue;",
+   "mutated": "      break;",
+   "build_seconds": 8.13,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "test_seconds": 0.02,
+   "seconds": 8.17
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 85,
+   "function": "dino8::kernel::(anonymous namespace)::ReadInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, int&)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  while (p < line.size() && line[p] >= '0' && line[p] <= '9') {",
+   "mutated": "  while (p < line.size() && line[p] >= '0' && line[p] >= '9') {",
+   "build_seconds": 8.66,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "test_seconds": 0.03,
+   "seconds": 8.72
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 92,
+   "function": "dino8::kernel::(anonymous namespace)::ReadInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&, int&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = static_cast<int>(v);",
+   "mutated": "  ;",
+   "build_seconds": 2.1,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "test_seconds": 0.03,
+   "seconds": 2.15
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 97,
+   "function": "dino8::kernel::(anonymous namespace)::SkipBlank(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  while (p < line.size() && line[p] == ' ') ++p;",
+   "mutated": "  while (p > line.size() && line[p] == ' ') ++p;",
+   "build_seconds": 13.26,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "test_seconds": 0.03,
+   "seconds": 13.33
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 111,
+   "function": "dino8::kernel::(anonymous namespace)::HasCycle(dino8::kernel::GraphDoc const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (kv.second == 0) q.push(kv.first);",
+   "mutated": "    if (kv.second != 0) q.push(kv.first);",
+   "build_seconds": 8.5,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 22s",
+   "test_seconds": 22.34,
+   "seconds": 30.92
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 115,
+   "function": "dino8::kernel::(anonymous namespace)::HasCycle(dino8::kernel::GraphDoc const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    q.pop();",
+   "mutated": "    ;",
+   "build_seconds": 9.11,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.12,
+   "seconds": 29.25
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 130,
+   "function": "dino8::kernel::(anonymous namespace)::ToRecords(dino8::kernel::GraphDoc const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  for (const GraphDocWire& w : d.wires) r[\"w\\x1f\" + w.from + \"\\x1f\" + std::to_string(w.from_port) + \"\\x1f\" + w.to + \"\\x1f\" + std::to_string(w.to_port)] = \"1\";",
+   "mutated": "  for (const GraphDocWire& w : d.wires) r[\"w\\x1f\" + w.from + \"\\x1f\" + std::to_string(w.from_port) + \"\\x1f\" + w.to + \"\\x1f\" - std::to_string(w.to_port)] = \"1\";",
+   "build_seconds": 2.19,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:130:124: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.22
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 141,
+   "function": "dino8::kernel::(anonymous namespace)::SplitKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    p = q + 1;",
+   "mutated": "    p = q + 0;",
+   "build_seconds": 13.84,
+   "killed_by": "extra::Sq23InteropGraphMerge1000",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropGraphMerge1000 threw an uncaught exception instead of completing (std::bad_alloc)",
+   "test_seconds": 28.34,
+   "seconds": 42.21
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 143,
+   "function": "dino8::kernel::(anonymous namespace)::SplitKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return parts;",
+   "mutated": "  return {};",
+   "build_seconds": 2.33,
+   "killed_by": "extra::Sq23InteropGraphMerge1000",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.98,
+   "seconds": 3.34
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 149,
+   "function": "dino8::kernel::(anonymous namespace)::KeyText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (k[0] == \"p\") return \"prop \" + Escape(k[1]) + \".\" + Escape(k[2]);",
+   "mutated": "  if (k[0] == \"p\") return \"prop \" + Escape(k[1]) + \".\" - Escape(k[2]);",
+   "build_seconds": 1.33,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:149:56: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.36
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 157,
+   "function": "dino8::kernel::ValidateGraphDoc(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (error) *error = m;",
+   "mutated": "    if (!(error)) *error = m;",
+   "build_seconds": 2.14,
+   "killed_by": "extra::Sq23InteropGraphTextRefusals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph refusal: a wire from a node to itself says so",
+   "test_seconds": 0.06,
+   "seconds": 2.21
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 162,
+   "function": "dino8::kernel::ValidateGraphDoc(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "    if (n.first.find_first_of(std::string(\"\\0\\x1f\", 2)) != std::string::npos) return fail(\"the id \\\"\" + Escape(n.first) + \"\\\" has a NUL byte or the byte 0x1f\");",
+   "mutated": "    if (n.first.find_first_of(std::string(\"\\0\\x1f\", 1)) != std::string::npos) return fail(\"the id \\\"\" + Escape(n.first) + \"\\\" has a NUL byte or the byte 0x1f\");",
+   "build_seconds": 10.65,
+   "killed_by": "extra::Sq23InteropGraphTextRefusals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph write: an id with the byte 0x1f is refused",
+   "test_seconds": 0.06,
+   "seconds": 10.79
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 186,
+   "function": "dino8::kernel::GraphDocToText(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = std::move(t);",
+   "mutated": "  ;",
+   "build_seconds": 2.36,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 22s",
+   "test_seconds": 21.87,
+   "seconds": 24.25
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 187,
+   "function": "dino8::kernel::GraphDocToText(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 2.45,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 21s",
+   "test_seconds": 21.4,
+   "seconds": 23.88
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 193,
+   "function": "dino8::kernel::GraphDocFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GraphDoc&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (error) *error = \"line \" + std::to_string(line_no) + \": \" + m;",
+   "mutated": "    if (error) *error = \"line \" - std::to_string(line_no) + \": \" + m;",
+   "build_seconds": 2.14,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:193:33: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [6]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.18
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 198,
+   "function": "dino8::kernel::GraphDocFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GraphDoc&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool header = false;",
+   "mutated": "  bool header = true;",
+   "build_seconds": 11.91,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the hand text reads back as the small graph",
+   "test_seconds": 0.03,
+   "seconds": 11.96
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 291,
+   "function": "dino8::kernel::DiffGraphDocs[abi:cxx11](dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 2.27,
+   "killed_by": "extra::Sq23InteropGraphDiff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph diff: a changed property is one line",
+   "test_seconds": 1.01,
+   "seconds": 3.31
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 313,
+   "function": "dino8::kernel::MergeGraphDocs(dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    const auto it = d.nodes.find(k[1]);",
+   "mutated": "    const auto it = d.nodes.find(k[0]);",
+   "build_seconds": 8.93,
+   "killed_by": "extra::Sq23InteropGraphMerge1000",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph merge: at least 95 of 100 two-author trials merge cleanly",
+   "test_seconds": 17.25,
+   "seconds": 26.2
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 41,
+   "function": "dino8::kernel::(anonymous namespace)::HexVal(char)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (c >= 'a' && c <= 'f') return c - 'a' + 10;",
+   "mutated": "  if (!(c >= 'a' && c <= 'f')) return c - 'a' + 10;",
+   "build_seconds": 11.64,
+   "killed_by": "extra::Sq23InteropGraphTextCanonical",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph text: the escaped text reads back to the same document",
+   "test_seconds": 0.04,
+   "seconds": 11.7
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 127,
+   "function": "dino8::kernel::(anonymous namespace)::ToRecords(dino8::kernel::GraphDoc const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r[\"n\\x1f\" + n.first] = n.second.type;",
+   "mutated": "    ;",
+   "build_seconds": 1.83,
+   "killed_by": "extra::Sq23InteropGraphMerge1000",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph merge: at least 95 of 100 two-author trials merge cleanly",
+   "test_seconds": 11.97,
+   "seconds": 13.84
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 150,
+   "function": "dino8::kernel::(anonymous namespace)::KeyText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return \"wire \" + Escape(k[1]) + \".\" + k[2] + \" -> \" + Escape(k[3]) + \".\" + k[4];",
+   "mutated": "  return \"wire \" + Escape(k[1]) + \".\" + k[2] + \" -> \" - Escape(k[3]) + \".\" + k[4];",
+   "build_seconds": 2.09,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/graph_text.cpp:150:55: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.14
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 248,
+   "function": "dino8::kernel::GraphDocFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GraphDoc&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!header) return (line_no = 1, fail(\"the text is empty\"));",
+   "mutated": "  if (!header) return {};",
+   "build_seconds": 10.76,
+   "killed_by": "extra::Sq23InteropGraphTextRefusals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph refusal: an empty text is refused at line 1 and the document is untouched",
+   "test_seconds": 0.06,
+   "seconds": 10.84
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 264,
+   "function": "dino8::kernel::DiffGraphDocs[abi:cxx11](dino8::kernel::GraphDoc const&, dino8::kernel::GraphDoc const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      out.push_back(\"- node \" + Escape(id) + \" \" + Escape(ia->second.type));",
+   "mutated": "      ;",
+   "build_seconds": 11.76,
+   "killed_by": "extra::Sq23InteropGraphDiff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph diff: a removed node is one line plus the wires that went with it",
+   "test_seconds": 0.97,
+   "seconds": 12.77
+  },
+  {
+   "file": "dino8-kernel/src/graph_text.cpp",
+   "line": 158,
+   "function": "dino8::kernel::ValidateGraphDoc(dino8::kernel::GraphDoc const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "build_seconds": 2.28,
+   "killed_by": "extra::Sq23InteropGraphTextRefusals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: graph refusal: an empty type is refused at line 2 and the document is untouched",
+   "test_seconds": 0.07,
+   "seconds": 2.41
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23DonutClosedWidePolylines",
+  "extra::Sq23TracewidIsTheDefaultTraceWidth",
+  "extra::Sq23AnnotationSizeFollowsTheViewScale"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h:38-38,62-62,66-66,80-80,87-87"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h"
+ ],
+ "commit": "d63abffccb9ff334d9097f3c207bc210a1bc0afb",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::Sq23DonutClosedWidePolylines": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23DonutClosedWidePolylines"
+   ]
+  },
+  "extra::Sq23TracewidIsTheDefaultTraceWidth": {
+   "seconds": 0.01,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23TracewidIsTheDefaultTraceWidth"
+   ]
+  },
+  "extra::Sq23AnnotationSizeFollowsTheViewScale": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23AnnotationSizeFollowsTheViewScale"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 5,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.625,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 62,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "original": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = -1) {",
+   "mutated": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = -2) {",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq23::AnnotationModelSize(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  double f = 0;",
+   "mutated": "  double f = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 87,
+   "function": "dino8::kernel::cad2d::sq23::AnnotationPaperSize(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  double f = 0;",
+   "mutated": "  double f = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 38,
+   "function": "dino8::kernel::cad2d::sq23::MakeDonuts(double, double, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "original": "  if (!std::isfinite(inside) || !std::isfinite(outside) || !(outside > 0)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "mutated": "  if (!std::isfinite(inside) || !std::isfinite(outside) || !(outside > 1)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a small donut: inside 0.1, outside 0.5",
+   "killed_by": "extra::Sq23DonutClosedWidePolylines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 38,
+   "function": "dino8::kernel::cad2d::sq23::MakeDonuts(double, double, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "original": "  if (!std::isfinite(inside) || !std::isfinite(outside) || !(outside > 0)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "mutated": "  if (!std::isfinite(inside) || !std::isfinite(outside) && !(outside > 0)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a value that is not a finite number is refused",
+   "killed_by": "extra::Sq23DonutClosedWidePolylines"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 62,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "original": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = -1) {",
+   "mutated": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = 1) {",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: a new trace is 0.05 wide: corners at y = +-0.025",
+   "killed_by": "extra::Sq23TracewidIsTheDefaultTraceWidth"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "original": "  if (!(len > 0) || !(w > 0)) return t;",
+   "mutated": "  if (!(len > 1) || !(w > 0)) return t;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a short trace of 0.5 is a trace",
+   "killed_by": "extra::Sq23TracewidIsTheDefaultTraceWidth"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "original": "  if (!(len > 0) || !(w > 0)) return t;",
+   "mutated": "  if (!(len > 0) && !(w > 0)) return t;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a trace of no length or no width is no trace",
+   "killed_by": "extra::Sq23TracewidIsTheDefaultTraceWidth"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 3,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h :: dino8::kernel::cad2d::sq23::MakeDonuts(double, double, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h :: dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h :: dino8::kernel::cad2d::sq23::AnnotationModelSize(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h :: dino8::kernel::cad2d::sq23::AnnotationPaperSize(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 54.4,
+  "per_mutant_wall": 6.8,
+  "per_mutant_worker_mean": 6.8,
+  "build_mean": 6.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 38,
+   "function": "dino8::kernel::cad2d::sq23::MakeDonuts(double, double, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (!std::isfinite(inside) || !std::isfinite(outside) || !(outside > 0)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "mutated": "  if (!std::isfinite(inside) || !std::isfinite(outside) || !(outside > 1)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "build_seconds": 5.78,
+   "killed_by": "extra::Sq23DonutClosedWidePolylines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a small donut: inside 0.1, outside 0.5",
+   "test_seconds": 0.01,
+   "seconds": 5.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 38,
+   "function": "dino8::kernel::cad2d::sq23::MakeDonuts(double, double, std::vector<dino8::kernel::cad2d::P2, std::allocator<dino8::kernel::cad2d::P2> > const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!std::isfinite(inside) || !std::isfinite(outside) || !(outside > 0)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "mutated": "  if (!std::isfinite(inside) || !std::isfinite(outside) && !(outside > 0)) { r.error = \"the outside diameter has to be a positive number\"; return r; }",
+   "build_seconds": 6.1,
+   "killed_by": "extra::Sq23DonutClosedWidePolylines",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a value that is not a finite number is refused",
+   "test_seconds": 0.01,
+   "seconds": 6.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 62,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = -1) {",
+   "mutated": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = -2) {",
+   "build_seconds": 6.43,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 6.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 62,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = -1) {",
+   "mutated": "inline Trace TraceFromSegment(const sv::Store& s, P2 a, P2 b, double width = 1) {",
+   "build_seconds": 8.1,
+   "killed_by": "extra::Sq23TracewidIsTheDefaultTraceWidth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a new trace is 0.05 wide: corners at y = +-0.025",
+   "test_seconds": 0.02,
+   "seconds": 8.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (!(len > 0) || !(w > 0)) return t;",
+   "mutated": "  if (!(len > 1) || !(w > 0)) return t;",
+   "build_seconds": 6.55,
+   "killed_by": "extra::Sq23TracewidIsTheDefaultTraceWidth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a short trace of 0.5 is a trace",
+   "test_seconds": 0.02,
+   "seconds": 6.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 66,
+   "function": "dino8::kernel::cad2d::sq23::TraceFromSegment(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!(len > 0) || !(w > 0)) return t;",
+   "mutated": "  if (!(len > 0) && !(w > 0)) return t;",
+   "build_seconds": 7.43,
+   "killed_by": "extra::Sq23TracewidIsTheDefaultTraceWidth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a trace of no length or no width is no trace",
+   "test_seconds": 0.01,
+   "seconds": 7.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 80,
+   "function": "dino8::kernel::cad2d::sq23::AnnotationModelSize(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double f = 0;",
+   "mutated": "  double f = 1;",
+   "build_seconds": 7.33,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 7.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+   "line": 87,
+   "function": "dino8::kernel::cad2d::sq23::AnnotationPaperSize(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double f = 0;",
+   "mutated": "  double f = 1;",
+   "build_seconds": 6.44,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 6.48
+  }
+ ]
+}

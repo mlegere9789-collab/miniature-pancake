@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"workspace.default\", {\"general\", \"modeling\", \"sculpting\", \"animation\"}, \"general\"),",
+"mutated": "ms::MkChoice(\"workspace.default\", {\"general\", \"modeling\", \"sculpting\", \"animation\"}, \"modeling\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"workspace.default\", {\"general\", \"modeling\", \"sculpting\", \"animation\"}, \"general\"),",
+"mutated": "ms::MkChoice(\"workspace.defaultx\", {\"general\", \"modeling\", \"sculpting\", \"animation\"}, \"general\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"workspace.default\", {\"general\", \"modeling\", \"sculpting\", \"animation\"}, \"general\"),",
+"mutated": "ms::MkChoice(\"workspace.default\", {\"generalz\", \"modeling\", \"sculpting\", \"animation\"}, \"general\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"workspace.default\", {\"general\", \"modeling\", \"sculpting\", \"animation\"}, \"general\"),",
+"mutated": "ms::MkChoice(\"workspace.default\", {\"general\", \"modeling\", \"sculpting\"}, \"general\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"workspace.default\", {\"general\", \"modeling\", \"sculpting\", \"animation\"}, \"general\"),",
+"mutated": "ms::MkChoice(\"workspace.default\", {\"general\", \"modeling\", \"sculpting\", \"animation\", \"zz\"}, \"general\"),",
+"status": "killed",
+"round": "word added"
+}
+]

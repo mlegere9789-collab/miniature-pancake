@@ -1,0 +1,370 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0022",
+ "tests": [
+  "extra::Sq9DraftingDrawingNameVariables"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 18,
+  "killed_first_pass": 17,
+  "fixed_by_new_assertions": 1,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 0.9444444444444444,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   18,
+   17
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [
+  [
+   "cad2d_sysvars.h",
+   707,
+   "delete statement"
+  ]
+ ],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 714,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  s.SetInternal(\"DWGPREFIX\", slash == std::string::npos ? \"\" : path.substr(0, slash + 1));",
+   "mutated": "  s.SetInternal(\"DWGPREFIX\", slash == std::string::npos ? \"\" : path.substr(1, slash + 1));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 706,
+   "function": "dino8::kernel::cad2d::sv::RecordNewDrawing(dino8::kernel::cad2d::sv::Store&, int)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  s.SetInternal(\"DWGNAME\", \"Drawing\" + std::to_string(number) + \".dwg\");",
+   "mutated": "  s.SetInternal(\"DWGNAME\", \"Drawing\" + std::to_string(number) - \".dwg\");",
+   "status": "COMPILE_FAILED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 715,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.SetInternal(\"DWGTITLED\", \"1\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 708,
+   "function": "dino8::kernel::cad2d::sv::RecordNewDrawing(dino8::kernel::cad2d::sv::Store&, int)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.SetInternal(\"DWGTITLED\", \"0\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 713,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  s.SetInternal(\"DWGNAME\", slash == std::string::npos ? path : path.substr(slash + 1));",
+   "mutated": "  s.SetInternal(\"DWGNAME\", slash != std::string::npos ? path : path.substr(slash + 1));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 707,
+   "function": "dino8::kernel::cad2d::sv::RecordNewDrawing(dino8::kernel::cad2d::sv::Store&, int)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.SetInternal(\"DWGPREFIX\", \"\");",
+   "mutated": "  ;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 230,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"DWGCHECK\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"DWGCHECK\", 1).Min(0).Max(0),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 227,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"DWGTITLED\", 0).Ro(),",
+   "mutated": "      MkInt(\"DWGTITLED\", 1).Ro(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 714,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  s.SetInternal(\"DWGPREFIX\", slash == std::string::npos ? \"\" : path.substr(0, slash + 1));",
+   "mutated": "  s.SetInternal(\"DWGPREFIX\", slash == std::string::npos ? \"\" : path.substr(0, slash - 1));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 706,
+   "function": "dino8::kernel::cad2d::sv::RecordNewDrawing(dino8::kernel::cad2d::sv::Store&, int)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.SetInternal(\"DWGNAME\", \"Drawing\" + std::to_string(number) + \".dwg\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 713,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  s.SetInternal(\"DWGNAME\", slash == std::string::npos ? path : path.substr(slash + 1));",
+   "mutated": "  s.SetInternal(\"DWGNAME\", slash == std::string::npos ? path : path.substr(slash - 1));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 230,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"DWGCHECK\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"DWGCHECK\", -1).Min(0).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 714,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  s.SetInternal(\"DWGPREFIX\", slash == std::string::npos ? \"\" : path.substr(0, slash + 1));",
+   "mutated": "  s.SetInternal(\"DWGPREFIX\", slash == std::string::npos ? \"\" : path.substr(0, slash + -1));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 706,
+   "function": "dino8::kernel::cad2d::sv::RecordNewDrawing(dino8::kernel::cad2d::sv::Store&, int)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  s.SetInternal(\"DWGNAME\", \"Drawing\" + std::to_string(number) + \".dwg\");",
+   "mutated": "  s.SetInternal(\"DWGNAME\", \"Drawing\" - std::to_string(number) + \".dwg\");",
+   "status": "COMPILE_FAILED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 713,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  s.SetInternal(\"DWGNAME\", slash == std::string::npos ? path : path.substr(slash + 1));",
+   "mutated": "  s.SetInternal(\"DWGNAME\", slash == std::string::npos ? path : path.substr(slash + -1));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 230,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"DWGCHECK\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"DWGCHECK\", 1).Min(0).Max(2),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 714,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  s.SetInternal(\"DWGPREFIX\", slash == std::string::npos ? \"\" : path.substr(0, slash + 1));",
+   "mutated": "  s.SetInternal(\"DWGPREFIX\", slash != std::string::npos ? \"\" : path.substr(0, slash + 1));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 713,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  s.SetInternal(\"DWGNAME\", slash == std::string::npos ? path : path.substr(slash + 1));",
+   "mutated": "  s.SetInternal(\"DWGNAME\", slash == std::string::npos ? path : path.substr(slash + 2));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 230,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"DWGCHECK\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"DWGCHECK\", 0).Min(0).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 714,
+   "function": "dino8::kernel::cad2d::sv::RecordDrawingPath(dino8::kernel::cad2d::sv::Store&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.SetInternal(\"DWGPREFIX\", slash == std::string::npos ? \"\" : path.substr(0, slash + 1));",
+   "mutated": "  ;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingDrawingNameVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "path.substr(0, slash + 1));",
+   "new": "path.substr(0, slash));",
+   "desc": "prefix without the closing separator",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a named drawing C:\\proj\\plans\\a.dwg: a.dwg, C:\\proj\\plans\\, titled"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingDrawingNameVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "s.SetInternal(\"DWGTITLED\", \"1\");",
+   "new": "s.SetInternal(\"DWGTITLED\", \"0\");",
+   "desc": "named drawing untitled",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a named drawing C:\\proj\\plans\\a.dwg: a.dwg, C:\\proj\\plans\\, titled"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingDrawingNameVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"DWGCODEPAGE\", \"\").Ro().Mirror(\"SYSCODEPAGE\"),",
+   "new": "MkText(\"DWGCODEPAGE\", \"\").Ro(),",
+   "desc": "code page not mirrored",
+   "status": "KILLED",
+   "first": [
+    "FAILED: DWGCODEPAGE equals SYSCODEPAGE"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingDrawingNameVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "\"Drawing\" + std::to_string(number) + \".dwg\"",
+   "new": "\"Drawing\" + std::to_string(number + 1) + \".dwg\"",
+   "desc": "new drawing number off by one",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a new drawing number 3: Drawing3.dwg, no folder, untitled again"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingDrawingNameVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"DWGNAME\", \"Drawing1.dwg\").Ro(),",
+   "new": "MkText(\"DWGNAME\", \"Drawing1.dwg\"),",
+   "desc": "DWGNAME writable",
+   "status": "KILLED",
+   "first": [
+    "FAILED: DWGNAME, DWGPREFIX, DWGTITLED, DWGCODEPAGE and SYSCODEPAGE are read-only"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingDrawingNameVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "const size_t slash = path.find_last_of(\"/\\\\\");",
+   "new": "const size_t slash = path.find_last_of(\"/\");",
+   "desc": "backslash not a separator",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a named drawing C:\\proj\\plans\\a.dwg: a.dwg, C:\\proj\\plans\\, titled"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0022",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingDrawingNameVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"DWGCHECK\", 1).Min(0).Max(1),",
+   "new": "MkInt(\"DWGCHECK\", 0).Min(0).Max(1),",
+   "desc": "DWGCHECK default 0",
+   "status": "KILLED",
+   "first": [
+    "FAILED: DWGCHECK: imperial default 1.000000"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

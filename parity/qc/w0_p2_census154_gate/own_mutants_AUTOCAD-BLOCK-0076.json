@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 40,
+"original": "ms::MkChoice(\"block.extraction_output_format\", {\"csv\", \"txt\", \"xlsx\", \"mdb\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"block.extraction_output_format\", {\"csv\", \"txt\", \"xlsx\", \"mdb\"}, \"txt\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 40,
+"original": "ms::MkChoice(\"block.extraction_output_format\", {\"csv\", \"txt\", \"xlsx\", \"mdb\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"block.extraction_output_formatx\", {\"csv\", \"txt\", \"xlsx\", \"mdb\"}, \"csv\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 40,
+"original": "ms::MkChoice(\"block.extraction_output_format\", {\"csv\", \"txt\", \"xlsx\", \"mdb\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"block.extraction_output_format\", {\"csvz\", \"txt\", \"xlsx\", \"mdb\"}, \"csv\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 40,
+"original": "ms::MkChoice(\"block.extraction_output_format\", {\"csv\", \"txt\", \"xlsx\", \"mdb\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"block.extraction_output_format\", {\"csv\", \"txt\", \"xlsx\"}, \"csv\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 40,
+"original": "ms::MkChoice(\"block.extraction_output_format\", {\"csv\", \"txt\", \"xlsx\", \"mdb\"}, \"csv\"),",
+"mutated": "ms::MkChoice(\"block.extraction_output_format\", {\"csv\", \"txt\", \"xlsx\", \"mdb\", \"zz\"}, \"csv\"),",
+"status": "killed",
+"round": "word added"
+}
+]

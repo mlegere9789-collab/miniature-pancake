@@ -1,0 +1,255 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23ScriptLisp0538StrEqual"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:3757-3763"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "2bfc0547edbdcf1934675295b8be0ccd34aa4064",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 35,
+ "baseline": {
+  "extra::Sq23ScriptLisp0538StrEqual": {
+   "seconds": 0.03,
+   "checks_ok": 45,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ScriptLisp0538StrEqual"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3759,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "mutated": "      if (a.size() < 2 && a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3759,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "mutated": "      if (a.size() < 2 || a.size() > 3 || a[0].t == Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\") -> T   [got error: usage: (acet-str-equal str1 str2 [matchCase])]",
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3760,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const bool match_case = a.size() == 3 && !IsNil(a[2]);",
+   "mutated": "      const bool match_case = a.size() == -3 && !IsNil(a[2]);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\" T) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3760,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const bool match_case = a.size() == 3 && !IsNil(a[2]);",
+   "mutated": "      const bool match_case = a.size() == 3 && IsNil(a[2]);",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\" T) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3761,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));",
+   "mutated": "      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[0].s));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"abc\" \"abd\") -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3761,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));",
+   "mutated": "      return Bool(match_case ? a[0].s != a[1].s : Lower(a[0].s) == Lower(a[1].s));",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\" T) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 234.6,
+  "per_mutant_wall": 39.1,
+  "per_mutant_worker_mean": 39.1,
+  "build_mean": 39.0,
+  "test_mean": 0.1,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3759,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "mutated": "      if (a.size() < 2 && a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "build_seconds": 1.52,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 1.61
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3759,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "mutated": "      if (a.size() < 2 || a.size() > 3 || a[0].t == Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);",
+   "build_seconds": 58.88,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\") -> T   [got error: usage: (acet-str-equal str1 str2 [matchCase])]",
+   "test_seconds": 0.3,
+   "seconds": 59.21
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3760,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "      const bool match_case = a.size() == 3 && !IsNil(a[2]);",
+   "mutated": "      const bool match_case = a.size() == -3 && !IsNil(a[2]);",
+   "build_seconds": 52.37,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\" T) -> nil   [got T (type 1)]",
+   "test_seconds": 0.06,
+   "seconds": 52.5
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3760,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      const bool match_case = a.size() == 3 && !IsNil(a[2]);",
+   "mutated": "      const bool match_case = a.size() == 3 && IsNil(a[2]);",
+   "build_seconds": 59.6,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\" T) -> nil   [got T (type 1)]",
+   "test_seconds": 0.05,
+   "seconds": 59.69
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3761,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));",
+   "mutated": "      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[0].s));",
+   "build_seconds": 2.65,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"abc\" \"abd\") -> nil   [got T (type 1)]",
+   "test_seconds": 0.02,
+   "seconds": 2.7
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3761,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#211}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));",
+   "mutated": "      return Bool(match_case ? a[0].s != a[1].s : Lower(a[0].s) == Lower(a[1].s));",
+   "build_seconds": 58.81,
+   "killed_by": "extra::Sq23ScriptLisp0538StrEqual",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0538 acet-str-equal: (acet-str-equal \"ABC\" \"abc\" T) -> nil   [got T (type 1)]",
+   "test_seconds": 0.05,
+   "seconds": 58.91
+  }
+ ]
+}

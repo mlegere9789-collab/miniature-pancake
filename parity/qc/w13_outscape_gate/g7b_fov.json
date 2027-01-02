@@ -1,0 +1,587 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+ ],
+ "control": null,
+ "lines": [
+  "outscape_calc.h:225-230",
+  "outscape_view.h:50-70"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "dino8-kernel/include/dino8/kernel/outscape_view.h"
+ ],
+ "commit": "0518a7735b12aca7fda3d7f4fd4f88a37156c58f",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 45,
+ "baseline": {
+  "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal": {
+   "seconds": 0.01,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+   ]
+  }
+ },
+ "mutants_tried": 17,
+ "killed": 16,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9412,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  double nx = (x / z) / th + 2.0 * c.shiftX;",
+   "mutated": "  double nx = (x / z) / th + -2.0 * c.shiftX;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 227,
+   "function": "dino8::kernel::outscape::AngleOfView(double, double)",
+   "original": "inline double AngleOfView(double sensorSize, double focal) { return 2.0 * std::atan(sensorSize / (2.0 * focal)); }",
+   "mutated": "inline double AngleOfView(double sensorSize, double focal) { return 2.0 * std::atan(sensorSize * (2.0 * focal)); }",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: 36 mm sensor at 18 mm: 90 degrees",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 227,
+   "function": "dino8::kernel::outscape::AngleOfView(double, double)",
+   "original": "inline double AngleOfView(double sensorSize, double focal) { return 2.0 * std::atan(sensorSize / (2.0 * focal)); }",
+   "mutated": "inline double AngleOfView(double sensorSize, double focal) { return 2.0 * std::atan(sensorSize / (4.0 * focal)); }",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 36 mm sensor at 18 mm: 90 degrees",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 228,
+   "function": "dino8::kernel::outscape::FocalForAngleOfView(double, double)",
+   "original": "inline double FocalForAngleOfView(double sensorSize, double angleOfView) { return sensorSize / (2.0 * std::tan(angleOfView / 2.0)); }",
+   "mutated": "inline double FocalForAngleOfView(double sensorSize, double angleOfView) { return sensorSize / (4.0 * std::tan(angleOfView / 2.0)); }",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 60 degrees on 36 mm needs 31.1769 mm",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 228,
+   "function": "dino8::kernel::outscape::FocalForAngleOfView(double, double)",
+   "original": "inline double FocalForAngleOfView(double sensorSize, double angleOfView) { return sensorSize / (2.0 * std::tan(angleOfView / 2.0)); }",
+   "mutated": "inline double FocalForAngleOfView(double sensorSize, double angleOfView) { return sensorSize / (2.0 * std::tan(angleOfView / -2.0)); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 60 degrees on 36 mm needs 31.1769 mm",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)",
+   "original": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "mutated": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 / std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)",
+   "original": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "mutated": "inline double HorizontalFov(const PinholeCamera& c) { return -2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)",
+   "original": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "mutated": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 4.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the vertical edge rays land at ndc y = +-1, at any depth",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)",
+   "original": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "mutated": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return -2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the vertical edge rays land at ndc y = +-1, at any depth",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  if (!(z > 0.0)) return out;",
+   "mutated": "  if (!(z > 1.0)) return out;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  if (!(z > 0.0)) return out;",
+   "mutated": "  if (!(z < 0.0)) return out;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  out.inFront = true;",
+   "mutated": "  out.inFront = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: only points with positive depth are in front of the camera",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  out.inFront = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: only points with positive depth are in front of the camera",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 68,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  const double th = std::tan(HorizontalFov(c) / 2.0);",
+   "mutated": "  const double th = std::tan(HorizontalFov(c) / 4.0);",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 68,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  const double th = std::tan(HorizontalFov(c) / 2.0);",
+   "mutated": "  const double th = std::tan(HorizontalFov(c) / -2.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 69,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  const double tv = th / c.aspect;",
+   "mutated": "  const double tv = th * c.aspect;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: the vertical edge rays land at ndc y = +-1, at any depth",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "original": "  double nx = (x / z) / th + 2.0 * c.shiftX;",
+   "mutated": "  double nx = (x / z) / th + 2.0 / c.shiftX;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::AngleOfView(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::FocalForAngleOfView(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 99.9,
+  "per_mutant_wall": 5.9,
+  "per_mutant_worker_mean": 11.6,
+  "build_mean": 11.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 20,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 227,
+   "function": "dino8::kernel::outscape::AngleOfView(double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "inline double AngleOfView(double sensorSize, double focal) { return 2.0 * std::atan(sensorSize / (2.0 * focal)); }",
+   "mutated": "inline double AngleOfView(double sensorSize, double focal) { return 2.0 * std::atan(sensorSize * (2.0 * focal)); }",
+   "build_seconds": 38.75,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 36 mm sensor at 18 mm: 90 degrees",
+   "test_seconds": 0.01,
+   "seconds": 38.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 227,
+   "function": "dino8::kernel::outscape::AngleOfView(double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "inline double AngleOfView(double sensorSize, double focal) { return 2.0 * std::atan(sensorSize / (2.0 * focal)); }",
+   "mutated": "inline double AngleOfView(double sensorSize, double focal) { return 2.0 * std::atan(sensorSize / (4.0 * focal)); }",
+   "build_seconds": 39.98,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 36 mm sensor at 18 mm: 90 degrees",
+   "test_seconds": 0.01,
+   "seconds": 40.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 228,
+   "function": "dino8::kernel::outscape::FocalForAngleOfView(double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "inline double FocalForAngleOfView(double sensorSize, double angleOfView) { return sensorSize / (2.0 * std::tan(angleOfView / 2.0)); }",
+   "mutated": "inline double FocalForAngleOfView(double sensorSize, double angleOfView) { return sensorSize / (4.0 * std::tan(angleOfView / 2.0)); }",
+   "build_seconds": 37.95,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 60 degrees on 36 mm needs 31.1769 mm",
+   "test_seconds": 0.01,
+   "seconds": 37.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 228,
+   "function": "dino8::kernel::outscape::FocalForAngleOfView(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "inline double FocalForAngleOfView(double sensorSize, double angleOfView) { return sensorSize / (2.0 * std::tan(angleOfView / 2.0)); }",
+   "mutated": "inline double FocalForAngleOfView(double sensorSize, double angleOfView) { return sensorSize / (2.0 * std::tan(angleOfView / -2.0)); }",
+   "build_seconds": 37.48,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 60 degrees on 36 mm needs 31.1769 mm",
+   "test_seconds": 0.01,
+   "seconds": 37.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "mutated": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 / std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "build_seconds": 3.34,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "test_seconds": 0.01,
+   "seconds": 3.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "mutated": "inline double HorizontalFov(const PinholeCamera& c) { return -2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "build_seconds": 3.3,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "test_seconds": 0.01,
+   "seconds": 3.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "mutated": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 4.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "build_seconds": 3.29,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the vertical edge rays land at ndc y = +-1, at any depth",
+   "test_seconds": 0.01,
+   "seconds": 3.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "mutated": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return -2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "build_seconds": 3.38,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the vertical edge rays land at ndc y = +-1, at any depth",
+   "test_seconds": 0.01,
+   "seconds": 3.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(z > 0.0)) return out;",
+   "mutated": "  if (!(z > 1.0)) return out;",
+   "build_seconds": 3.11,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "test_seconds": 0.01,
+   "seconds": 3.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 66,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(z > 0.0)) return out;",
+   "mutated": "  if (!(z < 0.0)) return out;",
+   "build_seconds": 3.5,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "test_seconds": 0.01,
+   "seconds": 3.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  out.inFront = true;",
+   "mutated": "  out.inFront = false;",
+   "build_seconds": 2.71,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: only points with positive depth are in front of the camera",
+   "test_seconds": 0.01,
+   "seconds": 2.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out.inFront = true;",
+   "mutated": "  ;",
+   "build_seconds": 3.62,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: only points with positive depth are in front of the camera",
+   "test_seconds": 0.01,
+   "seconds": 3.67
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 68,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "  const double th = std::tan(HorizontalFov(c) / 2.0);",
+   "mutated": "  const double th = std::tan(HorizontalFov(c) / 4.0);",
+   "build_seconds": 3.78,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "test_seconds": 0.01,
+   "seconds": 3.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 68,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "  const double th = std::tan(HorizontalFov(c) / 2.0);",
+   "mutated": "  const double th = std::tan(HorizontalFov(c) / -2.0);",
+   "build_seconds": 3.12,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "test_seconds": 0.01,
+   "seconds": 3.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 69,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double tv = th / c.aspect;",
+   "mutated": "  const double tv = th * c.aspect;",
+   "build_seconds": 3.58,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the vertical edge rays land at ndc y = +-1, at any depth",
+   "test_seconds": 0.01,
+   "seconds": 3.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  double nx = (x / z) / th + 2.0 * c.shiftX;",
+   "mutated": "  double nx = (x / z) / th + 2.0 / c.shiftX;",
+   "build_seconds": 3.54,
+   "killed_by": "extra::Sq13OutscapeFieldOfViewIsTwiceTheArcTangentOfHalfTheSensorOverFocal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the edge ray of the field of view lands at ndc x = 1; 0.9 and 1.1 of it at 0.9 and 1.1",
+   "test_seconds": 0.01,
+   "seconds": 3.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 70,
+   "function": "dino8::kernel::outscape::ProjectPinhole(dino8::kernel::outscape::PinholeCamera const&, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "  double nx = (x / z) / th + 2.0 * c.shiftX;",
+   "mutated": "  double nx = (x / z) / th + -2.0 * c.shiftX;",
+   "build_seconds": 3.05,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 3.07
+  }
+ ]
+}

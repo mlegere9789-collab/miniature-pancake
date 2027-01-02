@@ -1,0 +1,192 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapePenumbraWidthFromAngularSize"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 3,
+ "candidate_mutants": 24,
+ "baseline": {
+  "extra::Sq8OutscapePenumbraWidthFromAngularSize": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapePenumbraWidthFromAngularSize"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 82,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "original": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+   "mutated": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize <= kShadePi)) return -1.0;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: penumbra: negative distance, negative angle and angles of 180 degrees or more are refused",
+   "killed_by": "extra::Sq8OutscapePenumbraWidthFromAngularSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 82,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "original": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+   "mutated": "  if (!(distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi))) return -1.0;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries",
+   "killed_by": "extra::Sq8OutscapePenumbraWidthFromAngularSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 83,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "original": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+   "mutated": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / -2.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries",
+   "killed_by": "extra::Sq8OutscapePenumbraWidthFromAngularSize"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 83,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "original": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+   "mutated": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 4.0);",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries",
+   "killed_by": "extra::Sq8OutscapePenumbraWidthFromAngularSize"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::PenumbraWidth(double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 137.3,
+  "per_mutant_wall": 34.3,
+  "per_mutant_worker_mean": 34.3,
+  "build_mean": 34.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 82,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+   "mutated": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize <= kShadePi)) return -1.0;",
+   "build_seconds": 34.01,
+   "killed_by": "extra::Sq8OutscapePenumbraWidthFromAngularSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: penumbra: negative distance, negative angle and angles of 180 degrees or more are refused",
+   "test_seconds": 0.01,
+   "seconds": 34.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 82,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+   "mutated": "  if (!(distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi))) return -1.0;",
+   "build_seconds": 32.81,
+   "killed_by": "extra::Sq8OutscapePenumbraWidthFromAngularSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries",
+   "test_seconds": 0.01,
+   "seconds": 32.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 83,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+   "mutated": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / -2.0);",
+   "build_seconds": 33.58,
+   "killed_by": "extra::Sq8OutscapePenumbraWidthFromAngularSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries",
+   "test_seconds": 0.01,
+   "seconds": 33.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 83,
+   "function": "dino8::kernel::outscape::PenumbraWidth(double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+   "mutated": "  return 2.0 * distanceBehindOccluder * std::tan(angularSize / 4.0);",
+   "build_seconds": 36.79,
+   "killed_by": "extra::Sq8OutscapePenumbraWidthFromAngularSize",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: penumbra: the formula matches the width between the two grazing rays for five source/occluder/receiver geometries",
+   "test_seconds": 0.01,
+   "seconds": 36.83
+  }
+ ]
+}

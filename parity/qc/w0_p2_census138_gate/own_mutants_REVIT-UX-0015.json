@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 80,
+"original": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 0, 90),",
+"mutated": "ms::MkWhole(\"schedule.header_rotation_degrees\", 1, 0, 90),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 80,
+"original": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 0, 90),",
+"mutated": "ms::MkWhole(\"schedule.header_rotation_degreesx\", 0, 0, 90),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 80,
+"original": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 0, 90),",
+"mutated": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 1, 90),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 80,
+"original": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 0, 90),",
+"mutated": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, -1, 90),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 80,
+"original": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 0, 90),",
+"mutated": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 0, 91),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 80,
+"original": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 0, 90),",
+"mutated": "ms::MkWhole(\"schedule.header_rotation_degrees\", 0, 0, 89),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

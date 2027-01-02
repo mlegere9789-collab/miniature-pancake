@@ -1,0 +1,54 @@
+{
+ "row": "D8-ENSCAPE-FOG-0011",
+ "tests": [
+  "extra::Sq21OutscapeDistantObjectsLoseContrastAndShiftTowardTheAirColour"
+ ],
+ "mutants": [
+  {
+   "name": "f11_t_sign",
+   "status": "killed",
+   "detail": "FAILED: 5 km at sigma 1e-4: the contrast is exp(-0.5) = 0.6065307"
+  },
+  {
+   "name": "f11_neg_distance",
+   "status": "killed",
+   "detail": "FAILED: distance 0, a negative distance and no air show the surface"
+  },
+  {
+   "name": "f11_air_swapped",
+   "status": "killed",
+   "detail": "FAILED: no distance: full contrast"
+  },
+  {
+   "name": "f11_green",
+   "status": "killed",
+   "detail": "FAILED: at ln 2 / sigma the colour is the mean of surface and air"
+  },
+  {
+   "name": "f11_blue",
+   "status": "killed",
+   "detail": "FAILED: no distance: full contrast"
+  },
+  {
+   "name": "f11_no_air",
+   "status": "killed",
+   "detail": "FAILED: at ln 2 / sigma the colour is the mean of surface and air"
+  },
+  {
+   "name": "f11_ln",
+   "status": "killed",
+   "detail": "FAILED: clear air with 40 km visibility has the extinction 9.78006e-5 per metre"
+  },
+  {
+   "name": "f11_ln10",
+   "status": "killed",
+   "detail": "FAILED: clear air with 40 km visibility has the extinction 9.78006e-5 per metre"
+  },
+  {
+   "name": "f11_visibility_mul",
+   "status": "killed",
+   "detail": "FAILED: clear air with 40 km visibility has the extinction 9.78006e-5 per metre"
+  }
+ ],
+ "justified_equivalent": {}
+}

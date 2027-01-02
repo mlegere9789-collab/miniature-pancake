@@ -1,0 +1,57 @@
+{
+ "row": "D8-ARCHICAD-ATTRIB-0003",
+ "tests": [
+  "extra::Sq10BimLayerIntersectionGroupConnect"
+ ],
+ "group_tests": [
+  "extra::Sq10BimLayerIntersectionGroupConnect",
+  "extra::Sq10BimNumberedBackupsAndSaveReminder",
+  "extra::Sq10BimRigidRunToFlexibleDuct",
+  "extra::Sq10BimDistanceBetweenPointsInUnits"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim10_misc.h"
+ ],
+ "group": "misc_group",
+ "evidence": "final run",
+ "commit": "1e6724d9d4194707976396f8ecd15edf78351a6c",
+ "seed": "1",
+ "max": 60,
+ "executed_line_count": 36,
+ "mutants_tried": 53,
+ "killed": 51,
+ "survived": 2,
+ "compile_failed": 0,
+ "kill_rate": 0.9623,
+ "first_run": {
+  "tried": 53,
+  "killed": 51,
+  "kill_rate": 0.9623
+ },
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_misc.h",
+   "line": 30,
+   "function": "dino8::kernel::bim10::PlanBackups(std::vector<int, std::allocator<int> >, int)",
+   "original": "  if (maxBackups < 0) maxBackups = 0;",
+   "mutated": "  if (maxBackups <= 0) maxBackups = 0;",
+   "operator": "relational",
+   "reason": "equivalent: a maximum of 0 and a negative maximum are both 0 afterwards"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_misc.h",
+   "line": 82,
+   "function": "dino8::kernel::bim10::MetresPerUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return 0.0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "reason": "equivalent: an empty braced return of a double is 0.0, the same value"
+  }
+ ],
+ "reapplied": [],
+ "own_mutants": {
+  "n": 3,
+  "killed": 3,
+  "survivors": []
+ }
+}

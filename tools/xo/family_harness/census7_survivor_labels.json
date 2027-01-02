@@ -1,0 +1,102 @@
+[
+ {
+  "gate": "dim",
+  "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+  "line": 66,
+  "operator": "relational",
+  "mutation": "q < 0 -> q <= 0",
+  "label": "equivalent",
+  "reason": "RoundToMultiple: at q = 0 the original takes floor(0 + 0.5) = 0 and the variant -floor(-0 + 0.5) = -0; both times m give a zero of either sign, and Number writes a value that rounds to zero without a sign, so the text is the same"
+ },
+ {
+  "gate": "dim",
+  "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+  "line": 108,
+  "operator": "unary-minus",
+  "mutation": "zin & 8 -> zin & -8",
+  "label": "equivalent",
+  "reason": "Number: StyleValid keeps dimzin in 0 to 15 and every caller passes a validated style, and for 0 to 15 the masks 8 and -8 (all bits from the value 8 up) select the same single bit"
+ },
+ {
+  "gate": "dim",
+  "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+  "line": 136,
+  "operator": "return-default",
+  "mutation": "return std::string() -> return {}",
+  "label": "equivalent",
+  "reason": "AlternateText: {} constructs the empty std::string, the same value as std::string()"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 190,
+  "operator": "unary-minus",
+  "mutation": "pi / n -> -pi / n",
+  "label": "equivalent",
+  "reason": "PolygonCircumscribed: cos is an even function, cos(-x) equals cos(x) exactly in the library for the same magnitude"
+ },
+ {
+  "gate": "sheets",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+  "line": 100,
+  "operator": "literal-int",
+  "mutation": "p = 0 -> 1 and d = 0 -> 1",
+  "label": "equivalent",
+  "reason": "ParsePlotScale: p and d are only read after both ParseReal calls succeeded and set them (the && chain stops at the first failure), so their initial values are never observed"
+ },
+ {
+  "gate": "sheets",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq14_plot.h",
+  "line": 114,
+  "operator": "literal-int",
+  "mutation": "w, h, f initial 0 -> 1",
+  "label": "equivalent",
+  "reason": "SheetOf: w, h and f are only read after PaperSizeMm and ParsePlotScale both returned true and set them (the || chain returns first), so their initial values are never observed"
+ },
+ {
+  "gate": "sheets",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+  "line": 73,
+  "operator": "relational",
+  "mutation": "a < b -> a <= b",
+  "label": "equivalent",
+  "reason": "Trim: at a == b the original stops; the variant reads s[b], which for b = size() is the terminating character of std::string, not white space, so the loop stops too; a == b < size() cannot occur because b only moves down from size() and the second loop has not run yet"
+ },
+ {
+  "gate": "sheets",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+  "line": 73,
+  "operator": "loop-bound",
+  "mutation": "a < b -> a + 1 < b",
+  "label": "equivalent",
+  "reason": "Trim: the variant leaves a one step short only when the last remaining character is white space (a + 1 == b); the second loop then removes it from the end (b - 1 == a), leaving an empty result, the same as the original"
+ },
+ {
+  "gate": "sheets",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+  "line": 74,
+  "operator": "relational",
+  "mutation": "b > a -> b >= a",
+  "label": "UB, closed only by a hardened-library build",
+  "reason": "Trim: b == a only for text that is empty or all white space. The original stops with an empty result; the variant reads s[b - 1] with b == 0 for the empty text, which is undefined behaviour (std::string operator[] with an index past the end). It is not equivalent: AddressSanitizer does not abort on it (re-run under -fsanitize=address: survived, xo7/asan_sheets_34.json), but a build with the libstdc++ assertions (-D_GLIBCXX_ASSERTIONS, together with AddressSanitizer) aborts on the empty-text cases that the tests do reach (ParseReal with empty text, PaperSizeMm with an empty name): killed (parity/qc/w0_p2_census7_gate/hardened_trim74.json). In the plain Release gate it survives, so the kill rate counts it as a survivor and the claim does not rest on it; it is closed only by a hardened-library build",
+  "evidence": "parity/qc/w0_p2_census7_gate/hardened_trim74.json"
+ },
+ {
+  "gate": "sheets",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_camera_model.h",
+  "line": 27,
+  "operator": "return-default",
+  "mutation": "return e -> return {}",
+  "label": "equivalent",
+  "reason": "SensorExtentForFit: e is still the default-constructed SensorExtent at that line, and {} is the same default value"
+ },
+ {
+  "gate": "own",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "operator": "hand mutant (no gate candidate: a namespace-scope constexpr initialiser is not an executed line)",
+  "mutation": "kPi = 3.14159265358979323846 -> 3.14159265358979 and 3.1415926535898",
+  "label": "outside the claim",
+  "reason": "SlopeToDegrees divides by kPi; the two variants change the angle by less than 1e-13 degrees on every case, below the 1e-12 degree tolerance that row D8-SKETCHUP-CENSUS-0165 states, so the row does not claim pi beyond 12 significant digits; the other seven hand variants (3.0, 3.14, 3.1416, 3.14159265, 3.1415926535, 3.14159265358, 3.141592653590) are killed (parity/qc/w0_p2_census7_gate/own_mutants_0165.json)"
+ }
+]

@@ -1,0 +1,128 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17FlowRotateTurnsCurvesPlanesVectorsMeshesAndBreps"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:166-173"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "ee23b8a398ab720160d4483c09a66acb270e5140",
+ "seed": "1",
+ "executed_line_count": 1,
+ "candidate_mutants": 8,
+ "baseline": {
+  "extra::Sq17FlowRotateTurnsCurvesPlanesVectorsMeshesAndBreps": {
+   "seconds": 0.01,
+   "checks_ok": 45,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17FlowRotateTurnsCurvesPlanesVectorsMeshesAndBreps"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { Plane pl = c.PlaneIn(2); c.Out(0, c.In(0).Transformed(RotateXform(c.Num(1), pl.Normal(), pl.origin))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { Plane pl = c.PlaneIn(1); c.Out(0, c.In(0).Transformed(RotateXform(c.Num(1), pl.Normal(), pl.origin))); };",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Rotate a curve about the plane at (1,1,0) [solved]: the curve ends are ([2, 1, 0]) and ([2, 2, 0])",
+   "killed_by": "extra::Sq17FlowRotateTurnsCurvesPlanesVectorsMeshesAndBreps"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { Plane pl = c.PlaneIn(2); c.Out(0, c.In(0).Transformed(RotateXform(c.Num(1), pl.Normal(), pl.origin))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { Plane pl = c.PlaneIn(-2); c.Out(0, c.In(0).Transformed(RotateXform(c.Num(1), pl.Normal(), pl.origin))); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Rotate a curve about the plane at (1,1,0) [solved]: the curve ends are ([2, 1, 0]) and ([2, 2, 0])",
+   "killed_by": "extra::Sq17FlowRotateTurnsCurvesPlanesVectorsMeshesAndBreps"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 12.6,
+  "per_mutant_wall": 6.3,
+  "per_mutant_worker_mean": 6.3,
+  "build_mean": 6.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { Plane pl = c.PlaneIn(2); c.Out(0, c.In(0).Transformed(RotateXform(c.Num(1), pl.Normal(), pl.origin))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { Plane pl = c.PlaneIn(1); c.Out(0, c.In(0).Transformed(RotateXform(c.Num(1), pl.Normal(), pl.origin))); };",
+   "build_seconds": 5.89,
+   "killed_by": "extra::Sq17FlowRotateTurnsCurvesPlanesVectorsMeshesAndBreps",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Rotate a curve about the plane at (1,1,0) [solved]: the curve ends are ([2, 1, 0]) and ([2, 2, 0])",
+   "test_seconds": 0.01,
+   "seconds": 5.92
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTransform()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "    d.eval = [](EvalContext& c) { Plane pl = c.PlaneIn(2); c.Out(0, c.In(0).Transformed(RotateXform(c.Num(1), pl.Normal(), pl.origin))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { Plane pl = c.PlaneIn(-2); c.Out(0, c.In(0).Transformed(RotateXform(c.Num(1), pl.Normal(), pl.origin))); };",
+   "build_seconds": 6.67,
+   "killed_by": "extra::Sq17FlowRotateTurnsCurvesPlanesVectorsMeshesAndBreps",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Rotate a curve about the plane at (1,1,0) [solved]: the curve ends are ([2, 1, 0]) and ([2, 2, 0])",
+   "test_seconds": 0.01,
+   "seconds": 6.69
+  }
+ ]
+}

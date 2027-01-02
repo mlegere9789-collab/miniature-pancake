@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 21,
+  "old": ">=",
+  "new": "<=",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 21,
+  "old": "!(run_widths[i]",
+  "new": "(run_widths[i]",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 21,
+  "old": "type.min_run_width - 1e-9",
+  "new": "type.min_run_width + 1e-3",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 21,
+  "old": "static_cast<int>(i)",
+  "new": "static_cast<int>(i) + 1",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 21,
+  "old": "run_widths[i] >=",
+  "new": "run_widths[0] >=",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 20,
+  "old": "i < run_widths.size()",
+  "new": "i + 1 < run_widths.size()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 21,
+  "old": "type.min_run_width",
+  "new": "type.max_riser_height",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 22,
+  "old": "return out;",
+  "new": "return {};",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+  "line": 21,
+  "old": "out.push_back",
+  "new": "out.insert(out.begin(), 0); out.push_back",
+  "result": "compile_failed"
+ }
+]

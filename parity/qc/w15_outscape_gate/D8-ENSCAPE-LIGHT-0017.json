@@ -1,0 +1,93 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapePhotometricLightRotatesItsPatternAboutItsAxis"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "9f878dd873fa852c4f7ba250eb824b0af5b540b2",
+ "seed": "1",
+ "executed_line_count": 1,
+ "candidate_mutants": 1,
+ "baseline": {
+  "extra::Sq21OutscapePhotometricLightRotatesItsPatternAboutItsAxis": {
+   "seconds": 0.01,
+   "checks_ok": 35,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapePhotometricLightRotatesItsPatternAboutItsAxis"
+   ]
+  }
+ },
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 534,
+   "function": "dino8::kernel::outscape::IesCandelaRotated(dino8::kernel::outscape::IesProfile const&, double, double, double)",
+   "original": "inline double IesCandelaRotated(const IesProfile& p, double vDeg, double hDeg, double rotationDeg) { return p.CandelaAt(vDeg, hDeg - rotationDeg); }",
+   "mutated": "inline double IesCandelaRotated(const IesProfile& p, double vDeg, double hDeg, double rotationDeg) { return p.CandelaAt(vDeg, hDeg + rotationDeg); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: turned by 30 degrees: the lobe is at h = 120, h = 90 reads 70, h = 60 reads 40, h = 150 reads 70",
+   "killed_by": "extra::Sq21OutscapePhotometricLightRotatesItsPatternAboutItsAxis"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::IesCandelaRotated(dino8::kernel::outscape::IesProfile const&, double, double, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 23.9,
+  "per_mutant_wall": 23.9,
+  "per_mutant_worker_mean": 23.9,
+  "build_mean": 23.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 534,
+   "function": "dino8::kernel::outscape::IesCandelaRotated(dino8::kernel::outscape::IesProfile const&, double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline double IesCandelaRotated(const IesProfile& p, double vDeg, double hDeg, double rotationDeg) { return p.CandelaAt(vDeg, hDeg - rotationDeg); }",
+   "mutated": "inline double IesCandelaRotated(const IesProfile& p, double vDeg, double hDeg, double rotationDeg) { return p.CandelaAt(vDeg, hDeg + rotationDeg); }",
+   "build_seconds": 23.87,
+   "killed_by": "extra::Sq21OutscapePhotometricLightRotatesItsPatternAboutItsAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: turned by 30 degrees: the lobe is at h = 120, h = 90 reads 70, h = 60 reads 40, h = 150 reads 70",
+   "test_seconds": 0.02,
+   "seconds": 23.93
+  }
+ ]
+}

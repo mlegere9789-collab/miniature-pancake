@@ -1,0 +1,48 @@
+{
+ "row": "D8-AUTOCAD-LISP-0409",
+ "test": "extra::Sq16ScriptLisp0409GetEndPoint",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2584,
+   "operator": "literal-int",
+   "original": "      NeedArgs(\"vlax-curve-getEndPoint\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vlax-curve-getEndPoint\", a, 0, 1);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2585,
+   "operator": "literal-int",
+   "original": "      const double t1 = CurveOp(in, \"vlax-curve-getEndPoint\", a[0], \"endparam\", {})[0];",
+   "mutated": "      const double t1 = CurveOp(in, \"vlax-curve-getEndPoint\", a[0], \"endparam\", {})[1];",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2586,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getEndPoint\", a[0], \"pointat\", {t1});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getEndPoint\", a[1], \"pointat\", {t1});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2587,
+   "operator": "literal-int",
+   "original": "      return Pt3Value({o[0], o[1], o[2]});",
+   "mutated": "      return Pt3Value({o[0], o[2], o[2]});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2584,
+   "operator": "delete-statement",
+   "original": "      NeedArgs(\"vlax-curve-getEndPoint\", a, 1, 1);",
+   "mutated": "      ;",
+   "gate": "sq16_g5.json"
+  }
+ ],
+ "survivors": []
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "row": "D8-GH-SETS-0085",
+  "test": "extra::Sq11FlowTextDistanceLevenshtein",
+  "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+  "why": "substitution costs 2",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0085",
+  "test": "extra::Sq11FlowTextDistanceLevenshtein",
+  "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+  "why": "always case blind",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0085",
+  "test": "extra::Sq11FlowTextDistanceLevenshtein",
+  "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+  "why": "fold of E-acute",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0085",
+  "test": "extra::Sq11FlowTextDistanceLevenshtein",
+  "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+  "why": "limit applied to both texts",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0085",
+  "test": "extra::Sq11FlowTextDistanceLevenshtein",
+  "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+  "why": "bytes instead of code points",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0085",
+  "test": "extra::Sq11FlowTextDistanceLevenshtein",
+  "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+  "why": "insertion costs 2",
+  "result": "killed"
+ },
+ {
+  "row": "D8-GH-SETS-0085",
+  "test": "extra::Sq11FlowTextDistanceLevenshtein",
+  "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+  "why": "default Case Sensitive off",
+  "result": "killed"
+ }
+]

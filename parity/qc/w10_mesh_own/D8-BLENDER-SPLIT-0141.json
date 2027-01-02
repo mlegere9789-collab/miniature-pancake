@@ -1,0 +1,296 @@
+{
+ "row": "D8-BLENDER-SPLIT-0141",
+ "tests": [
+  "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 40,
+ "killed": 34,
+ "equivalent": 6,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "g1",
+   "desc": "beauty prefers the smaller smallest angle",
+   "killed": true,
+   "first_failure": "FAILED: beauty: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "g2",
+   "desc": "shortest takes the longest",
+   "killed": true,
+   "first_failure": "FAILED: shortest diagonal: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "g3",
+   "desc": "fixed uses the alternate diagonal",
+   "killed": true,
+   "first_failure": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "g4",
+   "desc": "min vertices 5 still splits quads",
+   "killed": true,
+   "first_failure": "FAILED: min vertices 5: no quad has that many corners, nothing changes",
+   "equivalent": null
+  },
+  {
+   "id": "g5",
+   "desc": "second triangle reversed",
+   "killed": true,
+   "first_failure": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "g6",
+   "desc": "min vertices 2 accepted",
+   "killed": true,
+   "first_failure": "FAILED: min vertices below 3 is refused",
+   "equivalent": null
+  },
+  {
+   "id": "g7",
+   "desc": "longest takes the shortest",
+   "killed": true,
+   "first_failure": "FAILED: longest diagonal: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1953_9",
+   "desc": " \\* : case QuadTriangulation::LongestDiagonal: use02 = !(d13 > d02 + 1e-12 * -> case QuadTriangulation::LongestDiagonal: use02 = !(d13 > d02 + 1e-12 /",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "tolerance operand of the tie test (1e-12 x length) changed beyond what the row claims; both diagonals differ by far more in every case"
+  },
+  {
+   "id": "0141_1939_0",
+   "desc": " > : if (!f.IsQuad() || min_vertices > 4) { -> if (!f.IsQuad() || min_vertices >= 4) {",
+   "killed": true,
+   "first_failure": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1957_1",
+   "desc": "delete: use02 = !(m13 > m02 + 1e-12); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: beauty: the same quad with its corners rotated by one splits along the other physical diagonal where the method needs it",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1941_2",
+   "desc": "delete: continue; -> ;",
+   "killed": true,
+   "first_failure": "FAILED: min vertices 4: the quad is split, the triangle kept as it was",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1941_3",
+   "desc": "\\bcontinue;: continue; -> break;",
+   "killed": true,
+   "first_failure": "FAILED: min vertices 5: no quad has that many corners, nothing changes",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1940_4",
+   "desc": "delete: raw.m_F.Append(f); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: min vertices 4: the quad is split, the triangle kept as it was",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1947_5",
+   "desc": "\\b3\\b(?![.e]): const double d02 = P(0).DistanceTo(P(2)), d13 = P(1).DistanceTo(P(3)); -> const double d02 = P(0).DistanceTo(P(2)), d13 = P(1).DistanceTo(P(4));",
+   "killed": true,
+   "first_failure": "FAILED: box face 0 (corners 0 2 3 1): the first diagonal, or the alternate one for FixedAlternate; 12 distinct triangles",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1964_6",
+   "desc": "\\b2\\b(?![.e]): t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = -> t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[3]; t1.vi[2] = f.vi[3]; t1.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1967_7",
+   "desc": "\\b1\\b(?![.e]): t1.vi[0] = f.vi[1]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = -> t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1966_8",
+   "desc": "\\b1\\b(?![.e]): t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[3]; t0.vi[3] = -> t0.vi[0] = f.vi[0]; t0.vi[0] = f.vi[1]; t0.vi[2] = f.vi[3]; t0.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1967_10",
+   "desc": "\\b0\\b(?!\\.): t1.vi[0] = f.vi[1]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = -> t1.vi[1] = f.vi[1]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1963_11",
+   "desc": "\\b2\\b(?![.e]): t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[2]; t0.vi[3] = -> t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[3] = f.vi[2]; t0.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1937_12",
+   "desc": "\\+\\+: for (int i = 0; i < in.m_F.Count(); ++i) { -> for (int i = 0; i < in.m_F.Count(); --i) {",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "0141_1948_13",
+   "desc": "\\btrue\\b: bool use02 = true; -> bool use02 = false;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "the initial value of use02 is overwritten by every enum case"
+  },
+  {
+   "id": "b0141_1952_12",
+   "desc": " \\* : case QuadTriangulation::ShortestDiagonal: use02 = !(d13 < d02 - 1e-12  -> case QuadTriangulation::ShortestDiagonal: use02 = !(d13 < d02 - 1e-12 ",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "tolerance operand of the tie test (1e-12 x length) changed beyond what the row claims; both diagonals differ by far more in every case"
+  },
+  {
+   "id": "b0141_1973_18",
+   "desc": "delete: raw.m_FN.Destroy(); -> ;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "face normals are reported present only when their count equals the face count, which every split of a quad changes; the stale ones are invisible"
+  },
+  {
+   "id": "b0141_1957_20",
+   "desc": "1e-12: use02 = !(m13 > m02 + 1e-12); -> use02 = !(m13 > m02 + 1e-9);",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "tolerance of the tie test (1e-12 to 1e-9) beyond what the row claims; the two triangulations differ by far more in every case"
+  },
+  {
+   "id": "b0141_1955_22",
+   "desc": "\\b2\\b(?![.e]): const double m02 = std::min(min_angle(P(0), P(1), P(2)), min_angle(P(0 -> const double m02 = std::min(min_angle(P(0), P(1), P(3)), min_angle(P(0",
+   "killed": true,
+   "first_failure": "FAILED: beauty on quad (-1,3) ... : the diagonal with the larger smallest angle",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1956_0",
+   "desc": "\\b3\\b(?![.e]): const double m13 = std::min(min_angle(P(0), P(1), P(3)), min_angle(P(1 -> const double m13 = std::min(min_angle(P(0), P(1), P(4)), min_angle(P(1",
+   "killed": true,
+   "first_failure": "FAILED: beauty: the same quad with its corners rotated by one splits along the other physical diagonal where the method needs it",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1967_1",
+   "desc": "delete: t1.vi[0] = f.vi[1]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = -> ;",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1957_3",
+   "desc": " \\+ : use02 = !(m13 > m02 + 1e-12); -> use02 = !(m13 > m02 - 1e-12);",
+   "killed": true,
+   "first_failure": "FAILED: box face 0 (corners 0 2 3 1): the first diagonal, or the alternate one for FixedAlternate; 12 distinct triangles",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1972_4",
+   "desc": "delete: raw.m_N.Destroy(); -> ;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "vertex normals stay valid after triangulating: keeping or dropping them is not specified"
+  },
+  {
+   "id": "b0141_1947_5",
+   "desc": "\\b0\\b(?!\\.): const double d02 = P(0).DistanceTo(P(2)), d13 = P(1).DistanceTo(P(3)); -> const double d02 = P(1).DistanceTo(P(2)), d13 = P(1).DistanceTo(P(3));",
+   "killed": true,
+   "first_failure": "FAILED: box face 0 (corners 0 2 3 1): the first diagonal, or the alternate one for FixedAlternate; 12 distinct triangles",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1966_6",
+   "desc": "\\b2\\b(?![.e]): t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[3]; t0.vi[3] = -> t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[3] = f.vi[3]; t0.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1963_8",
+   "desc": "\\b0\\b(?!\\.): t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[2]; t0.vi[3] = -> t0.vi[1] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[2]; t0.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1953_9",
+   "desc": "\\bbreak;: case QuadTriangulation::LongestDiagonal: use02 = !(d13 > d02 + 1e-12 * -> case QuadTriangulation::LongestDiagonal: use02 = !(d13 > d02 + 1e-12 *",
+   "killed": true,
+   "first_failure": "FAILED: longest diagonal: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1956_11",
+   "desc": "\\b2\\b(?![.e]): const double m13 = std::min(min_angle(P(0), P(1), P(3)), min_angle(P(1 -> const double m13 = std::min(min_angle(P(0), P(1), P(3)), min_angle(P(1",
+   "killed": true,
+   "first_failure": "FAILED: beauty: the same quad with its corners rotated by one splits along the other physical diagonal where the method needs it",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1951_13",
+   "desc": "\\bfalse\\b: case QuadTriangulation::FixedAlternate: use02 = false; break; -> case QuadTriangulation::FixedAlternate: use02 = true; break;",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1967_14",
+   "desc": "\\b2\\b(?![.e]): t1.vi[0] = f.vi[1]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = -> t1.vi[0] = f.vi[1]; t1.vi[1] = f.vi[3]; t1.vi[2] = f.vi[3]; t1.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1951_15",
+   "desc": "\\bbreak;: case QuadTriangulation::FixedAlternate: use02 = false; break; -> case QuadTriangulation::FixedAlternate: use02 = false; continue;",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1955_17",
+   "desc": "\\b1\\b(?![.e]): const double m02 = std::min(min_angle(P(0), P(1), P(2)), min_angle(P(0 -> const double m02 = std::min(min_angle(P(0), P(0), P(2)), min_angle(P(0",
+   "killed": true,
+   "first_failure": "FAILED: beauty: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1966_21",
+   "desc": "\\b0\\b(?!\\.): t0.vi[0] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[3]; t0.vi[3] = -> t0.vi[1] = f.vi[0]; t0.vi[1] = f.vi[1]; t0.vi[2] = f.vi[3]; t0.vi[3] =",
+   "killed": true,
+   "first_failure": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  },
+  {
+   "id": "b0141_1964_23",
+   "desc": "delete: t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = -> ;",
+   "killed": true,
+   "first_failure": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "equivalent": null
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6CadCloseInactiveViews"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_view.h"
+ ],
+ "commit": "3729152da29ca69f40a72af8a8961e8360f3e3b7",
+ "seed": "2",
+ "executed_line_count": 11,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::Sq6CadCloseInactiveViews": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6CadCloseInactiveViews"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 148,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "  for (const OpenView& v : views) if (!v.floating && v.active) tile_has_active[v.tile] = true;",
+   "mutated": "  for (const OpenView& v : views) if (!v.floating || v.active) tile_has_active[v.tile] = true;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: a tile without an active view keeps its first view",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 148,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "  for (const OpenView& v : views) if (!v.floating && v.active) tile_has_active[v.tile] = true;",
+   "mutated": "  for (const OpenView& v : views) if (v.floating && v.active) tile_has_active[v.tile] = true;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 151,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "    if (v.floating) { kept.push_back(v); continue; }",
+   "mutated": "    if (!(v.floating)) { kept.push_back(v); continue; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 151,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "    if (v.floating) { kept.push_back(v); continue; }",
+   "mutated": "    if (v.floating) { kept.push_back(v); break; }",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 152,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "    if (v.active) { kept.push_back(v); continue; }",
+   "mutated": "    if (v.active) { kept.push_back(v); break; }",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 152,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "    if (v.active) { kept.push_back(v); continue; }",
+   "mutated": "    if (!(v.active)) { kept.push_back(v); continue; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 154,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "    if (!tile_has_active[v.tile] && !first_kept[v.tile]) { kept.push_back(v); first_kept[v.tile] = true; }",
+   "mutated": "    if (!tile_has_active[v.tile] || !first_kept[v.tile]) { kept.push_back(v); first_kept[v.tile] = true; }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 154,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "    if (!tile_has_active[v.tile] && !first_kept[v.tile]) { kept.push_back(v); first_kept[v.tile] = true; }",
+   "mutated": "    if (tile_has_active[v.tile] && !first_kept[v.tile]) { kept.push_back(v); first_kept[v.tile] = true; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 156,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "original": "  return kept;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "killed_by": "extra::Sq6CadCloseInactiveViews"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_view.h :: dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 73.7,
+  "per_mutant_wall": 8.2,
+  "per_mutant_worker_mean": 8.2,
+  "build_mean": 8.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 148,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  for (const OpenView& v : views) if (!v.floating && v.active) tile_has_active[v.tile] = true;",
+   "mutated": "  for (const OpenView& v : views) if (!v.floating || v.active) tile_has_active[v.tile] = true;",
+   "build_seconds": 7.66,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: a tile without an active view keeps its first view",
+   "test_seconds": 0.01,
+   "seconds": 7.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 148,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  for (const OpenView& v : views) if (!v.floating && v.active) tile_has_active[v.tile] = true;",
+   "mutated": "  for (const OpenView& v : views) if (v.floating && v.active) tile_has_active[v.tile] = true;",
+   "build_seconds": 7.94,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "test_seconds": 0.01,
+   "seconds": 7.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 151,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (v.floating) { kept.push_back(v); continue; }",
+   "mutated": "    if (!(v.floating)) { kept.push_back(v); continue; }",
+   "build_seconds": 8.8,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "test_seconds": 0.01,
+   "seconds": 8.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 151,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (v.floating) { kept.push_back(v); continue; }",
+   "mutated": "    if (v.floating) { kept.push_back(v); break; }",
+   "build_seconds": 7.93,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "test_seconds": 0.01,
+   "seconds": 7.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 152,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (v.active) { kept.push_back(v); continue; }",
+   "mutated": "    if (v.active) { kept.push_back(v); break; }",
+   "build_seconds": 7.84,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "test_seconds": 0.01,
+   "seconds": 7.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 152,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (v.active) { kept.push_back(v); continue; }",
+   "mutated": "    if (!(v.active)) { kept.push_back(v); continue; }",
+   "build_seconds": 7.73,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "test_seconds": 0.01,
+   "seconds": 7.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 154,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (!tile_has_active[v.tile] && !first_kept[v.tile]) { kept.push_back(v); first_kept[v.tile] = true; }",
+   "mutated": "    if (!tile_has_active[v.tile] || !first_kept[v.tile]) { kept.push_back(v); first_kept[v.tile] = true; }",
+   "build_seconds": 8.71,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "test_seconds": 0.01,
+   "seconds": 8.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 154,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!tile_has_active[v.tile] && !first_kept[v.tile]) { kept.push_back(v); first_kept[v.tile] = true; }",
+   "mutated": "    if (tile_has_active[v.tile] && !first_kept[v.tile]) { kept.push_back(v); first_kept[v.tile] = true; }",
+   "build_seconds": 8.33,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "test_seconds": 0.01,
+   "seconds": 8.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 156,
+   "function": "dino8::kernel::cad2d::CloseInactiveViews(std::vector<dino8::kernel::cad2d::OpenView, std::allocator<dino8::kernel::cad2d::OpenView> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return kept;",
+   "mutated": "  return {};",
+   "build_seconds": 8.44,
+   "killed_by": "extra::Sq6CadCloseInactiveViews",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: close inactive views: A, E, F and G stay; B, C and D close",
+   "test_seconds": 0.01,
+   "seconds": 8.47
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 57,
+"original": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"mutated": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_left\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 57,
+"original": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"mutated": "MkChoice(\"viewcube.positionx\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 57,
+"original": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"mutated": "MkChoice(\"viewcube.position\", {\"top_rightz\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 57,
+"original": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"mutated": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\"}, \"top_right\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 57,
+"original": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"mutated": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\", \"auto\"}, \"top_right\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 57,
+"original": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"mutated": "MkChoice(\"viewcube.position\", {\"none\", \"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 57,
+"original": "MkChoice(\"viewcube.position\", {\"top_right\", \"top_left\", \"bottom_left\", \"bottom_right\"}, \"top_right\"),",
+"mutated": "MkChoice(\"viewcube.position\", {\"bottom_right\", \"top_left\", \"bottom_left\", \"top_right\"}, \"top_right\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

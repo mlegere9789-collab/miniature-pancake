@@ -1,0 +1,65 @@
+{
+ "row": "D8-BLENDER-CENSUS-2185",
+ "tests": "Sq26OutscapeFilmFilterWeightsAndReconstruction",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+ "own_mutants": 8,
+ "own_killed": 8,
+ "results": [
+  {
+   "desc": "gaussian sigma = r / 2",
+   "old": "const double sigma = radius / 3.0;",
+   "new": "const double sigma = radius / 2.0;",
+   "status": "killed",
+   "by": "FAILED: Gaussian of radius 3: sigma 1, w(1) = exp(-1/2), w(2) = exp(-2), w(3) = exp(-4.5), 0 beyond"
+  },
+  {
+   "desc": "Blackman-Harris coefficient a1",
+   "old": "0.35875 + 0.48829 * std::cos(a)",
+   "new": "0.35875 + 0.48 * std::cos(a)",
+   "status": "killed",
+   "by": "FAILED: Blackman-Harris of radius 2: w(0) = 1, w(1) = 0.21747, w(2) = 0.00006, 0 beyond"
+  },
+  {
+   "desc": "Blackman-Harris Hann window instead",
+   "old": "return 0.35875 + 0.48829 * std::cos(a) + 0.14128 * std::cos(2.0 * a) + 0.01168 * std::cos(3.0 * a);",
+   "new": "return 0.5 + 0.5 * std::cos(a);",
+   "status": "killed",
+   "by": "FAILED: Blackman-Harris of radius 2: w(0) = 1, w(1) = 0.21747, w(2) = 0.00006, 0 beyond"
+  },
+  {
+   "desc": "box excludes the radius",
+   "old": "if (!(ax <= radius)) return 0.0;",
+   "new": "if (!(ax < radius)) return 0.0;",
+   "status": "killed",
+   "by": "FAILED: Box: weight 1 up to and including the radius, 0 beyond"
+  },
+  {
+   "desc": "edge pixels not renormalised",
+   "old": "out[static_cast<size_t>(y) * width + x] = wsum > 0.0 ? sum / wsum : image[static_cast<size_t>(y) * width + x];",
+   "new": "out[static_cast<size_t>(y) * width + x] = sum / static_cast<double>((2 * reach + 1) * (2 * reach + 1));",
+   "status": "killed",
+   "by": "FAILED: a constant image stays constant everywhere, edges included"
+  },
+  {
+   "desc": "weights not separable (radial)",
+   "old": "const double w = wy * FilmFilterWeight(type, xx - x, radius);",
+   "new": "const double w = FilmFilterWeight(type, std::hypot(xx - x, yy - y), radius);",
+   "status": "killed",
+   "by": "FAILED: the impulse response of the box filter of radius 1 is 1/9 on the 3 x 3 block"
+  },
+  {
+   "desc": "reach one short",
+   "old": "static_cast<int>(std::floor(std::fmin(std::fmax(radius, 0.0), 1e6)));",
+   "new": "static_cast<int>(std::floor(std::fmin(std::fmax(radius, 0.0), 1e6))) - 1;",
+   "status": "killed",
+   "by": "FAILED: the impulse response of the box filter of radius 1 is 1/9 on the 3 x 3 block"
+  },
+  {
+   "desc": "x and y swapped in image index",
+   "old": "sum += w * image[static_cast<size_t>(yy) * width + xx];",
+   "new": "sum += w * image[static_cast<size_t>(xx) * height + yy];",
+   "status": "killed",
+   "by": "FAILED: at the edges the missing pixels are left out: centre 5, corner 3, top edge 3.5, opposite corner 7, left edge 4.5"
+  }
+ ]
+}

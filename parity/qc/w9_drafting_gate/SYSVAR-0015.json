@@ -1,0 +1,349 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0015",
+ "tests": [
+  "extra::Sq9DraftingSelectionFeedback"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 20,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   20
+  ],
+  "own": [
+   6,
+   6
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 461,
+   "function": "dino8::kernel::cad2d::sv::SelectedObjectsHighlighted(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "inline bool SelectedObjectsHighlighted(const Store& s) { return s.Num(\"HIGHLIGHT\") != 0; }",
+   "mutated": "inline bool SelectedObjectsHighlighted(const Store& s) { return s.Num(\"HIGHLIGHT\") == 0; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 470,
+   "function": "dino8::kernel::cad2d::sv::CyclingListShown(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "inline bool CyclingListShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= 2; }",
+   "mutated": "inline bool CyclingListShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= -2; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 465,
+   "function": "dino8::kernel::cad2d::sv::RolloverHighlightShown(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SelectionContext)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (c == SelectionContext::Idle) return (sp & 1) != 0;",
+   "mutated": "  if (c == SelectionContext::Idle) return (sp & 0) != 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 469,
+   "function": "dino8::kernel::cad2d::sv::CyclingBadgeShown(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "inline bool CyclingBadgeShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= 1; }",
+   "mutated": "inline bool CyclingBadgeShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= -1; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 467,
+   "function": "dino8::kernel::cad2d::sv::RolloverHighlightShown(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SelectionContext)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 466,
+   "function": "dino8::kernel::cad2d::sv::RolloverHighlightShown(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SelectionContext)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (c == SelectionContext::ObjectSelectionPrompt) return (sp & 2) != 0;",
+   "mutated": "  if (c == SelectionContext::ObjectSelectionPrompt) return (sp & 2) != 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 159,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "      MkInt(\"SELECTIONPREVIEW\", 3).Min(0).Max(3),",
+   "mutated": "      MkInt(\"SELECTIONPREVIEW\", 3).Min(0).Max(-3),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"SELECTIONCYCLING\", 0).Min(0).Max(2),",
+   "mutated": "      MkInt(\"SELECTIONCYCLING\", 0).Min(1).Max(2),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 158,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"HIGHLIGHT\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"HIGHLIGHT\", 1).Min(1).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 461,
+   "function": "dino8::kernel::cad2d::sv::SelectedObjectsHighlighted(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "inline bool SelectedObjectsHighlighted(const Store& s) { return s.Num(\"HIGHLIGHT\") != 0; }",
+   "mutated": "inline bool SelectedObjectsHighlighted(const Store& s) { return s.Num(\"HIGHLIGHT\") != 1; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 470,
+   "function": "dino8::kernel::cad2d::sv::CyclingListShown(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "inline bool CyclingListShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= 2; }",
+   "mutated": "inline bool CyclingListShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") > 2; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 465,
+   "function": "dino8::kernel::cad2d::sv::RolloverHighlightShown(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SelectionContext)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (c == SelectionContext::Idle) return (sp & 1) != 0;",
+   "mutated": "  if (c == SelectionContext::Idle) return (sp & 1) == 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 469,
+   "function": "dino8::kernel::cad2d::sv::CyclingBadgeShown(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "inline bool CyclingBadgeShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= 1; }",
+   "mutated": "inline bool CyclingBadgeShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= 2; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 466,
+   "function": "dino8::kernel::cad2d::sv::RolloverHighlightShown(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SelectionContext)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (c == SelectionContext::ObjectSelectionPrompt) return (sp & 2) != 0;",
+   "mutated": "  if (c != SelectionContext::ObjectSelectionPrompt) return (sp & 2) != 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 159,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "      MkInt(\"SELECTIONPREVIEW\", 3).Min(0).Max(3),",
+   "mutated": "      MkInt(\"SELECTIONPREVIEW\", 4).Min(0).Max(3),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 160,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      MkInt(\"SELECTIONCYCLING\", 0).Min(0).Max(2),",
+   "mutated": "      MkInt(\"SELECTIONCYCLING\", 0).Min(0).Max(-2),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 158,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"HIGHLIGHT\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"HIGHLIGHT\", -1).Min(0).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 470,
+   "function": "dino8::kernel::cad2d::sv::CyclingListShown(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "inline bool CyclingListShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= 2; }",
+   "mutated": "inline bool CyclingListShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= 1; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 465,
+   "function": "dino8::kernel::cad2d::sv::RolloverHighlightShown(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::sv::SelectionContext)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  if (c == SelectionContext::Idle) return (sp & 1) != 0;",
+   "mutated": "  if (c == SelectionContext::Idle) return (sp & -1) != 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 469,
+   "function": "dino8::kernel::cad2d::sv::CyclingBadgeShown(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "inline bool CyclingBadgeShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") >= 1; }",
+   "mutated": "inline bool CyclingBadgeShown(const Store& s) { return s.Num(\"SELECTIONCYCLING\") > 1; }",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSelectionFeedback",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (c == SelectionContext::Idle) return (sp & 1) != 0;",
+   "new": "if (c == SelectionContext::Idle) return (sp & 2) != 0;",
+   "desc": "idle uses bit 2",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SELECTIONPREVIEW 1: rollover highlight when idle"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSelectionFeedback",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (c == SelectionContext::ObjectSelectionPrompt) return (sp & 2) != 0;",
+   "new": "if (c == SelectionContext::ObjectSelectionPrompt) return (sp & 1) != 0;",
+   "desc": "prompt uses bit 1",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SELECTIONPREVIEW 1: rollover highlight at an object-selection prompt"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSelectionFeedback",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"SELECTIONCYCLING\") >= 2; }",
+   "new": "return s.Num(\"SELECTIONCYCLING\") >= 1; }",
+   "desc": "list shown from level 1",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SELECTIONCYCLING 1: selection list"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSelectionFeedback",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return s.Num(\"HIGHLIGHT\") != 0; }",
+   "new": "return s.Num(\"HIGHLIGHT\") == 0; }",
+   "desc": "HIGHLIGHT inverted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: HIGHLIGHT 1: selected objects are highlighted"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSelectionFeedback",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "  return false;\n}\ninline bool CyclingBadgeShown",
+   "new": "  return sp != 0;\n}\ninline bool CyclingBadgeShown",
+   "desc": "other commands show the rollover",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SELECTIONPREVIEW 1: never during another command"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0015",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSelectionFeedback",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"SELECTIONPREVIEW\", 3).Min(0).Max(3),",
+   "new": "MkInt(\"SELECTIONPREVIEW\", 1).Min(0).Max(3),",
+   "desc": "wrong default 1",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SELECTIONPREVIEW: imperial default 3.000000"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

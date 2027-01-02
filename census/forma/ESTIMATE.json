@@ -1,0 +1,43 @@
+{
+  "program": "Autodesk Forma (formerly Spacemaker) and extensions",
+  "key": "forma",
+  "method": "Lincoln-Petersen N = n1 * n2 / m; unseen = N - |A union B| = N - (n1 + n2 - m)",
+  "n1_register_names": 416,
+  "n2_recalled_names": 405,
+  "m_overlap": 347,
+  "N_estimate": 485.5,
+  "union_A_B": 474,
+  "unseen_number": 11.5,
+  "unseen_pct_of_N": 2.4,
+  "definitions": {
+    "A": "distinct normalised names (lower case, only letters and digits) of source.ref, its segments and parenthetical lists, plus alias phrases from the statement, over all parity/register/forma rows except domains PAIN, REQ, UX (and CENSUS)",
+    "B": "census/forma/recall.jsonl names, distinct after normalisation, excluding 59 items marked uncertain",
+    "m": "recalled items found in the Register: 119 by normalised name, same words in another order, prefix or phrase inside a row statement (script), plus 228 by manual semantic coverage (same capability stated in an existing row, list in census/forma/overlap_manual.json); 2 script hits were rejected as false positives"
+  },
+  "row_level_cross_check": {
+    "note": "units collapsed to Register-row granularity: A = 186 rows, B = rows hit by a recalled item plus one new row per gap",
+    "n1": 186,
+    "n2": 221,
+    "m": 167,
+    "N": 246.1,
+    "union": 240,
+    "unseen": 6.1,
+    "unseen_pct": 2.5
+  },
+  "strict_name_only_sensitivity": {
+    "note": "if only script name matches count and no semantic coverage is accepted",
+    "m": 119,
+    "N": 1415.8,
+    "unseen": 713.8,
+    "unseen_pct": 50.4
+  },
+  "range_unseen_pct": "3 to 50",
+  "best_guess_unseen_pct": "about 30",
+  "gaps_found": 54,
+  "uncertain_items_not_counted": 59,
+  "caveats": [
+    "The recall list was written after reading the whole Register, so it is anchored on it: the two lists are strongly positively dependent and the plain Lincoln-Petersen figure (about 2 to 3 percent unseen) is a lower bound, not an estimate.",
+    "Register rows are coarser than recalled items (about two recalled items per row), so name level matching under-counts overlap and the semantic pass over-counts it; the two bounds are the range.",
+    "Both lists come from public documentation level knowledge; shared blind spots (SDK functions one by one, per analysis parameters, admin pages, shortcuts, 2025 to 2026 releases, third-party extensions) are invisible to the estimate and are the reason for the best guess near 30 percent."
+  ]
+}

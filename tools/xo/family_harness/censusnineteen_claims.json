@@ -1,0 +1,65 @@
+{
+ "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+ "note": "Claimed code: every function of the file, in two groups gated with every mutant the tool generates (max per line 12, no cap on the count) over the lines listed; no claimed line is excluded. The shared helpers (Require, CheckPlane, Blank, At, Ref, SameShape, Luma, ToHsv, FromHsv, ChromaOf, Ramp2, CyclicCurve) are in group a. Survivors are labelled in tools/xo/family_harness/censusnineteen_survivor_labels.json; the loop-bound survivors were killed under AddressSanitizer.",
+ "tests_run": "all 21 tests of the family against both groups",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census19_gate/a.json",
+   "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+   "lines": "1-200",
+   "what": "helpers (plane checks, edge-clamped access, luma, HSV conversion both ways, chroma, ramps, cyclic curve), KeyRamp, ChannelKey, LuminanceKey, ChromaKey, ColorKey, DifferenceKey, ColorSpill, LinearToSrgb, ConvertToDisplay and most of Convolve3x3",
+   "rows": [
+    "D8-BLENDER-CMPNODE-0010",
+    "D8-BLENDER-CMPNODE-0055",
+    "D8-BLENDER-CMPNODE-0011",
+    "D8-BLENDER-CMPNODE-0014",
+    "D8-BLENDER-CMPNODE-0030",
+    "D8-BLENDER-CMPNODE-0015",
+    "D8-BLENDER-CMPNODE-0018",
+    "D8-BLENDER-CMPNODE-0019",
+    "D8-BLENDER-CMPNODE-0026",
+    "D8-BLENDER-CMPNODE-0029",
+    "D8-BLENDER-CMPNODE-0042",
+    "D8-BLENDER-CMPNODE-0044",
+    "D8-BLENDER-CMPNODE-0054",
+    "D8-BLENDER-CMPNODE-0061",
+    "D8-BLENDER-CMPNODE-0064",
+    "D8-BLENDER-CMPNODE-0072",
+    "D8-BLENDER-CMPNODE-0073",
+    "D8-BLENDER-CMPNODE-0078",
+    "D8-BLENDER-CMPNODE-0081",
+    "D8-BLENDER-CMPNODE-0090",
+    "D8-BLENDER-CMPNODE-0071"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census19_gate/b.json",
+   "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+   "lines": "201-390",
+   "what": "the end of Convolve3x3, DirectionalBlur, Despeckle, HueCorrect, IdMask, Levels, NormalNode, Pixelate, RotateQuarter, ScaleNearest, SplitAt, SwitchImage, DepthCombine, RelativeToPixel",
+   "rows": [
+    "D8-BLENDER-CMPNODE-0010",
+    "D8-BLENDER-CMPNODE-0055",
+    "D8-BLENDER-CMPNODE-0011",
+    "D8-BLENDER-CMPNODE-0014",
+    "D8-BLENDER-CMPNODE-0030",
+    "D8-BLENDER-CMPNODE-0015",
+    "D8-BLENDER-CMPNODE-0018",
+    "D8-BLENDER-CMPNODE-0019",
+    "D8-BLENDER-CMPNODE-0026",
+    "D8-BLENDER-CMPNODE-0029",
+    "D8-BLENDER-CMPNODE-0042",
+    "D8-BLENDER-CMPNODE-0044",
+    "D8-BLENDER-CMPNODE-0054",
+    "D8-BLENDER-CMPNODE-0061",
+    "D8-BLENDER-CMPNODE-0064",
+    "D8-BLENDER-CMPNODE-0072",
+    "D8-BLENDER-CMPNODE-0073",
+    "D8-BLENDER-CMPNODE-0078",
+    "D8-BLENDER-CMPNODE-0081",
+    "D8-BLENDER-CMPNODE-0090",
+    "D8-BLENDER-CMPNODE-0071"
+   ]
+  }
+ ]
+}

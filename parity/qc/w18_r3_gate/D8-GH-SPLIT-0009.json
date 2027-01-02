@@ -1,0 +1,177 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6SplFlowDeconstructVectorListAndTree"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesRows3.cpp:9-90"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 4,
+ "candidate_mutants": 11,
+ "baseline": {
+  "extra::Sq6SplFlowDeconstructVectorListAndTree": {
+   "seconds": 0.01,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6SplFlowDeconstructVectorListAndTree"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 2,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.5,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 49,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Vector3d v = c.Vec(0, Vector3d(0, 0, 0));",
+   "mutated": "      const Vector3d v = c.Vec(0, Vector3d(0, 0, 1));",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 49,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Vector3d v = c.Vec(0, Vector3d(0, 0, 0));",
+   "mutated": "      const Vector3d v = c.Vec(0, Vector3d(0, 1, 0));",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(v.x)); c.Out(1, Value::Number(v.y)); c.Out(2, Value::Number(v.z));",
+   "mutated": "      c.Out(0, Value::Number(v.x)); c.Out(1, Value::Number(v.y)); c.Out(3, Value::Number(v.z));",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Deconstruct Vector on a list of four vectors: X, Y and Z lists of four numbers [branch count is 0, expected 1]",
+   "killed_by": "extra::Sq6SplFlowDeconstructVectorListAndTree"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(v.x)); c.Out(1, Value::Number(v.y)); c.Out(2, Value::Number(v.z));",
+   "mutated": "      c.Out(0, Value::Number(v.x)); c.Out(1, Value::Number(v.y)); c.Out(-2, Value::Number(v.z));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6SplFlowDeconstructVectorListAndTree"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 23.9,
+  "per_mutant_wall": 6.0,
+  "per_mutant_worker_mean": 6.0,
+  "build_mean": 5.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 49,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const Vector3d v = c.Vec(0, Vector3d(0, 0, 0));",
+   "mutated": "      const Vector3d v = c.Vec(0, Vector3d(0, 0, 1));",
+   "build_seconds": 6.01,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 6.04
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 49,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const Vector3d v = c.Vec(0, Vector3d(0, 0, 0));",
+   "mutated": "      const Vector3d v = c.Vec(0, Vector3d(0, 1, 0));",
+   "build_seconds": 6.09,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 6.14
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      c.Out(0, Value::Number(v.x)); c.Out(1, Value::Number(v.y)); c.Out(2, Value::Number(v.z));",
+   "mutated": "      c.Out(0, Value::Number(v.x)); c.Out(1, Value::Number(v.y)); c.Out(3, Value::Number(v.z));",
+   "build_seconds": 5.48,
+   "killed_by": "extra::Sq6SplFlowDeconstructVectorListAndTree",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Deconstruct Vector on a list of four vectors: X, Y and Z lists of four numbers [branch count is 0, expected 1]",
+   "test_seconds": 0.01,
+   "seconds": 5.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 50,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      c.Out(0, Value::Number(v.x)); c.Out(1, Value::Number(v.y)); c.Out(2, Value::Number(v.z));",
+   "mutated": "      c.Out(0, Value::Number(v.x)); c.Out(1, Value::Number(v.y)); c.Out(-2, Value::Number(v.z));",
+   "build_seconds": 6.13,
+   "killed_by": "extra::Sq6SplFlowDeconstructVectorListAndTree",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 6.16
+  }
+ ]
+}

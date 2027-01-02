@@ -1,0 +1,811 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13ShadowSeriesForSunPositions"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "c21a814be9a62bc97c9e5d2f90f0691dadb0947f",
+ "seed": "1",
+ "executed_line_count": 52,
+ "candidate_mutants": 143,
+ "baseline": {
+  "extra::Sq13ShadowSeriesForSunPositions": {
+   "seconds": 0.0,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13ShadowSeriesForSunPositions"
+   ]
+  }
+ },
+ "mutants_tried": 57,
+ "killed": 53,
+ "survived": 4,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9298,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 373,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    a -= u.x * v.y - v.x * u.y;",
+   "operator": "arith",
+   "desc": "+= -> -="
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 488,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  p.erase(std::unique(p.begin(), p.end()), p.end());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 505,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "  if (std::fabs(q - r) < 1e-12) {",
+   "mutated": "  if (std::fabs(q - r) < 1e-9) {",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 507,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "    const int k = ((static_cast<int>(r) % 4) + 4) % 4;",
+   "mutated": "    const int k = ((static_cast<int>(r) % 4) + 4) % -4;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 368,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  double a = 0;",
+   "mutated": "  double a = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 370,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 0; i > n; ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 370,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < n; ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the east at 30 degrees throws 20.78 m west",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 372,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    const Pt& v = p[(i + 1) % n];",
+   "mutated": "    const Pt& v = p[(i + 2) % n];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 372,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    const Pt& v = p[(i + 1) % n];",
+   "mutated": "    const Pt& v = p[(i - 1) % n];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: a block at (100,50) casts the same shadow area and the outline runs counter-clockwise",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 373,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 375,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  return std::fabs(a) / 2.0;",
+   "mutated": "  return std::fabs(a) * 2.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 375,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  return std::fabs(a) / 2.0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 484,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Cross3(dino8::kernel::sq13bim::Pt const&, dino8::kernel::sq13bim::Pt const&, dino8::kernel::sq13bim::Pt const&)",
+   "original": "double Cross3(const Pt& o, const Pt& a, const Pt& b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }",
+   "mutated": "double Cross3(const Pt& o, const Pt& a, const Pt& b) { return (a.x - o.x) * (b.y - o.y) + (a.y - o.y) * (b.x - o.x); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south-west at 45 degrees throws 12 m north-east (195.76 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 484,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::Cross3(dino8::kernel::sq13bim::Pt const&, dino8::kernel::sq13bim::Pt const&, dino8::kernel::sq13bim::Pt const&)",
+   "original": "double Cross3(const Pt& o, const Pt& a, const Pt& b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }",
+   "mutated": "double Cross3(const Pt& o, const Pt& a, const Pt& b) { return (a.x - o.x) * (b.y + o.y) - (a.y - o.y) * (b.x - o.x); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 487,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  std::sort(p.begin(), p.end());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the east at 30 degrees throws 20.78 m west",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 491,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "    while (h.size() >= 2 && Cross3(h[h.size() - 2], h.back(), q) <= 0.0) h.pop_back();",
+   "mutated": "    while (h.size() >= 2 && Cross3(h[h.size() - 2], h.back(), q) >= 0.0) h.pop_back();",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 491,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "    while (h.size() >= 2 && Cross3(h[h.size() - 2], h.back(), q) <= 0.0) h.pop_back();",
+   "mutated": "    while (h.size() >= 3 && Cross3(h[h.size() - 2], h.back(), q) <= 0.0) h.pop_back();",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 492,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "    h.push_back(q);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 494,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  const size_t lower = h.size() + 1;",
+   "mutated": "  const size_t lower = h.size() + 2;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 494,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  const size_t lower = h.size() + 1;",
+   "mutated": "  const size_t lower = h.size() + -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 495,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  for (size_t i = p.size(); i-- > 1;) {",
+   "mutated": "  for (size_t i = p.size(); i-- > 0;) {",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: a sun overhead, or a flat roof at height 0, leaves only the footprint",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 495,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  for (size_t i = p.size(); i-- > 1;) {",
+   "mutated": "  for (size_t i = p.size(); i-- > -1;) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 496,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "    while (h.size() >= lower && Cross3(h[h.size() - 2], h.back(), p[i - 1]) <= 0.0) h.pop_back();",
+   "mutated": "    while (h.size() >= lower && Cross3(h[h.size() - 1], h.back(), p[i - 1]) <= 0.0) h.pop_back();",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 496,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "    while (h.size() >= lower && Cross3(h[h.size() - 2], h.back(), p[i - 1]) <= 0.0) h.pop_back();",
+   "mutated": "    while (h.size() > lower && Cross3(h[h.size() - 2], h.back(), p[i - 1]) <= 0.0) h.pop_back();",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 497,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "    h.push_back(p[i - 1]);",
+   "mutated": "    h.push_back(p[i + 1]);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 497,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "    h.push_back(p[i - 1]);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 499,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  if (h.size() > 1) h.pop_back();  // the first point is repeated at the end",
+   "mutated": "  if (!(h.size() > 1)) h.pop_back();  // the first point is repeated at the end",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 499,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  if (h.size() > 1) h.pop_back();  // the first point is repeated at the end",
+   "mutated": "  if (h.size() < 1) h.pop_back();  // the first point is repeated at the end",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 500,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)",
+   "original": "  return h;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 504,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "  const double q = azimuthDeg / 90.0, r = std::round(q);",
+   "mutated": "  const double q = azimuthDeg / 180.0, r = std::round(q);",
+   "operator": "literal-float",
+   "desc": "90.0 -> 180.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 504,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "  const double q = azimuthDeg / 90.0, r = std::round(q);",
+   "mutated": "  const double q = azimuthDeg * 90.0, r = std::round(q);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 505,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "  if (std::fabs(q - r) < 1e-12) {",
+   "mutated": "  if (!(std::fabs(q - r) < 1e-12)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 507,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "    const int k = ((static_cast<int>(r) % 4) + 4) % 4;",
+   "mutated": "    const int k = ((static_cast<int>(r) % 4) + 4) % 3;",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 508,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "    s = S[k];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 509,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "    c = C[k];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 512,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "  s = std::sin(azimuthDeg * kPi / 180.0);",
+   "mutated": "  s = std::sin(azimuthDeg * kPi / -180.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south-west at 45 degrees throws 12 m north-east (195.76 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 512,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "  s = std::sin(azimuthDeg * kPi / 180.0);",
+   "mutated": "  s = std::sin(azimuthDeg * kPi * 180.0);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south-west at 45 degrees throws 12 m north-east (195.76 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 513,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "  c = std::cos(azimuthDeg * kPi / 180.0);",
+   "mutated": "  c = std::cos(azimuthDeg * kPi * 180.0);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south-west at 45 degrees throws 12 m north-east (195.76 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 513,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)",
+   "original": "  c = std::cos(azimuthDeg * kPi / 180.0);",
+   "mutated": "  c = std::cos(azimuthDeg * kPi / 360.0);",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south-west at 45 degrees throws 12 m north-east (195.76 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 515,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ShadowLength(double, double)",
+   "original": "double ShadowLength(double height, double elevationDeg) { return elevationDeg >= 90.0 ? 0.0 : height / std::tan(elevationDeg * kPi / 180.0); }",
+   "mutated": "double ShadowLength(double height, double elevationDeg) { return elevationDeg > 90.0 ? 0.0 : height / std::tan(elevationDeg * kPi / 180.0); }",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: a sun overhead, or a flat roof at height 0, leaves only the footprint",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 515,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::ShadowLength(double, double)",
+   "original": "double ShadowLength(double height, double elevationDeg) { return elevationDeg >= 90.0 ? 0.0 : height / std::tan(elevationDeg * kPi / 180.0); }",
+   "mutated": "double ShadowLength(double height, double elevationDeg) { return elevationDeg >= -90.0 ? 0.0 : height / std::tan(elevationDeg * kPi / 180.0); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 90.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 519,
+   "function": "dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)",
+   "original": "  if (footprint.size() < 3 || !(elevationDeg > 0.0) || !(height >= 0.0)) return {};",
+   "mutated": "  if (footprint.size() < 3 || !(elevationDeg > 1.0) || !(height >= 0.0)) return {};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow series: a sun 0.5 or 1 degree above the horizon is up and throws about 1375 or 687.5 m",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 519,
+   "function": "dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)",
+   "original": "  if (footprint.size() < 3 || !(elevationDeg > 0.0) || !(height >= 0.0)) return {};",
+   "mutated": "  if (footprint.size() > 3 || !(elevationDeg > 0.0) || !(height >= 0.0)) return {};",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 522,
+   "function": "dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)",
+   "original": "  AzimuthSinCos(azimuthDeg, s, c);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 523,
+   "function": "dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)",
+   "original": "  const double dx = -s * len, dy = -c * len;",
+   "mutated": "  const double dx = s * len, dy = -c * len;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the east at 30 degrees throws 20.78 m west",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 523,
+   "function": "dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)",
+   "original": "  const double dx = -s * len, dy = -c * len;",
+   "mutated": "  const double dx = -s / len, dy = -c * len;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the east at 30 degrees throws 20.78 m west",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 525,
+   "function": "dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)",
+   "original": "  for (const Pt& q : footprint) all.push_back({q.x + dx, q.y + dy});",
+   "mutated": "  for (const Pt& q : footprint) all.push_back({q.x - dx, q.y + dy});",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the east at 30 degrees throws 20.78 m west",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 525,
+   "function": "dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)",
+   "original": "  for (const Pt& q : footprint) all.push_back({q.x + dx, q.y + dy});",
+   "mutated": "  for (const Pt& q : footprint) all.push_back({q.x + dx, q.y - dy});",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 526,
+   "function": "dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)",
+   "original": "  return ConvexHull(all);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow: sun in the south at 45 degrees throws 12 m north (180 m2)",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 533,
+   "function": "dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "    s.sunUp = f.second > 0.0;",
+   "mutated": "    s.sunUp = f.second > 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow series: a sun 0.5 or 1 degree above the horizon is up and throws about 1375 or 687.5 m",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 533,
+   "function": "dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "    s.sunUp = f.second > 0.0;",
+   "mutated": "    s.sunUp = f.second >= 0.0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow series: a sun exactly on the horizon is not up",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 534,
+   "function": "dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "    s.outline = PrismShadow(footprint, height, f.first, f.second);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow series: a sun 0.5 or 1 degree above the horizon is up and throws about 1375 or 687.5 m",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 535,
+   "function": "dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "    s.area = PolygonAreaAbs(s.outline);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow series: three frames in the given order, the night frame is empty",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 536,
+   "function": "dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "    s.length = s.sunUp ? ShadowLength(height, f.second) : 0.0;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow series: a sun 0.5 or 1 degree above the horizon is up and throws about 1375 or 687.5 m",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 536,
+   "function": "dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "    s.length = s.sunUp ? ShadowLength(height, f.second) : 0.0;",
+   "mutated": "    s.length = s.sunUp ? ShadowLength(height, f.second) : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: shadow series: three frames in the given order, the night frame is empty",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 537,
+   "function": "dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "    out.push_back(s);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 539,
+   "function": "dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13ShadowSeriesForSunPositions"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 11,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::Cross3(dino8::kernel::sq13bim::Pt const&, dino8::kernel::sq13bim::Pt const&, dino8::kernel::sq13bim::Pt const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::ConvexHull(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> >)": {
+   "killed": 15,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::AzimuthSinCos(double, double&, double&)": {
+   "killed": 10,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::ShadowLength(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::PrismShadow(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, double, double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ShadowSeries(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&, double, std::vector<std::pair<double, double>, std::allocator<std::pair<double, double> > > const&)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 178.0,
+  "per_mutant_wall": 3.1,
+  "per_mutant_worker_mean": 3.1,
+  "build_mean": 3.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

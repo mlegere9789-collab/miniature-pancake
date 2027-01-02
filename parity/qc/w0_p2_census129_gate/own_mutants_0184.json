@@ -1,0 +1,138 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 25,
+  "original": "if (p.startMonth < 1 || p.startMonth > 12) return \"start month must be 1 to 12\";",
+  "mutated": "if (p.startMonth < 1 || p.startMonth > 12) return \"start month must be 1 to 12x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 25,
+  "original": "if (p.startMonth < 1 || p.startMonth > 12) return \"start month must be 1 to 12\";",
+  "mutated": "if (p.startMonth < 1 || p.startMonth > 12) return \"Ztart month must be 1 to 12\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 26,
+  "original": "if (p.endMonth < 1 || p.endMonth > 12) return \"end month must be 1 to 12\";",
+  "mutated": "if (p.endMonth < 1 || p.endMonth > 12) return \"end month must be 1 to 12x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 26,
+  "original": "if (p.endMonth < 1 || p.endMonth > 12) return \"end month must be 1 to 12\";",
+  "mutated": "if (p.endMonth < 1 || p.endMonth > 12) return \"Znd month must be 1 to 12\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 27,
+  "original": "if (p.startDay < 1 || p.startDay > kMonthDays[p.startMonth - 1]) return \"start day must be 1 to the length of the start month\";",
+  "mutated": "if (p.startDay < 1 || p.startDay > kMonthDays[p.startMonth - 1]) return \"start day must be 1 to the length of the start monthx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 27,
+  "original": "if (p.startDay < 1 || p.startDay > kMonthDays[p.startMonth - 1]) return \"start day must be 1 to the length of the start month\";",
+  "mutated": "if (p.startDay < 1 || p.startDay > kMonthDays[p.startMonth - 1]) return \"Ztart day must be 1 to the length of the start month\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 28,
+  "original": "if (p.endDay < 0 || p.endDay > kMonthDays[p.endMonth - 1]) return \"end day must be 1 to the length of the end month\";",
+  "mutated": "if (p.endDay < 0 || p.endDay > kMonthDays[p.endMonth - 1]) return \"end day must be 1 to the length of the end monthx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 28,
+  "original": "if (p.endDay < 0 || p.endDay > kMonthDays[p.endMonth - 1]) return \"end day must be 1 to the length of the end month\";",
+  "mutated": "if (p.endDay < 0 || p.endDay > kMonthDays[p.endMonth - 1]) return \"Znd day must be 1 to the length of the end month\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 29,
+  "original": "if (p.startHour < 0 || p.startHour > 23) return \"start hour must be 0 to 23\";",
+  "mutated": "if (p.startHour < 0 || p.startHour > 23) return \"start hour must be 0 to 23x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 29,
+  "original": "if (p.startHour < 0 || p.startHour > 23) return \"start hour must be 0 to 23\";",
+  "mutated": "if (p.startHour < 0 || p.startHour > 23) return \"Ztart hour must be 0 to 23\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 30,
+  "original": "if (p.endHour < 0 || p.endHour > 23) return \"end hour must be 0 to 23\";",
+  "mutated": "if (p.endHour < 0 || p.endHour > 23) return \"end hour must be 0 to 23x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 30,
+  "original": "if (p.endHour < 0 || p.endHour > 23) return \"end hour must be 0 to 23\";",
+  "mutated": "if (p.endHour < 0 || p.endHour > 23) return \"Znd hour must be 0 to 23\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 34,
+  "original": "if (!known) return \"timestep must be one of 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\";",
+  "mutated": "if (!known) return \"timestep must be one of 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 34,
+  "original": "if (!known) return \"timestep must be one of 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\";",
+  "mutated": "if (!known) return \"Zimestep must be one of 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 20,
+  "original": "static const std::vector<int> v = {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60};",
+  "mutated": "static const std::vector<int> v = {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, 90};",
+  "status": "killed",
+  "round": "undeclared extra choice added to the list"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 20,
+  "original": "static const std::vector<int> v = {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60};",
+  "mutated": "static const std::vector<int> v = {2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60};",
+  "status": "killed",
+  "round": "declared choice removed from the list"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 20,
+  "original": "static const std::vector<int> v = {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60};",
+  "mutated": "static const std::vector<int> v = {1, 2, 3, 4, 5, 6, 10, 12, 16, 20, 30, 60};",
+  "status": "killed",
+  "round": "declared choice changed in the list"
+ }
+]

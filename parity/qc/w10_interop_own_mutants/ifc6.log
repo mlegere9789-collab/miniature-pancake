@@ -1,0 +1,7 @@
+KILLED g1-line17-zero-literal-empty | D8-REVIT-IFC-0001 | FAILED: IFC4: zero is written as 0. (the world origin is (0.,0.,0.)), no list element is empty (f3)
+KILLED g1-line47-four-byte-branch-negated | D8-REVIT-IFC-0001 | FAILED: IFC4: a character outside the basic plane becomes one '?' (f2)
+SURVIVED g1-line119-dot-minus | D8-REVIT-IFC-0001 | 
+SURVIVED g1-line119-dot-minus-z | D8-REVIT-IFC-0001 | 
+KILLED g1-line16-nonfinite-one | D8-REVIT-IFC-0001 | FAILED: IFC4: element X with a NaN and an infinite coordinate of its origin is placed at (0,0,0): a non-finite
+SURVIVED g1-line217-tie-order | D8-ARCHICAD-CENSUS-0271 | 
+summary 3 killed of 6

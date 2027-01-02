@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 27,
+  "original": "ms::MkSwitch(\"color.use_curves\", false),",
+  "mutated": "ms::MkSwitch(\"color.use_curvesx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 27,
+  "original": "ms::MkSwitch(\"color.use_curves\", false),",
+  "mutated": "ms::MkSwitch(\"olor.use_curves\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 27,
+  "original": "ms::MkSwitch(\"color.use_curves\", false),",
+  "mutated": "ms::MkSwitch(\"color.use_curves\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

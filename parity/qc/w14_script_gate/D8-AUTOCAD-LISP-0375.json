@@ -1,0 +1,41 @@
+{
+ "row": "D8-AUTOCAD-LISP-0375",
+ "test": "extra::Sq16ScriptLisp0375While",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 3631,
+   "operator": "relational",
+   "original": "  if (n == \"while\") {",
+   "mutated": "  if (n != \"while\") {",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3632,
+   "operator": "negation",
+   "original": "    if (items.size() < 2) Fail(\"while needs a test\");",
+   "mutated": "    if (!(items.size() < 2)) Fail(\"while needs a test\");",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3634,
+   "operator": "literal-int",
+   "original": "    while (Truthy(Eval(items[1]))) for (size_t k = 2; k < items.size(); ++k) r = Eval(items[k]);",
+   "mutated": "    while (Truthy(Eval(items[1]))) for (size_t k = 1; k < items.size(); ++k) r = Eval(items[k]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3635,
+   "operator": "return-default",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

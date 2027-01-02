@@ -1,0 +1,25 @@
+{
+ "row": "D8-BLENDER-SHDNODE-0098",
+ "groups": [
+  "g9r2_vector_transform"
+ ],
+ "attributed_killed": 42,
+ "attributed_survived": 3,
+ "survivors": [
+  [
+   "render_vector_transform.h:25:3 -> 4",
+   "the first array bound of a function parameter is ignored by the compiler"
+  ],
+  [
+   "render_vector_transform.h:62:false -> true",
+   "the function returns {} (the zero vector) on that path, so the flag does not change the result"
+  ],
+  [
+   "render_vector_transform.h:72:false -> true",
+   "the function returns {} (the zero vector) on that path, so the flag does not change the result"
+  ]
+ ],
+ "group_json": [
+  "g9r2_vector_transform"
+ ]
+}

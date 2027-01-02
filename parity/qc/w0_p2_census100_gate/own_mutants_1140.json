@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 53,
+"original": "ms::MkSwitch(\"ui.show_contextual_tab_on_selection\", true),",
+"mutated": "ms::MkSwitch(\"ui.show_contextual_tab_on_selection\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 53,
+"original": "ms::MkSwitch(\"ui.show_contextual_tab_on_selection\", true),",
+"mutated": "ms::MkSwitch(\"ui.show_contextual_tab_on_selectionx\", true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 148,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 148,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

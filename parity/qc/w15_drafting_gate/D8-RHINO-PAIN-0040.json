@@ -1,0 +1,48 @@
+{
+ "row": "D8-RHINO-PAIN-0040",
+ "group_run": "clean.json",
+ "tests": [
+  "extra::Sq23CleanMergesCollinearAndCoincidentStrokes",
+  "extra::Sq23CleanOrdersByDepthAndReports"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h"
+ ],
+ "commit": "be7bd5cd6495ac8543079b02485cd43f9422fdb2",
+ "mutants_valid": 30,
+ "killed": 29,
+ "equivalent": 1,
+ "raw_killed": 27,
+ "raw_survived": 3,
+ "kill_rate_raw": 0.9,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)",
+   "original": "inline CleanResult CleanStrokes(const std::vector<Stroke>& in, double tol = 1e-9) {",
+   "mutated": "inline CleanResult CleanStrokes(const std::vector<Stroke>& in, double tol = 1e-6) {",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 61,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)",
+   "original": "      if (da <= tol && db <= tol) { g = &cand; break; }",
+   "mutated": "      if (da <= tol && db <= tol) { g = &cand; continue; }",
+   "operator": "break-continue",
+   "desc": "break -> continue"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_clean.h",
+   "line": 81,
+   "function": "dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::{lambda(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&)#1}::operator()(dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&, dino8::kernel::cad2d::sq23::CleanStrokes(std::vector<dino8::kernel::cad2d::sq23::Stroke, std::allocator<dino8::kernel::cad2d::sq23::Stroke> > const&, double)::Piece const&) const",
+   "original": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo < y.lo; });",
+   "mutated": "    std::sort(g.pieces.begin(), g.pieces.end(), [](const Piece& x, const Piece& y) { return x.lo <= y.lo; });",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "equivalent_notes": "first run 33 mutants (3 did not compile), 27 killed, 3 survived: line 40 (default tolerance 1e-6 for 1e-9) and line 61 (continue for break in the group search) are killed by new assertions (strokes 5e-7 long or apart at the default tolerance; a stroke within the tolerance of two groups joins the first); line 81 (<= for < in the sort of the pieces) gives the same order for pieces with different lows and an equal low changes nothing in the merged result; re-run of the gate on lines 40, 61 and 81: 5 mutants, 4 killed, line 81 survived"
+}

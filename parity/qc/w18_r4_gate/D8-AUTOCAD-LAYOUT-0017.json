@@ -1,0 +1,512 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6CadPlanView",
+  "extra::Sq18R4PlanRefusesAFrameThatIsOnlySlightlyOffTheUnitRightHandedForm"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_geom.h"
+ ],
+ "commit": "7464f21ffbbcdbd4a157f6c87732d7636b3c09db",
+ "seed": "2",
+ "executed_line_count": 16,
+ "candidate_mutants": 52,
+ "baseline": {
+  "extra::Sq6CadPlanView": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6CadPlanView"
+   ]
+  },
+  "extra::Sq18R4PlanRefusesAFrameThatIsOnlySlightlyOffTheUnitRightHandedForm": {
+   "seconds": 0.0,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R4PlanRefusesAFrameThatIsOnlySlightlyOffTheUnitRightHandedForm"
+   ]
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 14,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 97,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "original": "  const double e = 1e-9;",
+   "mutated": "  const double e = 1e-6;",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: an axis longer than one by 1e-7 is not a unit vector, refused, the result is left alone",
+   "killed_by": "extra::Sq18R4PlanRefusesAFrameThatIsOnlySlightlyOffTheUnitRightHandedForm"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "original": "  return std::fabs(Len(u.x) - 1) < e && std::fabs(Len(u.y) - 1) < e && std::fabs(Len(u.z) - 1) < e && std::fabs(Dot(u.x, u.y)) < e && std::fabs(Dot(u.x, u.z)) < e &&",
+   "mutated": "  return std::fabs(Len(u.x) - 1) < e && std::fabs(Len(u.y) - 2) < e && std::fabs(Len(u.z) - 1) < e && std::fabs(Dot(u.x, u.y)) < e && std::fabs(Dot(u.x, u.z)) < e &&",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "original": "  return std::fabs(Len(u.x) - 1) < e && std::fabs(Len(u.y) - 1) < e && std::fabs(Len(u.z) - 1) < e && std::fabs(Dot(u.x, u.y)) < e && std::fabs(Dot(u.x, u.z)) < e &&",
+   "mutated": "  return std::fabs(Len(u.x) - 1) < e && std::fabs(Len(u.y) - 1) < e && std::fabs(Len(u.z) - 1) < e || std::fabs(Dot(u.x, u.y)) < e && std::fabs(Dot(u.x, u.z)) < e &&",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: a left-handed frame is refused, the world frame is valid",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "original": "         std::fabs(Dot(u.y, u.z)) < e && Dot(Cross(u.x, u.y), u.z) > 0;",
+   "mutated": "         std::fabs(Dot(u.y, u.z)) > e && Dot(Cross(u.x, u.y), u.z) > 0;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "original": "         std::fabs(Dot(u.y, u.z)) < e && Dot(Cross(u.x, u.y), u.z) > 0;",
+   "mutated": "         std::fabs(Dot(u.y, u.z)) < e && Dot(Cross(u.x, u.y), u.z) > 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 112,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "original": "  if (o.empty() || o == \"C\" || o == \"CURRENT\") { if (!UcsValid(t.current)) return false; out = PlanView(t.current); return true; }",
+   "mutated": "  if (o.empty() || o == \"C\" || o == \"CURRENT\") { if (UcsValid(t.current)) return false; out = PlanView(t.current); return true; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 112,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "original": "  if (o.empty() || o == \"C\" || o == \"CURRENT\") { if (!UcsValid(t.current)) return false; out = PlanView(t.current); return true; }",
+   "mutated": "  if (o.empty() && o == \"C\" || o == \"CURRENT\") { if (!UcsValid(t.current)) return false; out = PlanView(t.current); return true; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "original": "  if (o == \"W\" || o == \"WORLD\") { out = PlanView(Ucs()); return true; }",
+   "mutated": "  if (o != \"W\" || o == \"WORLD\") { out = PlanView(Ucs()); return true; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: a named UCS (case does not matter) turns the view to its plane",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "original": "  if (o == \"W\" || o == \"WORLD\") { out = PlanView(Ucs()); return true; }",
+   "mutated": "  if (o == \"W\" && o == \"WORLD\") { out = PlanView(Ucs()); return true; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the WCS shows (3,4,2) at (3,4) with depth 2",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 115,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "original": "    if (Upper(kv.first) == o) { if (!UcsValid(kv.second)) return false; out = PlanView(kv.second); return true; }",
+   "mutated": "    if (Upper(kv.first) == o) { if (!UcsValid(kv.second)) return false; out = PlanView(kv.second); return false; }",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: a named UCS (case does not matter) turns the view to its plane",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 115,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "original": "    if (Upper(kv.first) == o) { if (!UcsValid(kv.second)) return false; out = PlanView(kv.second); return true; }",
+   "mutated": "    if (!(Upper(kv.first) == o)) { if (!UcsValid(kv.second)) return false; out = PlanView(kv.second); return true; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: a named UCS (case does not matter) turns the view to its plane",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: an unknown name and a UCS with a stretched axis are refused",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 121,
+   "function": "dino8::kernel::cad2d::ToScreen(dino8::kernel::cad2d::ViewBasis const&, dino8::kernel::cad2d::V3)",
+   "original": "  const V3 d = p - v.target;",
+   "mutated": "  const V3 d = p + v.target;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "killed_by": "extra::Sq6CadPlanView"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 122,
+   "function": "dino8::kernel::cad2d::ToScreen(dino8::kernel::cad2d::ViewBasis const&, dino8::kernel::cad2d::V3)",
+   "original": "  return {Dot(d, v.right), Dot(d, v.up), Dot(d, v.toward_viewer)};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "killed_by": "extra::Sq6CadPlanView"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_geom.h :: dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_geom.h :: dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_geom.h :: dino8::kernel::cad2d::ToScreen(dino8::kernel::cad2d::ViewBasis const&, dino8::kernel::cad2d::V3)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 238.1,
+  "per_mutant_wall": 17.0,
+  "per_mutant_worker_mean": 17.0,
+  "build_mean": 17.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 97,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "original": "  const double e = 1e-9;",
+   "mutated": "  const double e = 1e-6;",
+   "build_seconds": 17.24,
+   "killed_by": "extra::Sq18R4PlanRefusesAFrameThatIsOnlySlightlyOffTheUnitRightHandedForm",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: an axis longer than one by 1e-7 is not a unit vector, refused, the result is left alone",
+   "test_seconds": 0.01,
+   "seconds": 17.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  return std::fabs(Len(u.x) - 1) < e && std::fabs(Len(u.y) - 1) < e && std::fabs(Len(u.z) - 1) < e && std::fabs(Dot(u.x, u.y)) < e && std::fabs(Dot(u.x, u.z)) < e &&",
+   "mutated": "  return std::fabs(Len(u.x) - 1) < e && std::fabs(Len(u.y) - 2) < e && std::fabs(Len(u.z) - 1) < e && std::fabs(Dot(u.x, u.y)) < e && std::fabs(Dot(u.x, u.z)) < e &&",
+   "build_seconds": 16.57,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "test_seconds": 0.0,
+   "seconds": 16.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  return std::fabs(Len(u.x) - 1) < e && std::fabs(Len(u.y) - 1) < e && std::fabs(Len(u.z) - 1) < e && std::fabs(Dot(u.x, u.y)) < e && std::fabs(Dot(u.x, u.z)) < e &&",
+   "mutated": "  return std::fabs(Len(u.x) - 1) < e && std::fabs(Len(u.y) - 1) < e && std::fabs(Len(u.z) - 1) < e || std::fabs(Dot(u.x, u.y)) < e && std::fabs(Dot(u.x, u.z)) < e &&",
+   "build_seconds": 16.37,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: a left-handed frame is refused, the world frame is valid",
+   "test_seconds": 0.01,
+   "seconds": 16.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "         std::fabs(Dot(u.y, u.z)) < e && Dot(Cross(u.x, u.y), u.z) > 0;",
+   "mutated": "         std::fabs(Dot(u.y, u.z)) > e && Dot(Cross(u.x, u.y), u.z) > 0;",
+   "build_seconds": 18.69,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "test_seconds": 0.0,
+   "seconds": 18.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::UcsValid(dino8::kernel::cad2d::Ucs const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "         std::fabs(Dot(u.y, u.z)) < e && Dot(Cross(u.x, u.y), u.z) > 0;",
+   "mutated": "         std::fabs(Dot(u.y, u.z)) < e && Dot(Cross(u.x, u.y), u.z) > 1;",
+   "build_seconds": 17.52,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "test_seconds": 0.01,
+   "seconds": 17.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 112,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (o.empty() || o == \"C\" || o == \"CURRENT\") { if (!UcsValid(t.current)) return false; out = PlanView(t.current); return true; }",
+   "mutated": "  if (o.empty() || o == \"C\" || o == \"CURRENT\") { if (UcsValid(t.current)) return false; out = PlanView(t.current); return true; }",
+   "build_seconds": 17.7,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "test_seconds": 0.0,
+   "seconds": 17.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 112,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (o.empty() || o == \"C\" || o == \"CURRENT\") { if (!UcsValid(t.current)) return false; out = PlanView(t.current); return true; }",
+   "mutated": "  if (o.empty() && o == \"C\" || o == \"CURRENT\") { if (!UcsValid(t.current)) return false; out = PlanView(t.current); return true; }",
+   "build_seconds": 16.16,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "test_seconds": 0.01,
+   "seconds": 16.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (o == \"W\" || o == \"WORLD\") { out = PlanView(Ucs()); return true; }",
+   "mutated": "  if (o != \"W\" || o == \"WORLD\") { out = PlanView(Ucs()); return true; }",
+   "build_seconds": 15.91,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: a named UCS (case does not matter) turns the view to its plane",
+   "test_seconds": 0.0,
+   "seconds": 15.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (o == \"W\" || o == \"WORLD\") { out = PlanView(Ucs()); return true; }",
+   "mutated": "  if (o == \"W\" && o == \"WORLD\") { out = PlanView(Ucs()); return true; }",
+   "build_seconds": 15.02,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the WCS shows (3,4,2) at (3,4) with depth 2",
+   "test_seconds": 0.01,
+   "seconds": 15.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 115,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    if (Upper(kv.first) == o) { if (!UcsValid(kv.second)) return false; out = PlanView(kv.second); return true; }",
+   "mutated": "    if (Upper(kv.first) == o) { if (!UcsValid(kv.second)) return false; out = PlanView(kv.second); return false; }",
+   "build_seconds": 18.23,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: a named UCS (case does not matter) turns the view to its plane",
+   "test_seconds": 0.0,
+   "seconds": 18.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 115,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (Upper(kv.first) == o) { if (!UcsValid(kv.second)) return false; out = PlanView(kv.second); return true; }",
+   "mutated": "    if (!(Upper(kv.first) == o)) { if (!UcsValid(kv.second)) return false; out = PlanView(kv.second); return true; }",
+   "build_seconds": 16.91,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: a named UCS (case does not matter) turns the view to its plane",
+   "test_seconds": 0.01,
+   "seconds": 16.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::PlanCommand(dino8::kernel::cad2d::UcsTable const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::ViewBasis&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 18.05,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: an unknown name and a UCS with a stretched axis are refused",
+   "test_seconds": 0.01,
+   "seconds": 18.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 121,
+   "function": "dino8::kernel::cad2d::ToScreen(dino8::kernel::cad2d::ViewBasis const&, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const V3 d = p - v.target;",
+   "mutated": "  const V3 d = p + v.target;",
+   "build_seconds": 16.47,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "test_seconds": 0.01,
+   "seconds": 16.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+   "line": 122,
+   "function": "dino8::kernel::cad2d::ToScreen(dino8::kernel::cad2d::ViewBasis const&, dino8::kernel::cad2d::V3)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {Dot(d, v.right), Dot(d, v.up), Dot(d, v.toward_viewer)};",
+   "mutated": "  return {};",
+   "build_seconds": 17.12,
+   "killed_by": "extra::Sq6CadPlanView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: PLAN: the current UCS shows its X to the right and Y up: the point appears at (3,4) with depth 2",
+   "test_seconds": 0.0,
+   "seconds": 17.13
+  }
+ ]
+}

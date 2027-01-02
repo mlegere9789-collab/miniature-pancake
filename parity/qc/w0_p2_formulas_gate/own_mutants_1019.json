@@ -1,0 +1,152 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 60,
+  "original": "{\"percent\", Quantity::Slope, 0.0, \"%\", false, false},",
+  "mutated": "{\"percent\", Quantity::Slope, 0.0, \"%x\", false, false},",
+  "what": "symbol changed",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 60,
+  "original": "{\"percent\", Quantity::Slope, 0.0, \"%\", false, false},",
+  "mutated": "{\"percent\", Quantity::Slope, 0.0, \"%\", false, true},",
+  "what": "space flag flipped",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 60,
+  "original": "{\"percent\", Quantity::Slope, 0.0, \"%\", false, false},",
+  "mutated": "{\"percent\", Quantity::Slope, 0.0, \"%\", true, false},",
+  "what": "prefix flag flipped",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 60,
+  "original": "{\"percent\", Quantity::Slope, 0.0, \"%\", false, false},",
+  "mutated": "{\"percent\", Quantity::Angle, 0.0, \"%\", false, false},",
+  "what": "quantity changed",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 61,
+  "original": "{\"degrees\", Quantity::Slope, 0.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"degrees\", Quantity::Slope, 0.0, \"\\xC2\\xB0x\", false, false},",
+  "what": "symbol changed",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 61,
+  "original": "{\"degrees\", Quantity::Slope, 0.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"degrees\", Quantity::Slope, 0.0, \"\\xC2\\xB0\", false, true},",
+  "what": "space flag flipped",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 61,
+  "original": "{\"degrees\", Quantity::Slope, 0.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"degrees\", Quantity::Slope, 0.0, \"\\xC2\\xB0\", true, false},",
+  "what": "prefix flag flipped",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 61,
+  "original": "{\"degrees\", Quantity::Slope, 0.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"degrees\", Quantity::Angle, 0.0, \"\\xC2\\xB0\", false, false},",
+  "what": "quantity changed",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 62,
+  "original": "{\"ratio\", Quantity::Slope, 0.0, \"\", false, false},   // 1:N, the symbol is part of the number text",
+  "mutated": "{\"ratio\", Quantity::Slope, 0.0, \"x\", false, false},   // 1:N, the symbol is part of the number text",
+  "what": "symbol changed",
+  "quantity": "Slope",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns for the ratio and rise12 units (1:N and N:12) before it reads the symbol, prefix or spaced fields of the entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 62,
+  "original": "{\"ratio\", Quantity::Slope, 0.0, \"\", false, false},   // 1:N, the symbol is part of the number text",
+  "mutated": "{\"ratio\", Quantity::Slope, 0.0, \"\", false, true},   // 1:N, the symbol is part of the number text",
+  "what": "space flag flipped",
+  "quantity": "Slope",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns for the ratio and rise12 units (1:N and N:12) before it reads the symbol, prefix or spaced fields of the entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 62,
+  "original": "{\"ratio\", Quantity::Slope, 0.0, \"\", false, false},   // 1:N, the symbol is part of the number text",
+  "mutated": "{\"ratio\", Quantity::Slope, 0.0, \"\", true, false},   // 1:N, the symbol is part of the number text",
+  "what": "prefix flag flipped",
+  "quantity": "Slope",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns for the ratio and rise12 units (1:N and N:12) before it reads the symbol, prefix or spaced fields of the entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 62,
+  "original": "{\"ratio\", Quantity::Slope, 0.0, \"\", false, false},   // 1:N, the symbol is part of the number text",
+  "mutated": "{\"ratio\", Quantity::Angle, 0.0, \"\", false, false},   // 1:N, the symbol is part of the number text",
+  "what": "quantity changed",
+  "quantity": "Slope",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 63,
+  "original": "{\"rise12\", Quantity::Slope, 0.0, \"\", false, false},  // inches of rise per 12 inches of run, written \"x:12\"",
+  "mutated": "{\"rise12\", Quantity::Slope, 0.0, \"x\", false, false},  // inches of rise per 12 inches of run, written \"x:12\"",
+  "what": "symbol changed",
+  "quantity": "Slope",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns for the ratio and rise12 units (1:N and N:12) before it reads the symbol, prefix or spaced fields of the entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 63,
+  "original": "{\"rise12\", Quantity::Slope, 0.0, \"\", false, false},  // inches of rise per 12 inches of run, written \"x:12\"",
+  "mutated": "{\"rise12\", Quantity::Slope, 0.0, \"\", false, true},  // inches of rise per 12 inches of run, written \"x:12\"",
+  "what": "space flag flipped",
+  "quantity": "Slope",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns for the ratio and rise12 units (1:N and N:12) before it reads the symbol, prefix or spaced fields of the entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 63,
+  "original": "{\"rise12\", Quantity::Slope, 0.0, \"\", false, false},  // inches of rise per 12 inches of run, written \"x:12\"",
+  "mutated": "{\"rise12\", Quantity::Slope, 0.0, \"\", true, false},  // inches of rise per 12 inches of run, written \"x:12\"",
+  "what": "prefix flag flipped",
+  "quantity": "Slope",
+  "status": "survived",
+  "label": "equivalent: FormatValue returns for the ratio and rise12 units (1:N and N:12) before it reads the symbol, prefix or spaced fields of the entry"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 63,
+  "original": "{\"rise12\", Quantity::Slope, 0.0, \"\", false, false},  // inches of rise per 12 inches of run, written \"x:12\"",
+  "mutated": "{\"rise12\", Quantity::Angle, 0.0, \"\", false, false},  // inches of rise per 12 inches of run, written \"x:12\"",
+  "what": "quantity changed",
+  "quantity": "Slope",
+  "status": "killed"
+ }
+]

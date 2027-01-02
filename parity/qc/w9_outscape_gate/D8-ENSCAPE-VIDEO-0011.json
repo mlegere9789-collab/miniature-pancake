@@ -1,0 +1,63 @@
+{
+ "tool": "mini_gate (mutgate operators and sampling, light executor)",
+ "tests": [
+  "extra::Sq9OutscapeImageSequenceHasOneNumberedFilePerFrame"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_anim.h"
+ ],
+ "executed_line_count": 3,
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 338,
+   "function": "dino8::kernel::outscape::FrameFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "slot": 0,
+   "original": "std::snprintf(num, sizeof num, \"%0*d\", digits < 1 ? 1 : digits, firstNumber + frameIndex);",
+   "mutated": "std::snprintf(num, sizeof num, \"%0*d\", digits < 1 ? 2 : digits, firstNumber + frameIndex);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeImageSequenceHasOneNumberedFilePerFrame",
+   "first_failing_check": "FAILED: a width below 1 means 1; an empty stem keeps the underscore"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 338,
+   "function": "dino8::kernel::outscape::FrameFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "slot": 1,
+   "original": "std::snprintf(num, sizeof num, \"%0*d\", digits < 1 ? 1 : digits, firstNumber + frameIndex);",
+   "mutated": "std::snprintf(num, sizeof num, \"%0*d\", digits > 1 ? 1 : digits, firstNumber + frameIndex);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeImageSequenceHasOneNumberedFilePerFrame",
+   "first_failing_check": "FAILED: names: clip_0001.png, clip_0042.png for frame index 41, clip_0000.png when numbering starts at 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 339,
+   "function": "dino8::kernel::outscape::FrameFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "slot": 1,
+   "original": "return stem + \"_\" + num + \".\" + extension;",
+   "mutated": "return {};",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeImageSequenceHasOneNumberedFilePerFrame",
+   "first_failing_check": "FAILED: names: clip_0001.png, clip_0042.png for frame index 41, clip_0000.png when numbering starts at 0"
+  }
+ ],
+ "seed": "1",
+ "by_operator": {},
+ "row": "D8-ENSCAPE-VIDEO-0011",
+ "gate_group": "video0011c",
+ "executor": "mini_gate: the mutgate operators and sampler (kb/mutgate.py file_candidates and sample_mutants, seed 1, max-per-line 2) driving a small binary of the stub runner, the sq9 tests and ImageIO instead of the whole kernel test binary",
+ "survivor_justifications": {}
+}

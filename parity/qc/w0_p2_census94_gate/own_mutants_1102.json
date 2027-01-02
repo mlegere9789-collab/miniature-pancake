@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 61,
+"original": "ms::MkText(\"publish.sheet_set_name\", \"Sheet Set\", 64, false),",
+"mutated": "ms::MkText(\"publish.sheet_set_name\", \"Sheet SetX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 61,
+"original": "ms::MkText(\"publish.sheet_set_name\", \"Sheet Set\", 64, false),",
+"mutated": "ms::MkText(\"publish.sheet_set_namex\", \"Sheet Set\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 61,
+"original": "ms::MkText(\"publish.sheet_set_name\", \"Sheet Set\", 64, false),",
+"mutated": "ms::MkText(\"publish.sheet_set_name\", \"Sheet Set\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 61,
+"original": "ms::MkText(\"publish.sheet_set_name\", \"Sheet Set\", 64, false),",
+"mutated": "ms::MkText(\"publish.sheet_set_name\", \"Sheet Set\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 61,
+"original": "ms::MkText(\"publish.sheet_set_name\", \"Sheet Set\", 64, false),",
+"mutated": "ms::MkText(\"publish.sheet_set_name\", \"Sheet Set\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

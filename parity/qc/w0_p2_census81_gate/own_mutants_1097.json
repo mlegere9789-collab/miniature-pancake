@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 41,
+"original": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 0, 4096),",
+"mutated": "MkWhole(\"edit.undo_memory_limit_mb\", 1, 0, 4096),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 41,
+"original": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 0, 4096),",
+"mutated": "MkWhole(\"edit.undo_memory_limit_mbx\", 0, 0, 4096),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 41,
+"original": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 0, 4096),",
+"mutated": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 1, 4096),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 41,
+"original": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 0, 4096),",
+"mutated": "MkWhole(\"edit.undo_memory_limit_mb\", 0, -1, 4096),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 41,
+"original": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 0, 4096),",
+"mutated": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 0, 4097),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 41,
+"original": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 0, 4096),",
+"mutated": "MkWhole(\"edit.undo_memory_limit_mb\", 0, 0, 4095),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

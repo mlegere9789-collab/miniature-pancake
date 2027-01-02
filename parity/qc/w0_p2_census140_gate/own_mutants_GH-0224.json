@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 71,
+"original": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1\", 31, false),",
+"mutated": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1X\", 31, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 71,
+"original": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1\", 31, false),",
+"mutated": "ms::MkText(\"sheet_reader.sheet_namex\", \"Sheet1\", 31, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 71,
+"original": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1\", 31, false),",
+"mutated": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1\", 32, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 71,
+"original": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1\", 31, false),",
+"mutated": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1\", 30, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 71,
+"original": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1\", 31, false),",
+"mutated": "ms::MkText(\"sheet_reader.sheet_name\", \"Sheet1\", 31, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

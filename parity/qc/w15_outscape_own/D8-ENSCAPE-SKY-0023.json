@@ -1,0 +1,64 @@
+{
+ "row": "D8-ENSCAPE-SKY-0023",
+ "tests": [
+  "extra::Sq21OutscapeEnvironmentImageRotatesAboutTheVerticalAxisAndScalesInBrightness"
+ ],
+ "mutants": [
+  {
+   "name": "s23_yaw_sign",
+   "status": "killed",
+   "detail": "FAILED: 90 degrees: the marker moved 16 columns, a quarter turn"
+  },
+  {
+   "name": "s23_rot_sin",
+   "status": "killed",
+   "detail": "FAILED: 90 degrees: the marker moved 16 columns, a quarter turn"
+  },
+  {
+   "name": "s23_rot_z",
+   "status": "killed",
+   "detail": "FAILED: no rotation: the marker is at its own pixel only"
+  },
+  {
+   "name": "s23_brightness_ignored",
+   "status": "killed",
+   "detail": "FAILED: brightness 2 and 0.5 scale the radiance"
+  },
+  {
+   "name": "s23_brightness_neg",
+   "status": "killed",
+   "detail": "FAILED: brightness 0, negative, unknown or infinite gives black"
+  },
+  {
+   "name": "s23_brightness_inf",
+   "status": "killed",
+   "detail": "FAILED: brightness 0, negative, unknown or infinite gives black"
+  },
+  {
+   "name": "s23_lon_flip",
+   "status": "killed",
+   "detail": "FAILED: no rotation: the marker is at its own pixel only"
+  },
+  {
+   "name": "s23_row_flip",
+   "status": "killed",
+   "detail": "FAILED: no rotation: the marker is at its own pixel only"
+  },
+  {
+   "name": "s23_lat_dir",
+   "status": "killed",
+   "detail": "FAILED: no rotation: the marker is at its own pixel only"
+  },
+  {
+   "name": "s23_pixel_corner",
+   "status": "killed",
+   "detail": "FAILED: no rotation: the marker is at its own pixel only"
+  },
+  {
+   "name": "s23_size_check",
+   "status": "killed",
+   "detail": "FAILED: an empty image or a zero direction gives black"
+  }
+ ],
+ "justified_equivalent": {}
+}

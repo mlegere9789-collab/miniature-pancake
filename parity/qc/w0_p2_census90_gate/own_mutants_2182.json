@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 65,
+"original": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"mutated": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\"}, \"blend\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 65,
+"original": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"mutated": "MkChoice(\"render.eevee.transparency_modex\", {\"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 65,
+"original": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"mutated": "MkChoice(\"render.eevee.transparency_mode\", {\"blendz\", \"hashed\", \"clip\"}, \"hashed\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 65,
+"original": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"mutated": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\"}, \"hashed\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 65,
+"original": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"mutated": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\", \"auto\"}, \"hashed\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 65,
+"original": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"mutated": "MkChoice(\"render.eevee.transparency_mode\", {\"none\", \"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 65,
+"original": "MkChoice(\"render.eevee.transparency_mode\", {\"blend\", \"hashed\", \"clip\"}, \"hashed\"),",
+"mutated": "MkChoice(\"render.eevee.transparency_mode\", {\"clip\", \"hashed\", \"blend\"}, \"hashed\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

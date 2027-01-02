@@ -1,0 +1,276 @@
+{
+ "D8-ENSCAPE-GLASS-0006#1": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: a slab of zero thickness shifts nothing and a 0.5 thick one by 0.16457 (thin slabs are valid)"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    false,
+    []
+   ]
+  },
+  "old": "if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "if (thickness <= 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "why": "zero thickness NaN",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0006#2": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: no refracted path past the critical angle, negative thickness or n <= 0 give NaN"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    false,
+    []
+   ]
+  },
+  "old": "if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "if (!(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "why": "negative thickness accepted",
+  "sec": 4.8
+ },
+ "D8-ENSCAPE-GLASS-0006#3": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: at grazing incidence the displacement is the full thickness for n = 1.5, 2 and 1.33"
+    ]
+   ]
+  },
+  "old": "if (!solid) return 0.0;",
+  "new": "if (solid) return 0.0;",
+  "why": "solid flag inverted",
+  "sec": 4.5
+ },
+ "D8-ENSCAPE-GLASS-0006#4": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: at grazing incidence the displacement is the full thickness for n = 1.5, 2 and 1.33"
+    ]
+   ]
+  },
+  "old": "std::sin(incidenceAngle) / ior;",
+  "new": "std::sin(incidenceAngle) * ior;",
+  "why": "Snell inverted",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-GLASS-0006#5": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: at grazing incidence the displacement is the full thickness for n = 1.5, 2 and 1.33"
+    ]
+   ]
+  },
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle - r);",
+  "why": "no 1/cos r",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0006#6": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: at grazing incidence the displacement is the full thickness for n = 1.5, 2 and 1.33"
+    ]
+   ]
+  },
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle - r) / std::cos(incidenceAngle);",
+  "why": "cos i for cos r",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-GLASS-0006#7": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: at grazing incidence the displacement is the full thickness for n = 1.5, 2 and 1.33"
+    ]
+   ]
+  },
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::tan(incidenceAngle - r);",
+  "why": "tan instead of sin / cos r",
+  "sec": 4.2
+ },
+ "D8-ENSCAPE-GLASS-0006#8": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: an index of 1 gives no displacement even at grazing incidence (0, not NaN)"
+    ]
+   ]
+  },
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle + r) / std::cos(r);",
+  "why": "i + r",
+  "sec": 4.7
+ },
+ "D8-ENSCAPE-GLASS-0006#9": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: an index of 1 gives no displacement even at grazing incidence (0, not NaN)"
+    ]
+   ]
+  },
+  "old": "const double r = std::asin(sinR);",
+  "new": "const double r = std::atan(sinR);",
+  "why": "refraction angle by atan",
+  "sec": 4.4
+ },
+ "D8-ENSCAPE-GLASS-0006#10": {
+  "status": "SURVIVED",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    false,
+    []
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    false,
+    []
+   ]
+  },
+  "old": "if (std::fabs(sinR) > 1.0) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "",
+  "why": "no critical-angle guard (asin gives NaN anyway: expected equivalent)",
+  "sec": 4.8
+ },
+ "D8-ENSCAPE-GLASS-0006#11": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: an index of 1 gives no displacement even at grazing incidence (0, not NaN)"
+    ]
+   ]
+  },
+  "old": "const double sinR = std::sin(incidenceAngle) / ior;",
+  "new": "const double sinR = std::sin(incidenceAngle) / ior / 2.0;",
+  "why": "refraction halved",
+  "sec": 4.0
+ },
+ "D8-ENSCAPE-GLASS-0006#12": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    false,
+    []
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    true,
+    [
+     "FAILED: glass shift: an index of 1 gives no displacement even at grazing incidence (0, not NaN)"
+    ]
+   ]
+  },
+  "old": "if (std::fabs(sinR) > 1.0) return",
+  "new": "if (std::fabs(sinR) >= 1.0) return",
+  "why": "critical-angle guard includes sinR = 1 (grazing, n = 1)",
+  "sec": 4.1
+ },
+ "D8-ENSCAPE-GLASS-0006#13": {
+  "status": "killed",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "kills": {
+   "extra::Sq8OutscapeGlassSlabLateralShift": [
+    true,
+    [
+     "FAILED: glass shift: no shift at normal incidence, for n = 1 or for a thin sheet"
+    ]
+   ],
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": [
+    false,
+    []
+   ]
+  },
+  "old": "if (!solid) return 0.0;",
+  "new": "if (!solid) return 1.0;",
+  "why": "thin sheet displaced",
+  "sec": 4.1
+ }
+}

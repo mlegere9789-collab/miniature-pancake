@@ -1,0 +1,513 @@
+{
+ "batch_id": "p2-meshimpl",
+ "branch": "w0-p2-meshimpl",
+ "scope_note": "These credits cover new kernel functions (src/mesh_sq29.cpp) for Blender-style mesh data operations (shade flat, corner normals, split, average, merge and smooth normals, loop cut and edge-ring subdivision, split concave and non-planar faces, relax edge loops, reverse and rotate corner UVs and colours) pinned by closed-form tables; none claims equality with Blender output data.",
+ "claim_map": {
+  "file": "dino8-kernel/src/mesh_sq29.cpp",
+  "note": "Claimed code: every line of src/mesh_sq29.cpp that holds code lies in one of the four gated ranges. Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 2000, above the candidate count, so nothing is sampled out), seed 41, at the branch tip; the earlier --max-per-line 9 runs are superseded.",
+  "tests_run": "all sixteen FamMeshImpl tests against every range",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "lines": "11-122",
+    "what": "shared helpers: V3 algebra, ToSoup, FromSoup, VectorArea, CornerAngle, CheckFaceIds, CheckVertexIds, CheckCorners, Weight, FaceUnitNormal, VertexNormal",
+    "relied_on_by": "every row"
+   },
+   {
+    "gate": "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "lines": "124-233",
+    "what": "ShadeFlatFaces, ShadeFlatAllFaces, ShadedCornerNormals, SplitNormals, AverageNormals, MergeNormals, SmoothNormalVectors",
+    "rows": [
+     "D8-BLENDER-MESH-0054",
+     "D8-BLENDER-OBJECT-0177",
+     "D8-BLENDER-MESH-0143",
+     "D8-BLENDER-MESH-0154",
+     "D8-BLENDER-MESH-0002",
+     "D8-BLENDER-MESH-0078",
+     "D8-BLENDER-MESH-0148"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "lines": "235-347",
+    "what": "Key, Across, RingCut, SubdivideEdgeRing, LoopCutAt",
+    "rows": [
+     "D8-BLENDER-MESH-0072",
+     "D8-BLENDER-MESH-0156"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json",
+    "lines": "349-466",
+    "what": "SplitConcaveFaces, SplitNonPlanarFaces, RelaxEdgeLoop, CheckValues, ReverseCornerValues, RotateCornerValues",
+    "rows": [
+     "D8-BLENDER-MESH-0166",
+     "D8-BLENDER-MESH-0167",
+     "D8-BLENDER-MESH-0109",
+     "D8-BLENDER-MESH-0163",
+     "D8-BLENDER-MESH-0009",
+     "D8-BLENDER-MESH-0164",
+     "D8-BLENDER-MESH-0010"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-MESH-0054",
+   "tests": [
+    "extra::FamMeshImplShadeFlatSel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the face flags equal the expected list: listed faces false, all others as before"
+    },
+    {
+     "id": "c2",
+     "text": "the corner normals computed from the resulting flags equal the closed-form face and vertex normals"
+    },
+    {
+     "id": "c3",
+     "text": "a flag list of the wrong size or a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3901"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0177",
+   "tests": [
+    "extra::FamMeshImplShadeFlatAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one flag per face of the mesh, all false"
+    },
+    {
+     "id": "c2",
+     "text": "the corner normals computed from the flags equal the unit normal of the face at every corner (zero for a zero-area face)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3902"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0143",
+   "tests": [
+    "extra::FamMeshImplNormalsFromFaces"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corner normals equal the closed-form weighted vertex normals for each weighting (cube corners give (1,1,1)/sqrt 3 and a box separates area from angle weights)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3903"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0154",
+   "tests": [
+    "extra::FamMeshImplSplitNormals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corner normals equal the expected table: listed faces carry the face normal, the others are as given"
+    },
+    {
+     "id": "c2",
+     "text": "a mismatching normal table or a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3904"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0002",
+   "tests": [
+    "extra::FamMeshImplAverageNormals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corner normals equal the closed-form weighted vertex normal at listed vertices and the given normals elsewhere, for each weighting"
+    },
+    {
+     "id": "c2",
+     "text": "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3905"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0078",
+   "tests": [
+    "extra::FamMeshImplMergeNormals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corner normals equal the normalised sum of the current normals at each listed vertex and the given normals elsewhere"
+    },
+    {
+     "id": "c2",
+     "text": "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3906"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0148",
+   "tests": [
+    "extra::FamMeshImplSmoothNormalVectors"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex normals equal the closed-form rounds of blending with the neighbour mean (also factor 0 only normalising and the cases that keep a normal)"
+    },
+    {
+     "id": "c2",
+     "text": "a factor outside [0, 1] or not a number, a negative round count, a wrong number of normals or a non-finite normal component is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3907"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0072",
+   "tests": [
+    "extra::FamMeshImplLoopCut"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions (cut at the fraction from the start side) and the face geometry (centroid, vector area, corner count) equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "a fraction outside (0, 1), an edge not in the mesh or a ring that meets a triangle is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3908"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0156",
+   "tests": [
+    "extra::FamMeshImplSubdivideEdgeRing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions (evenly spaced from the start side) and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "fewer than one cut, an edge not in the mesh, an edge of three faces, a twisted ring or a ring through a triangle is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3909"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0166",
+   "tests": [
+    "extra::FamMeshImplSplitConcave"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F and the area equal the closed form (a split adds one face and one edge, the area is kept)"
+    },
+    {
+     "id": "c2",
+     "text": "the triangles share the diagonal from the reflex corner and every face tuple (centroid, vector area, corner count) equals the construction, also for turned, mirrored and clockwise quads"
+    },
+    {
+     "id": "c3",
+     "text": "a negative tolerance or a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3910"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0167",
+   "tests": [
+    "extra::FamMeshImplSplitNonPlanar"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F and the area equal the closed form (a split adds one face and one edge)"
+    },
+    {
+     "id": "c2",
+     "text": "split quads become the two triangles about the c0-c2 diagonal and every face tuple equals the construction, limits placed 0.1 percent either side of the measured angle"
+    },
+    {
+     "id": "c3",
+     "text": "a limit outside [0, 180] or a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3911"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0109",
+   "tests": [
+    "extra::FamMeshImplRelaxLoop"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F and closedness are those of the input and the area equals the area after the move"
+    },
+    {
+     "id": "c2",
+     "text": "the moved vertex positions equal the arc-length targets of the original polyline blended by the factor, and every face tuple follows"
+    },
+    {
+     "id": "c3",
+     "text": "a factor outside [0, 1], too few vertices, a repeated or out-of-range vertex or a zero-length loop is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3912"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0163",
+   "tests": [
+    "extra::FamMeshImplReverseUvs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "per-corner pairs equal the expected table exactly"
+    },
+    {
+     "id": "c2",
+     "text": "a mismatching table or a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3913"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0009",
+   "tests": [
+    "extra::FamMeshImplReverseColors"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "per-corner colours equal the expected table exactly"
+    },
+    {
+     "id": "c2",
+     "text": "a mismatching table or a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3914"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0164",
+   "tests": [
+    "extra::FamMeshImplRotateUvs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "per-corner pairs equal the expected table exactly, for steps of either sign, zero, a full turn and more"
+    },
+    {
+     "id": "c2",
+     "text": "a mismatching table or a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3915"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0010",
+   "tests": [
+    "extra::FamMeshImplRotateColors"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "per-corner colours equal the expected table exactly, for steps of either sign, zero, a full turn and more"
+    },
+    {
+     "id": "c2",
+     "text": "a mismatching table or a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+    "parity/qc/w0_p2_meshimpl_gate/normals.json",
+    "parity/qc/w0_p2_meshimpl_gate/rings.json",
+    "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3916"
+   ]
+  }
+ ]
+}

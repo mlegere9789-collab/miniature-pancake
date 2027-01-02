@@ -1,0 +1,737 @@
+{
+ "tool": "sweep_census63_table.py",
+ "file": "dino8-kernel/include/dino8/kernel/option_settings_census63.h",
+ "lines": "38-101 and the literal lines of ParseInt and ParseReal",
+ "valid": 121,
+ "killed": 120,
+ "survived": 1,
+ "compile_failed": 0,
+ "mutants": [
+  {
+   "line": 39,
+   "mutant": "\"line.curve-tangent.reverse\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 40,
+   "mutant": "\"line.four-points.infinite\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 41,
+   "mutant": "\"line.surface-normal.length\" low bound +1",
+   "status": "killed",
+   "failed_checks": 578
+  },
+  {
+   "line": 41,
+   "mutant": "\"line.surface-normal.length\" high bound -1",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 41,
+   "mutant": "\"line.surface-normal.length\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 41,
+   "mutant": "\"line.surface-normal.length\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 41,
+   "mutant": "\"line.surface-normal.length\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 42,
+   "mutant": "\"line.curve-extension.type\" last word dropped",
+   "status": "killed",
+   "failed_checks": 15
+  },
+  {
+   "line": 42,
+   "mutant": "\"line.curve-extension.type\" first word dropped",
+   "status": "killed",
+   "failed_checks": 613
+  },
+  {
+   "line": 42,
+   "mutant": "\"line.curve-extension.type\" first word changed",
+   "status": "killed",
+   "failed_checks": 613
+  },
+  {
+   "line": 42,
+   "mutant": "\"line.curve-extension.type\" default changed",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 43,
+   "mutant": "\"circle.deformable.point-count\" low bound +1",
+   "status": "killed",
+   "failed_checks": 19
+  },
+  {
+   "line": 43,
+   "mutant": "\"circle.deformable.point-count\" high bound -1",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 43,
+   "mutant": "\"circle.deformable.point-count\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 43,
+   "mutant": "\"circle.deformable.point-count\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 43,
+   "mutant": "\"circle.deformable.point-count\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 44,
+   "mutant": "\"rectangle.around-curve.aligned\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 45,
+   "mutant": "\"loft.end-points\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 46,
+   "mutant": "\"sweep1.rebuild-points\" low bound +1",
+   "status": "killed",
+   "failed_checks": 19
+  },
+  {
+   "line": 46,
+   "mutant": "\"sweep1.rebuild-points\" high bound -1",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 46,
+   "mutant": "\"sweep1.rebuild-points\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 46,
+   "mutant": "\"sweep1.rebuild-points\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 46,
+   "mutant": "\"sweep1.rebuild-points\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 47,
+   "mutant": "\"sweep1.refit-tolerance\" low bound +1",
+   "status": "killed",
+   "failed_checks": 578
+  },
+  {
+   "line": 47,
+   "mutant": "\"sweep1.refit-tolerance\" high bound -1",
+   "status": "killed",
+   "failed_checks": 11
+  },
+  {
+   "line": 47,
+   "mutant": "\"sweep1.refit-tolerance\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 47,
+   "mutant": "\"sweep1.refit-tolerance\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 47,
+   "mutant": "\"sweep1.refit-tolerance\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 48,
+   "mutant": "\"extrude.taper-corner\" last word dropped",
+   "status": "killed",
+   "failed_checks": 19
+  },
+  {
+   "line": 48,
+   "mutant": "\"extrude.taper-corner\" first word dropped",
+   "status": "killed",
+   "failed_checks": 625
+  },
+  {
+   "line": 48,
+   "mutant": "\"extrude.taper-corner\" first word changed",
+   "status": "killed",
+   "failed_checks": 625
+  },
+  {
+   "line": 48,
+   "mutant": "\"extrude.taper-corner\" default changed",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 49,
+   "mutant": "\"revolve.start-angle\" low bound +1",
+   "status": "killed",
+   "failed_checks": 591
+  },
+  {
+   "line": 49,
+   "mutant": "\"revolve.start-angle\" high bound -1",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 49,
+   "mutant": "\"revolve.start-angle\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 583
+  },
+  {
+   "line": 49,
+   "mutant": "\"revolve.start-angle\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 49,
+   "mutant": "\"revolve.start-angle\" default changed",
+   "status": "killed",
+   "failed_checks": 176
+  },
+  {
+   "line": 50,
+   "mutant": "\"revolve.end-angle\" low bound +1",
+   "status": "killed",
+   "failed_checks": 18
+  },
+  {
+   "line": 50,
+   "mutant": "\"revolve.end-angle\" high bound -1",
+   "status": "killed",
+   "failed_checks": 591
+  },
+  {
+   "line": 50,
+   "mutant": "\"revolve.end-angle\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 50,
+   "mutant": "\"revolve.end-angle\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 583
+  },
+  {
+   "line": 50,
+   "mutant": "\"revolve.end-angle\" default changed",
+   "status": "killed",
+   "failed_checks": 571
+  },
+  {
+   "line": 51,
+   "mutant": "\"revolve.deformable\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 52,
+   "mutant": "\"boolean.delete-input\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 53,
+   "mutant": "\"rebuild.delete-input\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 54,
+   "mutant": "\"rebuild.u-count\" low bound +1",
+   "status": "killed",
+   "failed_checks": 27
+  },
+  {
+   "line": 54,
+   "mutant": "\"rebuild.u-count\" high bound -1",
+   "status": "killed",
+   "failed_checks": 14
+  },
+  {
+   "line": 54,
+   "mutant": "\"rebuild.u-count\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 54,
+   "mutant": "\"rebuild.u-count\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 54,
+   "mutant": "\"rebuild.u-count\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 55,
+   "mutant": "\"rebuild.v-count\" low bound +1",
+   "status": "killed",
+   "failed_checks": 19
+  },
+  {
+   "line": 55,
+   "mutant": "\"rebuild.v-count\" high bound -1",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 55,
+   "mutant": "\"rebuild.v-count\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 55,
+   "mutant": "\"rebuild.v-count\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 55,
+   "mutant": "\"rebuild.v-count\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 56,
+   "mutant": "\"trim.extend-cutters\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 57,
+   "mutant": "\"trim.keep-original\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 58,
+   "mutant": "\"split.shrink\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 59,
+   "mutant": "\"project.delete-input\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 60,
+   "mutant": "\"pull.delete-input\" default swapped",
+   "status": "killed",
+   "failed_checks": 52
+  },
+  {
+   "line": 61,
+   "mutant": "\"contour.count\" low bound +1",
+   "status": "killed",
+   "failed_checks": 25
+  },
+  {
+   "line": 61,
+   "mutant": "\"contour.count\" high bound -1",
+   "status": "killed",
+   "failed_checks": 12
+  },
+  {
+   "line": 61,
+   "mutant": "\"contour.count\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 61,
+   "mutant": "\"contour.count\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 61,
+   "mutant": "\"contour.count\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 62,
+   "mutant": "\"menu.file.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 63,
+   "mutant": "\"menu.edit.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 64,
+   "mutant": "\"menu.view.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 65,
+   "mutant": "\"menu.surface.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 66,
+   "mutant": "\"menu.solid.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 67,
+   "mutant": "\"menu.dimension.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 68,
+   "mutant": "\"menu.transform.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 69,
+   "mutant": "\"menu.tools.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 70,
+   "mutant": "\"menu.analyze.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 78
+  },
+  {
+   "line": 71,
+   "mutant": "\"submenu.edit-select-objects.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 72,
+   "mutant": "\"submenu.edit-visibility.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 73,
+   "mutant": "\"submenu.edit-control-points.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 74,
+   "mutant": "\"submenu.curve-free-form.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 75,
+   "mutant": "\"submenu.curve-line.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 76,
+   "mutant": "\"submenu.curve-arc.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 77,
+   "mutant": "\"submenu.curve-circle.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 78,
+   "mutant": "\"submenu.curve-ellipse.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 79,
+   "mutant": "\"submenu.curve-rectangle.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 80,
+   "mutant": "\"submenu.curve-polygon.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 81,
+   "mutant": "\"submenu.curve-from-objects.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 82,
+   "mutant": "\"submenu.curve-edit-tools.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 83,
+   "mutant": "\"submenu.curve-point-objects.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 84,
+   "mutant": "\"submenu.surface-extrude-curve.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 85,
+   "mutant": "\"submenu.solid-box.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 86,
+   "mutant": "\"submenu.transform-array.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 99
+  },
+  {
+   "line": 87,
+   "mutant": "\"panel.library.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 57
+  },
+  {
+   "line": 88,
+   "mutant": "\"panel.properties-object.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 57
+  },
+  {
+   "line": 89,
+   "mutant": "\"toolbar.standard.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 90,
+   "mutant": "\"toolbar.main1.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 91,
+   "mutant": "\"toolbar.main2.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 92,
+   "mutant": "\"toolbar.viewport-layout.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 93,
+   "mutant": "\"toolbar.visibility.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 94,
+   "mutant": "\"toolbar.transform.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 95,
+   "mutant": "\"toolbar.curve-tools.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 96,
+   "mutant": "\"toolbar.surface-tools.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 97,
+   "mutant": "\"toolbar.solid-tools.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 98,
+   "mutant": "\"toolbar.subd-tools.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 99,
+   "mutant": "\"toolbar.mesh-tools.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 100,
+   "mutant": "\"toolbar.render-tools.visible\" default swapped",
+   "status": "killed",
+   "failed_checks": 87
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set without E",
+   "status": "killed",
+   "failed_checks": 40
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set without e",
+   "status": "killed",
+   "failed_checks": 40
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set without +",
+   "status": "killed",
+   "failed_checks": 80
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set without -",
+   "status": "killed",
+   "failed_checks": 26
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set without .",
+   "status": "killed",
+   "failed_checks": 712
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set without 9",
+   "status": "killed",
+   "failed_checks": 92
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set with x",
+   "status": "killed",
+   "failed_checks": 20
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set with a space",
+   "status": "killed",
+   "failed_checks": 20
+  },
+  {
+   "line": 136,
+   "mutant": "ParseReal character set with a comma",
+   "status": "survived",
+   "failed_checks": 0
+  },
+  {
+   "line": 123,
+   "mutant": "ParseInt digit limit 10",
+   "status": "killed",
+   "failed_checks": 30
+  },
+  {
+   "line": 123,
+   "mutant": "ParseInt digit limit 8",
+   "status": "killed",
+   "failed_checks": 31
+  },
+  {
+   "line": 123,
+   "mutant": "ParseInt no digit limit",
+   "status": "killed",
+   "failed_checks": 30
+  },
+  {
+   "line": 123,
+   "mutant": "ParseInt accepts empty digits",
+   "status": "killed",
+   "failed_checks": 2
+  },
+  {
+   "line": 123,
+   "mutant": "ParseInt needs two digits",
+   "status": "killed",
+   "failed_checks": 738
+  },
+  {
+   "line": 126,
+   "mutant": "ParseInt digit class without 9",
+   "status": "killed",
+   "failed_checks": 41
+  },
+  {
+   "line": 126,
+   "mutant": "ParseInt digit class without 0",
+   "status": "killed",
+   "failed_checks": 710
+  },
+  {
+   "line": 122,
+   "mutant": "ParseInt sign letter plus",
+   "status": "killed",
+   "failed_checks": 7
+  }
+ ]
+}

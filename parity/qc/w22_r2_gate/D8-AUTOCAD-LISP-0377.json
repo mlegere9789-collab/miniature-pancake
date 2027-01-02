@@ -1,0 +1,530 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0377WriteLine",
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:2933-2947"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "f331eac008a16a1a89146c9d4a448a9b9ea659b9",
+ "seed": "2",
+ "executed_line_count": 12,
+ "candidate_mutants": 37,
+ "baseline": {
+  "extra::Sq8ScriptLisp0377WriteLine": {
+   "seconds": 0.02,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0377WriteLine"
+   ]
+  },
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+   ]
+  }
+ },
+ "mutants_tried": 16,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 4,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2934,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"write-line\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"write-line\", a, 0, 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2934,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"write-line\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"write-line\", a, -1, 2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: too few arguments to write-line]",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2935,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::string& text = NeedStr(\"write-line\", a[0]);",
+   "mutated": "      const std::string& text = NeedStr(\"write-line\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument type: stringp: #<file \"/tmp/d8_sq8_script_wl_5669132183868/drawing/out.txt\"> in write-line]",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2936,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a.size() == 2) {",
+   "mutated": "      if (a.size() == 3) {",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2936,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a.size() == 2) {",
+   "mutated": "      if (!(a.size() == 2)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2937,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+   "mutated": "        if (a[1].t != Value::T::File || in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_wl_5868243277709/drawing/out.txt\"> in write-line]",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2938,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        OpenFile& f = *in.files_[a[1].i];",
+   "mutated": "        OpenFile& f = *in.files_[a[2].i];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2938,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        OpenFile& f = *in.files_[a[1].i];",
+   "mutated": "        OpenFile& f = *in.files_[a[0].i];",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2939,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        if (!f.writable) Fail(\"bad argument: the file is not open for writing in write-line\");",
+   "mutated": "        if (f.writable) Fail(\"bad argument: the file is not open for writing in write-line\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument: the file is not open for writing in write-line]",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2940,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        std::fwrite(text.data(), 1, text.size(), f.fp);",
+   "mutated": "        std::fwrite(text.data(), -1, text.size(), f.fp);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2940,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        std::fwrite(text.data(), 1, text.size(), f.fp);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2941,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        std::fputc('\\n', f.fp);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2943,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        in.Emit(text + \"\\n\");",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: without a file the text goes to the screen as one line",
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2937,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" - Interp::Format(a[1], true) + \" in write-line\");",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2937:127: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [53]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2943,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "        in.Emit(text - \"\\n\");",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2943:22: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2945,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2945:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 3
+  }
+ },
+ "seconds": {
+  "wall_total": 787.3,
+  "per_mutant_wall": 49.2,
+  "per_mutant_worker_mean": 49.2,
+  "build_mean": 49.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2934,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      NeedArgs(\"write-line\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"write-line\", a, 0, 2);",
+   "build_seconds": 62.12,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 62.16
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2934,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      NeedArgs(\"write-line\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"write-line\", a, -1, 2);",
+   "build_seconds": 58.04,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: too few arguments to write-line]",
+   "test_seconds": 0.04,
+   "seconds": 58.14
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2935,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string& text = NeedStr(\"write-line\", a[0]);",
+   "mutated": "      const std::string& text = NeedStr(\"write-line\", a[1]);",
+   "build_seconds": 58.37,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument type: stringp: #<file \"/tmp/d8_sq8_script_wl_5669132183868/drawing/out.txt\"> in write-line]",
+   "test_seconds": 0.02,
+   "seconds": 58.44
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2936,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      if (a.size() == 2) {",
+   "mutated": "      if (a.size() == 3) {",
+   "build_seconds": 58.24,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "test_seconds": 0.02,
+   "seconds": 58.32
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2936,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (a.size() == 2) {",
+   "mutated": "      if (!(a.size() == 2)) {",
+   "build_seconds": 68.23,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "test_seconds": 0.03,
+   "seconds": 68.29
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2937,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+   "mutated": "        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" - Interp::Format(a[1], true) + \" in write-line\");",
+   "build_seconds": 10.43,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2937:127: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [53]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 10.46
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2937,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+   "mutated": "        if (a[1].t != Value::T::File || in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+   "build_seconds": 61.99,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_wl_5868243277709/drawing/out.txt\"> in write-line]",
+   "test_seconds": 0.01,
+   "seconds": 62.03
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2938,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "        OpenFile& f = *in.files_[a[1].i];",
+   "mutated": "        OpenFile& f = *in.files_[a[2].i];",
+   "build_seconds": 52.91,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 52.94
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2938,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "        OpenFile& f = *in.files_[a[1].i];",
+   "mutated": "        OpenFile& f = *in.files_[a[0].i];",
+   "build_seconds": 50.31,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 50.36
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2939,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!f.writable) Fail(\"bad argument: the file is not open for writing in write-line\");",
+   "mutated": "        if (f.writable) Fail(\"bad argument: the file is not open for writing in write-line\");",
+   "build_seconds": 55.07,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument: the file is not open for writing in write-line]",
+   "test_seconds": 0.03,
+   "seconds": 55.16
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2940,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "        std::fwrite(text.data(), 1, text.size(), f.fp);",
+   "mutated": "        std::fwrite(text.data(), -1, text.size(), f.fp);",
+   "build_seconds": 53.76,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "test_seconds": 0.02,
+   "seconds": 53.81
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2940,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        std::fwrite(text.data(), 1, text.size(), f.fp);",
+   "mutated": "        ;",
+   "build_seconds": 64.99,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "test_seconds": 0.02,
+   "seconds": 65.04
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2941,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        std::fputc('\\n', f.fp);",
+   "mutated": "        ;",
+   "build_seconds": 62.89,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted",
+   "test_seconds": 0.03,
+   "seconds": 62.97
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2943,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "        in.Emit(text + \"\\n\");",
+   "mutated": "        in.Emit(text - \"\\n\");",
+   "build_seconds": 8.33,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2943:22: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 8.36
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2943,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        in.Emit(text + \"\\n\");",
+   "mutated": "        ;",
+   "build_seconds": 53.35,
+   "killed_by": "extra::Sq8ScriptLisp0377WriteLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0377: without a file the text goes to the screen as one line",
+   "test_seconds": 0.01,
+   "seconds": 53.38
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2945,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#140}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return a[0];",
+   "mutated": "      return {};",
+   "build_seconds": 7.38,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2945:15: error: returning initializer list",
+   "seconds": 7.41
+  }
+ ]
+}

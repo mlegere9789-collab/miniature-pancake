@@ -1,0 +1,79 @@
+{
+ "row": "D8-ENSCAPE-MATERIAL-0016",
+ "tests": "Sq26OutscapeTiledTexturesShowNoSeamForSeamlessImages",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h",
+ "own_mutants": 10,
+ "own_killed": 10,
+ "results": [
+  {
+   "desc": "repeat uses clamp index",
+   "old": "if (wrap == TextureWrap::Repeat) return static_cast<int>(((i % n) + n) % n);",
+   "new": "if (wrap == TextureWrap::Repeat) return static_cast<int>(std::min<long long>(std::max<long long>(i, 0), n - 1));",
+   "status": "killed",
+   "by": "FAILED: Repeat reads 1.5 at the seam (the mean of the last and the first texel)"
+  },
+  {
+   "desc": "repeat negative modulo wrong",
+   "old": "return static_cast<int>(((i % n) + n) % n);",
+   "new": "return static_cast<int>(i % n < 0 ? 0 : i % n);",
+   "status": "killed",
+   "by": "FAILED: Repeat reads 1.5 at the seam (the mean of the last and the first texel)"
+  },
+  {
+   "desc": "mirror period n",
+   "old": "const long long period = 2LL * n;",
+   "new": "const long long period = 1LL * n;",
+   "status": "killed",
+   "by": "FAILED: Mirror reads 0 at u = 0 and 3 at u = 1"
+  },
+  {
+   "desc": "mirror reflection off by one",
+   "old": "return static_cast<int>(m < n ? m : period - 1 - m);",
+   "new": "return static_cast<int>(m < n ? m : period - m);",
+   "status": "killed",
+   "by": "FAILED: Mirror reads 0 at u = 0 and 3 at u = 1"
+  },
+  {
+   "desc": "texel centres at the corner",
+   "old": "const double fx = u * width - 0.5, fy = v * height - 0.5;",
+   "new": "const double fx = u * width, fy = v * height;",
+   "status": "killed",
+   "by": "FAILED: texel centres read their values and the midpoint between the first two reads 0.5"
+  },
+  {
+   "desc": "x weight inverted",
+   "old": "(t(x0, y0) * (1 - ax) + t(x0 + 1, y0) * ax) * (1 - ay)",
+   "new": "(t(x0, y0) * ax + t(x0 + 1, y0) * (1 - ax)) * (1 - ay)",
+   "status": "killed",
+   "by": "FAILED: texel centres read their values and the midpoint between the first two reads 0.5"
+  },
+  {
+   "desc": "y weight inverted",
+   "old": "+ (t(x0, y0 + 1) * (1 - ax) + t(x0 + 1, y0 + 1) * ax) * ay;",
+   "new": "+ (t(x0, y0 + 1) * (1 - ax) + t(x0 + 1, y0 + 1) * ax) * (1 - ay);",
+   "status": "killed",
+   "by": "FAILED: texel centres read their values and the midpoint between the first two reads 0.5"
+  },
+  {
+   "desc": "row and column swapped",
+   "old": "texels[static_cast<size_t>(index(y, height)) * width + static_cast<size_t>(index(x, width))]",
+   "new": "texels[static_cast<size_t>(index(x, width)) * height + static_cast<size_t>(index(y, height))]",
+   "status": "killed",
+   "by": "FAILED: the vertical seam under Repeat reads the mean of the two rows (1), under Clamp the edge row (0)"
+  },
+  {
+   "desc": "wrong size accepted",
+   "old": "texels.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return 0.0;",
+   "new": "false) return 0.0;",
+   "status": "killed",
+   "by": "FAILED: a texture of the wrong size reads 0"
+  },
+  {
+   "desc": "clamp lower index",
+   "old": "return static_cast<int>(std::min<long long>(std::max<long long>(i, 0), n - 1));",
+   "new": "return static_cast<int>(std::min<long long>(std::max<long long>(i, 1), n - 1));",
+   "status": "killed",
+   "by": "FAILED: Clamp reads 0 at u = 0 and 3 at u = 1"
+  }
+ ]
+}

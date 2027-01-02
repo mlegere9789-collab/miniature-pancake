@@ -1,0 +1,423 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowClampLimitsAValueToARange"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq15Flow.cpp:331-347"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp"
+ ],
+ "commit": "e86abe67dbff31695960dc97deeadb243e64790b",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 32,
+ "baseline": {
+  "extra::Sq15FlowClampLimitsAValueToARange": {
+   "seconds": 0.01,
+   "checks_ok": 35,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowClampLimitsAValueToARange"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 339,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double v = c.Num(0), lo = c.Num(1), hi = c.Num(2);",
+   "mutated": "      const double v = c.Num(0), lo = c.Num(-1), hi = c.Num(2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [-7.5, -2, 4] type 0: [-2] (got [0])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 339,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double v = c.Num(0), lo = c.Num(1), hi = c.Num(2);",
+   "mutated": "      const double v = c.Num(0), lo = c.Num(0), hi = c.Num(2);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [-5, 0, 1] type 0: [0] (got [-5])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 340,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int type = c.Int(3, 0);",
+   "mutated": "      const int type = c.Int(4, 0);",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [1])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 340,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const int type = c.Int(3, 0);",
+   "mutated": "      const int type = c.Int(-3, 0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [1])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 341,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(v) || std::isnan(lo) || std::isnan(hi)) { c.Fail(\"Clamp needs numbers, not NaN\"); return; }",
+   "mutated": "      if (std::isnan(v) || std::isnan(lo) && std::isnan(hi)) { c.Fail(\"Clamp needs numbers, not NaN\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a NaN on input 1 is flagged, no output",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 341,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (std::isnan(v) || std::isnan(lo) || std::isnan(hi)) { c.Fail(\"Clamp needs numbers, not NaN\"); return; }",
+   "mutated": "      if (!(std::isnan(v) || std::isnan(lo) || std::isnan(hi))) { c.Fail(\"Clamp needs numbers, not NaN\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [5, 0, 1] type 0: [1] (got [nan])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 342,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (type != 0 && type != 1) { c.Fail(\"Clamp Type must be 0 (Min Max) or 1 (Range)\"); return; }",
+   "mutated": "      if (type != 0 && type != 2) { c.Fail(\"Clamp Type must be 0 (Min Max) or 1 (Range)\"); return; }",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [nan])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 342,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (type != 0 && type != 1) { c.Fail(\"Clamp Type must be 0 (Min Max) or 1 (Range)\"); return; }",
+   "mutated": "      if (type != 0 && type != -1) { c.Fail(\"Clamp Type must be 0 (Min Max) or 1 (Range)\"); return; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [nan])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 343,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double a = type == 1 ? std::min(lo, hi) : lo, b = type == 1 ? std::max(lo, hi) : hi;",
+   "mutated": "      const double a = type == 1 ? std::min(lo, hi) : lo, b = type == -1 ? std::max(lo, hi) : hi;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [1])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 343,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double a = type == 1 ? std::min(lo, hi) : lo, b = type == 1 ? std::max(lo, hi) : hi;",
+   "mutated": "      const double a = type == 2 ? std::min(lo, hi) : lo, b = type == 1 ? std::max(lo, hi) : hi;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [3])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 344,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(std::min(std::max(v, a), b)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [5, 0, 1] type 0: [1] (got [nan])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 344,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(std::min(std::max(v, a), b)));",
+   "mutated": "      c.Out(1, Value::Number(std::min(std::max(v, a), b)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [5, 0, 1] type 0: [1] (got [nan])",
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp :: dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 116.7,
+  "per_mutant_wall": 9.7,
+  "per_mutant_worker_mean": 9.7,
+  "build_mean": 9.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 339,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const double v = c.Num(0), lo = c.Num(1), hi = c.Num(2);",
+   "mutated": "      const double v = c.Num(0), lo = c.Num(-1), hi = c.Num(2);",
+   "build_seconds": 10.1,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [-7.5, -2, 4] type 0: [-2] (got [0])",
+   "test_seconds": 0.01,
+   "seconds": 10.13
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 339,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const double v = c.Num(0), lo = c.Num(1), hi = c.Num(2);",
+   "mutated": "      const double v = c.Num(0), lo = c.Num(0), hi = c.Num(2);",
+   "build_seconds": 9.34,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [-5, 0, 1] type 0: [0] (got [-5])",
+   "test_seconds": 0.02,
+   "seconds": 9.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 340,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "      const int type = c.Int(3, 0);",
+   "mutated": "      const int type = c.Int(4, 0);",
+   "build_seconds": 9.13,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [1])",
+   "test_seconds": 0.01,
+   "seconds": 9.17
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 340,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "      const int type = c.Int(3, 0);",
+   "mutated": "      const int type = c.Int(-3, 0);",
+   "build_seconds": 10.22,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [1])",
+   "test_seconds": 0.01,
+   "seconds": 10.25
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 341,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (std::isnan(v) || std::isnan(lo) || std::isnan(hi)) { c.Fail(\"Clamp needs numbers, not NaN\"); return; }",
+   "mutated": "      if (std::isnan(v) || std::isnan(lo) && std::isnan(hi)) { c.Fail(\"Clamp needs numbers, not NaN\"); return; }",
+   "build_seconds": 9.83,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a NaN on input 1 is flagged, no output",
+   "test_seconds": 0.01,
+   "seconds": 9.86
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 341,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (std::isnan(v) || std::isnan(lo) || std::isnan(hi)) { c.Fail(\"Clamp needs numbers, not NaN\"); return; }",
+   "mutated": "      if (!(std::isnan(v) || std::isnan(lo) || std::isnan(hi))) { c.Fail(\"Clamp needs numbers, not NaN\"); return; }",
+   "build_seconds": 11.27,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [5, 0, 1] type 0: [1] (got [nan])",
+   "test_seconds": 0.01,
+   "seconds": 11.31
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 342,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      if (type != 0 && type != 1) { c.Fail(\"Clamp Type must be 0 (Min Max) or 1 (Range)\"); return; }",
+   "mutated": "      if (type != 0 && type != 2) { c.Fail(\"Clamp Type must be 0 (Min Max) or 1 (Range)\"); return; }",
+   "build_seconds": 9.23,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [nan])",
+   "test_seconds": 0.01,
+   "seconds": 9.26
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 342,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      if (type != 0 && type != 1) { c.Fail(\"Clamp Type must be 0 (Min Max) or 1 (Range)\"); return; }",
+   "mutated": "      if (type != 0 && type != -1) { c.Fail(\"Clamp Type must be 0 (Min Max) or 1 (Range)\"); return; }",
+   "build_seconds": 10.02,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [nan])",
+   "test_seconds": 0.01,
+   "seconds": 10.06
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 343,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const double a = type == 1 ? std::min(lo, hi) : lo, b = type == 1 ? std::max(lo, hi) : hi;",
+   "mutated": "      const double a = type == 1 ? std::min(lo, hi) : lo, b = type == -1 ? std::max(lo, hi) : hi;",
+   "build_seconds": 10.02,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [1])",
+   "test_seconds": 0.01,
+   "seconds": 10.06
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 343,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const double a = type == 1 ? std::min(lo, hi) : lo, b = type == 1 ? std::max(lo, hi) : hi;",
+   "mutated": "      const double a = type == 2 ? std::min(lo, hi) : lo, b = type == 1 ? std::max(lo, hi) : hi;",
+   "build_seconds": 9.84,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [2, 3, 1] type 1: [2] (got [3])",
+   "test_seconds": 0.02,
+   "seconds": 9.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 344,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Number(std::min(std::max(v, a), b)));",
+   "mutated": "      ;",
+   "build_seconds": 9.05,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [5, 0, 1] type 0: [1] (got [nan])",
+   "test_seconds": 0.01,
+   "seconds": 9.07
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 344,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Number(std::min(std::max(v, a), b)));",
+   "mutated": "      c.Out(1, Value::Number(std::min(std::max(v, a), b)));",
+   "build_seconds": 8.26,
+   "killed_by": "extra::Sq15FlowClampLimitsAValueToARange",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Clamp [5, 0, 1] type 0: [1] (got [nan])",
+   "test_seconds": 0.02,
+   "seconds": 8.3
+  }
+ ]
+}

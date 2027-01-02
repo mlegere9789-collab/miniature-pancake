@@ -1,0 +1,19 @@
+{
+ "row": "D8-AUTOCAD-PLOT-0043",
+ "tests": [
+  "extra::Sq14TifoutSelectedAndAll"
+ ],
+ "group_gate": "grp_plot.json",
+ "group_commit": "1067741c31562e82294cbefae893d32e264499a6",
+ "group_seed": "1",
+ "group_max": 30,
+ "group_tried": 31,
+ "group_killed": 29,
+ "group_survived": 1,
+ "group_kill_rate": 0.9667,
+ "worktrees_clean": true,
+ "row_mutants": 6,
+ "row_killed": 6,
+ "row_survivors": [],
+ "note": "counts are the group gate mutants on lines the row test executes; a mutant counts as killed when any test of the group failed"
+}

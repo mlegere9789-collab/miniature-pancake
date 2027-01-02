@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 56,
+"original": "MkWhole(\"sysvar.treedepth\", 3020, -32767, 32767),",
+"mutated": "MkWhole(\"sysvar.treedepth\", 3021, -32767, 32767),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 56,
+"original": "MkWhole(\"sysvar.treedepth\", 3020, -32767, 32767),",
+"mutated": "MkWhole(\"sysvar.treedepthx\", 3020, -32767, 32767),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 56,
+"original": "MkWhole(\"sysvar.treedepth\", 3020, -32767, 32767),",
+"mutated": "MkWhole(\"sysvar.treedepth\", 3020, -32766, 32767),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 56,
+"original": "MkWhole(\"sysvar.treedepth\", 3020, -32767, 32767),",
+"mutated": "MkWhole(\"sysvar.treedepth\", 3020, -32768, 32767),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 56,
+"original": "MkWhole(\"sysvar.treedepth\", 3020, -32767, 32767),",
+"mutated": "MkWhole(\"sysvar.treedepth\", 3020, -32767, 32768),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 56,
+"original": "MkWhole(\"sysvar.treedepth\", 3020, -32767, 32767),",
+"mutated": "MkWhole(\"sysvar.treedepth\", 3020, -32767, 32766),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

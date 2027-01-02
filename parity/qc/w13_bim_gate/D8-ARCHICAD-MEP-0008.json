@@ -1,0 +1,603 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13DuctResizeToLimits"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "e2de388e4f734d3925d1ca936b5850bb7a6107d3",
+ "seed": "1",
+ "executed_line_count": 44,
+ "candidate_mutants": 112,
+ "baseline": {
+  "extra::Sq13DuctResizeToLimits": {
+   "seconds": 0.01,
+   "checks_ok": 21,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13DuctResizeToLimits"
+   ]
+  }
+ },
+ "mutants_tried": 40,
+ "killed": 38,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.95,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 188,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    r.changed = std::fabs(d - current) > 1e-9;",
+   "mutated": "    r.changed = std::fabs(d - current) > 1e-6;",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 203,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    if (!(w > 0) || w < wMin || w > wMax) continue;",
+   "mutated": "    if (!(w > 0) && w < wMin || w > wMax) continue;",
+   "operator": "logical",
+   "desc": "|| -> &&"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 177,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "  r.diameter = current;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: no size within the diameter limit keeps the duct and reports it",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 179,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "  std::sort(s.begin(), s.end());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: without a minimum velocity 0.05 m3/s takes 0.125 m (4.0744 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 182,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) continue;",
+   "mutated": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: the minimum diameter 0.5 is respected (2.5465 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 182,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    if (!(d > 0) || d < lim.dMin || d > lim.dMax) continue;",
+   "mutated": "    if ((d > 0) || d < lim.dMin || d > lim.dMax) continue;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: 0.5 m3/s at 2-6 m/s needs 0.4 m (3.9789 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 183,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    const double v = 4.0 * q / (kPi * d * d);",
+   "mutated": "    const double v = 8.0 * q / (kPi * d * d);",
+   "operator": "literal-float",
+   "desc": "4.0 -> 8.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: 0.5 m3/s at 2-6 m/s needs 0.4 m (3.9789 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 183,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    const double v = 4.0 * q / (kPi * d * d);",
+   "mutated": "    const double v = 4.0 / q / (kPi * d * d);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: 0.5 m3/s at 2-6 m/s needs 0.4 m (3.9789 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 184,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    if (v > lim.vMax * (1.0 + 1e-12) || v < lim.vMin * (1.0 - 1e-12)) continue;",
+   "mutated": "    if (v > lim.vMax * (1.0 + 1e-12) || v <= lim.vMin * (1.0 - 1e-12)) continue;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: no flow takes the smallest positive size, never a zero or negative one",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 184,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    if (v > lim.vMax * (1.0 + 1e-12) || v < lim.vMin * (1.0 - 1e-12)) continue;",
+   "mutated": "    if (v > lim.vMax * (1.0 + 1e-12) || v < lim.vMin * (-1.0 - 1e-12)) continue;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: no size gives 5 to 6 m/s for 0.05 m3/s",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 185,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    r.feasible = true;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: 0.5 m3/s at 2-6 m/s needs 0.4 m (3.9789 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 185,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    r.feasible = true;",
+   "mutated": "    r.feasible = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: 0.5 m3/s at 2-6 m/s needs 0.4 m (3.9789 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 186,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    r.diameter = d;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: 0.5 m3/s at 2-6 m/s needs 0.4 m (3.9789 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 187,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    r.velocity = v;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: 0.5 m3/s at 2-6 m/s needs 0.4 m (3.9789 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 188,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    r.changed = std::fabs(d - current) > 1e-9;",
+   "mutated": "    r.changed = std::fabs(d + current) > 1e-9;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: a duct that already fits is not changed",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 189,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: 0.5 m3/s at 2-6 m/s needs 0.4 m (3.9789 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 191,
+   "function": "dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize duct: no size within the diameter limit keeps the duct and reports it",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 197,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "  r.width = width;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: a width limit that no size can meet leaves the duct",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 198,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "  r.height = std::min(std::max(height, hMin), hMax);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 200,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "  std::sort(s.begin(), s.end());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: a height above the limit is clamped to 0.4 and the width 0.3 follows",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 203,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    if (!(w > 0) || w < wMin || w > wMax) continue;",
+   "mutated": "    if (!(!(w > 0) || w < wMin || w > wMax)) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 204,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    const double v = q / (w * r.height);",
+   "mutated": "    const double v = q * (w * r.height);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 204,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    const double v = q / (w * r.height);",
+   "mutated": "    const double v = q / (w / r.height);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 205,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    if (v > vMax * (1.0 + 1e-12) || v < vMin * (1.0 - 1e-12)) continue;",
+   "mutated": "    if (v > vMax * (-1.0 + 1e-12) || v < vMin * (1.0 - 1e-12)) continue;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 205,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    if (v > vMax * (1.0 + 1e-12) || v < vMin * (1.0 - 1e-12)) continue;",
+   "mutated": "    if (v > vMax * (1.0 + 1e-12) || v < vMin * (0.0 - 1e-12)) continue;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: a velocity range above what the narrowest width gives (10 m/s) is infeasible",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 206,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    r.feasible = true;",
+   "mutated": "    r.feasible = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 206,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    r.feasible = true;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 207,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    r.width = w;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 208,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    r.velocity = v;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 209,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "    break;",
+   "mutated": "    continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: a height above the limit is clamped to 0.4 and the width 0.3 follows",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 211,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "  r.changed = r.feasible && (std::fabs(r.width - width) > 1e-9 || std::fabs(r.height - height) > 1e-9);",
+   "mutated": "  r.changed = r.feasible || (std::fabs(r.width - width) > 1e-9 || std::fabs(r.height - height) > 1e-9);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: a fitting duct is unchanged",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 211,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "  r.changed = r.feasible && (std::fabs(r.width - width) > 1e-9 || std::fabs(r.height - height) > 1e-9);",
+   "mutated": "  r.changed = r.feasible && (std::fabs(r.width - width) < 1e-9 || std::fabs(r.height - height) > 1e-9);",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 212,
+   "function": "dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize rectangular duct: 0.6 m3/s at height 0.3 needs width 0.4 (exactly 5 m/s)",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 218,
+   "function": "dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 1; i < n; ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize route: one of four ducts changes, the report says so",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 218,
+   "function": "dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 0; i <= n; ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize route: one of four ducts changes, the report says so",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 220,
+   "function": "dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    out.elements.push_back(r);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize route: one of four ducts changes, the report says so",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 221,
+   "function": "dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    if (r.changed) out.anyChanged = true;",
+   "mutated": "    if (!(r.changed)) out.anyChanged = true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize route: routes that already fit report no change",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 221,
+   "function": "dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    if (r.changed) out.anyChanged = true;",
+   "mutated": "    if (r.changed) out.anyChanged = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize route: one of four ducts changes, the report says so",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 222,
+   "function": "dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "    if (!r.feasible) ++out.infeasible;",
+   "mutated": "    if (r.feasible) ++out.infeasible;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize route: one of four ducts changes, the report says so",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 224,
+   "function": "dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: resize route: one of four ducts changes, the report says so",
+   "killed_by": "extra::Sq13DuctResizeToLimits"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ResizeRound(double, double, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)": {
+   "killed": 15,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ResizeRect(double, double, double, std::vector<double, std::allocator<double> > const&, double, double, double, double, double, double)": {
+   "killed": 16,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ResizeRoute(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, dino8::kernel::sq13bim::SizeLimits const&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 129.2,
+  "per_mutant_wall": 3.2,
+  "per_mutant_worker_mean": 3.2,
+  "build_mean": 3.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

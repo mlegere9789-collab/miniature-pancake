@@ -1,0 +1,433 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23UxViewLockToTheActiveObject"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/ux_sq23.cpp:240-245,252-259"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_sq23.cpp"
+ ],
+ "commit": "f2384cb42c9c0d46d9407512d108716ef5121b7d",
+ "seed": "1",
+ "executed_line_count": 11,
+ "candidate_mutants": 19,
+ "baseline": {
+  "extra::Sq23UxViewLockToTheActiveObject": {
+   "seconds": 0.02,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23UxViewLockToTheActiveObject"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 241,
+   "function": "dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)",
+   "original": "  if (!active_id) return false;",
+   "mutated": "  if (!active_id) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: with no active object the lock is refused and the view does not follow",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 241,
+   "function": "dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)",
+   "original": "  if (!active_id) return false;",
+   "mutated": "  if (active_id) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: with no active object the lock is refused and the view does not follow",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 242,
+   "function": "dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)",
+   "original": "  locked_ = active_id;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: locking to the active object 7",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 243,
+   "function": "dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: locking to the active object 7",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 253,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "original": "  if (!locked_ || *locked_ != object_id || !Finite3(from) || !Finite3(to)) return v;",
+   "mutated": "  if (!locked_ || *locked_ != object_id || !Finite3(from) && !Finite3(to)) return v;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point that is not finite does not move the view",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 253,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "original": "  if (!locked_ || *locked_ != object_id || !Finite3(from) || !Finite3(to)) return v;",
+   "mutated": "  if (!locked_ || *locked_ != object_id || Finite3(from) || !Finite3(to)) return v;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 254,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "original": "  const Vector3d d = to - from;",
+   "mutated": "  const Vector3d d = to + from;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 256,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "original": "  r.eye = v.eye + d;",
+   "mutated": "  r.eye = v.eye - d;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 256,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "original": "  r.eye = v.eye + d;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 257,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "original": "  r.target = v.target + d;",
+   "mutated": "  r.target = v.target - d;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 257,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "original": "  r.target = v.target + d;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 258,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_sq23.cpp :: dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_sq23.cpp :: dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 95.2,
+  "per_mutant_wall": 7.9,
+  "per_mutant_worker_mean": 7.9,
+  "build_mean": 7.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 241,
+   "function": "dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!active_id) return false;",
+   "mutated": "  if (!active_id) return true;",
+   "build_seconds": 8.75,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: with no active object the lock is refused and the view does not follow",
+   "test_seconds": 0.01,
+   "seconds": 8.81
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 241,
+   "function": "dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!active_id) return false;",
+   "mutated": "  if (active_id) return false;",
+   "build_seconds": 7.51,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: with no active object the lock is refused and the view does not follow",
+   "test_seconds": 0.02,
+   "seconds": 7.55
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 242,
+   "function": "dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  locked_ = active_id;",
+   "mutated": "  ;",
+   "build_seconds": 7.34,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: locking to the active object 7",
+   "test_seconds": 0.03,
+   "seconds": 7.4
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 243,
+   "function": "dino8::kernel::ux::ViewLock::LockToActive(std::optional<int>)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 9.29,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: locking to the active object 7",
+   "test_seconds": 0.01,
+   "seconds": 9.34
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 253,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!locked_ || *locked_ != object_id || !Finite3(from) || !Finite3(to)) return v;",
+   "mutated": "  if (!locked_ || *locked_ != object_id || !Finite3(from) && !Finite3(to)) return v;",
+   "build_seconds": 8.83,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a point that is not finite does not move the view",
+   "test_seconds": 0.02,
+   "seconds": 8.88
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 253,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!locked_ || *locked_ != object_id || !Finite3(from) || !Finite3(to)) return v;",
+   "mutated": "  if (!locked_ || *locked_ != object_id || Finite3(from) || !Finite3(to)) return v;",
+   "build_seconds": 7.56,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "test_seconds": 0.01,
+   "seconds": 7.59
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 254,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const Vector3d d = to - from;",
+   "mutated": "  const Vector3d d = to + from;",
+   "build_seconds": 6.44,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "test_seconds": 0.02,
+   "seconds": 6.49
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 256,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  r.eye = v.eye + d;",
+   "mutated": "  r.eye = v.eye - d;",
+   "build_seconds": 7.68,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "test_seconds": 0.02,
+   "seconds": 7.72
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 256,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.eye = v.eye + d;",
+   "mutated": "  ;",
+   "build_seconds": 7.19,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "test_seconds": 0.02,
+   "seconds": 7.24
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 257,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  r.target = v.target + d;",
+   "mutated": "  r.target = v.target - d;",
+   "build_seconds": 8.79,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "test_seconds": 0.02,
+   "seconds": 8.82
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 257,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.target = v.target + d;",
+   "mutated": "  ;",
+   "build_seconds": 7.99,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "test_seconds": 0.01,
+   "seconds": 8.04
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 258,
+   "function": "dino8::kernel::ux::ViewLock::Follow(dino8::kernel::ux::ViewCamera const&, int, ON_3dPoint, ON_3dPoint) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 7.21,
+   "killed_by": "extra::Sq23UxViewLockToTheActiveObject",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the view follows object 7 by (3, 4, 0): eye (13, 14, 5), target (7, 6, 1), up and fov stay",
+   "test_seconds": 0.01,
+   "seconds": 7.25
+  }
+ ]
+}

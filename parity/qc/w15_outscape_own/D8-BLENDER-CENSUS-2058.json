@@ -1,0 +1,58 @@
+{
+ "row": "D8-BLENDER-CENSUS-2058",
+ "tests": "Sq26OutscapeVectorscopePlotsBt709Chroma",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+ "own_mutants": 7,
+ "own_killed": 7,
+ "results": [
+  {
+   "desc": "swap the Cb and Cr divisors",
+   "old": "return {(b - y) / 1.8556, (r - y) / 1.5748};",
+   "new": "return {(b - y) / 1.5748, (r - y) / 1.8556};",
+   "status": "killed",
+   "by": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)"
+  },
+  {
+   "desc": "use the BT.601 luma weights",
+   "old": "const double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;",
+   "new": "const double y = 0.299 * r + 0.587 * g + 0.114 * b;",
+   "status": "killed",
+   "by": "FAILED: red sits at (-0.2126 / 1.8556, 0.5)"
+  },
+  {
+   "desc": "plot Cr upwards from the bottom row",
+   "old": "std::floor((0.5 - c.cr) * n)",
+   "new": "std::floor((c.cr + 0.5) * n)",
+   "status": "killed",
+   "by": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it"
+  },
+  {
+   "desc": "do not limit the channels to 0..1",
+   "old": "const double r = std::min(std::max(c.r, 0.0), 1.0), g = std::min(std::max(c.g, 0.0), 1.0), b = std::min(std::max(c.b, 0.0), 1.0);",
+   "new": "const double r = c.r, g = c.g, b = c.b;",
+   "status": "killed",
+   "by": "FAILED: channels are limited to 0..1 before the conversion"
+  },
+  {
+   "desc": "count pixels with a NaN channel",
+   "old": "    if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;\n    const Chroma c = ChromaBt709(p);",
+   "new": "    const Chroma c = ChromaBt709(p);",
+   "status": "killed",
+   "by": "FAILED: the total of the bins is the number of counted pixels: the three NaN pixels are left out"
+  },
+  {
+   "desc": "no upper limit of the column",
+   "old": "std::min(std::max(static_cast<int>(std::floor((c.cb + 0.5) * n)), 0), n - 1)",
+   "new": "std::max(static_cast<int>(std::floor((c.cb + 0.5) * n)), 0)",
+   "status": "killed",
+   "by": "FAILED: blue lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it"
+  },
+  {
+   "desc": "transpose the grid",
+   "old": "++bins[static_cast<size_t>(row) * n + col];",
+   "new": "++bins[static_cast<size_t>(col) * n + row];",
+   "status": "killed",
+   "by": "FAILED: red lands in its bin of the 10 x 10 grid (column, row from the top) and equal colours share it"
+  }
+ ]
+}

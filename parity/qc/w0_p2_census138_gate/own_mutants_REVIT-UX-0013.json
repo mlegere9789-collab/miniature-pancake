@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 78,
+"original": "ms::MkChoice(\"routing.failure_report\", {\"cause\", \"fix\", \"manual\"}, \"cause\"),",
+"mutated": "ms::MkChoice(\"routing.failure_report\", {\"cause\", \"fix\", \"manual\"}, \"fix\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 78,
+"original": "ms::MkChoice(\"routing.failure_report\", {\"cause\", \"fix\", \"manual\"}, \"cause\"),",
+"mutated": "ms::MkChoice(\"routing.failure_reportx\", {\"cause\", \"fix\", \"manual\"}, \"cause\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 78,
+"original": "ms::MkChoice(\"routing.failure_report\", {\"cause\", \"fix\", \"manual\"}, \"cause\"),",
+"mutated": "ms::MkChoice(\"routing.failure_report\", {\"causez\", \"fix\", \"manual\"}, \"cause\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 78,
+"original": "ms::MkChoice(\"routing.failure_report\", {\"cause\", \"fix\", \"manual\"}, \"cause\"),",
+"mutated": "ms::MkChoice(\"routing.failure_report\", {\"cause\", \"fix\"}, \"cause\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 78,
+"original": "ms::MkChoice(\"routing.failure_report\", {\"cause\", \"fix\", \"manual\"}, \"cause\"),",
+"mutated": "ms::MkChoice(\"routing.failure_report\", {\"cause\", \"fix\", \"manual\", \"zz\"}, \"cause\"),",
+"status": "killed",
+"round": "word added"
+}
+]

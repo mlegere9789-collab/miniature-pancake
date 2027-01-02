@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 70,
+"original": "ms::MkChoice(\"system.route_kind\", {\"duct\", \"pipe\", \"cable\"}, \"duct\"),",
+"mutated": "ms::MkChoice(\"system.route_kind\", {\"duct\", \"pipe\", \"cable\"}, \"pipe\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 70,
+"original": "ms::MkChoice(\"system.route_kind\", {\"duct\", \"pipe\", \"cable\"}, \"duct\"),",
+"mutated": "ms::MkChoice(\"system.route_kindx\", {\"duct\", \"pipe\", \"cable\"}, \"duct\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 70,
+"original": "ms::MkChoice(\"system.route_kind\", {\"duct\", \"pipe\", \"cable\"}, \"duct\"),",
+"mutated": "ms::MkChoice(\"system.route_kind\", {\"ductz\", \"pipe\", \"cable\"}, \"duct\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 70,
+"original": "ms::MkChoice(\"system.route_kind\", {\"duct\", \"pipe\", \"cable\"}, \"duct\"),",
+"mutated": "ms::MkChoice(\"system.route_kind\", {\"duct\", \"pipe\"}, \"duct\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 70,
+"original": "ms::MkChoice(\"system.route_kind\", {\"duct\", \"pipe\", \"cable\"}, \"duct\"),",
+"mutated": "ms::MkChoice(\"system.route_kind\", {\"duct\", \"pipe\", \"cable\", \"zz\"}, \"duct\"),",
+"status": "killed",
+"round": "word added"
+}
+]

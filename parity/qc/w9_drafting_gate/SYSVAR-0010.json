@@ -1,0 +1,394 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0010",
+ "tests": [
+  "extra::Sq9DraftingNewObjectDefaults"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 19,
+  "killed_first_pass": 19,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   19,
+   19
+  ],
+  "own": [
+   9,
+   9
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 109,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (int i = 0; i < 7; ++i)",
+   "mutated": "  for (int i = 0; i + 1 < 7; ++i)",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 133,
+   "function": "dino8::kernel::cad2d::sv::ValidLineweight(double)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  if (v == -1 || v == -2 || v == -3) return true;",
+   "mutated": "  if (v == -1 || v == -2 || v == -3) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 628,
+   "function": "dino8::kernel::cad2d::sv::NewObject(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return n;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sv::ValidTransparency(double)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 90",
+   "original": "inline bool ValidTransparency(double v) { return v == -1 || v == -2 || (v >= 0 && v <= 90); }",
+   "mutated": "inline bool ValidTransparency(double v) { return v == -1 || v == -2 || (v >= 0 && v <= -90); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 122,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (k == 2 && comma != std::string::npos) return false;",
+   "mutated": "    if (k == 2 && comma != std::string::npos) return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 135,
+   "function": "dino8::kernel::cad2d::sv::ValidLineweight(double)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    if (v == w) return true;",
+   "mutated": "    if (v == w) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 627,
+   "function": "dino8::kernel::cad2d::sv::NewObject(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  n.transparency = static_cast<int>(s.Num(\"CETRANSPARENCY\"));",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  out = std::to_string(c[0]) + \",\" + std::to_string(c[1]) + \",\" + std::to_string(c[2]);",
+   "mutated": "  out = std::to_string(c[0]) + \",\" + std::to_string(c[1]) + \",\" - std::to_string(c[2]);",
+   "status": "COMPILE_FAILED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 136,
+   "function": "dino8::kernel::cad2d::sv::ValidLineweight(double)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 624,
+   "function": "dino8::kernel::cad2d::sv::NewObject(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  n.color = s.Str(\"CECOLOR\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 119,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (int k = 0; k < 3; ++k) {",
+   "mutated": "  for (int k = 1; k < 3; ++k) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 625,
+   "function": "dino8::kernel::cad2d::sv::NewObject(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  n.linetype = s.Str(\"CELTYPE\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 110,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    if (u == names[i]) { out = std::to_string(i + 1); return true; }",
+   "mutated": "    if (u == names[i]) { out = std::to_string(i + -1); return true; }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 623,
+   "function": "dino8::kernel::cad2d::sv::NewObject(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  n.layer = s.Str(\"CLAYER\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 112,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (t.find(',') == std::string::npos) {",
+   "mutated": "  if (!(t.find(',') == std::string::npos)) {",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 626,
+   "function": "dino8::kernel::cad2d::sv::NewObject(dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  n.lineweight = static_cast<int>(s.Num(\"CELWEIGHT\"));",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 113,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!ParseInt(t, n) || n < 1 || n > 255) return false;",
+   "mutated": "    if (ParseInt(t, n) || n < 1 || n > 255) return false;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 118,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t pos = 0;",
+   "mutated": "  size_t pos = 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 124,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    pos = comma == std::string::npos ? t.size() : comma + 1;",
+   "mutated": "    pos = comma == std::string::npos ? t.size() : comma + 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 121,
+   "function": "dino8::kernel::cad2d::sv::CanonicalColor(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    const std::string part = t.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);",
+   "mutated": "    const std::string part = t.substr(pos, comma != std::string::npos ? std::string::npos : comma - pos);",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "\"RED\", \"YELLOW\", \"GREEN\", \"CYAN\", \"BLUE\"",
+   "new": "\"RED\", \"YELLOW\", \"CYAN\", \"GREEN\", \"BLUE\"",
+   "desc": "green and cyan swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CECOLOR 'GREEN' is stored as '3'"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (v == -1 || v == -2 || v == -3) return true;",
+   "new": "if (v == -1 || v == -2) return true;",
+   "desc": "lineweight Default (-3) refused",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CELWEIGHT -3 accepted"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "static const int t[24] = {0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211};",
+   "new": "static const int t[24] = {0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 105, 120, 140, 158, 200, 211};",
+   "desc": "weight 106 replaced by 105",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CELWEIGHT 105 refused"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (!ParseInt(t, n) || n < 1 || n > 255) return false;",
+   "new": "if (!ParseInt(t, n) || n < 0 || n > 255) return false;",
+   "desc": "colour index 0 valid",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CECOLOR '0' refused, the colour stays 5"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"CECOLOR\", \"BYLAYER\").TextRule(CanonicalColor).Saved(),",
+   "new": "MkText(\"CECOLOR\", \"BYLAYER\").Saved(),",
+   "desc": "colour not checked",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CECOLOR 'bylayer' is stored as 'BYLAYER'"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (u == \"BYLAYER\" || u == \"BYBLOCK\") { out = u; return true; }",
+   "new": "if (u == \"BYLAYER\" || u == \"BYBLOCK\") { out = t; return true; }",
+   "desc": "colour keyword not upper-cased",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CECOLOR 'bylayer' is stored as 'BYLAYER'"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "n.linetype = s.Str(\"CELTYPE\");",
+   "new": "n.linetype = s.Str(\"CLAYER\");",
+   "desc": "linetype from the layer variable",
+   "status": "KILLED",
+   "first": [
+    "FAILED: a new object gets the layer, colour, linetype, lineweight and transparency that were set"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"CELTYPE\", \"BYLAYER\").Saved(),",
+   "new": "MkText(\"CELTYPE\", \"BYLAYER\"),",
+   "desc": "CELTYPE not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: the five new-object defaults are written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0010",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingNewObjectDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"CELWEIGHT\", -1).Rule(ValidLineweight).Saved(),",
+   "new": "MkInt(\"CELWEIGHT\", -3).Rule(ValidLineweight).Saved(),",
+   "desc": "CELWEIGHT default -3",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CELWEIGHT: imperial default -1.000000"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

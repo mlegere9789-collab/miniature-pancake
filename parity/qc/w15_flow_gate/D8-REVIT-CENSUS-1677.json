@@ -1,0 +1,369 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesRows3.cpp:63-95"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp"
+ ],
+ "commit": "1a2cce31e99999c48d4aa1e74e7cd4efee770613",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 26,
+ "baseline": {
+  "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned": {
+   "seconds": 0.01,
+   "checks_ok": 91,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 9,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 75,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Has(2)) {",
+   "mutated": "      if (c.Has(3)) {",
+   "operator": "literal-int",
+   "desc": "2 -> 3"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 72,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d a = c.Vec(0), b = c.Vec(1);",
+   "mutated": "      Vector3d a = c.Vec(0), b = c.Vec(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle perpendicular [solved]: angle 1.570796 (got 0.000000)",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 72,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      Vector3d a = c.Vec(0), b = c.Vec(1);",
+   "mutated": "      Vector3d a = c.Vec(0), b = c.Vec(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: angle 0.000000 (got 1.570796)",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 74,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(la > kTiny) || !(lb > kTiny)) { c.Fail(\"A zero-length vector has no direction\"); return; }",
+   "mutated": "      if (!(la > kTiny) || (lb > kTiny)) { c.Fail(\"A zero-length vector has no direction\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: angle 0.000000 (got nan)",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 74,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(la > kTiny) || !(lb > kTiny)) { c.Fail(\"A zero-length vector has no direction\"); return; }",
+   "mutated": "      if (!(la >= kTiny) || !(lb > kTiny)) { c.Fail(\"A zero-length vector has no direction\"); return; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a first vector no longer than 1e-12 has no direction: flagged, no angle",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 75,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Has(2)) {",
+   "mutated": "      if (c.Has(-2)) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle swapped order [solved]: angle 0.785398 (got 5.497787)",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 91,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(ang));",
+   "mutated": "      c.Out(1, Value::Number(ang));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: angle 0.000000 (got nan)",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 91,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(ang));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: angle 0.000000 (got nan)",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 92,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Number(2.0 * kPi - ang));",
+   "mutated": "      c.Out(1, Value::Number(2.0 / kPi - ang));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: Reflex is 2 pi minus the angle",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 92,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Number(2.0 * kPi - ang));",
+   "mutated": "      c.Out(1, Value::Number(-2.0 * kPi - ang));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: Reflex is 2 pi minus the angle",
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 9,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 18.0,
+  "per_mutant_wall": 1.8,
+  "per_mutant_worker_mean": 1.8,
+  "build_mean": 1.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 72,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      Vector3d a = c.Vec(0), b = c.Vec(1);",
+   "mutated": "      Vector3d a = c.Vec(0), b = c.Vec(0);",
+   "build_seconds": 1.73,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle perpendicular [solved]: angle 1.570796 (got 0.000000)",
+   "test_seconds": 0.02,
+   "seconds": 1.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 72,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      Vector3d a = c.Vec(0), b = c.Vec(1);",
+   "mutated": "      Vector3d a = c.Vec(0), b = c.Vec(-1);",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: angle 0.000000 (got 1.570796)",
+   "test_seconds": 0.01,
+   "seconds": 1.54
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 74,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!(la > kTiny) || !(lb > kTiny)) { c.Fail(\"A zero-length vector has no direction\"); return; }",
+   "mutated": "      if (!(la > kTiny) || (lb > kTiny)) { c.Fail(\"A zero-length vector has no direction\"); return; }",
+   "build_seconds": 1.79,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: angle 0.000000 (got nan)",
+   "test_seconds": 0.02,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 74,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      if (!(la > kTiny) || !(lb > kTiny)) { c.Fail(\"A zero-length vector has no direction\"); return; }",
+   "mutated": "      if (!(la >= kTiny) || !(lb > kTiny)) { c.Fail(\"A zero-length vector has no direction\"); return; }",
+   "build_seconds": 1.9,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a first vector no longer than 1e-12 has no direction: flagged, no angle",
+   "test_seconds": 0.01,
+   "seconds": 1.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 75,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      if (c.Has(2)) {",
+   "mutated": "      if (c.Has(3)) {",
+   "build_seconds": 1.76,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 1.79
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 75,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      if (c.Has(2)) {",
+   "mutated": "      if (c.Has(-2)) {",
+   "build_seconds": 1.71,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle swapped order [solved]: angle 0.785398 (got 5.497787)",
+   "test_seconds": 0.01,
+   "seconds": 1.73
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 91,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Number(ang));",
+   "mutated": "      c.Out(1, Value::Number(ang));",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: angle 0.000000 (got nan)",
+   "test_seconds": 0.02,
+   "seconds": 1.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 91,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Number(ang));",
+   "mutated": "      ;",
+   "build_seconds": 1.78,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: angle 0.000000 (got nan)",
+   "test_seconds": 0.02,
+   "seconds": 1.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 92,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      c.Out(1, Value::Number(2.0 * kPi - ang));",
+   "mutated": "      c.Out(1, Value::Number(2.0 / kPi - ang));",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: Reflex is 2 pi minus the angle",
+   "test_seconds": 0.03,
+   "seconds": 1.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 92,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "      c.Out(1, Value::Number(2.0 * kPi - ang));",
+   "mutated": "      c.Out(1, Value::Number(-2.0 * kPi - ang));",
+   "build_seconds": 1.77,
+   "killed_by": "extra::Sq15FlowAngleBetweenTwoVectorsIsUnsigned",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Angle same direction [solved]: Reflex is 2 pi minus the angle",
+   "test_seconds": 0.02,
+   "seconds": 1.81
+  }
+ ]
+}

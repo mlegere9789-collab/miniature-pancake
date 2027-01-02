@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 63,
+  "original": "ms::MkReal(\"asset.import_scale\", 1, 0.0001, 10000, false),",
+  "mutated": "ms::MkReal(\"asset.import_scalex\", 1, 0.0001, 10000, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 63,
+  "original": "ms::MkReal(\"asset.import_scale\", 1, 0.0001, 10000, false),",
+  "mutated": "ms::MkReal(\"sset.import_scale\", 1, 0.0001, 10000, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 63,
+  "original": "ms::MkReal(\"asset.import_scale\", 1, 0.0001, 10000, false),",
+  "mutated": "ms::MkReal(\"asset.import_scale\", 2, 0.0001, 10000, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 63,
+  "original": "ms::MkReal(\"asset.import_scale\", 1, 0.0001, 10000, false),",
+  "mutated": "ms::MkReal(\"asset.import_scale\", 1, 0.5001, 10000, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 63,
+  "original": "ms::MkReal(\"asset.import_scale\", 1, 0.0001, 10000, false),",
+  "mutated": "ms::MkReal(\"asset.import_scale\", 1, 0.0001, 10001, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 63,
+  "original": "ms::MkReal(\"asset.import_scale\", 1, 0.0001, 10000, false),",
+  "mutated": "ms::MkReal(\"asset.import_scale\", 1, 0.0001, 10000, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

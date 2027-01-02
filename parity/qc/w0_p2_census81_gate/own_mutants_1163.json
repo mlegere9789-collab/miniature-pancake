@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 57,
+"original": "MkSwitch(\"keymap.use_alt_tab\", false),",
+"mutated": "MkSwitch(\"keymap.use_alt_tab\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 57,
+"original": "MkSwitch(\"keymap.use_alt_tab\", false),",
+"mutated": "MkSwitch(\"keymap.use_alt_tabx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

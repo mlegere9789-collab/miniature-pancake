@@ -1,0 +1,425 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6CadElementKeynote"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_view.h"
+ ],
+ "commit": "3729152da29ca69f40a72af8a8961e8360f3e3b7",
+ "seed": "2",
+ "executed_line_count": 13,
+ "candidate_mutants": 16,
+ "baseline": {
+  "extra::Sq6CadElementKeynote": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6CadElementKeynote"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 125,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  if (key.empty()) {",
+   "mutated": "  if (!(key.empty())) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "    r.prompted = true;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: an element without a value asks, and the chosen keynote is placed",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "    r.prompted = true;",
+   "mutated": "    r.prompted = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: an element without a value asks, and the chosen keynote is placed",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "    if (!choose || !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "mutated": "    if (!choose || choose(key)) { r.error = \"cancelled\"; return r; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: an element without a value asks, and the chosen keynote is placed",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "    if (!choose || !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "mutated": "    if (!choose && !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: an element without a value asks, and the chosen keynote is placed",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 130,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  if (it == table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "mutated": "  if (it != table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  r.ok = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 132,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  r.key = key;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 133,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  r.text = it->second;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 134,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "killed_by": "extra::Sq6CadElementKeynote"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 130,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  if (it == table.end()) { r.error = \"the keynote \" - key + \" is not in the keynote table\"; return r; }",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_view.h:130:53: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [13]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_view.h :: dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 104.6,
+  "per_mutant_wall": 8.7,
+  "per_mutant_worker_mean": 8.7,
+  "build_mean": 8.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 125,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (key.empty()) {",
+   "mutated": "  if (!(key.empty())) {",
+   "build_seconds": 11.23,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "test_seconds": 0.01,
+   "seconds": 11.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.prompted = true;",
+   "mutated": "    ;",
+   "build_seconds": 9.62,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: an element without a value asks, and the chosen keynote is placed",
+   "test_seconds": 0.02,
+   "seconds": 9.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    r.prompted = true;",
+   "mutated": "    r.prompted = false;",
+   "build_seconds": 8.95,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: an element without a value asks, and the chosen keynote is placed",
+   "test_seconds": 0.02,
+   "seconds": 8.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!choose || !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "mutated": "    if (!choose || choose(key)) { r.error = \"cancelled\"; return r; }",
+   "build_seconds": 9.68,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: an element without a value asks, and the chosen keynote is placed",
+   "test_seconds": 0.01,
+   "seconds": 9.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!choose || !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "mutated": "    if (!choose && !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "build_seconds": 8.58,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: an element without a value asks, and the chosen keynote is placed",
+   "test_seconds": 0.01,
+   "seconds": 8.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 130,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (it == table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "mutated": "  if (it == table.end()) { r.error = \"the keynote \" - key + \" is not in the keynote table\"; return r; }",
+   "build_seconds": 2.96,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_view.h:130:53: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [13]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 130,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (it == table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "mutated": "  if (it != table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "build_seconds": 9.01,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "test_seconds": 0.01,
+   "seconds": 9.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "build_seconds": 8.78,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "test_seconds": 0.01,
+   "seconds": 8.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.ok = true;",
+   "mutated": "  ;",
+   "build_seconds": 8.55,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "test_seconds": 0.01,
+   "seconds": 8.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 132,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.key = key;",
+   "mutated": "  ;",
+   "build_seconds": 9.2,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "test_seconds": 0.01,
+   "seconds": 9.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 133,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.text = it->second;",
+   "mutated": "  ;",
+   "build_seconds": 8.55,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "test_seconds": 0.01,
+   "seconds": 8.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 134,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 9.08,
+   "killed_by": "extra::Sq6CadElementKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: element keynote: the value stored on the element is used without asking",
+   "test_seconds": 0.01,
+   "seconds": 9.11
+  }
+ ]
+}

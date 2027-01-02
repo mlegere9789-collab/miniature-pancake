@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 41,
+"original": "ms::MkWhole(\"format.rules_per_column_max\", 8, 1, 64),",
+"mutated": "ms::MkWhole(\"format.rules_per_column_max\", 9, 1, 64),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 41,
+"original": "ms::MkWhole(\"format.rules_per_column_max\", 8, 1, 64),",
+"mutated": "ms::MkWhole(\"format.rules_per_column_maxx\", 8, 1, 64),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 41,
+"original": "ms::MkWhole(\"format.rules_per_column_max\", 8, 1, 64),",
+"mutated": "ms::MkWhole(\"format.rules_per_column_max\", 8, 2, 64),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 41,
+"original": "ms::MkWhole(\"format.rules_per_column_max\", 8, 1, 64),",
+"mutated": "ms::MkWhole(\"format.rules_per_column_max\", 8, 0, 64),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 41,
+"original": "ms::MkWhole(\"format.rules_per_column_max\", 8, 1, 64),",
+"mutated": "ms::MkWhole(\"format.rules_per_column_max\", 8, 1, 65),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 41,
+"original": "ms::MkWhole(\"format.rules_per_column_max\", 8, 1, 64),",
+"mutated": "ms::MkWhole(\"format.rules_per_column_max\", 8, 1, 63),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

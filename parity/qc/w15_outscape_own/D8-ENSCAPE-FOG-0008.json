@@ -1,0 +1,49 @@
+{
+ "row": "D8-ENSCAPE-FOG-0008",
+ "tests": [
+  "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+ ],
+ "mutants": [
+  {
+   "name": "f8_phase_cos",
+   "status": "killed",
+   "detail": "FAILED: the halo at 0 degrees is 316.165 (got 12.7581)"
+  },
+  {
+   "name": "f8_phase_neg",
+   "status": "killed",
+   "detail": "FAILED: the halo at 0 degrees is 316.165 (got 4.94008)"
+  },
+  {
+   "name": "f8_path",
+   "status": "killed",
+   "detail": "FAILED: the halo at 0 degrees is 316.165 (got 1591.55)"
+  },
+  {
+   "name": "f8_E",
+   "status": "killed",
+   "detail": "FAILED: the halo at 0 degrees is 316.165 (got 0.316165)"
+  },
+  {
+   "name": "f8_sigmaS",
+   "status": "killed",
+   "detail": "FAILED: the halo at 0 degrees is 316.165 (got 790.413)"
+  },
+  {
+   "name": "f8_guard_sun",
+   "status": "killed",
+   "detail": "FAILED: a negative illuminance or path gives 0, not a negative radiance"
+  },
+  {
+   "name": "f8_guard_path",
+   "status": "killed",
+   "detail": "FAILED: a negative illuminance or path gives 0, not a negative radiance"
+  },
+  {
+   "name": "f8_extinction",
+   "status": "killed",
+   "detail": "FAILED: the halo at 0 degrees is 316.165 (got 688.078)"
+  }
+ ],
+ "justified_equivalent": {}
+}

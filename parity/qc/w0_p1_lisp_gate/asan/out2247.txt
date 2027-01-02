@@ -1,0 +1,52 @@
+ok: D8-AUTOCAD-LISP-0001 c1: (/ (- 21 -6) (length (reverse (list -3 7 -6 46)))) -> 6
+ok: D8-AUTOCAD-LISP-0001 c1: (apply '+ (list 21 3 10)) -> 34
+ok: D8-AUTOCAD-LISP-0001 c1: (length (cons (nth 1 (list 2 25 -2)) (cdr (list 3 -6 16)))) -> 3
+ok: D8-AUTOCAD-LISP-0001 c1: (+ (- (+ -11 -10) 2) (strlen "1X9X")) -> -19
+ok: D8-AUTOCAD-LISP-0001 c1: (* 56 (strlen (substr "9 Z" 1 2))) -> 112
+ok: D8-AUTOCAD-LISP-0001 c1: (* (/ 21 -15) (/ (car (list 24 96 77)) (apply '+ (list 82 65)))) -> 0
+ok: D8-AUTOCAD-LISP-0001 c1: (nth 1 (cons (- 33 16) (append (list 19 18) (list 37 63)))) -> 19
+ok: D8-AUTOCAD-LISP-0001 c1: (- (nth 1 (mapcar '1+ (list 63 56 41))) (* (apply '+ nil) (car (list 61 90 -9 67)))) -> 57
+ok: D8-AUTOCAD-LISP-0001 c1: (* (car (reverse (list 95))) (- (apply '+ (list 34 68 46)) (car (list 76 67)))) -> 6840
+ok: D8-AUTOCAD-LISP-0001 c1: (/ (+ (strlen "YX1Z") (/ 2 -23)) (+ -6 (+ 57 13))) -> 0
+ok: D8-AUTOCAD-LISP-0001 c1: (- (/ (* 6 46) (/ 47 14)) (* -6 (* 54 32))) -> 10460
+ok: D8-AUTOCAD-LISP-0001 c1: (* (strlen (strcase " X")) (- -30 (nth 0 (list 47 99)))) -> -154
+ok: D8-AUTOCAD-LISP-0001 c1: (abs -28) -> 28
+ok: D8-AUTOCAD-LISP-0001 c1: (* (length (append nil (list 32 40 32 -6))) (apply '+ (reverse (list 67 70)))) -> 548
+ok: D8-AUTOCAD-LISP-0001 c1: (+ (strlen (substr "cb" 1 2)) (- 32 (/ 14 60))) -> 34
+ok: D8-AUTOCAD-LISP-0001 c1: (/ (length (cons -22 (list 26 87 96 26))) (+ -5 -5)) -> 0
+ok: D8-AUTOCAD-LISP-0001 c1: 30 -> 30
+ok: D8-AUTOCAD-LISP-0001 c1: (+ -23 (- (length (list 54 79 83 8)) (length (list 38 78 56)))) -> -22
+ok: D8-AUTOCAD-LISP-0001 c1: (- (+ (apply '+ (list 0 -8)) (* -12 29)) (abs (* -13 -2))) -> -382
+ok: D8-AUTOCAD-LISP-0001 c1: (length (cons (/ 14 -30) (list 47))) -> 2
+ok: D8-AUTOCAD-LISP-0001 c1: (atoi "12") -> 12
+ok: D8-AUTOCAD-LISP-0001 c1: (atoi "-9") -> -9
+ok: D8-AUTOCAD-LISP-0001 c1: (atoi "x") -> 0
+ok: D8-AUTOCAD-LISP-0001 c1: the clause has cases
+ok: D8-AUTOCAD-LISP-0001 c2: (cons (length (cdr (list -5))) (reverse (list 50))) -> (0 50)
+ok: D8-AUTOCAD-LISP-0001 c2: (cdr (list 28)) -> nil
+ok: D8-AUTOCAD-LISP-0001 c2: (list 94 27) -> (94 27)
+ok: D8-AUTOCAD-LISP-0001 c2: (list 65 54 87 51) -> (65 54 87 51)
+ok: D8-AUTOCAD-LISP-0001 c2: (list 34 52 63 11) -> (34 52 63 11)
+ok: D8-AUTOCAD-LISP-0001 c2: (list 67 80 38 24 76) -> (67 80 38 24 76)
+ok: D8-AUTOCAD-LISP-0001 c2: (append (append (mapcar '1+ (list 82 81 98 72 58)) (list 73)) (list 18 81 82 35 -6)) -> (83 82 99 73 59 73 18 81 82 35 -6)
+ok: D8-AUTOCAD-LISP-0001 c2: (cons (car (cons 42 nil)) (list 92)) -> (42 92)
+ok: D8-AUTOCAD-LISP-0001 c2: (append nil (list 23 73)) -> (23 73)
+ok: D8-AUTOCAD-LISP-0001 c2: nil -> nil
+ok: D8-AUTOCAD-LISP-0001 c2: (cons -23 (cons (/ -26 57) (list 90 77))) -> (-23 0 90 77)
+ok: D8-AUTOCAD-LISP-0001 c2: (reverse (list 88)) -> (88)
+ok: D8-AUTOCAD-LISP-0001 c2: (append (mapcar '1+ (append nil (list 54 52))) nil) -> (55 53)
+ok: D8-AUTOCAD-LISP-0001 c2: (cons (length (list 11 13 7 63)) (append (cons 15 (list 34 -5 38 47)) (cons -24 (list 84 88 14)))) -> (4 15 34 -5 38 47 -24 84 88 14)
+ok: D8-AUTOCAD-LISP-0001 c2: (cons (+ (apply '+ (list 91 76 71 72)) 54) (cons (- 48 -12) (append nil (list 76 -5 -9 19)))) -> (364 60 76 -5 -9 19)
+ok: D8-AUTOCAD-LISP-0001 c2: (list -3) -> (-3)
+ok: D8-AUTOCAD-LISP-0001 c2: (cdr (reverse (append (list 19 72) nil))) -> (19)
+ok: D8-AUTOCAD-LISP-0001 c2: (cons (- (* 15 30) (+ 29 -23)) (reverse (append (list 79 41 47 98) nil))) -> (444 98 47 41 79)
+ok: D8-AUTOCAD-LISP-0001 c2: (cons (/ (- 40 2) 37) (reverse (reverse (list 98 39 76)))) -> (1 98 39 76)
+ok: D8-AUTOCAD-LISP-0001 c2: (cdr (mapcar '1+ (list 6 72 24 66 79))) -> (73 25 67 80)
+ok: D8-AUTOCAD-LISP-0001 c2: the clause has cases
+ok: D8-AUTOCAD-LISP-0001 c3: (strcat (strcat (itoa -4) "") (substr "1 0" 3 0)) -> -4
+ok: D8-AUTOCAD-LISP-0001 c3: (strcase "99") -> 99
+ok: D8-AUTOCAD-LISP-0001 c3: "b" -> b
+ok: D8-AUTOCAD-LISP-0001 c3: (itoa (+ (nth 0 (list -7 42 89)) (* -10 32))) -> -327
+ok: D8-AUTOCAD-LISP-0001 c3: (substr (strcat "c" "") 1 1) -> c
+ok: D8-AUTOCAD-LISP-0001 c3: "a0aX" -> a0aX
+ok: D8-AUTOCAD-LISP-0001 c3: (itoa (nth 1 (list 75 25))) -> 25

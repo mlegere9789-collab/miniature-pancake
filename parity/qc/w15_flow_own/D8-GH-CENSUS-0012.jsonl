@@ -1,0 +1,10 @@
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "gate 4 accepted", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "stream index off by one", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "fractional gate accepted", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "branch paths dropped", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "gate -1 accepted", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default gate 1", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "items reversed inside a branch", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "text for the gate accepted", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "gate 3 passes stream 1", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}
+{"row": "D8-GH-CENSUS-0012", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "last item of every branch dropped", "result": "killed", "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"}

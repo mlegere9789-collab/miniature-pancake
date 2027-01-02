@@ -1,0 +1,319 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 27,
+ "baseline": {
+  "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux": {
+   "seconds": 0.03,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::SphereLightIntensity(double, double)",
+   "original": "inline double SphereLightIntensity(double luminance, double radius) { return kShadePi * luminance * radius * radius; }",
+   "mutated": "inline double SphereLightIntensity(double luminance, double radius) { return kShadePi * luminance * radius / radius; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm",
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::SphereLightIntensity(double, double)",
+   "original": "inline double SphereLightIntensity(double luminance, double radius) { return kShadePi * luminance * radius * radius; }",
+   "mutated": "inline double SphereLightIntensity(double luminance, double radius) { return kShadePi * luminance / radius * radius; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm",
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::SphereLightFlux(double, double)",
+   "original": "inline double SphereLightFlux(double luminance, double radius) { return 4.0 * kShadePi * SphereLightIntensity(luminance, radius); }",
+   "mutated": "inline double SphereLightFlux(double luminance, double radius) { return 8.0 * kShadePi * SphereLightIntensity(luminance, radius); }",
+   "operator": "literal-float",
+   "desc": "4.0 -> 8.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm",
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::SphereLightFlux(double, double)",
+   "original": "inline double SphereLightFlux(double luminance, double radius) { return 4.0 * kShadePi * SphereLightIntensity(luminance, radius); }",
+   "mutated": "inline double SphereLightFlux(double luminance, double radius) { return 4.0 / kShadePi * SphereLightIntensity(luminance, radius); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm",
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::SphereLightIlluminance(double, double, double)",
+   "original": "  if (luminance < 0.0 || !(radius > 0.0) || !(distance > radius)) return -1.0;",
+   "mutated": "  if (luminance < 0.0 || !(radius > 0.0) || !(distance < radius)) return -1.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere",
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::SphereLightIlluminance(double, double, double)",
+   "original": "  if (luminance < 0.0 || !(radius > 0.0) || !(distance > radius)) return -1.0;",
+   "mutated": "  if (luminance < 0.0 || !(radius > 0.0) && !(distance > radius)) return -1.0;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: a distance at or inside the radius, a zero radius and a negative luminance are refused",
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::SphereLightIlluminance(double, double, double)",
+   "original": "  return SphereLightIntensity(luminance, radius) / (distance * distance);",
+   "mutated": "  return SphereLightIntensity(luminance, radius) * (distance * distance);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere",
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::SphereLightIlluminance(double, double, double)",
+   "original": "  return SphereLightIntensity(luminance, radius) / (distance * distance);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere",
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::SphereLightIntensity(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::SphereLightFlux(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::SphereLightIlluminance(double, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 327.8,
+  "per_mutant_wall": 41.0,
+  "per_mutant_worker_mean": 41.0,
+  "build_mean": 40.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::SphereLightIntensity(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double SphereLightIntensity(double luminance, double radius) { return kShadePi * luminance * radius * radius; }",
+   "mutated": "inline double SphereLightIntensity(double luminance, double radius) { return kShadePi * luminance * radius / radius; }",
+   "build_seconds": 37.62,
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm",
+   "test_seconds": 0.02,
+   "seconds": 37.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::SphereLightIntensity(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double SphereLightIntensity(double luminance, double radius) { return kShadePi * luminance * radius * radius; }",
+   "mutated": "inline double SphereLightIntensity(double luminance, double radius) { return kShadePi * luminance / radius * radius; }",
+   "build_seconds": 37.32,
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm",
+   "test_seconds": 0.02,
+   "seconds": 37.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::SphereLightFlux(double, double)",
+   "operator": "literal-float",
+   "desc": "4.0 -> 8.0",
+   "original": "inline double SphereLightFlux(double luminance, double radius) { return 4.0 * kShadePi * SphereLightIntensity(luminance, radius); }",
+   "mutated": "inline double SphereLightFlux(double luminance, double radius) { return 8.0 * kShadePi * SphereLightIntensity(luminance, radius); }",
+   "build_seconds": 35.69,
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm",
+   "test_seconds": 0.02,
+   "seconds": 35.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::SphereLightFlux(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double SphereLightFlux(double luminance, double radius) { return 4.0 * kShadePi * SphereLightIntensity(luminance, radius); }",
+   "mutated": "inline double SphereLightFlux(double luminance, double radius) { return 4.0 / kShadePi * SphereLightIntensity(luminance, radius); }",
+   "build_seconds": 44.44,
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: L 2000, r 0.2 has intensity 251.327 cd and flux 3158.27 lm",
+   "test_seconds": 0.03,
+   "seconds": 44.49
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::SphereLightIlluminance(double, double, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (luminance < 0.0 || !(radius > 0.0) || !(distance > radius)) return -1.0;",
+   "mutated": "  if (luminance < 0.0 || !(radius > 0.0) || !(distance < radius)) return -1.0;",
+   "build_seconds": 43.74,
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere",
+   "test_seconds": 0.02,
+   "seconds": 43.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::SphereLightIlluminance(double, double, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (luminance < 0.0 || !(radius > 0.0) || !(distance > radius)) return -1.0;",
+   "mutated": "  if (luminance < 0.0 || !(radius > 0.0) && !(distance > radius)) return -1.0;",
+   "build_seconds": 43.25,
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: a distance at or inside the radius, a zero radius and a negative luminance are refused",
+   "test_seconds": 0.02,
+   "seconds": 43.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::SphereLightIlluminance(double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return SphereLightIntensity(luminance, radius) / (distance * distance);",
+   "mutated": "  return SphereLightIntensity(luminance, radius) * (distance * distance);",
+   "build_seconds": 45.22,
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere",
+   "test_seconds": 0.02,
+   "seconds": 45.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::SphereLightIlluminance(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return SphereLightIntensity(luminance, radius) / (distance * distance);",
+   "mutated": "  return {};",
+   "build_seconds": 40.16,
+   "killed_by": "extra::Sq8OutscapeSphereLightActsAsPointOfSameFlux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere light: illuminance is intensity / d^2 at d = 1 and just outside the sphere",
+   "test_seconds": 0.03,
+   "seconds": 40.21
+  }
+ ]
+}

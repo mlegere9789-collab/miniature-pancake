@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 73,
+  "original": "ms::MkSwitch(\"lens.skip_in_panorama\", true),",
+  "mutated": "ms::MkSwitch(\"lens.skip_in_panoramax\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 73,
+  "original": "ms::MkSwitch(\"lens.skip_in_panorama\", true),",
+  "mutated": "ms::MkSwitch(\"ens.skip_in_panorama\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 73,
+  "original": "ms::MkSwitch(\"lens.skip_in_panorama\", true),",
+  "mutated": "ms::MkSwitch(\"lens.skip_in_panorama\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

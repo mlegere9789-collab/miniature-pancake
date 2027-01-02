@@ -1,0 +1,2113 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-0027",
+  "split_id": "D8-REVIT-SPLITB-1811",
+  "test": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+  "program": "revit",
+  "op": "the command option areavolume.compute_enabled as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Area and Volume Computations setting (sets whether areas and volumes are computed and boundary location) as the command option areavolume.compute_enabled, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: areavolume.compute_enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets whether areas and volumes are computed and boundary location), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixAreavolumeComputeEnabled in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option areavolume.compute_enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1811"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0039",
+  "split_id": "D8-REVIT-SPLITB-1812",
+  "test": "extra::FamCensusOneHundredSixWallJoinStyleMiter",
+  "program": "revit",
+  "op": "the command option wall.join_style as one of the words miter, butt, square_off (any letter case), default miter",
+  "statement": "Dino 8 keeps the Wall Join: Miter setting (sets a mitred join between walls) as the command option wall.join_style, one of the words miter, butt, square_off (any letter case), default miter: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: wall.join_style offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly miter, butt, square_off in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word miter is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets a mitred join between walls), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixWallJoinStyleMiter in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the command option wall.join_style as one of the words miter, butt, square_off (any letter case), default miter, remainder in open row D8-REVIT-SPLITB-1812"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0040",
+  "split_id": "D8-REVIT-SPLITB-1813",
+  "test": "extra::FamCensusOneHundredSixWallJoinStyleButt",
+  "program": "revit",
+  "op": "the command option wall.join_style as one of the words miter, butt, square_off (any letter case), default miter",
+  "statement": "Dino 8 keeps the Wall Join: Butt setting (sets a butt join between walls) as the command option wall.join_style, one of the words miter, butt, square_off (any letter case), default miter: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: wall.join_style offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly miter, butt, square_off in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word butt is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets a butt join between walls), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixWallJoinStyleButt in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the command option wall.join_style as one of the words miter, butt, square_off (any letter case), default miter, remainder in open row D8-REVIT-SPLITB-1813"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0041",
+  "split_id": "D8-REVIT-SPLITB-1814",
+  "test": "extra::FamCensusOneHundredSixWallJoinStyleSquareOff",
+  "program": "revit",
+  "op": "the command option wall.join_style as one of the words miter, butt, square_off (any letter case), default miter",
+  "statement": "Dino 8 keeps the Wall Join: Square Off setting (sets a squared-off join between walls) as the command option wall.join_style, one of the words miter, butt, square_off (any letter case), default miter: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: wall.join_style offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly miter, butt, square_off in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word square_off is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets a squared-off join between walls), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixWallJoinStyleSquareOff in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the command option wall.join_style as one of the words miter, butt, square_off (any letter case), default miter, remainder in open row D8-REVIT-SPLITB-1814"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0046",
+  "split_id": "D8-REVIT-SPLITB-1815",
+  "test": "extra::FamCensusOneHundredSixWallInsertWrapping",
+  "program": "revit",
+  "op": "the command option wall.insert_wrapping as one of the words do_not_wrap, exterior, interior, both (any letter case), default do_not_wrap",
+  "statement": "Dino 8 keeps the Wrapping at Inserts setting (controls wrapping of wall layers at doors and windows) as the command option wall.insert_wrapping, one of the words do_not_wrap, exterior, interior, both (any letter case), default do_not_wrap: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: wall.insert_wrapping offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly do_not_wrap, exterior, interior, both in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (controls wrapping of wall layers at doors and windows), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixWallInsertWrapping in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option wall.insert_wrapping as one of the words do_not_wrap, exterior, interior, both (any letter case), default do_not_wrap, remainder in open row D8-REVIT-SPLITB-1815"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0065",
+  "split_id": "D8-REVIT-SPLITB-1816",
+  "test": "extra::FamCensusOneHundredSixRoofRafterCut",
+  "program": "revit",
+  "op": "the command option roof.rafter_cut as one of the words plumb, two_plumb, square (any letter case), default plumb",
+  "statement": "Dino 8 keeps the Rafter Cut setting (sets how roof rafters are cut at the end) as the command option roof.rafter_cut, one of the words plumb, two_plumb, square (any letter case), default plumb: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: roof.rafter_cut offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly plumb, two_plumb, square in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets how roof rafters are cut at the end), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixRoofRafterCut in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option roof.rafter_cut as one of the words plumb, two_plumb, square (any letter case), default plumb, remainder in open row D8-REVIT-SPLITB-1816"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0066",
+  "split_id": "D8-REVIT-SPLITB-1817",
+  "test": "extra::FamCensusOneHundredSixFloorSpanAngleDeg",
+  "program": "revit",
+  "op": "the command option floor.span_angle_deg as a decimal number from -180 up to 180, default 0",
+  "statement": "Dino 8 keeps the Floor Span Direction setting (sets the direction a deck spans in a floor) as the command option floor.span_angle_deg, a decimal number from -180 up to 180, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: floor.span_angle_deg offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets the direction a deck spans in a floor), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixFloorSpanAngleDeg in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option floor.span_angle_deg as a decimal number from -180 up to 180, default 0, remainder in open row D8-REVIT-SPLITB-1817"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0121",
+  "split_id": "D8-REVIT-SPLITB-1818",
+  "test": "extra::FamCensusOneHundredSixRailingRailJoin",
+  "program": "revit",
+  "op": "the command option railing.rail_join as one of the words extend, add_segments (any letter case), default extend",
+  "statement": "Dino 8 keeps the Rail Connections setting (railing type option for how rail segments join) as the command option railing.rail_join, one of the words extend, add_segments (any letter case), default extend: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: railing.rail_join offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly extend, add_segments in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (railing type option for how rail segments join), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixRailingRailJoin in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option railing.rail_join as one of the words extend, add_segments (any letter case), default extend, remainder in open row D8-REVIT-SPLITB-1818"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0130",
+  "split_id": "D8-REVIT-SPLITB-1819",
+  "test": "extra::FamCensusOneHundredSixCurtainwallCrossSection",
+  "program": "revit",
+  "op": "the command option curtainwall.cross_section as one of the words vertical, slanted (any letter case), default vertical",
+  "statement": "Dino 8 keeps the Cross-Section setting (wall instance option that sets vertical or slanted section) as the command option curtainwall.cross_section, one of the words vertical, slanted (any letter case), default vertical: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: curtainwall.cross_section offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly vertical, slanted in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (wall instance option that sets vertical or slanted section), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixCurtainwallCrossSection in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option curtainwall.cross_section as one of the words vertical, slanted (any letter case), default vertical, remainder in open row D8-REVIT-SPLITB-1819"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0167",
+  "split_id": "D8-REVIT-SPLITB-1820",
+  "test": "extra::FamCensusOneHundredSixRebarCoverMm",
+  "program": "revit",
+  "op": "the command option rebar.cover_mm as a whole number from 0 to 200, default 25",
+  "statement": "Dino 8 keeps the Rebar Cover setting (sets cover distance of reinforcement to host faces) as the command option rebar.cover_mm, a whole number from 0 to 200, default 25: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: rebar.cover_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets cover distance of reinforcement to host faces), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixRebarCoverMm in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option rebar.cover_mm as a whole number from 0 to 200, default 25, remainder in open row D8-REVIT-SPLITB-1820"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0174",
+  "split_id": "D8-REVIT-SPLITB-1821",
+  "test": "extra::FamCensusOneHundredSixRebarSetDisplay",
+  "program": "revit",
+  "op": "the command option rebar.set_display as one of the words all, first_last, first, last, middle (any letter case), default all",
+  "statement": "Dino 8 keeps the Rebar Set Presentation setting (controls which bars of a set display) as the command option rebar.set_display, one of the words all, first_last, first, last, middle (any letter case), default all: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: rebar.set_display offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly all, first_last, first, last, middle in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (controls which bars of a set display), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixRebarSetDisplay in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option rebar.set_display as one of the words all, first_last, first, last, middle (any letter case), default all, remainder in open row D8-REVIT-SPLITB-1821"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0190",
+  "split_id": "D8-REVIT-SPLITB-1822",
+  "test": "extra::FamCensusOneHundredSixSteelShortenMm",
+  "program": "revit",
+  "op": "the command option steel.shorten_mm as a decimal number from 0 up to 10000, default 0",
+  "statement": "Dino 8 keeps the Shorten setting (shortens a steel member by a set amount) as the command option steel.shorten_mm, a decimal number from 0 up to 10000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: steel.shorten_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (shortens a steel member by a set amount), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixSteelShortenMm in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option steel.shorten_mm as a decimal number from 0 up to 10000, default 0, remainder in open row D8-REVIT-SPLITB-1822"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0212",
+  "split_id": "D8-REVIT-SPLITB-1823",
+  "test": "extra::FamCensusOneHundredSixFramingSymbolicDisplay",
+  "program": "revit",
+  "op": "the command option framing.symbolic_display as one of the words model, symbolic (any letter case), default symbolic",
+  "statement": "Dino 8 keeps the Symbolic Representation Settings setting (controls how framing is shown in plan, section and elevation views) as the command option framing.symbolic_display, one of the words model, symbolic (any letter case), default symbolic: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: framing.symbolic_display offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly model, symbolic in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (controls how framing is shown in plan, section and elevation views), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixFramingSymbolicDisplay in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option framing.symbolic_display as one of the words model, symbolic (any letter case), default symbolic, remainder in open row D8-REVIT-SPLITB-1823"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0298",
+  "split_id": "D8-REVIT-SPLITB-1824",
+  "test": "extra::FamCensusOneHundredSixSpaceDefaultBuildingType",
+  "program": "revit",
+  "op": "the command option space.default_building_type as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"office\"",
+  "statement": "Dino 8 keeps the Building/Space Type Settings setting (defines building and space type defaults for loads) as the command option space.default_building_type, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"office\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: space.default_building_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (defines building and space type defaults for loads), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixSpaceDefaultBuildingType in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option space.default_building_type as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"office\", remainder in open row D8-REVIT-SPLITB-1824"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0375",
+  "split_id": "D8-REVIT-SPLITB-1825",
+  "test": "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCentre",
+  "program": "revit",
+  "op": "the command option dimension.auto_wall_reference as one of the words centre, faces, core_centre, core_faces (any letter case), default centre",
+  "statement": "Dino 8 keeps the Auto Dimension Options setting (sets which references get dimensioned when picking entire walls) as the command option dimension.auto_wall_reference, one of the words centre, faces, core_centre, core_faces (any letter case), default centre: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: dimension.auto_wall_reference offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly centre, faces, core_centre, core_faces in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word centre is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets which references get dimensioned when picking entire walls), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixDimensionAutoWallReferenceCentre in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the command option dimension.auto_wall_reference as one of the words centre, faces, core_centre, core_faces (any letter case), default centre, remainder in open row D8-REVIT-SPLITB-1825"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0379",
+  "split_id": "D8-REVIT-SPLITB-1826",
+  "test": "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCoreFaces",
+  "program": "revit",
+  "op": "the command option dimension.auto_wall_reference as one of the words centre, faces, core_centre, core_faces (any letter case), default centre",
+  "statement": "Dino 8 keeps the Faces of Core setting (dimension reference option using core faces) as the command option dimension.auto_wall_reference, one of the words centre, faces, core_centre, core_faces (any letter case), default centre: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: dimension.auto_wall_reference offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly centre, faces, core_centre, core_faces in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word core_faces is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (dimension reference option using core faces), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixDimensionAutoWallReferenceCoreFaces in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the command option dimension.auto_wall_reference as one of the words centre, faces, core_centre, core_faces (any letter case), default centre, remainder in open row D8-REVIT-SPLITB-1826"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0409",
+  "split_id": "D8-REVIT-SPLITB-1827",
+  "test": "extra::FamCensusOneHundredSixLineweightPenWidthMm",
+  "program": "revit",
+  "op": "the command option lineweight.pen_width_mm as a decimal number from 0.01 up to 10, default 0.18",
+  "statement": "Dino 8 keeps the Line Weights setting (sets pen widths per scale) as the command option lineweight.pen_width_mm, a decimal number from 0.01 up to 10, default 0.18: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: lineweight.pen_width_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets pen widths per scale), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixLineweightPenWidthMm in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option lineweight.pen_width_mm as a decimal number from 0.01 up to 10, default 0.18, remainder in open row D8-REVIT-SPLITB-1827"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0448",
+  "split_id": "D8-REVIT-SPLITB-1828",
+  "test": "extra::FamCensusOneHundredSixTextWidthFactor",
+  "program": "revit",
+  "op": "the command option text.width_factor as a decimal number above 0.1 up to 10, default 1",
+  "statement": "Dino 8 keeps the Text Note Style setting (defines font, size, width factor and background of text) as the command option text.width_factor, a decimal number above 0.1 up to 10, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change; a text that rounds at ten significant digits onto the excluded lower bound is not covered.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: text.width_factor offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "a text just above the excluded lower bound that the ten-digit rounding moves onto that bound (it is accepted and stored as the bound, and a reload then refuses the saved line), what the setting does to the model, a view or an edit (defines font, size, width factor and background of text), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixTextWidthFactor in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option text.width_factor as a decimal number above 0.1 up to 10, default 1, remainder in open row D8-REVIT-SPLITB-1828"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0472",
+  "split_id": "D8-REVIT-SPLITB-1829",
+  "test": "extra::FamCensusOneHundredSixEnergyModelDisplay",
+  "program": "revit",
+  "op": "the command option energy.model_display as one of the words surfaces, shaded, wireframe (any letter case), default shaded",
+  "statement": "Dino 8 keeps the Energy Analysis Model Display setting (settings for how the energy model is drawn) as the command option energy.model_display, one of the words surfaces, shaded, wireframe (any letter case), default shaded: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: energy.model_display offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly surfaces, shaded, wireframe in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (settings for how the energy model is drawn), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixEnergyModelDisplay in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option energy.model_display as one of the words surfaces, shaded, wireframe (any letter case), default shaded, remainder in open row D8-REVIT-SPLITB-1829"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0500",
+  "split_id": "D8-REVIT-SPLITB-1830",
+  "test": "extra::FamCensusOneHundredSixDividedsurfaceNodesVisible",
+  "program": "revit",
+  "op": "the command option dividedsurface.nodes_visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Surface Representation setting (controls display of surface, nodes, grid lines of a divided surface) as the command option dividedsurface.nodes_visible, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: dividedsurface.nodes_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (controls display of surface, nodes, grid lines of a divided surface), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixDividedsurfaceNodesVisible in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option dividedsurface.nodes_visible as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1830"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0513",
+  "split_id": "D8-REVIT-SPLITB-1831",
+  "test": "extra::FamCensusOneHundredSixTopoContourIntervalM",
+  "program": "revit",
+  "op": "the command option topo.contour_interval_m as a decimal number from 0.001 up to 1000, default 1",
+  "statement": "Dino 8 keeps the Contour Lines setting (topographic lines at defined intervals) as the command option topo.contour_interval_m, a decimal number from 0.001 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: topo.contour_interval_m offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (topographic lines at defined intervals), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixTopoContourIntervalM in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option topo.contour_interval_m as a decimal number from 0.001 up to 1000, default 1, remainder in open row D8-REVIT-SPLITB-1831"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0658",
+  "split_id": "D8-REVIT-SPLITB-1832",
+  "test": "extra::FamCensusOneHundredSixDisplayModelTransparency",
+  "program": "revit",
+  "op": "the command option display.model_transparency as a whole number from 0 to 100, default 0",
+  "statement": "Dino 8 keeps the Model Display setting (settings for edge display, silhouette and transparency) as the command option display.model_transparency, a whole number from 0 to 100, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: display.model_transparency offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (settings for edge display, silhouette and transparency), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixDisplayModelTransparency in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option display.model_transparency as a whole number from 0 to 100, default 0, remainder in open row D8-REVIT-SPLITB-1832"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0663",
+  "split_id": "D8-REVIT-SPLITB-1833",
+  "test": "extra::FamCensusOneHundredSixShadowsCastEnabled",
+  "program": "revit",
+  "op": "the command option shadows.cast_enabled as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Shadows setting (settings that control cast shadows and ambient shadows) as the command option shadows.cast_enabled, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: shadows.cast_enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (settings that control cast shadows and ambient shadows), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixShadowsCastEnabled in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option shadows.cast_enabled as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1833"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0734",
+  "split_id": "D8-REVIT-SPLITB-1834",
+  "test": "extra::FamCensusOneHundredSixGuidegridSpacingMm",
+  "program": "revit",
+  "op": "the command option guidegrid.spacing_mm as a whole number from 10 to 100000, default 1000",
+  "statement": "Dino 8 keeps the Guide Grid Properties setting (settings of guide grid extents and spacing) as the command option guidegrid.spacing_mm, a whole number from 10 to 100000, default 1000: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: guidegrid.spacing_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (settings of guide grid extents and spacing), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixGuidegridSpacingMm in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option guidegrid.spacing_mm as a whole number from 10 to 100000, default 1000, remainder in open row D8-REVIT-SPLITB-1834"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0745",
+  "split_id": "D8-REVIT-SPLITB-1835",
+  "test": "extra::FamCensusOneHundredSixUiStatusBarVisible",
+  "program": "revit",
+  "op": "the command option ui.status_bar_visible as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the User Interface setting (toggles ribbon panels like Project Browser and Status Bar) as the command option ui.status_bar_visible, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: ui.status_bar_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (toggles ribbon panels like Project Browser and Status Bar), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixUiStatusBarVisible in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option ui.status_bar_visible as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1835"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1063",
+  "split_id": "D8-REVIT-SPLITB-1836",
+  "test": "extra::FamCensusOneHundredSixSaveMaxBackups",
+  "program": "revit",
+  "op": "the command option save.max_backups as a whole number from 0 to 100, default 3",
+  "statement": "Dino 8 keeps the Save Options setting (options for backups, compaction and thumbnail) as the command option save.max_backups, a whole number from 0 to 100, default 3: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: save.max_backups offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for backups, compaction and thumbnail), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixSaveMaxBackups in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option save.max_backups as a whole number from 0 to 100, default 3, remainder in open row D8-REVIT-SPLITB-1836"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1110",
+  "split_id": "D8-REVIT-SPLITB-1837",
+  "test": "extra::FamCensusOneHundredSixGeneralUserName",
+  "program": "revit",
+  "op": "the command option general.user_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"user\"",
+  "statement": "Dino 8 keeps the Options: General setting (tab with notifications, username and journal settings) as the command option general.user_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"user\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: general.user_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (tab with notifications, username and journal settings), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixGeneralUserName in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option general.user_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"user\", remainder in open row D8-REVIT-SPLITB-1837"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1111",
+  "split_id": "D8-REVIT-SPLITB-1838",
+  "test": "extra::FamCensusOneHundredSixUiTheme",
+  "program": "revit",
+  "op": "the command option ui.theme as one of the words light, dark, system (any letter case), default light",
+  "statement": "Dino 8 keeps the Options: User Interface setting (tab for ribbon, shortcuts and theme) as the command option ui.theme, one of the words light, dark, system (any letter case), default light: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: ui.theme offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly light, dark, system in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (tab for ribbon, shortcuts and theme), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixUiTheme in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option ui.theme as one of the words light, dark, system (any letter case), default light, remainder in open row D8-REVIT-SPLITB-1838"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1112",
+  "split_id": "D8-REVIT-SPLITB-1839",
+  "test": "extra::FamCensusOneHundredSixGraphicsSmoothLines",
+  "program": "revit",
+  "op": "the command option graphics.smooth_lines as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Options: Graphics setting (tab for graphics display options) as the command option graphics.smooth_lines, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: graphics.smooth_lines offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (tab for graphics display options), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixGraphicsSmoothLines in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option graphics.smooth_lines as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1839"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1115",
+  "split_id": "D8-REVIT-SPLITB-1840",
+  "test": "extra::FamCensusOneHundredSixSpellingDictionary",
+  "program": "revit",
+  "op": "the command option spelling.dictionary as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"english\"",
+  "statement": "Dino 8 keeps the Options: Check Spelling setting (tab for dictionary settings) as the command option spelling.dictionary, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"english\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: spelling.dictionary offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (tab for dictionary settings), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixSpellingDictionary in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option spelling.dictionary as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"english\", remainder in open row D8-REVIT-SPLITB-1840"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1116",
+  "split_id": "D8-REVIT-SPLITB-1841",
+  "test": "extra::FamCensusOneHundredSixWheelOpacityPercent",
+  "program": "revit",
+  "op": "the command option wheel.opacity_percent as a whole number from 0 to 100, default 50",
+  "statement": "Dino 8 keeps the Options: SteeringWheels setting (tab for wheel text and opacity) as the command option wheel.opacity_percent, a whole number from 0 to 100, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: wheel.opacity_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (tab for wheel text and opacity), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixWheelOpacityPercent in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option wheel.opacity_percent as a whole number from 0 to 100, default 50, remainder in open row D8-REVIT-SPLITB-1841"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1117",
+  "split_id": "D8-REVIT-SPLITB-1842",
+  "test": "extra::FamCensusOneHundredSixViewcubePosition",
+  "program": "revit",
+  "op": "the command option viewcube.position as one of the words top_right, top_left, bottom_left, bottom_right (any letter case), default top_right",
+  "statement": "Dino 8 keeps the Options: ViewCube setting (tab for ViewCube position, size and behaviour) as the command option viewcube.position, one of the words top_right, top_left, bottom_left, bottom_right (any letter case), default top_right: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: viewcube.position offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly top_right, top_left, bottom_left, bottom_right in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (tab for ViewCube position, size and behaviour), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixViewcubePosition in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option viewcube.position as one of the words top_right, top_left, bottom_left, bottom_right (any letter case), default top_right, remainder in open row D8-REVIT-SPLITB-1842"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1118",
+  "split_id": "D8-REVIT-SPLITB-1843",
+  "test": "extra::FamCensusOneHundredSixMacrosSecurity",
+  "program": "revit",
+  "op": "the command option macros.security as one of the words disabled, ask, enabled (any letter case), default ask",
+  "statement": "Dino 8 keeps the Options: Macros setting (tab for macro security) as the command option macros.security, one of the words disabled, ask, enabled (any letter case), default ask: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: macros.security offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly disabled, ask, enabled in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (tab for macro security), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixMacrosSecurity in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option macros.security as one of the words disabled, ask, enabled (any letter case), default ask, remainder in open row D8-REVIT-SPLITB-1843"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1135",
+  "split_id": "D8-REVIT-SPLITB-1844",
+  "test": "extra::FamCensusOneHundredSixDblclickFamilyAction",
+  "program": "revit",
+  "op": "the command option dblclick.family_action as one of the words edit, select, none (any letter case), default edit",
+  "statement": "Dino 8 keeps the Double-Click Options setting (maps double-click on family, sketch or group to actions) as the command option dblclick.family_action, one of the words edit, select, none (any letter case), default edit: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: dblclick.family_action offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly edit, select, none in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (maps double-click on family, sketch or group to actions), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixDblclickFamilyAction in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option dblclick.family_action as one of the words edit, select, none (any letter case), default edit, remainder in open row D8-REVIT-SPLITB-1844"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1145",
+  "split_id": "D8-REVIT-SPLITB-1845",
+  "test": "extra::FamCensusOneHundredSixSpellingCheckTextNotes",
+  "program": "revit",
+  "op": "the command option spelling.check_text_notes as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Check Spelling: Settings setting (choices on what to check) as the command option spelling.check_text_notes, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: spelling.check_text_notes offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (choices on what to check), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixSpellingCheckTextNotes in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option spelling.check_text_notes as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1845"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2094",
+  "split_id": "D8-REVIT-SPLITB-1846",
+  "test": "extra::FamCensusOneHundredSixTextnoteAlignment",
+  "program": "revit",
+  "op": "the command option textnote.alignment as one of the words left, centre, right (any letter case), default left",
+  "statement": "Dino 8 keeps the TextNoteOptions setting (options for creating text notes) as the command option textnote.alignment, one of the words left, centre, right (any letter case), default left: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: textnote.alignment offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly left, centre, right in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for creating text notes), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixTextnoteAlignment in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option textnote.alignment as one of the words left, centre, right (any letter case), default left, remainder in open row D8-REVIT-SPLITB-1846"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2127",
+  "split_id": "D8-REVIT-SPLITB-1847",
+  "test": "extra::FamCensusOneHundredSixExportDgnUnits",
+  "program": "revit",
+  "op": "the command option export.dgn_units as one of the words mm, m, inch, foot (any letter case), default mm",
+  "statement": "Dino 8 keeps the DGNExportOptions setting (options for exporting DGN) as the command option export.dgn_units, one of the words mm, m, inch, foot (any letter case), default mm: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: export.dgn_units offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly mm, m, inch, foot in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for exporting DGN), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixExportDgnUnits in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option export.dgn_units as one of the words mm, m, inch, foot (any letter case), default mm, remainder in open row D8-REVIT-SPLITB-1847"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2131",
+  "split_id": "D8-REVIT-SPLITB-1848",
+  "test": "extra::FamCensusOneHundredSixExportImagePixelSize",
+  "program": "revit",
+  "op": "the command option export.image_pixel_size as a whole number from 16 to 16384, default 1920",
+  "statement": "Dino 8 keeps the ImageExportOptions setting (options for exporting images) as the command option export.image_pixel_size, a whole number from 16 to 16384, default 1920: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: export.image_pixel_size offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for exporting images), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixExportImagePixelSize in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option export.image_pixel_size as a whole number from 16 to 16384, default 1920, remainder in open row D8-REVIT-SPLITB-1848"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2132",
+  "split_id": "D8-REVIT-SPLITB-1849",
+  "test": "extra::FamCensusOneHundredSixExportNwcElementProperties",
+  "program": "revit",
+  "op": "the command option export.nwc_element_properties as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the NavisworksExportOptions setting (options for exporting NWC) as the command option export.nwc_element_properties, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: export.nwc_element_properties offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for exporting NWC), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixExportNwcElementProperties in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option export.nwc_element_properties as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1849"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2133",
+  "split_id": "D8-REVIT-SPLITB-1850",
+  "test": "extra::FamCensusOneHundredSixExportFbxIncludeTextures",
+  "program": "revit",
+  "op": "the command option export.fbx_include_textures as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the FBXExportOptions setting (options for exporting FBX) as the command option export.fbx_include_textures, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: export.fbx_include_textures offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for exporting FBX), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixExportFbxIncludeTextures in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option export.fbx_include_textures as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1850"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2134",
+  "split_id": "D8-REVIT-SPLITB-1851",
+  "test": "extra::FamCensusOneHundredSixExportSatToleranceMm",
+  "program": "revit",
+  "op": "the command option export.sat_tolerance_mm as a decimal number from 0.001 up to 10, default 0.01",
+  "statement": "Dino 8 keeps the SATExportOptions setting (options for exporting SAT) as the command option export.sat_tolerance_mm, a decimal number from 0.001 up to 10, default 0.01: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: export.sat_tolerance_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for exporting SAT), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixExportSatToleranceMm in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option export.sat_tolerance_mm as a decimal number from 0.001 up to 10, default 0.01, remainder in open row D8-REVIT-SPLITB-1851"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2023",
+  "split_id": "D8-REVIT-SPLITB-1852",
+  "test": "extra::FamCensusOneHundredSixSyncComment",
+  "program": "revit",
+  "op": "the command option sync.comment as text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the SynchronizeWithCentralOptions setting (options when synchronising) as the command option sync.comment, text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: sync.comment offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options when synchronising), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixSyncComment in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option sync.comment as text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-REVIT-SPLITB-1852"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2024",
+  "split_id": "D8-REVIT-SPLITB-1853",
+  "test": "extra::FamCensusOneHundredSixRelinquishStandardWorksets",
+  "program": "revit",
+  "op": "the command option relinquish.standard_worksets as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the RelinquishOptions setting (options for relinquishing ownership) as the command option relinquish.standard_worksets, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: relinquish.standard_worksets offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for relinquishing ownership), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixRelinquishStandardWorksets in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option relinquish.standard_worksets as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1853"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2025",
+  "split_id": "D8-REVIT-SPLITB-1854",
+  "test": "extra::FamCensusOneHundredSixOpenDetachMode",
+  "program": "revit",
+  "op": "the command option open.detach_mode as one of the words none, detach_keep_worksets, detach_discard_worksets (any letter case), default none",
+  "statement": "Dino 8 keeps the OpenOptions setting (options for opening documents) as the command option open.detach_mode, one of the words none, detach_keep_worksets, detach_discard_worksets (any letter case), default none: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: open.detach_mode offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly none, detach_keep_worksets, detach_discard_worksets in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (options for opening documents), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixOpenDetachMode in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option open.detach_mode as one of the words none, detach_keep_worksets, detach_discard_worksets (any letter case), default none, remainder in open row D8-REVIT-SPLITB-1854"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2026",
+  "split_id": "D8-REVIT-SPLITB-1855",
+  "test": "extra::FamCensusOneHundredSixOpenWorksetChoice",
+  "program": "revit",
+  "op": "the command option open.workset_choice as one of the words all, none, last_viewed (any letter case), default all",
+  "statement": "Dino 8 keeps the WorksetConfiguration setting (defines which worksets to open) as the command option open.workset_choice, one of the words all, none, last_viewed (any letter case), default all: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: open.workset_choice offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly all, none, last_viewed in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (defines which worksets to open), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixOpenWorksetChoice in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option open.workset_choice as one of the words all, none, last_viewed (any letter case), default all, remainder in open row D8-REVIT-SPLITB-1855"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2346",
+  "split_id": "D8-REVIT-SPLITB-1856",
+  "test": "extra::FamCensusOneHundredSixTempdimOpeningReference",
+  "program": "revit",
+  "op": "the command option tempdim.opening_reference as one of the words centre, edges (any letter case), default centre",
+  "statement": "Dino 8 keeps the Temporary Dimension Settings: Doors and Windows setting (chooses temporary dimension references for openings) as the command option tempdim.opening_reference, one of the words centre, edges (any letter case), default centre: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: tempdim.opening_reference offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly centre, edges in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (chooses temporary dimension references for openings), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixTempdimOpeningReference in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option tempdim.opening_reference as one of the words centre, edges (any letter case), default centre, remainder in open row D8-REVIT-SPLITB-1856"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2351",
+  "split_id": "D8-REVIT-SPLITB-1857",
+  "test": "extra::FamCensusOneHundredSixStartviewName",
+  "program": "revit",
+  "op": "the command option startview.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"default\"",
+  "statement": "Dino 8 keeps the Starting View: Select View setting (chooses which view opens first) as the command option startview.name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"default\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: startview.name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (chooses which view opens first), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixStartviewName in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option startview.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"default\", remainder in open row D8-REVIT-SPLITB-1857"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0487",
+  "split_id": "D8-REVIT-SPLITB-1858",
+  "test": "extra::FamCensusOneHundredSixAnalysisDisplayStyle",
+  "program": "revit",
+  "op": "the command option analysis.display_style as one of the words surface, vectors, deformed (any letter case), default surface",
+  "statement": "Dino 8 keeps the Analysis Display Style setting (defines how analysis results are shown in views) as the command option analysis.display_style, one of the words surface, vectors, deformed (any letter case), default surface: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: analysis.display_style offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly surface, vectors, deformed in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (defines how analysis results are shown in views), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixAnalysisDisplayStyle in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option analysis.display_style as one of the words surface, vectors, deformed (any letter case), default surface, remainder in open row D8-REVIT-SPLITB-1858"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2100",
+  "split_id": "D8-REVIT-SPLITB-1859",
+  "test": "extra::FamCensusOneHundredSixOverrideTransparencyPercent",
+  "program": "revit",
+  "op": "the command option override.transparency_percent as a whole number from 0 to 100, default 0",
+  "statement": "Dino 8 keeps the OverrideGraphicSettings setting (graphic override settings) as the command option override.transparency_percent, a whole number from 0 to 100, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: override.transparency_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (graphic override settings), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixOverrideTransparencyPercent in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option override.transparency_percent as a whole number from 0 to 100, default 0, remainder in open row D8-REVIT-SPLITB-1859"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0907",
+  "split_id": "D8-REVIT-SPLITB-1860",
+  "test": "extra::FamCensusOneHundredSixAssemblyNameFormat",
+  "program": "revit",
+  "op": "the command option assembly.name_format as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"assembly\"",
+  "statement": "Dino 8 keeps the Assembly Naming setting (defines assembly naming rules) as the command option assembly.name_format, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"assembly\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: assembly.name_format offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (defines assembly naming rules), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixAssemblyNameFormat in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option assembly.name_format as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"assembly\", remainder in open row D8-REVIT-SPLITB-1860"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0482",
+  "split_id": "D8-REVIT-SPLITB-1861",
+  "test": "extra::FamCensusOneHundredSixCoordinationMonitorOffsetMm",
+  "program": "revit",
+  "op": "the command option coordination.monitor_offset_mm as a decimal number from 0 up to 1000, default 0",
+  "statement": "Dino 8 keeps the Coordination Settings setting (sets rules for monitored categories and offsets) as the command option coordination.monitor_offset_mm, a decimal number from 0 up to 1000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredsix_tests.cpp: coordination.monitor_offset_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to the model, a view or an edit (sets rules for monitored categories and offsets), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixCoordinationMonitorOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option coordination.monitor_offset_mm as a decimal number from 0 up to 1000, default 0, remainder in open row D8-REVIT-SPLITB-1861"
+ }
+]

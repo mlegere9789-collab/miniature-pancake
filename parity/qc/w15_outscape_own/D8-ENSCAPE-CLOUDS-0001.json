@@ -1,0 +1,51 @@
+{
+ "row": "D8-ENSCAPE-CLOUDS-0001",
+ "tests": [
+  "extra::Sq15OutscapeCloudCoverageGrowsMonotonicallyFromClearToOvercast"
+ ],
+ "mutants": [
+  {
+   "name": "CLOUDS-0001_le",
+   "status": "killed",
+   "detail": "FAILED: cover 0 covers 0 cells, seed 0"
+  },
+  {
+   "name": "CLOUDS-0001_oddmul",
+   "status": "survived",
+   "detail": ""
+  },
+  {
+   "name": "CLOUDS-0001_rounds",
+   "status": "killed",
+   "detail": "FAILED: the cell ranks follow the documented steps for seed 0"
+  },
+  {
+   "name": "CLOUDS-0001_xorshift",
+   "status": "killed",
+   "detail": "FAILED: the cell ranks are a permutation of 0..255 for seed 0"
+  },
+  {
+   "name": "CLOUDS-0001_nan_covered",
+   "status": "killed",
+   "detail": "FAILED: cover beyond 0..1 is limited and unknown counts as clear"
+  },
+  {
+   "name": "CLOUDS-0001_seed_ignored",
+   "status": "killed",
+   "detail": "FAILED: the cell ranks follow the documented steps for seed 0"
+  },
+  {
+   "name": "CLOUDS-0001_wrap",
+   "status": "killed",
+   "detail": "FAILED: cell indices wrap around the grid"
+  },
+  {
+   "name": "CLOUDS-0001_mclamp",
+   "status": "killed",
+   "detail": "FAILED: the grid size is limited to 1..12"
+  }
+ ],
+ "justified_equivalent": {
+  "CLOUDS-0001_oddmul": "equivalent: the factor 0x2545F491 xor (even number) is odd already, so '| 1' changes nothing"
+ }
+}

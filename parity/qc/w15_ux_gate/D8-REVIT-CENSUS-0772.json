@@ -1,0 +1,638 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23UxResetTargetOfAPerspectiveView"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/ux_sq23.cpp:20-35,194-200"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_sq23.cpp"
+ ],
+ "commit": "7fb9638b142cde843b14d70c120e6d1851c21ce9",
+ "seed": "1",
+ "executed_line_count": 16,
+ "candidate_mutants": 41,
+ "baseline": {
+  "extra::Sq23UxResetTargetOfAPerspectiveView": {
+   "seconds": 0.02,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23UxResetTargetOfAPerspectiveView"
+   ]
+  }
+ },
+ "mutants_tried": 20,
+ "killed": 13,
+ "survived": 6,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.6842,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (!std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
+   "mutated": "  if (!std::isfinite(v.ortho_half_height)) return true;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 28,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;",
+   "mutated": "  if (v.orthographic && (v.ortho_half_height > 0.0)) return false;",
+   "operator": "negation",
+   "desc": "remove !"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 28,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;",
+   "mutated": "  if (v.orthographic && !(v.ortho_half_height < 0.0)) return false;",
+   "operator": "relational",
+   "desc": "> -> <"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 31,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (!(dist > 0.0)) return false;",
+   "mutated": "  if (!(dist >= 0.0)) return false;",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  return u.Length() > 1e-9 * v.up.Length();",
+   "mutated": "  return u.Length() > 1e-9 / v.up.Length();",
+   "operator": "arith",
+   "desc": "* -> /"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 198,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "original": "  if (!CameraValid(r)) return std::nullopt;",
+   "mutated": "  if (!CameraValid(r)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (!std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
+   "mutated": "  if (std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 27,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;",
+   "mutated": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 360.0)) return false;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: invalid cameras (fov 0, fov 180, eye on target, zero up, up along the view) are refused",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 27,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;",
+   "mutated": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: invalid cameras (fov 0, fov 180, eye on target, zero up, up along the view) are refused",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 29,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  const Vector3d to_eye = v.eye - v.target;",
+   "mutated": "  const Vector3d to_eye = v.eye + v.target;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the eye itself, and points straight below and above it, are refused",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 31,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  if (!(dist > 0.0)) return false;",
+   "mutated": "  if (!(dist > 1.0)) return false;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a view whose eye is 0.5 from the new target (closer than 1) is valid",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 32,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  const Vector3d back = to_eye / dist;",
+   "mutated": "  const Vector3d back = to_eye * dist;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: the eye itself, and points straight below and above it, are refused",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 33,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  const Vector3d u = v.up - back * (v.up * back);",
+   "mutated": "  const Vector3d u = v.up - back / (v.up * back);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: a view whose eye is 0.5 from the new target (closer than 1) is valid",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "original": "  return u.Length() > 1e-9 * v.up.Length();",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 195,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "original": "  if (!CameraValid(v) || v.orthographic) return std::nullopt;",
+   "mutated": "  if (!CameraValid(v) && v.orthographic) return std::nullopt;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: an orthographic view is refused, the perspective one is not",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 195,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "original": "  if (!CameraValid(v) || v.orthographic) return std::nullopt;",
+   "mutated": "  if (!(!CameraValid(v) || v.orthographic)) return std::nullopt;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 197,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "original": "  r.target = point;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 198,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "original": "  if (!CameraValid(r)) return std::nullopt;",
+   "mutated": "  if (CameraValid(r)) return std::nullopt;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 199,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 33,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "  const Vector3d u = v.up - back * (v.up / back);",
+   "message": "../src/dino8-kernel/src/ux_sq23.cpp:33:44: error: invalid user-defined conversion from \u2018const dino8::kernel::Vector3d\u2019 {aka \u2018const ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_sq23.cpp :: dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)": {
+   "killed": 8,
+   "survived": 5,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_sq23.cpp :: dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 243.5,
+  "per_mutant_wall": 12.2,
+  "per_mutant_worker_mean": 12.2,
+  "build_mean": 12.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
+   "mutated": "  if (std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
+   "build_seconds": 8.31,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "test_seconds": 0.02,
+   "seconds": 8.35
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!std::isfinite(v.ortho_half_height)) return false;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
+   "mutated": "  if (!std::isfinite(v.ortho_half_height)) return true;   // every other non-finite number is refused by the tests below (NaN fails each comparison)",
+   "build_seconds": 11.16,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 11.22
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 27,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;",
+   "mutated": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 360.0)) return false;",
+   "build_seconds": 10.65,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: invalid cameras (fov 0, fov 180, eye on target, zero up, up along the view) are refused",
+   "test_seconds": 0.02,
+   "seconds": 10.69
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 27,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return false;",
+   "mutated": "  if (!(v.fov_degrees > 0.0 && v.fov_degrees < 180.0)) return true;",
+   "build_seconds": 10.01,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: invalid cameras (fov 0, fov 180, eye on target, zero up, up along the view) are refused",
+   "test_seconds": 0.02,
+   "seconds": 10.06
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 28,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;",
+   "mutated": "  if (v.orthographic && (v.ortho_half_height > 0.0)) return false;",
+   "build_seconds": 11.96,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 12.0
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 28,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (v.orthographic && !(v.ortho_half_height > 0.0)) return false;",
+   "mutated": "  if (v.orthographic && !(v.ortho_half_height < 0.0)) return false;",
+   "build_seconds": 11.44,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 11.51
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 29,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const Vector3d to_eye = v.eye - v.target;",
+   "mutated": "  const Vector3d to_eye = v.eye + v.target;",
+   "build_seconds": 11.22,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the eye itself, and points straight below and above it, are refused",
+   "test_seconds": 0.01,
+   "seconds": 11.26
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 31,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(dist > 0.0)) return false;",
+   "mutated": "  if (!(dist >= 0.0)) return false;",
+   "build_seconds": 11.56,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 11.62
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 31,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(dist > 0.0)) return false;",
+   "mutated": "  if (!(dist > 1.0)) return false;",
+   "build_seconds": 14.86,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a view whose eye is 0.5 from the new target (closer than 1) is valid",
+   "test_seconds": 0.02,
+   "seconds": 14.93
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 32,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const Vector3d back = to_eye / dist;",
+   "mutated": "  const Vector3d back = to_eye * dist;",
+   "build_seconds": 17.49,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the eye itself, and points straight below and above it, are refused",
+   "test_seconds": 0.02,
+   "seconds": 17.53
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 33,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const Vector3d u = v.up - back * (v.up * back);",
+   "mutated": "  const Vector3d u = v.up - back * (v.up / back);",
+   "build_seconds": 5.48,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_sq23.cpp:33:44: error: invalid user-defined conversion from \u2018const dino8::kernel::Vector3d\u2019 {aka \u2018const ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]",
+   "seconds": 5.53
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 33,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const Vector3d u = v.up - back * (v.up * back);",
+   "mutated": "  const Vector3d u = v.up - back / (v.up * back);",
+   "build_seconds": 16.13,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a view whose eye is 0.5 from the new target (closer than 1) is valid",
+   "test_seconds": 0.02,
+   "seconds": 16.21
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return u.Length() > 1e-9 * v.up.Length();",
+   "mutated": "  return {};",
+   "build_seconds": 12.78,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "test_seconds": 0.02,
+   "seconds": 12.82
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 34,
+   "function": "dino8::kernel::ux::(anonymous namespace)::CameraValid(dino8::kernel::ux::ViewCamera const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return u.Length() > 1e-9 * v.up.Length();",
+   "mutated": "  return u.Length() > 1e-9 / v.up.Length();",
+   "build_seconds": 12.43,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 12.47
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 195,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!CameraValid(v) || v.orthographic) return std::nullopt;",
+   "mutated": "  if (!CameraValid(v) && v.orthographic) return std::nullopt;",
+   "build_seconds": 14.09,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an orthographic view is refused, the perspective one is not",
+   "test_seconds": 0.02,
+   "seconds": 14.14
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 195,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!CameraValid(v) || v.orthographic) return std::nullopt;",
+   "mutated": "  if (!(!CameraValid(v) || v.orthographic)) return std::nullopt;",
+   "build_seconds": 11.02,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "test_seconds": 0.02,
+   "seconds": 11.06
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 197,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.target = point;",
+   "mutated": "  ;",
+   "build_seconds": 10.14,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "test_seconds": 0.01,
+   "seconds": 10.17
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 198,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!CameraValid(r)) return std::nullopt;",
+   "mutated": "  if (CameraValid(r)) return std::nullopt;",
+   "build_seconds": 10.7,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "test_seconds": 0.02,
+   "seconds": 10.75
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 198,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!CameraValid(r)) return std::nullopt;",
+   "mutated": "  if (!CameraValid(r)) return {};",
+   "build_seconds": 14.81,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 14.87
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq23.cpp",
+   "line": 199,
+   "function": "dino8::kernel::ux::ResetViewTarget(dino8::kernel::ux::ViewCamera const&, ON_3dPoint)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 16.23,
+   "killed_by": "extra::Sq23UxResetTargetOfAPerspectiveView",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay",
+   "test_seconds": 0.03,
+   "seconds": 16.31
+  }
+ ]
+}

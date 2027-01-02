@@ -1,0 +1,9 @@
+cmake_minimum_required(VERSION 3.20)
+project(dino8_kernel LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# Reduced project used only to run the mutation gate of a header-only batch quickly: the library holds just the translation unit(s) under
+# claim and the test binary just the batch's test file with a small runner. The sources are the branch's own files, copied byte for byte.
+add_library(dino8_kernel STATIC src/sq15_bim_layout.cpp)
+target_include_directories(dino8_kernel PUBLIC include)
+add_subdirectory(tests)

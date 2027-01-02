@@ -1,0 +1,107 @@
+[
+ {
+  "id": "R1",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "reset leaves the target where it was",
+  "first": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay"
+ },
+ {
+  "id": "R2",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "the given point is ignored",
+  "first": "FAILED: an explicit point (2, 3, 4) becomes the target"
+ },
+ {
+  "id": "R3",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "an orthographic view is accepted",
+  "first": "FAILED: an orthographic view is refused, the perspective one is not"
+ },
+ {
+  "id": "R4",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "the result camera is not checked (eye, along-up points)",
+  "first": "FAILED: the eye itself, and points straight below and above it, are refused"
+ },
+ {
+  "id": "R5",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "the input camera is not checked",
+  "first": "FAILED: invalid cameras (fov 0, fov 180, eye on target, zero up, up along the view) are refused"
+ },
+ {
+  "id": "R6",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "the eye moves with the target",
+  "first": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay"
+ },
+ {
+  "id": "R7",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "the up direction is reset",
+  "first": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay"
+ },
+ {
+  "id": "R8",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "the field of view is reset",
+  "first": "FAILED: the target goes back to the origin; eye, field of view, projection and up stay"
+ },
+ {
+  "id": "R9",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "a field of view of 180 is allowed",
+  "first": "FAILED: invalid cameras (fov 0, fov 180, eye on target, zero up, up along the view) are refused"
+ },
+ {
+  "id": "R10",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "a field of view of 0 is allowed",
+  "first": "FAILED: invalid cameras (fov 0, fov 180, eye on target, zero up, up along the view) are refused"
+ },
+ {
+  "id": "R11",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "survived",
+  "desc": "eye on the target is valid",
+  "first": null
+ },
+ {
+  "id": "R12",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "an up direction along the view is valid",
+  "first": "FAILED: the eye itself, and points straight below and above it, are refused"
+ },
+ {
+  "id": "R13",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "tolerance 1e-6 on the up direction",
+  "first": "FAILED: a view 1e-7 off the up direction is valid: reset target, up length 0.001000"
+ },
+ {
+  "id": "R14",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "absolute tolerance on the up direction",
+  "first": "FAILED: the slanted view is accepted: reset target, up length 0.000000"
+ },
+ {
+  "id": "R15",
+  "row": "D8-REVIT-CENSUS-0772",
+  "result": "killed",
+  "desc": "a non-finite half height is valid",
+  "first": "FAILED: reset target: a perspective camera with a NaN or infinite half height is refused"
+ }
+]

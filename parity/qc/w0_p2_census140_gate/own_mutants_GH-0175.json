@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 35,
+"original": "ms::MkColour(\"hourly_plot.low_colour\", \"#2040A0\"),",
+"mutated": "ms::MkColour(\"hourly_plot.low_colour\", \"#0040A0\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 35,
+"original": "ms::MkColour(\"hourly_plot.low_colour\", \"#2040A0\"),",
+"mutated": "ms::MkColour(\"hourly_plot.low_colourx\", \"#2040A0\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

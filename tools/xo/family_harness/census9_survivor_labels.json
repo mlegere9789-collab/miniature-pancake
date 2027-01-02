@@ -1,0 +1,119 @@
+[
+{
+"gate": "cons",
+"file": "dino8-kernel/include/dino8/kernel/rhino_construct9.h",
+"line": 63,
+"operator": "unary-minus",
+"mutation": "copysign(1.0, side) -> copysign(-1.0, side)",
+"label": "equivalent",
+"reason": "std::copysign uses only the magnitude of its first argument and the sign of its second, so copysign(-1.0, x) equals copysign(1.0, x) for every x"
+},
+{
+"gate": "cons",
+"file": "dino8-kernel/include/dino8/kernel/rhino_construct9.h",
+"line": 68,
+"operator": "arith",
+"mutation": "-ey * sgn -> -ey / sgn",
+"label": "equivalent",
+"reason": "sgn is exactly +1 or -1 (a copysign of 1.0), and x / (+-1) equals x * (+-1) bit for bit in IEEE binary64"
+},
+{
+"gate": "cons",
+"file": "dino8-kernel/include/dino8/kernel/rhino_construct9.h",
+"line": 68,
+"operator": "arith",
+"mutation": "ex * sgn -> ex / sgn",
+"label": "equivalent",
+"reason": "sgn is exactly +1 or -1 (a copysign of 1.0), and x / (+-1) equals x * (+-1) bit for bit in IEEE binary64"
+},
+{
+"gate": "cons",
+"file": "dino8-kernel/include/dino8/kernel/rhino_construct9.h",
+"line": 127,
+"operator": "arith",
+"mutation": "c.x + c.y + c.z -> c.x - c.y + c.z",
+"label": "outside the claim",
+"reason": "the finite test of the centre sum differs only when the sum of two coordinates of about 1e308 overflows; every input with a NaN or infinite coordinate gives a non-finite sum under both signs, and every sum of moderate finite numbers is finite under both; the rows claim non-finite coordinates, not coordinates near the double-precision limit"
+},
+{
+"gate": "cons",
+"file": "dino8-kernel/include/dino8/kernel/rhino_construct9.h",
+"line": 127,
+"operator": "arith",
+"mutation": "c.x + c.y + c.z -> c.x + c.y - c.z",
+"label": "outside the claim",
+"reason": "same as the other variant of this line: differs only for coordinates near 1e308 whose sum overflows"
+},
+{
+"gate": "cons",
+"file": "dino8-kernel/include/dino8/kernel/rhino_construct9.h",
+"line": 164,
+"operator": "literal-int",
+"mutation": "n < 3 -> n < 2",
+"label": "equivalent",
+"reason": "the variant lets exactly two points reach the determinant test; for two points the centred second moments satisfy Suu*Svv = Suv^2 up to a few units in the last place, so the determinant is at most about 1e-16 of the squared spread, below the 1e-12 threshold, and the call is refused all the same (the two-point case of the table shows it)"
+},
+{
+"gate": "geom",
+"file": "dino8-kernel/src/geom_ops.cpp",
+"line": 962,
+"operator": "relational",
+"mutation": "|u.T| > 1e-6 -> |u.T| >= 1e-6",
+"label": "outside the claim",
+"reason": "differs only when the dot product of the unit vector and the tangent is exactly 1e-6, which no input built from decimal coordinates reaches (the limit is pinned from both sides: 9e-7 and 4e-7 are accepted, 1.5e-6 and 4e-6 refused, and the 2e-6 variant of the limit is killed)"
+},
+{
+"gate": "geom",
+"file": "dino8-kernel/src/geom_ops.cpp",
+"line": 1132,
+"operator": "literal-int",
+"mutation": "for (i = 1 ...) -> for (i = 0 ...)",
+"label": "equivalent",
+"reason": "the variant takes the first control point a second time; lo and hi are already that point's height, so min and max leave them as they are"
+},
+{
+"gate": "geom",
+"file": "dino8-kernel/src/geom_ops.cpp",
+"line": 1139,
+"operator": "literal-tolerance",
+"mutation": "ceil(lo / spacing - 1e-9) -> ceil(lo / spacing - 1e-6)",
+"label": "outside the claim",
+"reason": "the 1e-9 slack itself is pinned (removing it is killed by the end-point cases of c1 and c2); this variant widens it to 1e-6, which only adds a candidate plane lying between 1e-9 and 1e-6 of a spacing beyond the lower end of the control polygon; such a plane does not meet the curve, so it yields no point unless the intersection tolerance exceeds that distance, and then whether a near-touch counts is the plane-intersection routine's own tolerance rule (not claimed code); the statement claims planes that meet the curve, not the width of this candidate slack"
+},
+{
+"gate": "geom",
+"file": "dino8-kernel/src/geom_ops.cpp",
+"line": 1139,
+"operator": "literal-tolerance",
+"mutation": "floor(hi / spacing + 1e-9) -> floor(hi / spacing + 1e-6)",
+"label": "outside the claim",
+"reason": "the 1e-9 slack itself is pinned (removing it is killed by the end-point cases of c1 and c2); this variant widens it to 1e-6, which only adds a candidate plane lying between 1e-9 and 1e-6 of a spacing beyond the upper end of the control polygon; such a plane does not meet the curve, so it yields no point unless the intersection tolerance exceeds that distance, and then whether a near-touch counts is the plane-intersection routine's own tolerance rule (not claimed code); the statement claims planes that meet the curve, not the width of this candidate slack"
+},
+{
+"gate": "geom",
+"file": "dino8-kernel/src/geom_ops.cpp",
+"line": 1145,
+"operator": "delete-statement",
+"mutation": "plane.UpdateEquation() deleted",
+"label": "equivalent",
+"reason": "the only use of the plane in the next line's IntersectCurvePlane is ON_Plane::DistanceTo, which openNURBS computes from the origin and the z axis ((point - origin) * zaxis, opennurbs_plane.cpp lines 106-111) and never from the stored plane equation that UpdateEquation refreshes"
+},
+{
+"gate": "arc",
+"file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+"line": 160,
+"operator": "relational",
+"mutation": "r > 0 -> r >= 0",
+"label": "equivalent",
+"reason": "for r = 0 the next test 2 r < chord refuses the call, because the chord is above 1e-9 at that point"
+},
+{
+"gate": "chamfer",
+"file": "dino8-kernel/src/curve.cpp",
+"line": 1590,
+"operator": "return-default",
+"mutation": "return Result::Ok -> return {}",
+"label": "equivalent",
+"reason": "Result is an enum class whose first enumerator is Ok (types.h line 20), so Result{} is Ok"
+}
+]

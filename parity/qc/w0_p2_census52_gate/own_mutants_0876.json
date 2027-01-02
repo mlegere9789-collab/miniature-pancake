@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 69,
+"original": "ms::MkSwitch(\"copy.multiple\", false),",
+"mutated": "ms::MkSwitch(\"copy.multiple\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 69,
+"original": "ms::MkSwitch(\"copy.multiple\", false),",
+"mutated": "ms::MkSwitch(\"copy.multiplex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

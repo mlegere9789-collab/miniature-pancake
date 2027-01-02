@@ -1,0 +1,13 @@
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "R01 sign", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "R20 sign", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "R12 sign", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "angle sign reversed", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "centre ignored", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "centre z dropped", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "axis not normalised", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default angle 60 degrees", "result": "survived", "killed_by": null}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "port default angle 60 degrees", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "port default axis X", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "zero axis accepted", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "non-finite angle accepted", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}
+{"row": "D8-GH-XFORM-0034", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "non-finite centre accepted", "result": "killed", "killed_by": "extra::Sq24FlowRotate3DAboutAnAxisLine"}

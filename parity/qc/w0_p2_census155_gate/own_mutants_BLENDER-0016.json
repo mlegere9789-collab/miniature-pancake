@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 46,
+"original": "ms::MkChoice(\"curves.falloff_preset\", {\"constant\", \"linear\", \"smooth\", \"sharp\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"curves.falloff_preset\", {\"constant\", \"linear\", \"smooth\", \"sharp\"}, \"constant\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 46,
+"original": "ms::MkChoice(\"curves.falloff_preset\", {\"constant\", \"linear\", \"smooth\", \"sharp\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"curves.falloff_presetx\", {\"constant\", \"linear\", \"smooth\", \"sharp\"}, \"smooth\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 46,
+"original": "ms::MkChoice(\"curves.falloff_preset\", {\"constant\", \"linear\", \"smooth\", \"sharp\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"curves.falloff_preset\", {\"constantz\", \"linear\", \"smooth\", \"sharp\"}, \"smooth\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 46,
+"original": "ms::MkChoice(\"curves.falloff_preset\", {\"constant\", \"linear\", \"smooth\", \"sharp\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"curves.falloff_preset\", {\"constant\", \"linear\", \"smooth\"}, \"smooth\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 46,
+"original": "ms::MkChoice(\"curves.falloff_preset\", {\"constant\", \"linear\", \"smooth\", \"sharp\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"curves.falloff_preset\", {\"constant\", \"linear\", \"smooth\", \"sharp\", \"zz\"}, \"smooth\"),",
+"status": "killed",
+"round": "word added"
+}
+]

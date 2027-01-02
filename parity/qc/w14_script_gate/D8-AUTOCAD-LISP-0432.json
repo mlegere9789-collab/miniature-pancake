@@ -1,0 +1,591 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19ScriptLisp0432LdataList"
+ ],
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "lines": [
+  "Lisp.cpp:1977-1982,3666-3684"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "3a004e9cb4bfffc56846edb81621637e9f8d138f",
+ "seed": "1",
+ "executed_line_count": 20,
+ "candidate_mutants": 38,
+ "baseline": {
+  "extra::Sq19ScriptLisp0432LdataList": {
+   "seconds": 0.01,
+   "checks_ok": 28,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19ScriptLisp0432LdataList"
+   ]
+  }
+ },
+ "mutants_tried": 18,
+ "killed": 15,
+ "survived": 0,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1978,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "original": "    if (v.t == Value::T::Str && !v.s.empty()) return \"D:\" + Upper(v.s);",
+   "mutated": "    if (v.t != Value::T::Str && !v.s.empty()) return \"D:\" + Upper(v.s);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> nil   [got error: bad argument type: a dictionary name or an entity in vlax-ldata-list: \"D1\"]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1978,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "original": "    if (v.t == Value::T::Str && !v.s.empty()) return \"D:\" + Upper(v.s);",
+   "mutated": "    if (v.t == Value::T::Str || !v.s.empty()) return \"D:\" + Upper(v.s);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list (vlax-ename->vla-object 16)) -> ((\"e\" . 7))   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1979,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "original": "    if (v.t == Value::T::Int) return \"E:\" + std::to_string(v.i);",
+   "mutated": "    if (!(v.t == Value::T::Int)) return \"E:\" + std::to_string(v.i);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list 5) -> ((\"o\" . 1))   [got error: bad argument type: a dictionary name or an entity in vlax-ldata-list: 5]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1980,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "original": "    if (v.t == Value::T::Vla && v.s == \"ent\") return \"E:\" + std::to_string(v.i);",
+   "mutated": "    if (v.t == Value::T::Vla && v.s != \"ent\") return \"E:\" + std::to_string(v.i);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list (vlax-ename->vla-object 16)) -> ((\"e\" . 7))   [got error: bad argument type: a dictionary name or an entity in vlax-ldata-list: #<VLA-OBJECT ENTITY 0000000000000010>]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1980,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "original": "    if (v.t == Value::T::Vla && v.s == \"ent\") return \"E:\" + std::to_string(v.i);",
+   "mutated": "    if (v.t == Value::T::Vla || v.s == \"ent\") return \"E:\" + std::to_string(v.i);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list (vlax-get-acad-object)) -> an error   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1981,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "original": "    Fail(std::string(\"bad argument type: a dictionary name or an entity in \") + fn + \": \" + Interp::Format(v, true));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list (vlax-get-acad-object)) -> an error   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3667,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vlax-ldata-list\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"vlax-ldata-list\", a, 0, 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3667,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vlax-ldata-list\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"vlax-ldata-list\", a, 1, -2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\" T 1) -> an error   [got ((\"b\" . 20) (\"c\" 1 2) (\"a\" . 0)) (type 6)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3668,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::string dict = LdataDict(\"vlax-ldata-list\", a[0]);",
+   "mutated": "      const std::string dict = LdataDict(\"vlax-ldata-list\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> nil   [got error: bad argument type: a dictionary name or an entity in vlax-ldata-list: nil]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3671,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (it != in.ldata_.end()) {",
+   "mutated": "      if (it == in.ldata_.end()) {",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> ((\"b\" . 2) (\"a\" . \"one\"))   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3671,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (it != in.ldata_.end()) {",
+   "mutated": "      if (!(it != in.ldata_.end())) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> ((\"b\" . 2) (\"a\" . \"one\"))   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3674,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "          if ((IsList(d) && !d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it",
+   "mutated": "          if ((IsList(d) || !d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> ((\"b\" . 2) (\"a\" . \"one\"))   [got ((\"b\") (\"a\")) (type 6)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3674,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "          if ((IsList(d) && !d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it",
+   "mutated": "          if ((IsList(d) && d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (last (vlax-ldata-list \"D1\")) -> (\"c\" 1 2)   [got (\"c\" . (1 2)) (type 6)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3677,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "            out.push_back(MakeList(l));",
+   "mutated": "            ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (length (vlax-ldata-list \"D1\")) -> integer 3   [got 2 (type 2)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3679,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "            out.push_back(Pair(Str(e.first), d));",
+   "mutated": "            ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> ((\"b\" . 2) (\"a\" . \"one\"))   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1979,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    if (v.t == Value::T::Int) return \"E:\" - std::to_string(v.i);",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1979:43: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [3]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1981,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    Fail(std::string(\"bad argument type: a dictionary name or an entity in \") + fn + \": \" - Interp::Format(v, true));",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1981:91: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3683,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3683:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 377.6,
+  "per_mutant_wall": 21.0,
+  "per_mutant_worker_mean": 21.0,
+  "build_mean": 20.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1978,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (v.t == Value::T::Str && !v.s.empty()) return \"D:\" + Upper(v.s);",
+   "mutated": "    if (v.t != Value::T::Str && !v.s.empty()) return \"D:\" + Upper(v.s);",
+   "build_seconds": 1.96,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> nil   [got error: bad argument type: a dictionary name or an entity in vlax-ldata-list: \"D1\"]",
+   "test_seconds": 0.02,
+   "seconds": 2.01
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1978,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (v.t == Value::T::Str && !v.s.empty()) return \"D:\" + Upper(v.s);",
+   "mutated": "    if (v.t == Value::T::Str || !v.s.empty()) return \"D:\" + Upper(v.s);",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list (vlax-ename->vla-object 16)) -> ((\"e\" . 7))   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 1.86
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1979,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (v.t == Value::T::Int) return \"E:\" + std::to_string(v.i);",
+   "mutated": "    if (v.t == Value::T::Int) return \"E:\" - std::to_string(v.i);",
+   "build_seconds": 5.68,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1979:43: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [3]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 5.7
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1979,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (v.t == Value::T::Int) return \"E:\" + std::to_string(v.i);",
+   "mutated": "    if (!(v.t == Value::T::Int)) return \"E:\" + std::to_string(v.i);",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list 5) -> ((\"o\" . 1))   [got error: bad argument type: a dictionary name or an entity in vlax-ldata-list: 5]",
+   "test_seconds": 0.02,
+   "seconds": 1.91
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1980,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (v.t == Value::T::Vla && v.s == \"ent\") return \"E:\" + std::to_string(v.i);",
+   "mutated": "    if (v.t == Value::T::Vla && v.s != \"ent\") return \"E:\" + std::to_string(v.i);",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list (vlax-ename->vla-object 16)) -> ((\"e\" . 7))   [got error: bad argument type: a dictionary name or an entity in vlax-ldata-list: #<VLA-OBJECT ENTITY 0000000000000010>]",
+   "test_seconds": 0.01,
+   "seconds": 1.92
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1980,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (v.t == Value::T::Vla && v.s == \"ent\") return \"E:\" + std::to_string(v.i);",
+   "mutated": "    if (v.t == Value::T::Vla || v.s == \"ent\") return \"E:\" + std::to_string(v.i);",
+   "build_seconds": 2.31,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list (vlax-get-acad-object)) -> an error   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 2.38
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1981,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    Fail(std::string(\"bad argument type: a dictionary name or an entity in \") + fn + \": \" + Interp::Format(v, true));",
+   "mutated": "    ;",
+   "build_seconds": 2.31,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list (vlax-get-acad-object)) -> an error   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 2.36
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1981,
+   "function": "dino8::lisp::Builtins::LdataDict[abi:cxx11](char const*, dino8::lisp::Value const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    Fail(std::string(\"bad argument type: a dictionary name or an entity in \") + fn + \": \" + Interp::Format(v, true));",
+   "mutated": "    Fail(std::string(\"bad argument type: a dictionary name or an entity in \") + fn + \": \" - Interp::Format(v, true));",
+   "build_seconds": 7.32,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1981:91: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 7.36
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3667,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      NeedArgs(\"vlax-ldata-list\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"vlax-ldata-list\", a, 0, 2);",
+   "build_seconds": 36.88,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 36.92
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3667,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      NeedArgs(\"vlax-ldata-list\", a, 1, 2);",
+   "mutated": "      NeedArgs(\"vlax-ldata-list\", a, 1, -2);",
+   "build_seconds": 37.91,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\" T 1) -> an error   [got ((\"b\" . 20) (\"c\" 1 2) (\"a\" . 0)) (type 6)]",
+   "test_seconds": 0.02,
+   "seconds": 38.0
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3668,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string dict = LdataDict(\"vlax-ldata-list\", a[0]);",
+   "mutated": "      const std::string dict = LdataDict(\"vlax-ldata-list\", a[1]);",
+   "build_seconds": 44.51,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> nil   [got error: bad argument type: a dictionary name or an entity in vlax-ldata-list: nil]",
+   "test_seconds": 0.02,
+   "seconds": 44.56
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3671,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (it != in.ldata_.end()) {",
+   "mutated": "      if (it == in.ldata_.end()) {",
+   "build_seconds": 42.04,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> ((\"b\" . 2) (\"a\" . \"one\"))   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 42.08
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3671,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (it != in.ldata_.end()) {",
+   "mutated": "      if (!(it != in.ldata_.end())) {",
+   "build_seconds": 38.8,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> ((\"b\" . 2) (\"a\" . \"one\"))   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 38.83
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3674,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "          if ((IsList(d) && !d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it",
+   "mutated": "          if ((IsList(d) || !d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it",
+   "build_seconds": 42.57,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> ((\"b\" . 2) (\"a\" . \"one\"))   [got ((\"b\") (\"a\")) (type 6)]",
+   "test_seconds": 0.02,
+   "seconds": 42.61
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3674,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "          if ((IsList(d) && !d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it",
+   "mutated": "          if ((IsList(d) && d.dotted) || IsNil(d)) {   // (key . data) with a list for the data is the list (key data...), as cons makes it",
+   "build_seconds": 35.97,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (last (vlax-ldata-list \"D1\")) -> (\"c\" 1 2)   [got (\"c\" . (1 2)) (type 6)]",
+   "test_seconds": 0.01,
+   "seconds": 36.02
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3677,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "            out.push_back(MakeList(l));",
+   "mutated": "            ;",
+   "build_seconds": 33.43,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (length (vlax-ldata-list \"D1\")) -> integer 3   [got 2 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 33.46
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3679,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "            out.push_back(Pair(Str(e.first), d));",
+   "mutated": "            ;",
+   "build_seconds": 33.75,
+   "killed_by": "extra::Sq19ScriptLisp0432LdataList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0432 vlax-ldata-list: (vlax-ldata-list \"D1\") -> ((\"b\" . 2) (\"a\" . \"one\"))   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 33.77
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3683,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#212}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return MakeList(out);",
+   "mutated": "      return {};",
+   "build_seconds": 5.86,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3683:15: error: returning initializer list",
+   "seconds": 5.88
+  }
+ ]
+}

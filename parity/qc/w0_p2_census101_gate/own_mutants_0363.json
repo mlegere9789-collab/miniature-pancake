@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 32,
+"original": "MkSwitch(\"sysvar.full_open\", true),",
+"mutated": "MkSwitch(\"sysvar.full_open\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 32,
+"original": "MkSwitch(\"sysvar.full_open\", true),",
+"mutated": "MkSwitch(\"sysvar.full_openx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

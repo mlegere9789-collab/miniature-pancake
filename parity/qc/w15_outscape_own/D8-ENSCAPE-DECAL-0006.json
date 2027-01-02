@@ -1,0 +1,49 @@
+{
+ "row": "D8-ENSCAPE-DECAL-0006",
+ "tests": [
+  "extra::Sq21OutscapeDecalImageAlphaLimitsItToTheDrawnShape"
+ ],
+ "mutants": [
+  {
+   "name": "d6_k_max",
+   "status": "killed",
+   "detail": "FAILED: alpha 0 shows the surface at opacity 0.3"
+  },
+  {
+   "name": "d6_k_opacity_only",
+   "status": "killed",
+   "detail": "FAILED: alpha 0 shows the surface at opacity 0.3"
+  },
+  {
+   "name": "d6_k_alpha_only",
+   "status": "killed",
+   "detail": "FAILED: alpha 0.5 at opacity 0.5 has weight 0.25"
+  },
+  {
+   "name": "d6_nan_one",
+   "status": "killed",
+   "detail": "FAILED: alpha is limited to 0..1 and unknown counts as 0"
+  },
+  {
+   "name": "d6_no_upper_clamp",
+   "status": "killed",
+   "detail": "FAILED: alpha is limited to 0..1 and unknown counts as 0"
+  },
+  {
+   "name": "d6_green_inverted",
+   "status": "killed",
+   "detail": "FAILED: alpha 0 shows the surface at opacity 0"
+  },
+  {
+   "name": "d6_blue_decal_only",
+   "status": "killed",
+   "detail": "FAILED: alpha 0 shows the surface at opacity 0"
+  },
+  {
+   "name": "d6_no_lower_clamp",
+   "status": "killed",
+   "detail": "FAILED: alpha is limited to 0..1 and unknown counts as 0"
+  }
+ ],
+ "justified_equivalent": {}
+}

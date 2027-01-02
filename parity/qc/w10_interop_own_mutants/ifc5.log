@@ -1,0 +1,3 @@
+KILLED split-downward-allowed | D8-ARCHICAD-CENSUS-0271 | FAILED: split: slabs, beams, non-vertical and downward elements are never cut (k5)
+KILLED sw-switch-swapped | D8-REVIT-SPLIT-8001 | FAILED: setup: base_quantities=false: no quantity set and no quantity for any of the four elements, 2 relation
+summary 2 killed of 2

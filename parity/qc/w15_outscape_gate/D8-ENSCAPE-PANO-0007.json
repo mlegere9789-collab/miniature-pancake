@@ -1,0 +1,389 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_stereopano.h"
+ ],
+ "commit": "4921899bf49e23d39f93d484a54a22ae621f8c7b",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 15,
+ "baseline": {
+  "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 0.5 * separationMetres * (rightEye ? -1.0 : -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 0.5 * separationMetres * (rightEye ? 2.0 : -1.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 0.5 / separationMetres * (rightEye ? 1.0 : -1.0);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 1.0 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -0.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: at longitude 0.7 the default eyes sit 32 mm from the centre, turned with the ray (cos 0.7 = 0.764842, sin 0.7 = 0.644218)",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = -0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {half / std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: at longitude 0.7 the default eyes sit 32 mm from the centre, turned with the ray (cos 0.7 = 0.764842, sin 0.7 = 0.644218)",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {half * std::cos(lonRad), 1.0, -half * std::sin(lonRad)};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {half * std::cos(lonRad), 0.0, half * std::sin(lonRad)};",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: at longitude 0.7 the default eyes sit 32 mm from the centre, turned with the ray (cos 0.7 = 0.764842, sin 0.7 = 0.644218)",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {half * std::cos(lonRad), 0.0, -half / std::sin(lonRad)};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_stereopano.h :: dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 39.7,
+  "per_mutant_wall": 3.6,
+  "per_mutant_worker_mean": 3.6,
+  "build_mean": 3.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 0.5 * separationMetres * (rightEye ? -1.0 : -1.0);",
+   "build_seconds": 3.49,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "test_seconds": 0.01,
+   "seconds": 3.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 0.5 * separationMetres * (rightEye ? 2.0 : -1.0);",
+   "build_seconds": 3.32,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "test_seconds": 0.01,
+   "seconds": 3.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 0.5 / separationMetres * (rightEye ? 1.0 : -1.0);",
+   "build_seconds": 3.72,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "test_seconds": 0.01,
+   "seconds": 3.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 1.0 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "build_seconds": 3.95,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "test_seconds": 0.01,
+   "seconds": 3.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -0.0);",
+   "build_seconds": 4.22,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: at longitude 0.7 the default eyes sit 32 mm from the centre, turned with the ray (cos 0.7 = 0.764842, sin 0.7 = 0.644218)",
+   "test_seconds": 0.01,
+   "seconds": 4.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "  const double half = 0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "mutated": "  const double half = -0.5 * separationMetres * (rightEye ? 1.0 : -1.0);",
+   "build_seconds": 3.48,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "test_seconds": 0.01,
+   "seconds": 3.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {};",
+   "build_seconds": 3.31,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "test_seconds": 0.01,
+   "seconds": 3.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {half / std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "build_seconds": 3.61,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: at longitude 0.7 the default eyes sit 32 mm from the centre, turned with the ray (cos 0.7 = 0.764842, sin 0.7 = 0.644218)",
+   "test_seconds": 0.02,
+   "seconds": 3.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {half * std::cos(lonRad), 1.0, -half * std::sin(lonRad)};",
+   "build_seconds": 3.57,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "test_seconds": 0.01,
+   "seconds": 3.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {half * std::cos(lonRad), 0.0, half * std::sin(lonRad)};",
+   "build_seconds": 3.09,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: at longitude 0.7 the default eyes sit 32 mm from the centre, turned with the ray (cos 0.7 = 0.764842, sin 0.7 = 0.644218)",
+   "test_seconds": 0.01,
+   "seconds": 3.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_stereopano.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::StereoEyeOrigin(double, bool, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {half * std::cos(lonRad), 0.0, -half * std::sin(lonRad)};",
+   "mutated": "  return {half * std::cos(lonRad), 0.0, -half / std::sin(lonRad)};",
+   "build_seconds": 3.53,
+   "killed_by": "extra::Sq15OutscapeStereoEyeSeparationIsSettableAndDefaultsToSixtyFourMillimetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default right eye is 32 mm from the centre, level with it",
+   "test_seconds": 0.02,
+   "seconds": 3.58
+  }
+ ],
+ "survivor_justifications": []
+}

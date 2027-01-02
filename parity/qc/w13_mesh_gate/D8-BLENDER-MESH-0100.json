@@ -1,0 +1,927 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/mesh_edit_sq13.cpp"
+ ],
+ "commit": "d8c25cd501ea2804952f1a6beae9728cc9be05d1",
+ "seed": "1",
+ "executed_line_count": 23,
+ "candidate_mutants": 87,
+ "baseline": {
+  "extra::Sq13MeshAddGridHasTheClosedFormLattice": {
+   "seconds": 0.01,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+   ]
+  }
+ },
+ "mutants_tried": 27,
+ "killed": 25,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 13,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 61,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[0] = a;",
+   "mutated": "  f.vi[1] = a;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 61,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[0] = a;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 62,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[1] = b;",
+   "mutated": "  f.vi[0] = b;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 62,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[1] = b;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 63,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[2] = c;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 63,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[2] = c;",
+   "mutated": "  f.vi[1] = c;",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 64,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[3] = d;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 64,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  f.vi[3] = d;",
+   "mutated": "  f.vi[4] = d;",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 65,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "original": "  m.m_F.Append(f);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 69,
+   "function": "dino8::kernel::(anonymous namespace)::AddPoint(ON_Mesh&, double, double, double)",
+   "original": "  m.m_V.Append(ON_3fPoint(static_cast<float>(x), static_cast<float>(y), static_cast<float>(z)));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 218,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  if (x_cells < 1 || y_cells < 1) Bad(\"MakeGridMesh\", \"at least one cell in each direction\");",
+   "mutated": "  if (x_cells < 1 || y_cells < 0) Bad(\"MakeGridMesh\", \"at least one cell in each direction\");",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a cell count below 1 is refused",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 218,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  if (x_cells < 1 || y_cells < 1) Bad(\"MakeGridMesh\", \"at least one cell in each direction\");",
+   "mutated": "  if (x_cells <= 1 || y_cells < 1) Bad(\"MakeGridMesh\", \"at least one cell in each direction\");",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshAddGridHasTheClosedFormLattice threw an uncaught exception instead of completing (dino8::kernel::MakeGridMesh: at least one cell in each direction)",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 219,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  if (!std::isfinite(size) || !(size > 0.0)) Bad(\"MakeGridMesh\", \"size must be finite and positive\");",
+   "mutated": "  if (std::isfinite(size) || !(size > 0.0)) Bad(\"MakeGridMesh\", \"size must be finite and positive\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshAddGridHasTheClosedFormLattice threw an uncaught exception instead of completing (dino8::kernel::MakeGridMesh: size must be finite and positive)",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 219,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  if (!std::isfinite(size) || !(size > 0.0)) Bad(\"MakeGridMesh\", \"size must be finite and positive\");",
+   "mutated": "  if (!std::isfinite(size) && !(size > 0.0)) Bad(\"MakeGridMesh\", \"size must be finite and positive\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: size <= 0 or NaN is refused",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 222,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  for (int j = 0; j <= y_cells; ++j)",
+   "mutated": "  for (int j = 0; j >= y_cells; ++j)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 222,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  for (int j = 0; j <= y_cells; ++j)",
+   "mutated": "  for (int j = 1; j <= y_cells; ++j)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: vertex (i, j) at ((i / 3 - 1/2) 4, (j / 2 - 1/2) 4, 0)",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 223,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "    for (int i = 0; i <= x_cells; ++i) AddPoint(m, (static_cast<double>(i) / x_cells - 0.5) * size, (static_cast<double>(j) / y_cells - 0.5) * size, 0.0);",
+   "mutated": "    for (int i = 0; i <= x_cells; ++i) AddPoint(m, (static_cast<double>(i) / x_cells - 0.5) / size, (static_cast<double>(j) / y_cells - 0.5) * size, 0.0);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: vertex (i, j) at ((i / 3 - 1/2) 4, (j / 2 - 1/2) 4, 0)",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 223,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "    for (int i = 0; i <= x_cells; ++i) AddPoint(m, (static_cast<double>(i) / x_cells - 0.5) * size, (static_cast<double>(j) / y_cells - 0.5) * size, 0.0);",
+   "mutated": "    for (int i = 0; i < x_cells; ++i) AddPoint(m, (static_cast<double>(i) / x_cells - 0.5) * size, (static_cast<double>(j) / y_cells - 0.5) * size, 0.0);",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: vertex (i, j) at ((i / 3 - 1/2) 4, (j / 2 - 1/2) 4, 0)",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 224,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  const int w = x_cells + 1;",
+   "mutated": "  const int w = x_cells + 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 224,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  const int w = x_cells + 1;",
+   "mutated": "  const int w = x_cells - 1;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 225,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  for (int j = 0; j < y_cells; ++j)",
+   "mutated": "  for (int j = 0; j > y_cells; ++j)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 225,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  for (int j = 0; j < y_cells; ++j)",
+   "mutated": "  for (int j = 0; j + 1 < y_cells; ++j)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 226,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "    for (int i = 0; i < x_cells; ++i) AddFace(m, j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i);",
+   "mutated": "    for (int i = 0; i < x_cells; ++i) AddFace(m, j * w + i, j * w + i + 1, (j + 1) * w + i + -1, (j + 1) * w + i);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 226,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "    for (int i = 0; i < x_cells; ++i) AddFace(m, j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i);",
+   "mutated": "    for (int i = 0; i < x_cells; ++i) AddFace(m, j * w + i, j * w + i + 0, (j + 1) * w + i + 1, (j + 1) * w + i);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 227,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 18,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") + fn - \": \" + why);",
+   "message": "../src/dino8-kernel/src/mesh_edit_sq13.cpp:18:67: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [3]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 18,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") - fn + \": \" + why);",
+   "message": "../src/dino8-kernel/src/mesh_edit_sq13.cpp:18:62: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "literal-int": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_edit_sq13.cpp :: dino8::kernel::(anonymous namespace)::Bad(char const*, char const*)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/mesh_edit_sq13.cpp :: dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit_sq13.cpp :: dino8::kernel::(anonymous namespace)::AddPoint(ON_Mesh&, double, double, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit_sq13.cpp :: dino8::kernel::MakeGridMesh(int, int, double)": {
+   "killed": 15,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 57.5,
+  "per_mutant_wall": 2.1,
+  "per_mutant_worker_mean": 2.1,
+  "build_mean": 2.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 18,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(char const*, char const*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") + fn + \": \" + why);",
+   "mutated": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") + fn - \": \" + why);",
+   "build_seconds": 1.28,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit_sq13.cpp:18:67: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [3]\u2019)",
+   "seconds": 1.29
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 18,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(char const*, char const*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") + fn + \": \" + why);",
+   "mutated": "  throw std::invalid_argument(std::string(\"dino8::kernel::\") - fn + \": \" + why);",
+   "build_seconds": 1.38,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit_sq13.cpp:18:62: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)",
+   "seconds": 1.4
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 61,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  f.vi[0] = a;",
+   "mutated": "  f.vi[1] = a;",
+   "build_seconds": 1.27,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 1.3
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 61,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  f.vi[0] = a;",
+   "mutated": "  ;",
+   "build_seconds": 1.0,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 1.03
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 62,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  f.vi[1] = b;",
+   "mutated": "  f.vi[0] = b;",
+   "build_seconds": 1.05,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 1.08
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 62,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  f.vi[1] = b;",
+   "mutated": "  ;",
+   "build_seconds": 0.88,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 0.89
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 63,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  f.vi[2] = c;",
+   "mutated": "  ;",
+   "build_seconds": 1.12,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 1.16
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 63,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "  f.vi[2] = c;",
+   "mutated": "  f.vi[1] = c;",
+   "build_seconds": 1.09,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 1.12
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 64,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  f.vi[3] = d;",
+   "mutated": "  ;",
+   "build_seconds": 0.98,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 1.01
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 64,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "  f.vi[3] = d;",
+   "mutated": "  f.vi[4] = d;",
+   "build_seconds": 1.13,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 1.14
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 65,
+   "function": "dino8::kernel::(anonymous namespace)::AddFace(ON_Mesh&, int, int, int, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  m.m_F.Append(f);",
+   "mutated": "  ;",
+   "build_seconds": 0.98,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 0.99
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 69,
+   "function": "dino8::kernel::(anonymous namespace)::AddPoint(ON_Mesh&, double, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  m.m_V.Append(ON_3fPoint(static_cast<float>(x), static_cast<float>(y), static_cast<float>(z)));",
+   "mutated": "  ;",
+   "build_seconds": 0.98,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.0,
+   "seconds": 1.01
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 218,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (x_cells < 1 || y_cells < 1) Bad(\"MakeGridMesh\", \"at least one cell in each direction\");",
+   "mutated": "  if (x_cells < 1 || y_cells < 0) Bad(\"MakeGridMesh\", \"at least one cell in each direction\");",
+   "build_seconds": 3.07,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a cell count below 1 is refused",
+   "test_seconds": 0.01,
+   "seconds": 3.08
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 218,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (x_cells < 1 || y_cells < 1) Bad(\"MakeGridMesh\", \"at least one cell in each direction\");",
+   "mutated": "  if (x_cells <= 1 || y_cells < 1) Bad(\"MakeGridMesh\", \"at least one cell in each direction\");",
+   "build_seconds": 3.06,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshAddGridHasTheClosedFormLattice threw an uncaught exception instead of completing (dino8::kernel::MakeGridMesh: at least one cell in each direction)",
+   "test_seconds": 0.01,
+   "seconds": 3.08
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 219,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(size) || !(size > 0.0)) Bad(\"MakeGridMesh\", \"size must be finite and positive\");",
+   "mutated": "  if (std::isfinite(size) || !(size > 0.0)) Bad(\"MakeGridMesh\", \"size must be finite and positive\");",
+   "build_seconds": 2.84,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq13MeshAddGridHasTheClosedFormLattice threw an uncaught exception instead of completing (dino8::kernel::MakeGridMesh: size must be finite and positive)",
+   "test_seconds": 0.01,
+   "seconds": 2.85
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 219,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!std::isfinite(size) || !(size > 0.0)) Bad(\"MakeGridMesh\", \"size must be finite and positive\");",
+   "mutated": "  if (!std::isfinite(size) && !(size > 0.0)) Bad(\"MakeGridMesh\", \"size must be finite and positive\");",
+   "build_seconds": 2.75,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: size <= 0 or NaN is refused",
+   "test_seconds": 0.01,
+   "seconds": 2.76
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 222,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  for (int j = 0; j <= y_cells; ++j)",
+   "mutated": "  for (int j = 0; j >= y_cells; ++j)",
+   "build_seconds": 2.69,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.0,
+   "seconds": 2.7
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 222,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (int j = 0; j <= y_cells; ++j)",
+   "mutated": "  for (int j = 1; j <= y_cells; ++j)",
+   "build_seconds": 2.83,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: vertex (i, j) at ((i / 3 - 1/2) 4, (j / 2 - 1/2) 4, 0)",
+   "test_seconds": 0.01,
+   "seconds": 2.86
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 223,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    for (int i = 0; i <= x_cells; ++i) AddPoint(m, (static_cast<double>(i) / x_cells - 0.5) * size, (static_cast<double>(j) / y_cells - 0.5) * size, 0.0);",
+   "mutated": "    for (int i = 0; i <= x_cells; ++i) AddPoint(m, (static_cast<double>(i) / x_cells - 0.5) / size, (static_cast<double>(j) / y_cells - 0.5) * size, 0.0);",
+   "build_seconds": 2.81,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: vertex (i, j) at ((i / 3 - 1/2) 4, (j / 2 - 1/2) 4, 0)",
+   "test_seconds": 0.01,
+   "seconds": 2.83
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 223,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "    for (int i = 0; i <= x_cells; ++i) AddPoint(m, (static_cast<double>(i) / x_cells - 0.5) * size, (static_cast<double>(j) / y_cells - 0.5) * size, 0.0);",
+   "mutated": "    for (int i = 0; i < x_cells; ++i) AddPoint(m, (static_cast<double>(i) / x_cells - 0.5) * size, (static_cast<double>(j) / y_cells - 0.5) * size, 0.0);",
+   "build_seconds": 2.6,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: vertex (i, j) at ((i / 3 - 1/2) 4, (j / 2 - 1/2) 4, 0)",
+   "test_seconds": 0.0,
+   "seconds": 2.61
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 224,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  const int w = x_cells + 1;",
+   "mutated": "  const int w = x_cells + 0;",
+   "build_seconds": 2.88,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 2.9
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 224,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const int w = x_cells + 1;",
+   "mutated": "  const int w = x_cells - 1;",
+   "build_seconds": 2.81,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 2.82
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 225,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (int j = 0; j < y_cells; ++j)",
+   "mutated": "  for (int j = 0; j > y_cells; ++j)",
+   "build_seconds": 2.62,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.0,
+   "seconds": 2.63
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 225,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (int j = 0; j < y_cells; ++j)",
+   "mutated": "  for (int j = 0; j + 1 < y_cells; ++j)",
+   "build_seconds": 2.63,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.0,
+   "seconds": 2.64
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 226,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    for (int i = 0; i < x_cells; ++i) AddFace(m, j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i);",
+   "mutated": "    for (int i = 0; i < x_cells; ++i) AddFace(m, j * w + i, j * w + i + 1, (j + 1) * w + i + -1, (j + 1) * w + i);",
+   "build_seconds": 2.87,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 2.89
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 226,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    for (int i = 0; i < x_cells; ++i) AddFace(m, j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i);",
+   "mutated": "    for (int i = 0; i < x_cells; ++i) AddFace(m, j * w + i, j * w + i + 0, (j + 1) * w + i + 1, (j + 1) * w + i);",
+   "build_seconds": 3.76,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 3.79
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 227,
+   "function": "dino8::kernel::MakeGridMesh(int, int, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 3.67,
+   "killed_by": "extra::Sq13MeshAddGridHasTheClosedFormLattice",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: 3 x 2 grid: V 12, F 6, E 17, Euler 1",
+   "test_seconds": 0.01,
+   "seconds": 3.69
+  }
+ ],
+ "own_mutants": [
+  {
+   "name": "grid-xy-swapped-coords",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: vertex (i, j) at ((i / 3 - 1/2) 4, (j / 2 - 1/2) 4, 0)"
+   ],
+   "justification": null
+  },
+  {
+   "name": "grid-winding-clockwise",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: face (i, j) is the quad (a, a + 1, a + x + 2, a + x + 1) with a the vertex (i, j)"
+   ],
+   "justification": null
+  },
+  {
+   "name": "grid-size-is-half",
+   "status": "SURVIVED",
+   "first_failing": [],
+   "justification": "equivalent: the 1e-7 relative change is below the float precision of the stored coordinates and the 1e-5 tolerance of the row"
+  },
+  {
+   "name": "grid-size-zero-allowed",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: size <= 0 or NaN is refused"
+   ],
+   "justification": null
+  },
+  {
+   "name": "grid-zero-x-cells-allowed",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: a cell count below 1 is refused"
+   ],
+   "justification": null
+  },
+  {
+   "name": "grid-zero-y-cells-allowed",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: a cell count below 1 is refused"
+   ],
+   "justification": null
+  },
+  {
+   "name": "grid-vertex-order-column-major",
+   "status": "killed",
+   "first_failing": [
+    "FAILED: vertex (i, j) at ((i / 3 - 1/2) 4, (j / 2 - 1/2) 4, 0)"
+   ],
+   "justification": null
+  }
+ ],
+ "gate_summary": {
+  "valid_mutants": 25,
+  "killed": 25,
+  "survivors": 0,
+  "equivalent_survivors_justified": 0,
+  "raw_kill_rate": 1.0,
+  "adjusted_kill_rate": 1.0
+ }
+}

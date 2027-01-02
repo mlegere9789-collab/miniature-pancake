@@ -1,0 +1,50 @@
+[
+ {
+  "file": "bimdoc_calc.h",
+  "line": 56,
+  "kind": "outside_claim",
+  "reason": "FormatNumber is claimed only for a negative decimals argument (the shortest ten-digit form that the filter operators use, always called with -1); the two mutants move the sign boundary of decimals (< 0 to <= 0 and 0 to 1), which differ only for decimals = 0, the fixed-decimals path that no row claims"
+ },
+ {
+  "file": "bimdoc_calc.h",
+  "line": 248,
+  "kind": "equivalent",
+  "reason": "FormatNumber(x, -1) to FormatNumber(x, -2): the argument is read only by the test decimals < 0, which holds for both"
+ },
+ {
+  "file": "bimdoc_calc.h",
+  "line": 256,
+  "kind": "equivalent",
+  "reason": "cmp = -1/1 to -2/2 (two mutants): cmp is read only through cmp > 0, cmp >= 0, cmp < 0 and cmp <= 0, which depend on its sign alone"
+ },
+ {
+  "file": "bimdoc_calc.h",
+  "line": 257,
+  "kind": "equivalent",
+  "reason": "cmp = -1/1 to -2/2 (two mutants): cmp is read only through cmp > 0, cmp >= 0, cmp < 0 and cmp <= 0, which depend on its sign alone"
+ },
+ {
+  "file": "bimdoc_calc.h",
+  "line": 1158,
+  "kind": "equivalent",
+  "reason": "-2 to -3 as the demolition index of an element that is never demolished: d is compared only with -1 (unknown phase), with d >= 0 and with v >= 0, so any negative value other than -1 behaves the same"
+ },
+ {
+  "file": "bim8_dimtext.h",
+  "line": 66,
+  "kind": "equivalent",
+  "reason": "q < 0 to q <= 0: q is 0 only for a value of 0 (or one so small that v / m underflows to 0); the mutant then takes -floor(0.5) * m = -0.0 instead of +0.0, and the decimal text of -0.0 is written without a sign by Number (the never -0.00 rule), so the text is identical"
+ },
+ {
+  "file": "bim8_dimtext.h",
+  "line": 108,
+  "kind": "outside_claim",
+  "reason": "zin & 8 to zin & -8: the two agree for every zero-suppression value 0 to 15, which StyleValid enforces (the rows claim valid styles); they differ only for an unvalidated value of 16 or more, whose meaning no row claims"
+ },
+ {
+  "file": "bim8_dimtext.h",
+  "line": 136,
+  "kind": "equivalent",
+  "reason": "return std::string() to return {}: both are the empty std::string"
+ }
+]

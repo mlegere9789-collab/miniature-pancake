@@ -1,0 +1,588 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq16HpobjWarningHatchBoundaryCount",
+  "extra::Sq16ArrayTypeQuickArrayKind",
+  "extra::Sq16GfAngGradientDirection",
+  "extra::Sq16SsmPollTimeStatusInterval"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h"
+ ],
+ "commit": "26ce6d67f8fec17d1744719883bc6e2417c15a05",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 51,
+ "baseline": {
+  "extra::Sq16HpobjWarningHatchBoundaryCount": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16HpobjWarningHatchBoundaryCount"
+   ]
+  },
+  "extra::Sq16ArrayTypeQuickArrayKind": {
+   "seconds": 0.02,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16ArrayTypeQuickArrayKind"
+   ]
+  },
+  "extra::Sq16GfAngGradientDirection": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16GfAngGradientDirection"
+   ]
+  },
+  "extra::Sq16SsmPollTimeStatusInterval": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16SsmPollTimeStatusInterval"
+   ]
+  }
+ },
+ "mutants_tried": 16,
+ "killed": 16,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 19,
+   "function": "dino8::kernel::cad2d::sq16::HatchBoundaryWarns(dino8::kernel::cad2d::sv::Store const&, long long)",
+   "original": "inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) > s.Num(\"HPOBJWARNING\"); }",
+   "mutated": "inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) >= s.Num(\"HPOBJWARNING\"); }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10000: 10000 objects do not warn, 10001 do",
+   "killed_by": "extra::Sq16HpobjWarningHatchBoundaryCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 19,
+   "function": "dino8::kernel::cad2d::sq16::HatchBoundaryWarns(dino8::kernel::cad2d::sv::Store const&, long long)",
+   "original": "inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) > s.Num(\"HPOBJWARNING\"); }",
+   "mutated": "inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) < s.Num(\"HPOBJWARNING\"); }",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10000: 10000 objects do not warn, 10001 do",
+   "killed_by": "extra::Sq16HpobjWarningHatchBoundaryCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq16::DefaultArrayKind(dino8::kernel::cad2d::sv::Store const&)",
+   "original": "  return v == 1 ? sq14::ArrayObject::Path : v == 2 ? sq14::ArrayObject::Polar : sq14::ArrayObject::Rect;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1: path",
+   "killed_by": "extra::Sq16ArrayTypeQuickArrayKind"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq16::DefaultArrayKind(dino8::kernel::cad2d::sv::Store const&)",
+   "original": "  return v == 1 ? sq14::ArrayObject::Path : v == 2 ? sq14::ArrayObject::Polar : sq14::ArrayObject::Rect;",
+   "mutated": "  return v == 2 ? sq14::ArrayObject::Path : v == 2 ? sq14::ArrayObject::Polar : sq14::ArrayObject::Rect;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1: path",
+   "killed_by": "extra::Sq16ArrayTypeQuickArrayKind"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  const double a = s.Num(\"GFANG\") * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double a = s.Num(\"GFANG\") * 3.14159265358979323846 / 360.0;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  const double a = s.Num(\"GFANG\") * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double a = s.Num(\"GFANG\") / 3.14159265358979323846 / 180.0;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  const double span = (hi.x - lo.x) * std::fabs(dx) + (hi.y - lo.y) * std::fabs(dy);  // length of the box along the direction",
+   "mutated": "  const double span = (hi.x - lo.x) / std::fabs(dx) + (hi.y - lo.y) * std::fabs(dy);  // length of the box along the direction",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  const double span = (hi.x - lo.x) * std::fabs(dx) + (hi.y - lo.y) * std::fabs(dy);  // length of the box along the direction",
+   "mutated": "  const double span = (hi.x - lo.x) * std::fabs(dx) + (hi.y - lo.y) / std::fabs(dy);  // length of the box along the direction",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 degrees: x / 4, held outside the box",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 33,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (!(span > 0)) return 0.5;",
+   "mutated": "  if ((span > 0)) return 0.5;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 degrees: x / 4, held outside the box",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 33,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  if (!(span > 0)) return 0.5;",
+   "mutated": "  if (!(span >= 0)) return 0.5;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a box with no area: 0.5",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  const double along = (p.x - 0.5 * (lo.x + hi.x)) * dx + (p.y - 0.5 * (lo.y + hi.y)) * dy;",
+   "mutated": "  const double along = (p.x - 0.5 * (lo.x + hi.x)) * dx + (p.y - 0.5 * (lo.y - hi.y)) * dy;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  const double along = (p.x - 0.5 * (lo.x + hi.x)) * dx + (p.y - 0.5 * (lo.y + hi.y)) * dy;",
+   "mutated": "  const double along = (p.x - 0.5 * (lo.x + hi.x)) * dx + (p.y - 1.0 * (lo.y + hi.y)) * dy;",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  return std::min(1.0, std::max(0.0, 0.5 + along / span));",
+   "mutated": "  return std::min(2.0, std::max(0.0, 0.5 + along / span));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 degrees: x / 4, held outside the box",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "original": "  return std::min(1.0, std::max(0.0, 0.5 + along / span));",
+   "mutated": "  return std::min(1.0, std::max(0.0, -0.5 + along / span));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 degrees: x / 4, held outside the box",
+   "killed_by": "extra::Sq16GfAngGradientDirection"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq16::SheetSetPollDue(dino8::kernel::cad2d::sv::Store const&, double)",
+   "original": "inline bool SheetSetPollDue(const sv::Store& s, double seconds_since_last) { return seconds_since_last >= s.Num(\"SSMPOLLTIME\"); }",
+   "mutated": "inline bool SheetSetPollDue(const sv::Store& s, double seconds_since_last) { return seconds_since_last > s.Num(\"SSMPOLLTIME\"); }",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: 60: 59 seconds no, 60 and 61 yes",
+   "killed_by": "extra::Sq16SsmPollTimeStatusInterval"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq16::SheetSetPollDue(dino8::kernel::cad2d::sv::Store const&, double)",
+   "original": "inline bool SheetSetPollDue(const sv::Store& s, double seconds_since_last) { return seconds_since_last >= s.Num(\"SSMPOLLTIME\"); }",
+   "mutated": "inline bool SheetSetPollDue(const sv::Store& s, double seconds_since_last) { return seconds_since_last <= s.Num(\"SSMPOLLTIME\"); }",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 60: 59 seconds no, 60 and 61 yes",
+   "killed_by": "extra::Sq16SsmPollTimeStatusInterval"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h :: dino8::kernel::cad2d::sq16::HatchBoundaryWarns(dino8::kernel::cad2d::sv::Store const&, long long)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h :: dino8::kernel::cad2d::sq16::DefaultArrayKind(dino8::kernel::cad2d::sv::Store const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h :: dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h :: dino8::kernel::cad2d::sq16::SheetSetPollDue(dino8::kernel::cad2d::sv::Store const&, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 169.5,
+  "per_mutant_wall": 10.6,
+  "per_mutant_worker_mean": 10.6,
+  "build_mean": 10.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 25,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 19,
+   "function": "dino8::kernel::cad2d::sq16::HatchBoundaryWarns(dino8::kernel::cad2d::sv::Store const&, long long)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) > s.Num(\"HPOBJWARNING\"); }",
+   "mutated": "inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) >= s.Num(\"HPOBJWARNING\"); }",
+   "build_seconds": 9.75,
+   "killed_by": "extra::Sq16HpobjWarningHatchBoundaryCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10000: 10000 objects do not warn, 10001 do",
+   "test_seconds": 0.02,
+   "seconds": 9.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 19,
+   "function": "dino8::kernel::cad2d::sq16::HatchBoundaryWarns(dino8::kernel::cad2d::sv::Store const&, long long)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) > s.Num(\"HPOBJWARNING\"); }",
+   "mutated": "inline bool HatchBoundaryWarns(const sv::Store& s, long long boundary_objects) { return static_cast<double>(boundary_objects) < s.Num(\"HPOBJWARNING\"); }",
+   "build_seconds": 11.74,
+   "killed_by": "extra::Sq16HpobjWarningHatchBoundaryCount",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 10000: 10000 objects do not warn, 10001 do",
+   "test_seconds": 0.02,
+   "seconds": 11.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq16::DefaultArrayKind(dino8::kernel::cad2d::sv::Store const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return v == 1 ? sq14::ArrayObject::Path : v == 2 ? sq14::ArrayObject::Polar : sq14::ArrayObject::Rect;",
+   "mutated": "  return {};",
+   "build_seconds": 10.54,
+   "killed_by": "extra::Sq16ArrayTypeQuickArrayKind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1: path",
+   "test_seconds": 0.02,
+   "seconds": 10.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq16::DefaultArrayKind(dino8::kernel::cad2d::sv::Store const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  return v == 1 ? sq14::ArrayObject::Path : v == 2 ? sq14::ArrayObject::Polar : sq14::ArrayObject::Rect;",
+   "mutated": "  return v == 2 ? sq14::ArrayObject::Path : v == 2 ? sq14::ArrayObject::Polar : sq14::ArrayObject::Rect;",
+   "build_seconds": 11.09,
+   "killed_by": "extra::Sq16ArrayTypeQuickArrayKind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1: path",
+   "test_seconds": 0.03,
+   "seconds": 11.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "  const double a = s.Num(\"GFANG\") * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double a = s.Num(\"GFANG\") * 3.14159265358979323846 / 360.0;",
+   "build_seconds": 10.31,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "test_seconds": 0.04,
+   "seconds": 10.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double a = s.Num(\"GFANG\") * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double a = s.Num(\"GFANG\") / 3.14159265358979323846 / 180.0;",
+   "build_seconds": 10.0,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "test_seconds": 0.02,
+   "seconds": 10.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double span = (hi.x - lo.x) * std::fabs(dx) + (hi.y - lo.y) * std::fabs(dy);  // length of the box along the direction",
+   "mutated": "  const double span = (hi.x - lo.x) / std::fabs(dx) + (hi.y - lo.y) * std::fabs(dy);  // length of the box along the direction",
+   "build_seconds": 12.35,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "test_seconds": 0.05,
+   "seconds": 12.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double span = (hi.x - lo.x) * std::fabs(dx) + (hi.y - lo.y) * std::fabs(dy);  // length of the box along the direction",
+   "mutated": "  const double span = (hi.x - lo.x) * std::fabs(dx) + (hi.y - lo.y) / std::fabs(dy);  // length of the box along the direction",
+   "build_seconds": 10.45,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 degrees: x / 4, held outside the box",
+   "test_seconds": 0.05,
+   "seconds": 10.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 33,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(span > 0)) return 0.5;",
+   "mutated": "  if ((span > 0)) return 0.5;",
+   "build_seconds": 9.41,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 degrees: x / 4, held outside the box",
+   "test_seconds": 0.05,
+   "seconds": 9.49
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 33,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (!(span > 0)) return 0.5;",
+   "mutated": "  if (!(span >= 0)) return 0.5;",
+   "build_seconds": 11.08,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a box with no area: 0.5",
+   "test_seconds": 0.05,
+   "seconds": 11.15
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const double along = (p.x - 0.5 * (lo.x + hi.x)) * dx + (p.y - 0.5 * (lo.y + hi.y)) * dy;",
+   "mutated": "  const double along = (p.x - 0.5 * (lo.x + hi.x)) * dx + (p.y - 0.5 * (lo.y - hi.y)) * dy;",
+   "build_seconds": 10.32,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "test_seconds": 0.05,
+   "seconds": 10.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  const double along = (p.x - 0.5 * (lo.x + hi.x)) * dx + (p.y - 0.5 * (lo.y + hi.y)) * dy;",
+   "mutated": "  const double along = (p.x - 0.5 * (lo.x + hi.x)) * dx + (p.y - 1.0 * (lo.y + hi.y)) * dy;",
+   "build_seconds": 10.16,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 90 degrees: y / 2",
+   "test_seconds": 0.03,
+   "seconds": 10.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  return std::min(1.0, std::max(0.0, 0.5 + along / span));",
+   "mutated": "  return std::min(2.0, std::max(0.0, 0.5 + along / span));",
+   "build_seconds": 9.41,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 degrees: x / 4, held outside the box",
+   "test_seconds": 0.03,
+   "seconds": 9.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 35,
+   "function": "dino8::kernel::cad2d::sq16::GradientParameter(dino8::kernel::cad2d::sv::Store const&, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "  return std::min(1.0, std::max(0.0, 0.5 + along / span));",
+   "mutated": "  return std::min(1.0, std::max(0.0, -0.5 + along / span));",
+   "build_seconds": 9.31,
+   "killed_by": "extra::Sq16GfAngGradientDirection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 degrees: x / 4, held outside the box",
+   "test_seconds": 0.05,
+   "seconds": 9.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq16::SheetSetPollDue(dino8::kernel::cad2d::sv::Store const&, double)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "inline bool SheetSetPollDue(const sv::Store& s, double seconds_since_last) { return seconds_since_last >= s.Num(\"SSMPOLLTIME\"); }",
+   "mutated": "inline bool SheetSetPollDue(const sv::Store& s, double seconds_since_last) { return seconds_since_last > s.Num(\"SSMPOLLTIME\"); }",
+   "build_seconds": 10.64,
+   "killed_by": "extra::Sq16SsmPollTimeStatusInterval",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 60: 59 seconds no, 60 and 61 yes",
+   "test_seconds": 0.06,
+   "seconds": 10.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_vars.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq16::SheetSetPollDue(dino8::kernel::cad2d::sv::Store const&, double)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "inline bool SheetSetPollDue(const sv::Store& s, double seconds_since_last) { return seconds_since_last >= s.Num(\"SSMPOLLTIME\"); }",
+   "mutated": "inline bool SheetSetPollDue(const sv::Store& s, double seconds_since_last) { return seconds_since_last <= s.Num(\"SSMPOLLTIME\"); }",
+   "build_seconds": 11.77,
+   "killed_by": "extra::Sq16SsmPollTimeStatusInterval",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 60: 59 seconds no, 60 and 61 yes",
+   "test_seconds": 0.06,
+   "seconds": 11.85
+  }
+ ]
+}

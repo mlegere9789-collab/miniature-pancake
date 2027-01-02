@@ -1,0 +1,49 @@
+{
+ "row": "D8-ENSCAPE-QUALITY-0023",
+ "tests": [
+  "extra::Sq15OutscapeTiledRenderStitchesWithoutSeams"
+ ],
+ "mutants": [
+  {
+   "name": "QUALITY-0023_side_lt",
+   "status": "killed",
+   "detail": "FAILED: six tiles for 10 x 7 at 16 pixels"
+  },
+  {
+   "name": "QUALITY-0023_no_cut",
+   "status": "killed",
+   "detail": "FAILED: tile 2"
+  },
+  {
+   "name": "QUALITY-0023_no_apron",
+   "status": "killed",
+   "detail": "FAILED: tiles of 16 pixels with apron 2 equal the whole render (worst 0.348004)"
+  },
+  {
+   "name": "QUALITY-0023_offset",
+   "status": "killed",
+   "detail": "FAILED: tiles of 16 pixels with apron 2 equal the whole render (worst 1.04736)"
+  },
+  {
+   "name": "QUALITY-0023_negative_apron",
+   "status": "killed",
+   "detail": "FAILED: a negative apron counts as 0"
+  },
+  {
+   "name": "QUALITY-0023_step",
+   "status": "killed",
+   "detail": "FAILED: tile 3"
+  },
+  {
+   "name": "QUALITY-0023_apron_y",
+   "status": "killed",
+   "detail": "FAILED: tiles of 16 pixels with apron 2 equal the whole render (worst 0.216005)"
+  },
+  {
+   "name": "QUALITY-0023_fit",
+   "status": "killed",
+   "detail": "FAILED: a size or limit below 1 gives no tiles"
+  }
+ ],
+ "justified_equivalent": {}
+}

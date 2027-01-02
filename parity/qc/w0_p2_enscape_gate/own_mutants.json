@@ -1,0 +1,62 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+  "line": 120,
+  "original": "    case ModelUnit::Millimetre: return 0.001;",
+  "mutated": "    case ModelUnit::Millimetre: return 0.001001;",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+  "line": 121,
+  "original": "    case ModelUnit::Centimetre: return 0.01;",
+  "mutated": "    case ModelUnit::Centimetre: return 0.01001;",
+  "status": "killed (test)",
+  "first_failed_check": "FAILED: D8-ENSCAPE-SPLITB-0611 [a tall image, width given in centimetres] matches the oracle: number 0 is 0.25024999999999997, want 0.25, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+  "line": 122,
+  "original": "    case ModelUnit::Metre: return 1.0;",
+  "mutated": "    case ModelUnit::Metre: return 1.001;",
+  "status": "killed (test)",
+  "first_failed_check": "FAILED: D8-ENSCAPE-SPLITB-0611 [neither given, metres] matches the oracle: number 0 is 1.0009999999999999, want 1, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+  "line": 123,
+  "original": "    case ModelUnit::Kilometre: return 1000.0;",
+  "mutated": "    case ModelUnit::Kilometre: return 1001.0;",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+  "line": 124,
+  "original": "    case ModelUnit::Inch: return 0.0254;",
+  "mutated": "    case ModelUnit::Inch: return 0.025425;",
+  "status": "killed (test)",
+  "first_failed_check": "FAILED: D8-ENSCAPE-SPLITB-0611 [both given are used as given (inches)] matches the oracle: number 0 is 0.12712499999999999, want 0.127, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+  "line": 125,
+  "original": "    case ModelUnit::Foot: return 0.3048;",
+  "mutated": "    case ModelUnit::Foot: return 0.305105;",
+  "status": "killed (test)",
+  "first_failed_check": "FAILED: D8-ENSCAPE-SPLITB-0611 [height only, 4:3 image, feet] matches the oracle: number 0 is 2.4408400000000001, want 2.4384000000000001, tolerance 2.4384e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+  "line": 126,
+  "original": "    case ModelUnit::Yard: return 0.9144;",
+  "mutated": "    case ModelUnit::Yard: return 0.915314;",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+  "line": 127,
+  "original": "    case ModelUnit::Mile: return 1609.344;",
+  "mutated": "    case ModelUnit::Mile: return 1610.953;",
+  "status": "killed (test)"
+ }
+]

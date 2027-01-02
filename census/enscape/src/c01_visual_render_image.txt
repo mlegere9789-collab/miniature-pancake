@@ -1,0 +1,36 @@
+Rendering Quality|Visual Settings > Render|setting|Profile choice from Draft to Ultra trading speed against fidelity|Quality presets|
+Custom Rendering Quality|Visual Settings > Render|setting|Unlocks hand-set individual quality controls instead of a profile|Custom quality|
+Render Resolution|Visual Settings > Render|setting|Internal render size as a share of the window size|Resolution scale|
+Auto Resolution|Visual Settings > Render|setting|Drops internal resolution while moving, restores it when still|Adaptive resolution|
+Reflection Quality|Visual Settings > Render|setting|How reflections are computed on glossy and mirror surfaces|Ray-traced reflections|
+Global Illumination Quality|Visual Settings > Render|setting|How much indirect light bouncing is computed|Global illumination|
+Ambient Occlusion Quality|Visual Settings > Render|setting|Strength and cost of crease and contact darkening|Ambient occlusion|
+Shadow Quality|Visual Settings > Render|setting|Smoothness and accuracy of cast shadows|Shadow quality|
+Hardware Ray Tracing|Enscape Settings > Rendering|setting|Use GPU ray-tracing cores for lighting and reflections when present||U
+GPU Selection|Enscape Settings > Rendering|setting|Choose which graphics adapter does the rendering|GPU choice|
+Rendering Quality Per View|Visual Settings > Render|feature|A view can keep its own quality profile|Quality kept per view|
+Exposure|Visual Settings > Image|setting|Overall brightness of the final picture|Manual exposure value|
+Auto Exposure|Visual Settings > Image|setting|Automatic brightness adaptation to what is in view|Automatic exposure|
+Brightness|Visual Settings > Image|setting|Adds or removes overall image brightness after exposure|Brightness offset|
+Contrast|Visual Settings > Image|setting|Spreads or compresses light and dark tones|Contrast|
+Saturation|Visual Settings > Image|setting|Strength of colour in the picture|Saturation|
+White Balance Temperature|Visual Settings > Image|setting|Shifts the picture warmer or cooler|White balance temperature|
+White Balance Tint|Visual Settings > Image|setting|Shifts the picture towards green or magenta|White balance tint|U
+Tone Mapping|Visual Settings > Image|setting|Curve that maps scene brightness to display brightness|Tone curve selection|U
+Depth of Field|Visual Settings > Image|setting|Blur of things away from the focus distance|Depth of field switch|
+Depth of Field Auto Focus|Visual Settings > Image|setting|Focus distance follows the point under the view centre|Autofocus pick|
+Depth of Field Focus Distance|Visual Settings > Image|setting|Manual distance at which the image is sharp|Focus distance range|
+Depth of Field Aperture|Visual Settings > Image|setting|Size of the lens opening controlling blur amount||U
+Vignette|Visual Settings > Image|setting|Darkens the corners of the frame|Vignette strength|
+Chromatic Aberration|Visual Settings > Image|setting|Colour fringes at the edges of the frame|Chromatic aberration|
+Lens Flare|Visual Settings > Image|setting|Bright light sources create lens flare artefacts|Lens flare|U
+Motion Blur|Visual Settings > Image|setting|Blurs the picture while the camera moves|Motion blur switch|U
+Field of View|Visual Settings > Render|setting|Width of the camera view angle in degrees|Angle of view|
+Perspective Correction|Visual Settings > Render|setting|Keeps vertical lines vertical for a two-point look|Perspective correction|
+Orthographic Projection|Visual Settings > Render|setting|Parallel projection without perspective foreshortening|Orthographic projection|
+Lens Shift|Visual Settings > Render|setting|Shifts the frame vertically or horizontally without tilting|Lens shift|U
+Camera Height|Navigation|setting|Eye level used when walking|Eye height|
+Resolution Presets|Capture|setting|Common image sizes to pick for output|Resolution presets|
+Visual Settings Presets|Visual Settings|feature|Save, load and delete named groups of visual settings||
+Reset Visual Settings|Visual Settings|command|Returns all visual settings to their defaults||
+Visual Settings Window|Enscape UI|editor|Panel with grouped tabs holding all look and render controls||

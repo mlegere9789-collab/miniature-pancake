@@ -1,0 +1,20 @@
+{
+ "row": "D8-BLENDER-PAIN-0082",
+ "group": "shortcut",
+ "group_file": "parity/qc/w10_ux_gate/shortcut_group.json",
+ "tests": [
+  "extra::Sq10UxShortcutExportFile",
+  "extra::Sq10UxShortcutSaveToFile",
+  "extra::Sq10UxShortcutConflictWarning"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "mutants_tried": 62,
+ "killed": 57,
+ "survived": 3,
+ "compile_failed": 2,
+ "kill_rate": 0.95,
+ "seed": "1",
+ "survivors_note": "equivalent: value-initialised BindResult::Bound and empty string; the explicit flush before the stream is closed"
+}

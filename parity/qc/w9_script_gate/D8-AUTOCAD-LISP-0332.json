@@ -1,0 +1,71 @@
+{
+ "label": "r0332",
+ "tests": [
+  "Sq9ScriptLisp0332FilenameExtension"
+ ],
+ "ranges": "cov:108-126,1372-1380,1536-1544",
+ "seed": 1,
+ "killed": 7,
+ "survived": 3,
+ "compile_failed": 2,
+ "survivors": [
+  {
+   "line": 1540,
+   "new_line": "    if (sep != std::string::npos) s.erase(0, sep + -1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "if (sep != std::string::npos) s.erase(0, sep + 1);"
+  },
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  },
+  {
+   "line": 1540,
+   "new_line": "    if (sep != std::string::npos) s.erase(0, sep - 1);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "if (sep != std::string::npos) s.erase(0, sep + 1);"
+  }
+ ],
+ "kills": [
+  {
+   "line": 1377,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0332FilenameExtension"
+  },
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0332FilenameExtension"
+  },
+  {
+   "line": 1542,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0332FilenameExtension"
+  },
+  {
+   "line": 1537,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0332FilenameExtension"
+  },
+  {
+   "line": 1538,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0332FilenameExtension"
+  },
+  {
+   "line": 1542,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0332FilenameExtension"
+  },
+  {
+   "line": 1537,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0332FilenameExtension"
+  }
+ ]
+}

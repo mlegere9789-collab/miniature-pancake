@@ -1,0 +1,751 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "element-wise difference of equal lists"
+   },
+   {
+    "id": "c2",
+    "text": "the shorter list repeats its last number"
+   },
+   {
+    "id": "c3",
+    "text": "IEEE special values"
+   },
+   {
+    "id": "c4",
+    "text": "empty lists refused"
+   }
+  ],
+  "corpus": "eight shared list cases (equal lengths, either list longer, single numbers, three empty-list refusals) and six IEEE special-value cases",
+  "id": "D8-GH-MATHS-0110",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: element-wise difference of equal lists; c2: the shorter list repeats its last number; c3: IEEE special values; c4: empty lists refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8501.",
+  "op": "Subtract",
+  "program": "grasshopper",
+  "rest": "subtraction of trees and of other kinds of data (points, vectors, text), the reference application's own wording of its longest-list rule for trees, and its diagnostics on the component",
+  "split_id": "D8-GH-SPLITB-8501",
+  "statement": "Dino 8 provides Subtraction (Maths > Operators) on lists of numbers: the result has one number per place of the longer list, each the difference a - b of the numbers at that place, the shorter list repeating its last number; values follow IEEE double arithmetic (infinity minus infinity and NaN give NaN, zero signs as IEEE says); an empty list on either side is refused and leaves the result untouched.",
+  "test": "extra::FamCensusTwentyFourSubtraction",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 (NaN, infinities and zero signs exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "element-wise product of equal lists"
+   },
+   {
+    "id": "c2",
+    "text": "the shorter list repeats its last number"
+   },
+   {
+    "id": "c3",
+    "text": "IEEE special values"
+   },
+   {
+    "id": "c4",
+    "text": "empty lists refused"
+   }
+  ],
+  "corpus": "eight shared list cases and six IEEE special-value cases",
+  "id": "D8-GH-MATHS-0111",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: element-wise product of equal lists; c2: the shorter list repeats its last number; c3: IEEE special values; c4: empty lists refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8502.",
+  "op": "Multiply",
+  "program": "grasshopper",
+  "rest": "multiplication of trees and of other kinds of data (vectors by numbers, matrices, complex numbers), and the component's diagnostics",
+  "split_id": "D8-GH-SPLITB-8502",
+  "statement": "Dino 8 provides Multiplication (Maths > Operators) on lists of numbers: the result has one number per place of the longer list, each the product of the numbers at that place, the shorter list repeating its last number; values follow IEEE double arithmetic (zero times infinity is NaN, overflow gives infinity, underflow gives zero, zero signs as IEEE says); an empty list on either side is refused and leaves the result untouched.",
+  "test": "extra::FamCensusTwentyFourMultiplication",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 (NaN, infinities and zero signs exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "element-wise quotient of equal lists"
+   },
+   {
+    "id": "c2",
+    "text": "the shorter list repeats its last number"
+   },
+   {
+    "id": "c3",
+    "text": "division by zero and infinities"
+   },
+   {
+    "id": "c4",
+    "text": "empty lists refused"
+   }
+  ],
+  "corpus": "eight shared list cases and seven IEEE special-value cases",
+  "id": "D8-GH-MATHS-0112",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: element-wise quotient of equal lists; c2: the shorter list repeats its last number; c3: division by zero and infinities; c4: empty lists refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8503.",
+  "op": "Divide",
+  "program": "grasshopper",
+  "rest": "integer division, remainder, division of trees and of other kinds of data, and the node diagnostic raised on division by zero",
+  "split_id": "D8-GH-SPLITB-8503",
+  "statement": "Dino 8 provides Division (Maths > Operators) on lists of numbers: the result has one number per place of the longer list, each the quotient a / b of the numbers at that place, the shorter list repeating its last number; division by zero is not an error: it gives plus or minus infinity by the signs of the operands and 0/0 gives NaN, infinity over infinity is NaN, a finite number over infinity is zero; an empty list on either side is refused and leaves the result untouched.",
+  "test": "extra::FamCensusTwentyFourDivision",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 (NaN, infinities and zero signs exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every number changes sign"
+   },
+   {
+    "id": "c2",
+    "text": "zero signs, infinities and NaN"
+   },
+   {
+    "id": "c3",
+    "text": "empty list"
+   }
+  ],
+  "corpus": "seven lists (ordinary numbers, a single number, both zeros, infinities, NaN, empty)",
+  "id": "D8-GH-MATHS-0113",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: every number changes sign; c2: zero signs, infinities and NaN; c3: empty list; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8504.",
+  "op": "Negative",
+  "program": "grasshopper",
+  "rest": "negation of trees and of other kinds of data (vectors, text), and the component's diagnostics",
+  "split_id": "D8-GH-SPLITB-8504",
+  "statement": "Dino 8 provides Negative (Maths > Operators) on a list of numbers: every number changes sign, so zero becomes negative zero and the reverse, infinities swap and NaN stays NaN; an empty list gives an empty list.",
+  "test": "extra::FamCensusTwentyFourNegative",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 (NaN, infinities and zero signs exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "element-wise power of equal lists"
+   },
+   {
+    "id": "c2",
+    "text": "the shorter list repeats its last number"
+   },
+   {
+    "id": "c3",
+    "text": "special values of pow"
+   },
+   {
+    "id": "c4",
+    "text": "empty lists refused"
+   }
+  ],
+  "corpus": "eight shared list cases and nine special and ordinary power cases",
+  "id": "D8-GH-MATHS-0114",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: element-wise power of equal lists; c2: the shorter list repeats its last number; c3: special values of pow; c4: empty lists refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8505.",
+  "op": "Power",
+  "program": "grasshopper",
+  "rest": "powers of trees and of other kinds of data (complex numbers, vectors), the reference application's own handling of out-of-range results, and the component's diagnostics",
+  "split_id": "D8-GH-SPLITB-8505",
+  "statement": "Dino 8 provides Power (Maths > Operators) on lists of numbers: the result has one number per place of the longer list, each a raised to the power b at that place, the shorter list repeating its last number; special values follow the ISO C pow rules (0 to the power 0 is 1, 0 to a negative power is infinity, a negative base with a fractional exponent is NaN, 1 to a NaN power is 1, NaN to the power 0 is 1); an empty list on either side is refused and leaves the result untouched.",
+  "test": "extra::FamCensusTwentyFourPower",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 (NaN and infinities exact)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "true when at least two inputs are true"
+   },
+   {
+    "id": "c2",
+    "text": "false otherwise"
+   }
+  ],
+  "corpus": "the full truth table of eight rows (four true, four false)",
+  "id": "D8-GH-MATHS-0129",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: true when at least two inputs are true; c2: false otherwise; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8506.",
+  "op": "Majority3",
+  "program": "grasshopper",
+  "rest": "gates with other numbers of inputs, trees of truth values, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8506",
+  "statement": "Dino 8 provides Gate Majority (Maths > Operators) for three truth values: the result is true exactly when at least two of the three are true; all eight combinations are pinned.",
+  "test": "extra::FamCensusTwentyFourGateMajority",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact truth value"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sin(x)/x away from zero"
+   },
+   {
+    "id": "c2",
+    "text": "value 1 at zero and the series near zero"
+   },
+   {
+    "id": "c3",
+    "text": "non-finite refused"
+   }
+  ],
+  "corpus": "six values away from zero, five values at and near zero (down to 1e-8) and three refusals",
+  "id": "D8-GH-MATHS-0132",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: sin(x)/x away from zero; c2: value 1 at zero and the series near zero; c3: non-finite refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8507.",
+  "op": "Sinc",
+  "program": "grasshopper",
+  "rest": "the normalised form sin(pi x)/(pi x), lists and trees of inputs, angle units other than radians, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8507",
+  "statement": "Dino 8 provides Sinc (Maths > Trig) as sin(x)/x with the value 1 at x = 0 (either zero), x in radians; NaN and infinite inputs are refused and leave the result untouched. Expected values come from math.sin and, below 1e-4, from the series 1 - x^2/6 + x^4/120.",
+  "test": "extra::FamCensusTwentyFourSinc",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "absolute 1e-12 (1e-14 at 1e-5)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "interior values"
+   },
+   {
+    "id": "c2",
+    "text": "the end values"
+   },
+   {
+    "id": "c3",
+    "text": "outside -1..1 refused"
+   }
+  ],
+  "corpus": "four interior values, three special values and six refusals including both sides of the limit",
+  "id": "D8-GH-MATHS-0133",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: interior values; c2: the end values; c3: outside -1..1 refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8508.",
+  "op": "ArcCosine",
+  "program": "grasshopper",
+  "rest": "angle units other than radians, complex results outside -1..1, lists and trees of inputs, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8508",
+  "statement": "Dino 8 provides ArcCosine (Maths > Trig): the angle in radians in 0..pi whose cosine is x for x in -1..1 (1 gives 0, 0 gives pi/2, -1 gives pi); an x just outside the range (the next double above 1, below -1, or 1.0000000001 in size), NaN or infinity is refused and leaves the result untouched.",
+  "test": "extra::FamCensusTwentyFourArcCosine",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "absolute 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ordinary values"
+   },
+   {
+    "id": "c2",
+    "text": "infinite limits and huge values"
+   },
+   {
+    "id": "c3",
+    "text": "NaN refused"
+   }
+  ],
+  "corpus": "five ordinary values, three limit values and the NaN refusal",
+  "id": "D8-GH-MATHS-0134",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: ordinary values; c2: infinite limits and huge values; c3: NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8509.",
+  "op": "ArcTangent",
+  "program": "grasshopper",
+  "rest": "the two-argument form atan2(y, x), angle units other than radians, lists and trees of inputs, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8509",
+  "statement": "Dino 8 provides ArcTangent (Maths > Trig) with one argument: the angle in radians in -pi/2..pi/2 whose tangent is x, with the limits plus and minus pi/2 for infinite x; NaN is refused and leaves the result untouched.",
+  "test": "extra::FamCensusTwentyFourArcTangent",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "absolute 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "1/cos(x) values"
+   },
+   {
+    "id": "c2",
+    "text": "values at the pole stay finite"
+   },
+   {
+    "id": "c3",
+    "text": "non-finite refused"
+   }
+  ],
+  "corpus": "seven ordinary values, two values near the pole and three refusals",
+  "id": "D8-GH-MATHS-0135",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: 1/cos(x) values; c2: values at the pole stay finite; c3: non-finite refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8510.",
+  "op": "Secant",
+  "program": "grasshopper",
+  "rest": "angle units other than radians, a diagnostic for results near the poles, lists and trees of inputs, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8510",
+  "statement": "Dino 8 provides Secant (Maths > Trig) as 1/cos(x) with x in radians; no x is refused for a zero cosine (the double nearest pi/2 gives a value near 1.633e16); NaN and infinite inputs are refused and leave the result untouched.",
+  "test": "extra::FamCensusTwentyFourSecant",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 (1e-9 at the pole value)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "cos(x)/sin(x) values"
+   },
+   {
+    "id": "c2",
+    "text": "near-pole values stay finite"
+   },
+   {
+    "id": "c3",
+    "text": "zero sine and non-finite refused"
+   }
+  ],
+  "corpus": "six ordinary values, two near-pole values and five refusals",
+  "id": "D8-GH-MATHS-0136",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: cos(x)/sin(x) values; c2: near-pole values stay finite; c3: zero sine and non-finite refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8511.",
+  "op": "CoTangent",
+  "program": "grasshopper",
+  "rest": "angle units other than radians, a tolerance around the poles, lists and trees of inputs, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8511",
+  "statement": "Dino 8 provides CoTangent (Maths > Trig) as cos(x)/sin(x) with x in radians; x = 0 (either zero, whose sine is zero) is refused, the double nearest pi gives about -8.2e15 and is accepted; NaN and infinite inputs are refused and leave the result untouched.",
+  "test": "extra::FamCensusTwentyFourCoTangent",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 (1e-9 and 1e-6 at the near-pole values)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "x*x*x values"
+   },
+   {
+    "id": "c2",
+    "text": "the overflow limit and underflow"
+   },
+   {
+    "id": "c3",
+    "text": "NaN refused"
+   }
+  ],
+  "corpus": "six ordinary values, seven values around the overflow limit and the NaN refusal",
+  "id": "D8-GH-MATHS-0144",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: x*x*x values; c2: the overflow limit and underflow; c3: NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8512.",
+  "op": "Cube",
+  "program": "grasshopper",
+  "rest": "the exact position of the overflow limit between 5e102 and 6e102, cubes of other kinds of data, lists and trees of inputs, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8512",
+  "statement": "Dino 8 provides Cube (Maths > Polynomials) as x*x*x in double arithmetic; a cube that underflows to zero is accepted, a cube that overflows to infinity (x beyond about 5.6e102 in size, pinned between 5e102 accepted and 6e102 refused) and a NaN input are refused and leave the result untouched.",
+  "test": "extra::FamCensusTwentyFourCube",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 (1e-9 at the largest values)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the angles of typical triangles"
+   },
+   {
+    "id": "c2",
+    "text": "angles follow the side order, extreme sizes"
+   },
+   {
+    "id": "c3",
+    "text": "flat, impossible and invalid sides refused"
+   }
+  ],
+  "corpus": "nine triangles (right, equilateral, isosceles, scalene, reordered, thin, tiny, huge) and ten refusals including the flat case on each side",
+  "id": "D8-GH-MATHS-0150",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: the angles of typical triangles; c2: angles follow the side order, extreme sizes; c3: flat, impossible and invalid sides refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8513.",
+  "op": "TriangleAngles",
+  "program": "grasshopper",
+  "rest": "the other input combinations of the component (angle-side-angle, side-angle-side, two angles and a side), the output of the area and perimeter, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8513",
+  "statement": "Dino 8 provides Triangle Trigonometry (Maths > Trig) for three side lengths a, b, c: the three angles in radians opposite those sides by the law of cosines (they sum to pi and obey the law of sines); sides that are not finite and above zero, or where one side is not shorter than the sum of the other two (flat triangles included), are refused and leave the results untouched.",
+  "test": "extra::FamCensusTwentyFourTriangleTrigonometry",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "absolute 1e-9 on each angle"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "cell ranges and the u-fastest order"
+   },
+   {
+    "id": "c2",
+    "text": "reversed, uneven and degenerate domains"
+   },
+   {
+    "id": "c3",
+    "text": "the cell limit and refusals"
+   }
+  ],
+  "corpus": "nine divisions with exact rational cell edges, the one-million-cell limit accepted, and twelve refusals",
+  "id": "D8-GH-MATHS-0140",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: cell ranges and the u-fastest order; c2: reversed, uneven and degenerate domains; c3: the cell limit and refusals; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8514.",
+  "op": "DivideDomain2",
+  "program": "grasshopper",
+  "rest": "the order in which the reference application lists the cells and whether its output is a tree, the cell limit of the reference application, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8514",
+  "statement": "Dino 8 provides Divide Domain2 (Maths > Domain): a rectangle given by a u range and a v range is cut into nu by nv equal cells, listed with u changing fastest and v slowest, each cell holding its own u and v range (reversed ranges step downwards, a zero-width range gives zero-width cells); counts below 1, non-finite ends and more than a million cells are refused and leave the result untouched.",
+  "test": "extra::FamCensusTwentyFourDivideDomain2",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the first containing interval"
+   },
+   {
+    "id": "c2",
+    "text": "ends included and overlap"
+   },
+   {
+    "id": "c3",
+    "text": "reversed intervals"
+   },
+   {
+    "id": "c4",
+    "text": "no interval, NaN and empty list refused"
+   }
+  ],
+  "corpus": "thirteen searches (inside, ends, overlap, reversed intervals) and nine refusals including numbers one step outside an end",
+  "id": "D8-GH-MATHS-0141",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: the first containing interval; c2: ends included and overlap; c3: reversed intervals; c4: no interval, NaN and empty list refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8515.",
+  "op": "FindDomain",
+  "program": "grasshopper",
+  "rest": "the reference application's own result for a number in no interval (an index of -1 or a null), two-dimensional domains, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8515",
+  "statement": "Dino 8 provides Find Domain (Maths > Domain): for a list of intervals and a number it returns the index (from 0) of the first interval that contains the number, interval ends included, whichever end is larger (a reversed interval holds the same numbers); a NaN, an empty list or a number in no interval is refused and leaves the index untouched.",
+  "test": "extra::FamCensusTwentyFourFindDomain",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact index"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "inside the range and at its ends"
+   },
+   {
+    "id": "c2",
+    "text": "clamped to an end"
+   },
+   {
+    "id": "c3",
+    "text": "ends given in either order"
+   },
+   {
+    "id": "c4",
+    "text": "NaN refused"
+   }
+  ],
+  "corpus": "eighteen clampings (inside, at the ends, zeros of both signs at and as the ends, outside, a one-point range, reversed ends) and three NaN refusals",
+  "id": "D8-GH-MATHS-0156",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: inside the range and at its ends; c2: clamped to an end; c3: ends given in either order; c4: NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8516.",
+  "op": "Clamp",
+  "program": "grasshopper",
+  "rest": "clamping to a domain object, trees of inputs, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8516",
+  "statement": "Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged (including the sign of a zero: -0 stays -0 and +0 stays +0; equal ends keep the roles they were given, so a number clamped to the pair -0, +0 comes out as the end it passed), infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
+  "test": "extra::FamCensusTwentyFourClamp",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact value"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "lowest and highest of a list"
+   },
+   {
+    "id": "c2",
+    "text": "single, equal, negative and infinite"
+   },
+   {
+    "id": "c3",
+    "text": "empty list and NaN refused"
+   }
+  ],
+  "corpus": "eleven lists (unsorted, the lowest last, the highest first, single, equal, negative, infinite, zeros of both signs) and four refusals",
+  "id": "D8-GH-MATHS-0157",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: lowest and highest of a list; c2: single, equal, negative and infinite; c3: empty list and NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8517.",
+  "op": "Extremes",
+  "program": "grasshopper",
+  "rest": "extremes of a tree per branch, extremes of the domain objects, the indices of the extremes, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8517",
+  "statement": "Dino 8 provides Extremes (Maths > Util): the lowest and the highest number of a list (of equal numbers, such as +0 and -0, the first one in the list is returned); a list with a NaN in any place, or an empty list, is refused and leaves both results untouched.",
+  "test": "extra::FamCensusTwentyFourExtremes",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact values"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sum of value times weight over sum of weights"
+   },
+   {
+    "id": "c2",
+    "text": "scaling, negative and zero weights"
+   },
+   {
+    "id": "c3",
+    "text": "mismatches, zero sum, overflow refused"
+   }
+  ],
+  "corpus": "seven means by exact rational arithmetic and six refusals",
+  "id": "D8-GH-MATHS-0159",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: sum of value times weight over sum of weights; c2: scaling, negative and zero weights; c3: mismatches, zero sum, overflow refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8518.",
+  "op": "WeightedAverage",
+  "program": "grasshopper",
+  "rest": "weights given as a tree or a shorter list repeated, the average of vectors and points, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8518",
+  "statement": "Dino 8 provides Weighted Average (Maths > Util): the sum of value times weight over the sum of the weights (negative and zero weights allowed); lists of different length, empty lists, a weight sum of exactly zero, and a result that is not finite are refused and leave the result untouched.",
+  "test": "extra::FamCensusTwentyFourWeightedAverage",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "angle of the four quadrants"
+   },
+   {
+    "id": "c2",
+    "text": "axes, signed zero, extreme sizes and the modulus"
+   },
+   {
+    "id": "c3",
+    "text": "origin and non-finite parts refused"
+   }
+  ],
+  "corpus": "four quadrants, seven axis and extreme-size cases, and six refusals; the oracle is cmath.phase and abs",
+  "id": "D8-GH-MATHS-0161",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: angle of the four quadrants; c2: axes, signed zero, extreme sizes and the modulus; c3: origin and non-finite parts refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8519.",
+  "op": "ComplexArgument",
+  "program": "grasshopper",
+  "rest": "complex numbers given as the reference application's own complex value, trees of inputs, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8519",
+  "statement": "Dino 8 provides Complex Argument (Maths > Util) for a number re + i im given by its two parts: the angle in radians from the positive real axis in (-pi, pi] (the negative real axis gives plus pi for a positive-zero imaginary part and minus pi for a negative-zero one), and the modulus; the origin and non-finite parts are refused and leave both results untouched.",
+  "test": "extra::FamCensusTwentyFourComplexArgument",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "relative 1e-12 on both outputs"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "items of the first list not in the second"
+   },
+   {
+    "id": "c2",
+    "text": "each item once, first-appearance order"
+   },
+   {
+    "id": "c3",
+    "text": "case, empty lists and empty text"
+   }
+  ],
+  "corpus": "thirteen list pairs; the oracle is python membership with first-appearance order",
+  "id": "D8-GH-SETS-0098",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: items of the first list not in the second; c2: each item once, first-appearance order; c3: case, empty lists and empty text; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8520.",
+  "op": "SetDifference",
+  "program": "grasshopper",
+  "rest": "sets of numbers and other kinds of data, the second output of the component (the reverse difference), the exact meaning of the (S) variant, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8520",
+  "statement": "Dino 8 provides Set Difference (Sets > Sets) on lists of text items: the items of the first list that are not in the second, each listed once, in the order of their first appearance in the first list; text compares by content with case counting, an empty text is an item, and an empty list on either side is allowed.",
+  "test": "extra::FamCensusTwentyFourSetDifference",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact list equality"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "true when nothing is shared"
+   },
+   {
+    "id": "c2",
+    "text": "false when an item is shared"
+   },
+   {
+    "id": "c3",
+    "text": "case, empty lists and empty text"
+   }
+  ],
+  "corpus": "twelve list pairs; the oracle is python set.isdisjoint",
+  "id": "D8-GH-SETS-0100",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: true when nothing is shared; c2: false when an item is shared; c3: case, empty lists and empty text; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8521.",
+  "op": "Disjoint",
+  "program": "grasshopper",
+  "rest": "sets of numbers and other kinds of data, and the component's own port names and outputs",
+  "split_id": "D8-GH-SPLITB-8521",
+  "statement": "Dino 8 provides Disjoint (Sets > Sets) on lists of text items: true when the two lists have no item in common and false when they share at least one (text compares by content with case counting; an empty list is disjoint from every list, an empty text counts as an item).",
+  "test": "extra::FamCensusTwentyFourDisjoint",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact truth value"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the nearest member"
+   },
+   {
+    "id": "c2",
+    "text": "ties go to the first"
+   },
+   {
+    "id": "c3",
+    "text": "target beyond the ends"
+   },
+   {
+    "id": "c4",
+    "text": "empty list and NaN refused"
+   }
+  ],
+  "corpus": "seven nearest cases, five tie cases, seven huge-value cases and twelve refusals; the oracle is python min over the distance",
+  "id": "D8-GH-SETS-0104",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: the nearest member; c2: ties go to the first; c3: target beyond the ends; c4: empty list and NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8522.",
+  "op": "FindSimilar",
+  "program": "grasshopper",
+  "rest": "the reference application's second closest member, its output for lists of points or text, and the result for infinite numbers (here refused, not pinned to any reference behaviour), and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8522",
+  "statement": "Dino 8 provides Find Similar Member (Sets > Sets) on a list of numbers and a target number: the index (from 0) and value of the member with the smallest distance to the target, the first of equally near members winning; an empty list, a NaN or infinite target, or a NaN or infinite member is refused and leaves both results untouched; distances beyond the double range (huge members of opposite signs) are compared without overflow.",
+  "test": "extra::FamCensusTwentyFourFindSimilarMember",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact index and value"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ascending order of plain words"
+   },
+   {
+    "id": "c2",
+    "text": "ordinal byte order"
+   },
+   {
+    "id": "c3",
+    "text": "empty, single, repeated and empty text"
+   }
+  ],
+  "corpus": "twelve lists; the oracle is python sorted over the UTF-8 bytes",
+  "id": "D8-GH-SETS-0108",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: ascending order of plain words; c2: ordinal byte order; c3: empty, single, repeated and empty text; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8523.",
+  "op": "SortText",
+  "program": "grasshopper",
+  "rest": "culture-aware comparison (accents, case folding, numbers inside text), sorting of keys together with values, descending order, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8523",
+  "statement": "Dino 8 provides Sort Text (Sets > Text) with ordinal ascending order: texts compare byte by byte (as UTF-8), so upper case letters sort before lower case, digits before letters, a prefix before its extensions and the empty text first; an empty list sorts to an empty list.",
+  "test": "extra::FamCensusTwentyFourSortText",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact list equality"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the numbered list is passed on whole"
+   },
+   {
+    "id": "c2",
+    "text": "a gate out of range is refused"
+   }
+  ],
+  "corpus": "five selections and six refusals",
+  "id": "D8-GH-SETS-0110",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: the numbered list is passed on whole; c2: a gate out of range is refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8524.",
+  "op": "StreamFilter",
+  "program": "grasshopper",
+  "rest": "routing of trees by branch, wrapping or clamping of the gate, boolean gates, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8524",
+  "statement": "Dino 8 provides Stream Filter (Sets > Tree): of several input lists the one numbered by the gate (from 0) is passed on whole (an empty list is a valid choice); a gate that is negative or not below the number of lists is refused and leaves the result untouched.",
+  "test": "extra::FamCensusTwentyFourStreamFilter",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact lists"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "rotation about the origin carrying one direction onto the other"
+   },
+   {
+    "id": "c2",
+    "text": "rotation about another centre"
+   },
+   {
+    "id": "c3",
+    "text": "parallel directions leave the point"
+   },
+   {
+    "id": "c4",
+    "text": "zero, opposite and non-finite refused"
+   }
+  ],
+  "corpus": "six rotations about the origin, three about other centres, eight parallel or nearly parallel cases, and twelve refusals; the oracle is a unit-quaternion rotation",
+  "id": "D8-GH-XFORM-0033",
+  "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: rotation about the origin carrying one direction onto the other; c2: rotation about another centre; c3: parallel directions leave the point; c4: zero, opposite and non-finite refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8525.",
+  "op": "RotateDirection",
+  "program": "grasshopper",
+  "rest": "rotating whole geometry objects, the exact position of the parallel limit between 5e-13 and 2e-12, the choice of axis for opposite directions, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-8525",
+  "statement": "Dino 8 provides Rotate Direction (Transform > Euclidean) on a point: the point is turned about the centre by the shortest rotation that carries the first direction onto the second (axis along the cross product of the two directions, direction lengths do not matter, the centre and points on the axis stay); parallel directions (cross product of the unit directions below 1e-12, pinned between a sine of 5e-13, treated as parallel, and 2e-12, turned) leave the point as it is; opposite directions, zero or non-finite arguments are refused and leave the point untouched.",
+  "test": "extra::FamCensusTwentyFourRotateDirection",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "absolute 1e-9"
+  }
+ }
+]

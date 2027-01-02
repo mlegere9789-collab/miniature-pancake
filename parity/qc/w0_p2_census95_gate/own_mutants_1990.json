@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 44,
+"original": "MkSwitch(\"anim.nla.solo\", false),",
+"mutated": "MkSwitch(\"anim.nla.solo\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 44,
+"original": "MkSwitch(\"anim.nla.solo\", false),",
+"mutated": "MkSwitch(\"anim.nla.solox\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

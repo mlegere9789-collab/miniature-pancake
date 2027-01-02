@@ -1,0 +1,205 @@
+{
+ "row": "D8-BLENDER-SPLIT-0121",
+ "tests": [
+  "extra::Sq10MeshExtrudeRegionGroupsByEdgesAndMovesAlongTheAreaWeightedNormal"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 27,
+ "killed": 26,
+ "equivalent": 1,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "e1",
+   "desc": "regions never joined (ExtrudeFaceRegion)",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 41, 32)",
+   "equivalent": null
+  },
+  {
+   "id": "e2",
+   "desc": "normal of the last face only",
+   "killed": true,
+   "first_failure": "FAILED: roof, both quads one region: every vertex copy lies exactly (0, 0, sqrt 2) above its original",
+   "equivalent": null
+  },
+  {
+   "id": "e3",
+   "desc": "normal not unitized",
+   "killed": true,
+   "first_failure": "FAILED: area 16 + 14 x 2 = 44 (got 96.0000)",
+   "equivalent": null
+  },
+  {
+   "id": "e4",
+   "desc": "walls wound the other way",
+   "killed": true,
+   "first_failure": "FAILED: the walls are wound against their neighbours: consistent",
+   "equivalent": null
+  },
+  {
+   "id": "0121_795_0",
+   "desc": "\\b0\\b(?!\\.): if (sel.count(fi) == 0) continue; -> if (sel.count(fi) == 1) continue;",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 41, 32)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_796_1",
+   "desc": " < : if (first < 0) first = fi; else dsu.Union(first, fi); -> if (first <= 0) first = fi; else dsu.Union(first, fi);",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 41, 32)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_816_2",
+   "desc": " \\+ : s.p.push_back(s.p[static_cast<size_t>(v)] + n * distance); -> s.p.push_back(s.p[static_cast<size_t>(v)] - n * distance);",
+   "killed": true,
+   "first_failure": "FAILED: 14 vertices at z = 2, the 25 original vertices stay at z = 0",
+   "equivalent": null
+  },
+  {
+   "id": "0121_795_3",
+   "desc": "\\bcontinue;: if (sel.count(fi) == 0) continue; -> if (sel.count(fi) == 0) break;",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "on a manifold edge a face after an unselected one cannot pair with a selected one (an edge has two faces); only non-manifold edges differ"
+  },
+  {
+   "id": "0121_807_4",
+   "desc": "\\+\\+: for (size_t k = 0; k < poly.size(); ++k) { -> for (size_t k = 0; k < poly.size(); --k) {",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 28, 20)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_819_5",
+   "desc": "\\b0\\b(?!\\.): if (directed.count({d.second, d.first}) == 0) s.f.push_back({d.first,  -> if (directed.count({d.second, d.first}) == 1) s.f.push_back({d.first, ",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 37, 18)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_805_6",
+   "desc": "delete: n += Newell(s, s.f[static_cast<size_t>(fi)]); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: area 16 + 14 x 2 = 44 (got 16.0000)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_808_7",
+   "desc": " \\+ : directed.insert({poly[k], poly[(k + 1) % poly.size()]}); -> directed.insert({poly[k], poly[(k - 1) % poly.size()]});",
+   "killed": true,
+   "first_failure": "FAILED: the walls are wound against their neighbours: consistent",
+   "equivalent": null
+  },
+  {
+   "id": "0121_816_8",
+   "desc": " \\* : s.p.push_back(s.p[static_cast<size_t>(v)] + n * distance); -> s.p.push_back(s.p[static_cast<size_t>(v)] + n / distance);",
+   "killed": true,
+   "first_failure": "FAILED: area 16 + 14 x 2 = 44 (got 23.0000)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_801_9",
+   "desc": "\\b0\\b(?!\\.): Vector3d n(0, 0, 0); -> Vector3d n(1, 0, 0);",
+   "killed": true,
+   "first_failure": "FAILED: area 16 + 14 x 2 = 44 (got 42.9166)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_815_10",
+   "desc": "delete: moved[v] = static_cast<int>(s.p.size()); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 25, 30)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_808_11",
+   "desc": "\\b1\\b(?![.e]): directed.insert({poly[k], poly[(k + 1) % poly.size()]}); -> directed.insert({poly[k], poly[(k + 0) % poly.size()]});",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 36, 16)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_807_12",
+   "desc": " < : for (size_t k = 0; k < poly.size(); ++k) { -> for (size_t k = 0; k <= poly.size(); ++k) {",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 41, 33)",
+   "equivalent": null
+  },
+  {
+   "id": "0121_812_13",
+   "desc": "delete: n.Unitize(); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: area 16 + 14 x 2 = 44 (got 96.0000)",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_819_1",
+   "desc": "negate: if (directed.count({d.second, d.first}) == 0) s.f.push_back({d.first,  -> if (!(directed.count({d.second, d.first}) == 0)) s.f.push_back({d.firs",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 37, 18)",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_795_5",
+   "desc": " == : if (sel.count(fi) == 0) continue; -> if (sel.count(fi) != 0) continue;",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 41, 32)",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_787_6",
+   "desc": "delete: CheckFaceIndex(s, fi, \"ExtrudeFaceRegion\"); -> ;",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_796_7",
+   "desc": "negate: if (first < 0) first = fi; else dsu.Union(first, fi); -> if (!(first < 0)) first = fi; else dsu.Union(first, fi);",
+   "killed": true,
+   "first_failure": "exit -6",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_793_11",
+   "desc": "\\b1\\b(?![.e]): int first = -1; -> int first = -0;",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 38, 30)",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_816_12",
+   "desc": "delete: s.p.push_back(s.p[static_cast<size_t>(v)] + n * distance); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 25, 30)",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_807_15",
+   "desc": "\\b0\\b(?!\\.): for (size_t k = 0; k < poly.size(); ++k) { -> for (size_t k = 1; k < poly.size(); ++k) {",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 35, 26)",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_788_17",
+   "desc": "delete: sel.insert(fi); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 25, 16)",
+   "equivalent": null
+  },
+  {
+   "id": "b0121_809_19",
+   "desc": "delete: verts.insert(poly[k]); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: three regions raised by 2: V 39, F 30 (got 25, 30)",
+   "equivalent": null
+  }
+ ]
+}

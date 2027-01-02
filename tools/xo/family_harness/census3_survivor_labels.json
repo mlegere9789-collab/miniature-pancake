@@ -1,0 +1,263 @@
+[
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 15,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
+  "label": "equivalent",
+  "reason": "Snap: the tie |q - r| = 1e-9 max(1, |q|) is reachable in doubles only for q = 1e-9 (r = 0), where n = ceil(q) is 0 or 1 and both give no interior line and one panel; for q >= 1 the factor max(1, |q|) is |q| in every variant; for q < 1 the variants differ only in a window of width 1e-18 around 1, below the spacing of doubles there (1.1e-16), and around 0, where n is 0 or 1 with the same result (no interior line)"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 15,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "Snap: the tie |q - r| = 1e-9 max(1, |q|) is reachable in doubles only for q = 1e-9 (r = 0), where n = ceil(q) is 0 or 1 and both give no interior line and one panel; for q >= 1 the factor max(1, |q|) is |q| in every variant; for q < 1 the variants differ only in a window of width 1e-18 around 1, below the spacing of doubles there (1.1e-16), and around 0, where n is 0 or 1 with the same result (no interior line)"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 15,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "Snap: the tie |q - r| = 1e-9 max(1, |q|) is reachable in doubles only for q = 1e-9 (r = 0), where n = ceil(q) is 0 or 1 and both give no interior line and one panel; for q >= 1 the factor max(1, |q|) is |q| in every variant; for q < 1 the variants differ only in a window of width 1e-18 around 1, below the spacing of doubles there (1.1e-16), and around 0, where n is 0 or 1 with the same result (no interior line)"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 34,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "s.value > 0 versus >= 0 differs only for a value of exactly 0, and then length / 0 = +infinity (length is positive here) fails the second test of the same condition, so the layout is refused either way"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 40,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "s.value > 0 versus >= 0 differs only for a value of exactly 0, and then length / 0 = +infinity (length is positive here) fails the second test of the same condition, so the layout is refused either way"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "the +-1 in the index bounds is slack: every index whose point passes the strict window test on the next line already lies inside the bounds without the slack, up to a quotient rounding error far below the 1e-9 window; a wider or shifted bound adds only indices whose points the window test removes (the one mutant that narrows the bound, length - ref to length + ref, is killed by the negative-offset cases)"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "the +-1 in the index bounds is slack: every index whose point passes the strict window test on the next line already lies inside the bounds without the slack, up to a quotient rounding error far below the 1e-9 window; a wider or shifted bound adds only indices whose points the window test removes (the one mutant that narrows the bound, length - ref to length + ref, is killed by the negative-offset cases)"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "the +-1 in the index bounds is slack: every index whose point passes the strict window test on the next line already lies inside the bounds without the slack, up to a quotient rounding error far below the 1e-9 window; a wider or shifted bound adds only indices whose points the window test removes (the one mutant that narrows the bound, length - ref to length + ref, is killed by the negative-offset cases)"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "the +-1 in the index bounds is slack: every index whose point passes the strict window test on the next line already lies inside the bounds without the slack, up to a quotient rounding error far below the 1e-9 window; a wider or shifted bound adds only indices whose points the window test removes (the one mutant that narrows the bound, length - ref to length + ref, is killed by the negative-offset cases)"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 44,
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 <= n)",
+  "label": "equivalent",
+  "reason": "the last index kmax = floor((length - ref) / d) + 1 has a point beyond the length (floor(x) + 1 > x), which the window test removes, so dropping the last iteration changes nothing"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 44,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "the last index kmax = floor((length - ref) / d) + 1 has a point beyond the length (floor(x) + 1 > x), which the window test removes, so dropping the last iteration changes nothing"
+ },
+ {
+  "gate": "bars",
+  "file": "dino8-kernel/src/struct_calc.cpp",
+  "line": 163,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "r is still the default-constructed BarLayout at that return (nothing has been assigned to it), so returning {} gives the same value"
+ },
+ {
+  "gate": "bars",
+  "file": "dino8-kernel/src/struct_calc.cpp",
+  "line": 192,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "r is still the default-constructed BarLayout at that return (nothing has been assigned to it), so returning {} gives the same value"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 114,
+  "operator": "arith",
+  "mutation": "* -> /",
+  "label": "equivalent",
+  "reason": "side is exactly 1 or -1 after the check above, and x / (+-1) equals x * (+-1) exactly in IEEE arithmetic (the mutants of dist are killed)"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 114,
+  "operator": "arith",
+  "mutation": "* -> /",
+  "label": "equivalent",
+  "reason": "side is exactly 1 or -1 after the check above, and x / (+-1) equals x * (+-1) exactly in IEEE arithmetic (the mutants of dist are killed)"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 137,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 360.0",
+  "label": "equivalent",
+  "reason": "the sign of the divisor of fmod does not change its result (the result takes the sign of the dividend); the 720 mutant is killed by the signed-zero case"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 160,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "r = 0 is refused by the next test, 2 r < chord, because the chord is above 1e-9 at that point"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 190,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 3.14159265358979323846",
+  "label": "equivalent",
+  "reason": "cos is an even function (cos(-x) = cos(x) exactly in the math library)"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 228,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 360.0",
+  "label": "equivalent",
+  "reason": "the sign of the divisor of fmod does not change its result"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 242,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "a minimum spacing of exactly 0 gives an infinite quotient (length > 0) or not a number (length 0), and CurtainGridLines refuses both, so the result is refused either way"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "equivalent",
+  "reason": "the margin only matters for a quotient within 1e-9 relative of a whole number; for q > 1 the factor is q in every variant, and for q <= 1 every variant gives n = floor(q) or 1 (n < 1 is raised to 1), so the panel count is 1 either way; the tie q = 1e-9 gives n = 0 or 1 with the same result; the 1.0 -> 2.0 mutant of the comparison is killed by the quotient 2 - 1.5e-9"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
+  "label": "equivalent",
+  "reason": "the margin only matters for a quotient within 1e-9 relative of a whole number; for q > 1 the factor is q in every variant, and for q <= 1 every variant gives n = floor(q) or 1 (n < 1 is raised to 1), so the panel count is 1 either way; the tie q = 1e-9 gives n = 0 or 1 with the same result; the 1.0 -> 2.0 mutant of the comparison is killed by the quotient 2 - 1.5e-9"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "the margin only matters for a quotient within 1e-9 relative of a whole number; for q > 1 the factor is q in every variant, and for q <= 1 every variant gives n = floor(q) or 1 (n < 1 is raised to 1), so the panel count is 1 either way; the tie q = 1e-9 gives n = 0 or 1 with the same result; the 1.0 -> 2.0 mutant of the comparison is killed by the quotient 2 - 1.5e-9"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "the margin only matters for a quotient within 1e-9 relative of a whole number; for q > 1 the factor is q in every variant, and for q <= 1 every variant gives n = floor(q) or 1 (n < 1 is raised to 1), so the panel count is 1 either way; the tie q = 1e-9 gives n = 0 or 1 with the same result; the 1.0 -> 2.0 mutant of the comparison is killed by the quotient 2 - 1.5e-9"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "the margin only matters for a quotient within 1e-9 relative of a whole number; for q > 1 the factor is q in every variant, and for q <= 1 every variant gives n = floor(q) or 1 (n < 1 is raised to 1), so the panel count is 1 either way; the tie q = 1e-9 gives n = 0 or 1 with the same result; the 1.0 -> 2.0 mutant of the comparison is killed by the quotient 2 - 1.5e-9"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "the margin only matters for a quotient within 1e-9 relative of a whole number; for q > 1 the factor is q in every variant, and for q <= 1 every variant gives n = floor(q) or 1 (n < 1 is raised to 1), so the panel count is 1 either way; the tie q = 1e-9 gives n = 0 or 1 with the same result; the 1.0 -> 2.0 mutant of the comparison is killed by the quotient 2 - 1.5e-9"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
+  "label": "equivalent",
+  "reason": "the margin only matters for a quotient within 1e-9 relative of a whole number; for q > 1 the factor is q in every variant, and for q <= 1 every variant gives n = floor(q) or 1 (n < 1 is raised to 1), so the panel count is 1 either way; the tie q = 1e-9 gives n = 0 or 1 with the same result; the 1.0 -> 2.0 mutant of the comparison is killed by the quotient 2 - 1.5e-9"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 251,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "n < 1 versus n <= 1 and n < 2 differ only for n = 1, where both branches give 1"
+ },
+ {
+  "gate": "modify",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 251,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "equivalent",
+  "reason": "n < 1 versus n <= 1 and n < 2 differ only for n = 1, where both branches give 1"
+ }
+]

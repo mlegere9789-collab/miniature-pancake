@@ -1,0 +1,224 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0023",
+ "tests": [
+  "extra::Sq9DraftingUserVariables"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 10,
+  "killed_first_pass": 10,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   10,
+   10
+  ],
+  "own": [
+   5,
+   5
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 217,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "mutated": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 1).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 218,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "mutated": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 1).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 217,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "mutated": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 218,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "mutated": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 1).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 217,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "mutated": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 1).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 218,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "mutated": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 1).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 217,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "mutated": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 1).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 218,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "mutated": "      MkReal(\"USERR1\", 1).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 217,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"USERI1\", 0).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "mutated": "      MkInt(\"USERI1\", 1).Saved(), MkInt(\"USERI2\", 0).Saved(), MkInt(\"USERI3\", 0).Saved(), MkInt(\"USERI4\", 0).Saved(), MkInt(\"USERI5\", 0).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 218,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 0).Saved(),",
+   "mutated": "      MkReal(\"USERR1\", 0).Saved(), MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved(), MkReal(\"USERR4\", 0).Saved(), MkReal(\"USERR5\", 1).Saved(),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingUserVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"USERI3\", 0).Saved(),",
+   "new": "MkInt(\"USERI3\", 0),",
+   "desc": "USERI3 not saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: USERI3 and USERR3 are written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingUserVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"USERS2\", \"\")",
+   "new": "MkText(\"USERS2\", \"\").Saved()",
+   "desc": "USERS2 saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: USERS2 is not written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingUserVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"USERR4\", 0).Saved(),",
+   "new": "MkInt(\"USERR4\", 0).Saved(),",
+   "desc": "USERR4 integer",
+   "status": "KILLED",
+   "first": [
+    "FAILED: USERR4 stores a real"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingUserVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"USERS1\", \"\"), MkText(\"USERS2\", \"\"), MkText(\"USERS3\", \"\"), MkText(\"USERS4\", \"\"), MkText(\"USERS5\", \"\"),",
+   "new": "MkText(\"USERS1\", \"\"), MkText(\"USERS2\", \"\"), MkText(\"USERS3\", \"\"), MkText(\"USERS4\", \"\"),",
+   "desc": "USERS5 missing",
+   "status": "KILLED",
+   "first": [
+    "FAILED: USERS5 stores text"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0023",
+   "tests_files": [
+    "sq9_drafting_sysvars_c.cpp"
+   ],
+   "filter": "Sq9DraftingUserVariables",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 0).Saved()",
+   "new": "MkReal(\"USERR2\", 0).Saved(), MkReal(\"USERR3\", 1).Saved()",
+   "desc": "USERR3 default 1",
+   "status": "KILLED",
+   "first": [
+    "FAILED: USERS3, USERI3, USERR3: defaults empty, 0, 0"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

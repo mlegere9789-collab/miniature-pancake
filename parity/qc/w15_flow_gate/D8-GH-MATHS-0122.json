@@ -1,0 +1,309 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26FlowLargerThanWithTolerance"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq26Flow.cpp:28-29,372-386"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp"
+ ],
+ "commit": "8339dcef40593172fdbf674dd9e39627c871d40d",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 39,
+ "baseline": {
+  "extra::Sq26FlowLargerThanWithTolerance": {
+   "seconds": 0.02,
+   "checks_ok": 44,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26FlowLargerThanWithTolerance"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 6,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.75,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 380,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double a = 0, b = 0, t = 0;",
+   "mutated": "      double a = 0, b = 0, t = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 380,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double a = 0, b = 0, t = 0;",
+   "mutated": "      double a = 0, b = 1, t = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Tolerance 0 or more\"); return; }",
+   "mutated": "      if (NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Tolerance 0 or more\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 3 vs 2 tol 0 [solved]: larger true, larger or equal true",
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Tolerance 0 or more\"); return; }",
+   "mutated": "      if (!NumIn(c, 0, a) && !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Tolerance 0 or more\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 2 vs 2 tol 0 [solved]: larger false, larger or equal true",
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(a - b > t));",
+   "mutated": "      c.Out(1, Value::Boolean(a - b > t));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 3 vs 2 tol 0 [solved]: larger true, larger or equal true",
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(a - b > t));",
+   "mutated": "      c.Out(0, Value::Boolean(a - b >= t));",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 2 vs 2 tol 0 [solved]: larger false, larger or equal true",
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 383,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Boolean(a - b >= -t));",
+   "mutated": "      c.Out(-1, Value::Boolean(a - b >= -t));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 383,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Boolean(a - b >= -t));",
+   "mutated": "      c.Out(1, Value::Boolean(a + b >= -t));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 1 vs 2 tol 0 [solved]: larger false, larger or equal false",
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 6,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 141.4,
+  "per_mutant_wall": 17.7,
+  "per_mutant_worker_mean": 17.7,
+  "build_mean": 17.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 380,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double a = 0, b = 0, t = 0;",
+   "mutated": "      double a = 0, b = 0, t = 1;",
+   "build_seconds": 11.67,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 11.74
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 380,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double a = 0, b = 0, t = 0;",
+   "mutated": "      double a = 0, b = 1, t = 0;",
+   "build_seconds": 20.27,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 20.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Tolerance 0 or more\"); return; }",
+   "mutated": "      if (NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Tolerance 0 or more\"); return; }",
+   "build_seconds": 19.63,
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 3 vs 2 tol 0 [solved]: larger true, larger or equal true",
+   "test_seconds": 0.04,
+   "seconds": 19.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!NumIn(c, 0, a) || !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Tolerance 0 or more\"); return; }",
+   "mutated": "      if (!NumIn(c, 0, a) && !NumIn(c, 1, b) || !NumIn(c, 2, t) || !std::isfinite(a) || !std::isfinite(b) || !std::isfinite(t) || t < 0) { c.Fail(\"A and B must be finite numbers and Tolerance 0 or more\"); return; }",
+   "build_seconds": 19.65,
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 2 vs 2 tol 0 [solved]: larger false, larger or equal true",
+   "test_seconds": 0.03,
+   "seconds": 19.72
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Boolean(a - b > t));",
+   "mutated": "      c.Out(1, Value::Boolean(a - b > t));",
+   "build_seconds": 15.93,
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 3 vs 2 tol 0 [solved]: larger true, larger or equal true",
+   "test_seconds": 0.04,
+   "seconds": 16.01
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      c.Out(0, Value::Boolean(a - b > t));",
+   "mutated": "      c.Out(0, Value::Boolean(a - b >= t));",
+   "build_seconds": 18.09,
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 2 vs 2 tol 0 [solved]: larger false, larger or equal true",
+   "test_seconds": 0.04,
+   "seconds": 18.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 383,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(1, Value::Boolean(a - b >= -t));",
+   "mutated": "      c.Out(-1, Value::Boolean(a - b >= -t));",
+   "build_seconds": 16.59,
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 16.64
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 383,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#9}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      c.Out(1, Value::Boolean(a - b >= -t));",
+   "mutated": "      c.Out(1, Value::Boolean(a + b >= -t));",
+   "build_seconds": 19.01,
+   "killed_by": "extra::Sq26FlowLargerThanWithTolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Larger Than 1 vs 2 tol 0 [solved]: larger false, larger or equal false",
+   "test_seconds": 0.03,
+   "seconds": 19.1
+  }
+ ]
+}

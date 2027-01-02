@@ -1,0 +1,55 @@
+{
+ "row": "D8-BLENDER-CENSUS-1128",
+ "tests": [
+  "extra::Sq19UxNumberRowActsAsNumpad"
+ ],
+ "group_run": "gate_G1b.json",
+ "files": [
+  "dino8-kernel/src/ux_sq19.cpp"
+ ],
+ "commit": "200b5b76415132c1ea887e1241ae30d3cc115e18",
+ "seed": "1",
+ "gate_mutants": 12,
+ "gate_killed": 8,
+ "gate_survived": 4,
+ "kill_rate": 0.6667,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 18,
+   "function": "dino8::kernel::ux::(anonymous namespace)::TrimBlanks(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "if (b == std::string::npos) return \"\";",
+   "mutated": "if (b == std::string::npos) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is the empty string for a string result"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::(anonymous namespace)::SingleLine(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "if (t.find('\\n') != std::string::npos) return false;",
+   "mutated": "if (t.find('\\n') != std::string::npos) return true;",
+   "operator": "bool-literal",
+   "justification": "a refused line that wrongly says yes leaves the value empty, which every caller refuses as not a 0 or 1, not a name, not four numbers"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 28,
+   "function": "dino8::kernel::ux::(anonymous namespace)::SingleLine(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "if (eq == std::string::npos || TrimBlanks(t.substr(0, eq)) != key) return false;",
+   "mutated": "if (eq == std::string::npos || TrimBlanks(t.substr(0, eq)) != key) return true;",
+   "operator": "bool-literal",
+   "justification": "a refused line that wrongly says yes leaves the value empty, which every caller refuses as not a 0 or 1, not a name, not four numbers"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 422,
+   "function": "dino8::kernel::ux::NumpadEmulation::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::NumpadEmulation&)",
+   "original": "bool on = false;",
+   "mutated": "bool on = true;",
+   "operator": "bool-literal",
+   "justification": "initial value that is always overwritten before use"
+  }
+ ]
+}

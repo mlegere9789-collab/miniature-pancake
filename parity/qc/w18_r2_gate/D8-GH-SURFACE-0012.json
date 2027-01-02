@@ -1,0 +1,466 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesIsPlanarSurfaceTest",
+  "extra::Sq18R2IsPlanarHonoursTolerancesBelowOneNanometre"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq6.cpp:782-796"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq6.cpp"
+ ],
+ "commit": "470a9c394954a1da3c1deb4335ce2bff8aab2d4d",
+ "seed": "2",
+ "executed_line_count": 14,
+ "candidate_mutants": 18,
+ "baseline": {
+  "extra::Sq6NodesIsPlanarSurfaceTest": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesIsPlanarSurfaceTest"
+   ]
+  },
+  "extra::Sq18R2IsPlanarHonoursTolerancesBelowOneNanometre": {
+   "seconds": 0.02,
+   "checks_ok": 2,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R2IsPlanarHonoursTolerancesBelowOneNanometre"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 6,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 785,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()",
+   "original": "    d.inputs = {In(\"Surface\", Kind::Surface), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-6))};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 785,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()",
+   "original": "    d.inputs = {In(\"Surface\", Kind::Surface), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-6))};",
+   "mutated": "    d.inputs = {In(\"Surface\", Kind::Surface), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-3))};",
+   "operator": "literal-tolerance",
+   "desc": "1e-6 -> 1e-3",
+   "tag": "check",
+   "first_failing_check": "FAILED: with the default tolerance (1e-6) a patch 1e-4 off flat is not planar",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 786,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()",
+   "original": "    d.outputs = {Out(\"Planar\", Kind::Boolean), Out(\"Plane\", Kind::Plane)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 788,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).surface) { c.Fail(\"Is Planar needs a surface\"); return; }",
+   "mutated": "      if (!c.In(1).surface) { c.Fail(\"Is Planar needs a surface\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 788,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).surface) { c.Fail(\"Is Planar needs a surface\"); return; }",
+   "mutated": "      if (c.In(0).surface) { c.Fail(\"Is Planar needs a surface\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 789,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double tol = std::max(1e-12, c.Num(1, 1e-6));",
+   "mutated": "      const double tol = std::max(1e-12, c.Num(-1, 1e-6));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a patch 1e-4 off flat is planar at tolerance 1e-3",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 789,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double tol = std::max(1e-12, c.Num(1, 1e-6));",
+   "mutated": "      const double tol = std::max(1e-12, c.Num(0, 1e-6));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a patch 1e-4 off flat is planar at tolerance 1e-3",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 791,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const bool planar = c.In(0).surface->raw().IsPlanar(&plane, tol);",
+   "mutated": "      const bool planar = c.In(1).surface->raw().IsPlanar(&plane, tol);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 792,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(planar));",
+   "mutated": "      c.Out(1, Value::Boolean(planar));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 792,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(planar));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 793,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (planar) c.Out(1, Value::PlaneV(Plane::FromON(plane)));",
+   "mutated": "      if (planar) c.Out(-1, Value::PlaneV(Plane::FromON(plane)));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 793,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (planar) c.Out(1, Value::PlaneV(Plane::FromON(plane)));",
+   "mutated": "      if (planar) c.Out(0, Value::PlaneV(Plane::FromON(plane)));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 795,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Planar is in the palette under Surface > Analysis",
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddGeometryExtras()": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 175.7,
+  "per_mutant_wall": 13.5,
+  "per_mutant_worker_mean": 13.5,
+  "build_mean": 13.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 785,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Surface\", Kind::Surface), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-6))};",
+   "mutated": "    ;",
+   "build_seconds": 13.76,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "test_seconds": 0.02,
+   "seconds": 13.8
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 785,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()",
+   "operator": "literal-tolerance",
+   "desc": "1e-6 -> 1e-3",
+   "original": "    d.inputs = {In(\"Surface\", Kind::Surface), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-6))};",
+   "mutated": "    d.inputs = {In(\"Surface\", Kind::Surface), In(\"Tolerance\", Kind::Number, Access::Item, Value::Number(1e-3))};",
+   "build_seconds": 14.25,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: with the default tolerance (1e-6) a patch 1e-4 off flat is not planar",
+   "test_seconds": 0.01,
+   "seconds": 14.28
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 786,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"Planar\", Kind::Boolean), Out(\"Plane\", Kind::Plane)};",
+   "mutated": "    ;",
+   "build_seconds": 13.4,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 13.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 788,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).surface) { c.Fail(\"Is Planar needs a surface\"); return; }",
+   "mutated": "      if (!c.In(1).surface) { c.Fail(\"Is Planar needs a surface\"); return; }",
+   "build_seconds": 12.91,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "test_seconds": 0.01,
+   "seconds": 12.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 788,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).surface) { c.Fail(\"Is Planar needs a surface\"); return; }",
+   "mutated": "      if (c.In(0).surface) { c.Fail(\"Is Planar needs a surface\"); return; }",
+   "build_seconds": 12.78,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "test_seconds": 0.01,
+   "seconds": 12.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 789,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const double tol = std::max(1e-12, c.Num(1, 1e-6));",
+   "mutated": "      const double tol = std::max(1e-12, c.Num(-1, 1e-6));",
+   "build_seconds": 13.3,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a patch 1e-4 off flat is planar at tolerance 1e-3",
+   "test_seconds": 0.02,
+   "seconds": 13.34
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 789,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const double tol = std::max(1e-12, c.Num(1, 1e-6));",
+   "mutated": "      const double tol = std::max(1e-12, c.Num(0, 1e-6));",
+   "build_seconds": 13.73,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a patch 1e-4 off flat is planar at tolerance 1e-3",
+   "test_seconds": 0.01,
+   "seconds": 13.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 791,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const bool planar = c.In(0).surface->raw().IsPlanar(&plane, tol);",
+   "mutated": "      const bool planar = c.In(1).surface->raw().IsPlanar(&plane, tol);",
+   "build_seconds": 13.17,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 13.21
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 792,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Boolean(planar));",
+   "mutated": "      c.Out(1, Value::Boolean(planar));",
+   "build_seconds": 13.64,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "test_seconds": 0.01,
+   "seconds": 13.67
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 792,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Boolean(planar));",
+   "mutated": "      ;",
+   "build_seconds": 13.06,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "test_seconds": 0.01,
+   "seconds": 13.08
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 793,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      if (planar) c.Out(1, Value::PlaneV(Plane::FromON(plane)));",
+   "mutated": "      if (planar) c.Out(-1, Value::PlaneV(Plane::FromON(plane)));",
+   "build_seconds": 14.0,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 14.05
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 793,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      if (planar) c.Out(1, Value::PlaneV(Plane::FromON(plane)));",
+   "mutated": "      if (planar) c.Out(0, Value::PlaneV(Plane::FromON(plane)));",
+   "build_seconds": 13.31,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Planar tilted patch [solved]: the patch z = x + y is planar",
+   "test_seconds": 0.01,
+   "seconds": 13.35
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 795,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "build_seconds": 13.9,
+   "killed_by": "extra::Sq6NodesIsPlanarSurfaceTest",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Planar is in the palette under Surface > Analysis",
+   "test_seconds": 0.01,
+   "seconds": 13.94
+  }
+ ]
+}

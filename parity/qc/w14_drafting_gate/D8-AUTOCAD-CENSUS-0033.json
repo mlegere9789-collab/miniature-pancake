@@ -1,0 +1,36 @@
+{
+ "row": "D8-AUTOCAD-CENSUS-0033",
+ "tests": [
+  "extra::Sq14AliasDli"
+ ],
+ "group_gate": "grp_alias.json",
+ "group_commit": "1067741c31562e82294cbefae893d32e264499a6",
+ "group_seed": "1",
+ "group_max": 30,
+ "group_tried": 31,
+ "group_killed": 28,
+ "group_survived": 2,
+ "group_kill_rate": 0.9333,
+ "worktrees_clean": true,
+ "row_mutants": 30,
+ "row_killed": 28,
+ "row_survivors": [
+  {
+   "line": 30,
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "justified": "a blank string trims to the empty string either way"
+  },
+  {
+   "line": 42,
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
+   "original": "while (pos <= text.size()) {",
+   "mutated": "while (pos + 1 <= text.size()) {",
+   "justified": "the dropped iteration is the empty text after the last line break"
+  }
+ ],
+ "note": "counts are the group gate mutants on lines the row test executes; a mutant counts as killed when any test of the group failed"
+}

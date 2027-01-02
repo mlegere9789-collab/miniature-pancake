@@ -1,0 +1,122 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:44-48"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "f3fb330a65b6b5690a49fb3c4b800773f36721a6",
+ "seed": "1",
+ "executed_line_count": 1,
+ "candidate_mutants": 6,
+ "baseline": {
+  "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints": {
+   "seconds": 0.02,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 1,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 47,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number((c.Pt(0) - c.Pt(1)).Length())); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number((c.Pt(0) - c.Pt(0)).Length())); };",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Distance 3-4-5 [solved]: distance [5] (got [0])",
+   "killed_by": "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 47,
+   "operator": "arith",
+   "desc": "- -> +",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number((c.Pt(0) + c.Pt(1)).Length())); };",
+   "message": "../src/dino8-app/src/flow/FlowNodesVector.cpp:47:78: error: \u2018class ON_3dPoint\u2019 has no member named \u2018Length\u2019"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 15.1,
+  "per_mutant_wall": 7.6,
+  "per_mutant_worker_mean": 7.6,
+  "build_mean": 7.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 47,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number((c.Pt(0) - c.Pt(1)).Length())); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number((c.Pt(0) + c.Pt(1)).Length())); };",
+   "build_seconds": 3.5,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesVector.cpp:47:78: error: \u2018class ON_3dPoint\u2019 has no member named \u2018Length\u2019",
+   "seconds": 3.55
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 47,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number((c.Pt(0) - c.Pt(1)).Length())); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number((c.Pt(0) - c.Pt(0)).Length())); };",
+   "build_seconds": 11.56,
+   "killed_by": "extra::Sq21FlowDistanceIsTheStraightLineBetweenTwoPoints",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Distance 3-4-5 [solved]: distance [5] (got [0])",
+   "test_seconds": 0.02,
+   "seconds": 11.6
+  }
+ ]
+}

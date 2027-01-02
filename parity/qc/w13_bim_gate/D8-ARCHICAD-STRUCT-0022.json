@@ -1,0 +1,832 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13AnalyticalModelChecks"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "f538f4c3dd07fc12ad2bfc999e606f0ab7af2df5",
+ "seed": "1",
+ "executed_line_count": 45,
+ "candidate_mutants": 143,
+ "baseline": {
+  "extra::Sq13AnalyticalModelChecks": {
+   "seconds": 0.0,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13AnalyticalModelChecks"
+   ]
+  }
+ },
+ "mutants_tried": 60,
+ "killed": 56,
+ "survived": 4,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 854,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0.0;",
+   "mutated": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 875,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      if (touch) joined[i] = joined[j] = 1;",
+   "mutated": "      if (touch) joined[i] = joined[j] = -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 885,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "          if (d > 1e-12 && d < tol) close = true;",
+   "mutated": "          if (d > 1e-9 && d < tol) close = true;",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 889,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i) {",
+   "mutated": "  for (int i = 0; i + 1 < n; ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 852,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  const double dx = b.x - a.x, dy = b.y - a.y;",
+   "mutated": "  const double dx = b.x + a.x, dy = b.y - a.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 852,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  const double dx = b.x - a.x, dy = b.y - a.y;",
+   "mutated": "  const double dx = b.x - a.x, dy = b.y + a.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: a member listed first whose end lies on the side of the second one is connected to it",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 853,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  const double l2 = dx * dx + dy * dy;",
+   "mutated": "  const double l2 = dx * dx - dy * dy;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: an end on the interior of a diagonal member away from the origin connects",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 853,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  const double l2 = dx * dx + dy * dy;",
+   "mutated": "  const double l2 = dx * dx + dy / dy;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 854,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0.0;",
+   "mutated": "  double t = l2 > 0 ? ((p.x - a.x) / dx + (p.y - a.y) * dy) / l2 : 0.0;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 855,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  t = std::min(1.0, std::max(0.0, t));",
+   "mutated": "  t = std::min(2.0, std::max(0.0, t));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 855,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  t = std::min(1.0, std::max(0.0, t));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 856,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));",
+   "mutated": "  return std::hypot(p.x + (a.x + t * dx), p.y - (a.y + t * dy));",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 856,
+   "function": "dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)",
+   "original": "  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 863,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i)",
+   "mutated": "  for (int i = 0; i > n; ++i)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: member 4 is shorter than 0.05",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 863,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i)",
+   "mutated": "  for (int i = 1; i < n; ++i)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: a member of exactly the minimum length is not short",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 864,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    if (std::hypot(m[i].b.x - m[i].a.x, m[i].b.y - m[i].a.y) < minLength) out.shortMembers.push_back(i);",
+   "mutated": "    if (std::hypot(m[i].b.x + m[i].a.x, m[i].b.y - m[i].a.y) < minLength) out.shortMembers.push_back(i);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: a 0.02 m member at (10,10) is short",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 864,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    if (std::hypot(m[i].b.x - m[i].a.x, m[i].b.y - m[i].a.y) < minLength) out.shortMembers.push_back(i);",
+   "mutated": "    if (std::hypot(m[i].b.x - m[i].a.x, m[i].b.y - m[i].a.y) <= minLength) out.shortMembers.push_back(i);",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: a member of exactly the minimum length is not short",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 867,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  std::vector<char> joined(n, 0);",
+   "mutated": "  std::vector<char> joined(n, 1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 868,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i)",
+   "mutated": "  for (int i = 1; i < n; ++i)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 868,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i)",
+   "mutated": "  for (int i = 0; i > n; ++i)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 869,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    for (int j = i + 1; j < n; ++j) {",
+   "mutated": "    for (int j = i + 1; j > n; ++j) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 870,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      bool touch = false;",
+   "mutated": "      bool touch = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 872,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "        if (DistToSegment(e, m[j].a, m[j].b) <= tol) touch = true;",
+   "mutated": "        if (!(DistToSegment(e, m[j].a, m[j].b) <= tol)) touch = true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 872,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "        if (DistToSegment(e, m[j].a, m[j].b) <= tol) touch = true;",
+   "mutated": "        if (DistToSegment(e, m[j].a, m[j].b) >= tol) touch = true;",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 874,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "        if (DistToSegment(e, m[i].a, m[i].b) <= tol) touch = true;",
+   "mutated": "        if (DistToSegment(e, m[i].a, m[i].b) < tol) touch = true;",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: an end exactly one tolerance from the side of the other member joins them in either listing order, a hair beyond does not",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 874,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "        if (DistToSegment(e, m[i].a, m[i].b) <= tol) touch = true;",
+   "mutated": "        if (!(DistToSegment(e, m[i].a, m[i].b) <= tol)) touch = true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 875,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      if (touch) joined[i] = joined[j] = 1;",
+   "mutated": "      if (!(touch)) joined[i] = joined[j] = 1;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 877,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i)",
+   "mutated": "  for (int i = 0; i <= n; ++i)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 877,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i)",
+   "mutated": "  for (int i = 1; i < n; ++i)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: an end exactly one tolerance from another member touches it, a hair beyond it does not",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 878,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    if (!joined[i]) out.unconnected.push_back(i);",
+   "mutated": "    if (joined[i]) out.unconnected.push_back(i);",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 879,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i)",
+   "mutated": "  for (int i = 0; i > n; ++i)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: close nodes (1,2) and (7,8)",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 879,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i)",
+   "mutated": "  for (int i = 1; i < n; ++i)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: with tolerance 0.03 the 0.02 gap joins M9 and M10 and the stub end of M4 is a close node of M0",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 880,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    for (int j = i + 1; j < n; ++j) {",
+   "mutated": "    for (int j = i + 1; j + 1 < n; ++j) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: with tolerance 0.03 the 0.02 gap joins M9 and M10 and the stub end of M4 is a close node of M0",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 880,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    for (int j = i + 1; j < n; ++j) {",
+   "mutated": "    for (int j = i + 1; j <= n; ++j) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: the two ends of one short member are not a pair of close nodes",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 881,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      bool close = false;",
+   "mutated": "      bool close = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: close nodes (1,2) and (7,8)",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 884,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "          const double d = std::hypot(p.x - q.x, p.y - q.y);",
+   "mutated": "          const double d = std::hypot(p.x - q.x, p.y + q.y);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: close nodes (1,2) and (7,8)",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 884,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "          const double d = std::hypot(p.x - q.x, p.y - q.y);",
+   "mutated": "          const double d = std::hypot(p.x + q.x, p.y - q.y);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: close nodes (1,2) and (7,8)",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 885,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "          if (d > 1e-12 && d < tol) close = true;",
+   "mutated": "          if (d > 1e-12 || d < tol) close = true;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: close nodes (1,2) and (7,8)",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 887,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      if (close) out.closeNodes.push_back({i, j});",
+   "mutated": "      if (!(close)) out.closeNodes.push_back({i, j});",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: close nodes (1,2) and (7,8)",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 889,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i) {",
+   "mutated": "  for (int i = 0; i <= n; ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 890,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    const double dx = m[i].b.x - m[i].a.x, dy = m[i].b.y - m[i].a.y;",
+   "mutated": "    const double dx = m[i].b.x + m[i].a.x, dy = m[i].b.y - m[i].a.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 0 and 5 overlap, 0 and 6 only touch",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 890,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    const double dx = m[i].b.x - m[i].a.x, dy = m[i].b.y - m[i].a.y;",
+   "mutated": "    const double dx = m[i].b.x - m[i].a.x, dy = m[i].b.y + m[i].a.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: overlaps of 2 m and 2 m away from the origin, a 3-4-5 member offset from another is none",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 892,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    if (len == 0) continue;",
+   "mutated": "    if (!(len == 0)) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 0 and 5 overlap, 0 and 6 only touch",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 892,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    if (len == 0) continue;",
+   "mutated": "    if (len == 1) continue;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: two unit-length members overlapping by 0.5 are found",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 893,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    const double ux = dx / len, uy = dy / len;",
+   "mutated": "    const double ux = dx * len, uy = dy / len;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 0 and 5 overlap, 0 and 6 only touch",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 893,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    const double ux = dx / len, uy = dy / len;",
+   "mutated": "    const double ux = dx / len, uy = dy * len;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: overlaps along a 3-4-5 diagonal (5 long) and a vertical line (6 long); a parallel member 0.8 away is not one",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 894,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    for (int j = i + 1; j < n; ++j) {",
+   "mutated": "    for (int j = i + -1; j < n; ++j) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 0 and 5 overlap, 0 and 6 only touch",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 894,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "    for (int j = i + 1; j < n; ++j) {",
+   "mutated": "    for (int j = i + 1; j > n; ++j) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 0 and 5 overlap, 0 and 6 only touch",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 895,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      const double off1 = std::fabs((m[j].a.x - m[i].a.x) * -uy + (m[j].a.y - m[i].a.y) * ux);",
+   "mutated": "      const double off1 = std::fabs((m[j].a.x - m[i].a.x) * uy + (m[j].a.y - m[i].a.y) * ux);",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: overlaps along a 3-4-5 diagonal (5 long) and a vertical line (6 long); a parallel member 0.8 away is not one",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 895,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      const double off1 = std::fabs((m[j].a.x - m[i].a.x) * -uy + (m[j].a.y - m[i].a.y) * ux);",
+   "mutated": "      const double off1 = std::fabs((m[j].a.x - m[i].a.x) * -uy + (m[j].a.y - m[i].a.y) / ux);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: overlaps along a 3-4-5 diagonal (5 long) and a vertical line (6 long); a parallel member 0.8 away is not one",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 896,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      const double off2 = std::fabs((m[j].b.x - m[i].a.x) * -uy + (m[j].b.y - m[i].a.y) * ux);",
+   "mutated": "      const double off2 = std::fabs((m[j].b.x - m[i].a.x) * -uy + (m[j].b.y - m[i].a.y) / ux);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: overlaps along a 3-4-5 diagonal (5 long) and a vertical line (6 long); a parallel member 0.8 away is not one",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 896,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      const double off2 = std::fabs((m[j].b.x - m[i].a.x) * -uy + (m[j].b.y - m[i].a.y) * ux);",
+   "mutated": "      const double off2 = std::fabs((m[j].b.x - m[i].a.x) * uy + (m[j].b.y - m[i].a.y) * ux);",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: overlaps along a 3-4-5 diagonal (5 long) and a vertical line (6 long); a parallel member 0.8 away is not one",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 897,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      if (off1 > tol || off2 > tol) continue;",
+   "mutated": "      if (off1 >= tol || off2 > tol) continue;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: a member exactly one tolerance away from the line still overlaps, one beyond it does not",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 897,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      if (off1 > tol || off2 > tol) continue;",
+   "mutated": "      if (!(off1 > tol || off2 > tol)) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 0 and 5 overlap, 0 and 6 only touch",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 898,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      const double t1 = (m[j].a.x - m[i].a.x) * ux + (m[j].a.y - m[i].a.y) * uy;",
+   "mutated": "      const double t1 = (m[j].a.x - m[i].a.x) * ux - (m[j].a.y - m[i].a.y) * uy;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: two collinear diagonal members that only share an end point do not overlap and are connected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 899,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      const double t2 = (m[j].b.x - m[i].a.x) * ux + (m[j].b.y - m[i].a.y) * uy;",
+   "mutated": "      const double t2 = (m[j].b.x - m[i].a.x) / ux + (m[j].b.y - m[i].a.y) * uy;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: overlaps along a 3-4-5 diagonal (5 long) and a vertical line (6 long); a parallel member 0.8 away is not one",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 900,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      const double lo = std::max(0.0, std::min(t1, t2)), hi = std::min(len, std::max(t1, t2));",
+   "mutated": "      const double lo = std::max(1.0, std::min(t1, t2)), hi = std::min(len, std::max(t1, t2));",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: two unit-length members overlapping by 0.5 are found",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 901,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      if (hi - lo > tol) out.overlaps.push_back({i, j});",
+   "mutated": "      if (hi - lo >= tol) out.overlaps.push_back({i, j});",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: a shared stretch of exactly one tolerance is no overlap, twice that is",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 901,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "      if (hi - lo > tol) out.overlaps.push_back({i, j});",
+   "mutated": "      if (hi + lo > tol) out.overlaps.push_back({i, j});",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 0 and 5 overlap, 0 and 6 only touch",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 904,
+   "function": "dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: analytical model: members 3, 9 and 10 are unconnected",
+   "killed_by": "extra::Sq13AnalyticalModelChecks"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 18,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::(anonymous namespace)::DistToSegment(dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt, dino8::kernel::sq13bim::Pt)": {
+   "killed": 9,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::CheckAnalyticalModel(std::vector<dino8::kernel::sq13bim::Member, std::allocator<dino8::kernel::sq13bim::Member> > const&, double, double)": {
+   "killed": 47,
+   "survived": 3,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 193.9,
+  "per_mutant_wall": 3.2,
+  "per_mutant_worker_mean": 3.2,
+  "build_mean": 3.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

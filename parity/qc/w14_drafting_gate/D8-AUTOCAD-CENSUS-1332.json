@@ -1,0 +1,116 @@
+{
+ "row": "D8-AUTOCAD-CENSUS-1332",
+ "tests": [
+  "extra::Sq14OsnapKeywordCen"
+ ],
+ "group_gate": "grp_snap.json",
+ "group_commit": "ac72caaa24ed5a93557da3184896675ea9cd8048",
+ "group_seed": "1",
+ "group_max": 120,
+ "group_tried": 120,
+ "group_killed": 106,
+ "group_survived": 14,
+ "group_kill_rate": 0.8833,
+ "worktrees_clean": true,
+ "row_mutants": 100,
+ "row_killed": 88,
+ "row_survivors": [
+  {
+   "line": 56,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "break;",
+   "mutated": "continue;",
+   "justified": "break/continue in a loop whose first match is the only match (keyword prefixes are unique)"
+  },
+  {
+   "line": 93,
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "const P2 o = poly.v[0];",
+   "mutated": "const P2 o = poly.v[1];",
+   "justified": "any reference vertex gives the same centre (translation-invariant formula)"
+  },
+  {
+   "line": 101,
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "if (std::fabs(a2) < 1e-300) return false;",
+   "mutated": "if (std::fabs(a2) <= 1e-300) return false;",
+   "justified": "area exactly zero is refused either way"
+  },
+  {
+   "line": 109,
+   "operator": "literal-float",
+   "desc": "360.0 -> 720.0",
+   "original": "if (a.sweep_deg >= 360.0) return true;",
+   "mutated": "if (a.sweep_deg >= 720.0) return true;",
+   "justified": "a full circle is inside its sweep either way"
+  },
+  {
+   "line": 110,
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 360.0",
+   "original": "double d = std::fmod(ang_deg - a.a0_deg, 360.0);",
+   "mutated": "double d = std::fmod(ang_deg - a.a0_deg, -360.0);",
+   "justified": "fmod keeps the sign of the dividend: the sign of the divisor does not matter"
+  },
+  {
+   "line": 111,
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "original": "if (d < -1e-9) d += 360.0;  // an angle a rounding error before the start still counts as the start",
+   "mutated": "if (d < -1e-6) d += 360.0;  // an angle a rounding error before the start still counts as the start",
+   "justified": "tolerance flip beyond what the row claims"
+  },
+  {
+   "line": 165,
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0;",
+   "mutated": "double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 1;",
+   "justified": "a zero-length segment has equal ends"
+  },
+  {
+   "line": 183,
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "for (int k = 0; k < 3600; ++k) {",
+   "mutated": "for (int k = 0; k <= 3600; ++k) {",
+   "justified": "the extra pass repeats a point that is already a candidate (angle 360 equals 0)"
+  },
+  {
+   "line": 184,
+   "operator": "literal-float",
+   "desc": "0.1 -> 0.2",
+   "original": "const double t = 0.1 * k * kDeg;",
+   "mutated": "const double t = 0.2 * k * kDeg;",
+   "justified": "the picks lie on both sample grids"
+  },
+  {
+   "line": 192,
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "for (size_t i = 0; i < poly.v.size(); ++i) best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));",
+   "mutated": "for (size_t i = 0; i <= poly.v.size(); ++i) best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));",
+   "justified": "an extra iteration reads the closing edge again"
+  },
+  {
+   "line": 204,
+   "operator": "literal-float",
+   "desc": "1e300 -> 2.0000000000000001e+300",
+   "original": "double best = 1e300;",
+   "mutated": "double best = 2.0000000000000001e+300;",
+   "justified": "initial value of a running minimum larger than any distance"
+  },
+  {
+   "line": 209,
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "for (int bit = 1; bit <= sv::kSnapParallel; bit <<= 1)",
+   "mutated": "for (int bit = 1; bit < sv::kSnapParallel; bit <<= 1)",
+   "justified": "the parallel bit has no geometry here"
+  }
+ ],
+ "note": "counts are the group gate mutants on lines the row test executes; a mutant counts as killed when any test of the group failed"
+}

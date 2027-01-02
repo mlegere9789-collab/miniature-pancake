@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 71,
+"original": "MkChoice(\"shader.tangent.direction_type\", {\"radial\", \"uv_map\"}, \"radial\"),",
+"mutated": "MkChoice(\"shader.tangent.direction_type\", {\"radial\", \"uv_map\"}, \"uv_map\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 71,
+"original": "MkChoice(\"shader.tangent.direction_type\", {\"radial\", \"uv_map\"}, \"radial\"),",
+"mutated": "MkChoice(\"shader.tangent.direction_typex\", {\"radial\", \"uv_map\"}, \"radial\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 71,
+"original": "MkChoice(\"shader.tangent.direction_type\", {\"radial\", \"uv_map\"}, \"radial\"),",
+"mutated": "MkChoice(\"shader.tangent.direction_type\", {\"radialz\", \"uv_map\"}, \"radial\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 71,
+"original": "MkChoice(\"shader.tangent.direction_type\", {\"radial\", \"uv_map\"}, \"radial\"),",
+"mutated": "MkChoice(\"shader.tangent.direction_type\", {\"radial\"}, \"radial\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 71,
+"original": "MkChoice(\"shader.tangent.direction_type\", {\"radial\", \"uv_map\"}, \"radial\"),",
+"mutated": "MkChoice(\"shader.tangent.direction_type\", {\"radial\", \"uv_map\", \"extra2\"}, \"radial\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

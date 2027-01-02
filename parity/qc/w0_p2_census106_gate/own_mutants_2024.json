@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 68,
+"original": "MkSwitch(\"relinquish.standard_worksets\", true),",
+"mutated": "MkSwitch(\"relinquish.standard_worksets\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 68,
+"original": "MkSwitch(\"relinquish.standard_worksets\", true),",
+"mutated": "MkSwitch(\"relinquish.standard_worksetsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

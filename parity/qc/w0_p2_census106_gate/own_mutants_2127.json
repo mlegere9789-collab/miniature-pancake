@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 62,
+"original": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"mutated": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"m\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 62,
+"original": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"mutated": "MkChoice(\"export.dgn_unitsx\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 62,
+"original": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"mutated": "MkChoice(\"export.dgn_units\", {\"mmz\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 62,
+"original": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"mutated": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\"}, \"mm\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 62,
+"original": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"mutated": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\", \"auto\"}, \"mm\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 62,
+"original": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"mutated": "MkChoice(\"export.dgn_units\", {\"none\", \"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 62,
+"original": "MkChoice(\"export.dgn_units\", {\"mm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"mutated": "MkChoice(\"export.dgn_units\", {\"foot\", \"m\", \"inch\", \"mm\"}, \"mm\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

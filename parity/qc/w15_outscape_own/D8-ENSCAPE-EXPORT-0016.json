@@ -1,0 +1,86 @@
+{
+ "row": "D8-ENSCAPE-EXPORT-0016",
+ "tests": "Sq26OutscapeLargestImageFollowsTheMemoryBudget",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+ "own_mutants": 11,
+ "own_killed": 11,
+ "results": [
+  {
+   "desc": "height rounds down",
+   "old": "std::floor(static_cast<double>(w) / aspect + 0.5)",
+   "new": "std::floor(static_cast<double>(w) / aspect)",
+   "status": "killed",
+   "by": "FAILED: 300 budgets of a sweep agree with the linear scan (aspect 1.5, 12 bytes a pixel)"
+  },
+  {
+   "desc": "height not raised to 1",
+   "old": "std::max<long long>(1, static_cast<long long>",
+   "new": "std::max<long long>(0, static_cast<long long>",
+   "status": "killed",
+   "by": "FAILED: a height below 1 is raised to 1"
+  },
+  {
+   "desc": "height limit ignored",
+   "old": "return h <= maxSide && static_cast<double>(w)",
+   "new": "return static_cast<double>(w)",
+   "status": "killed",
+   "by": "FAILED: aspect 0.5 is limited by its height: 8192 x 16384"
+  },
+  {
+   "desc": "budget compared strictly",
+   "old": "* bytesPerPixel <= budgetBytes;",
+   "new": "* bytesPerPixel < budgetBytes;",
+   "status": "killed",
+   "by": "FAILED: 16 000 000 bytes at 16 bytes a pixel, 1:1: 1000 x 1000, 1.0 megapixels"
+  },
+  {
+   "desc": "search stops one short",
+   "old": "long long lo = 1, hi = maxSide;",
+   "new": "long long lo = 1, hi = maxSide - 1;",
+   "status": "killed",
+   "by": "FAILED: plenty of memory gives the side limit: 16384 x 9216 for 16:9"
+  },
+  {
+   "desc": "megapixels in bytes",
+   "old": "out.megapixels = static_cast<double>(out.width) * out.height / 1e6;",
+   "new": "out.megapixels = static_cast<double>(out.width) * out.height / 1e5;",
+   "status": "killed",
+   "by": "FAILED: 16 000 000 bytes at 16 bytes a pixel, 1:1: 1000 x 1000, 1.0 megapixels"
+  },
+  {
+   "desc": "report decimals",
+   "old": "\"Largest image: %d x %d pixels (%.1f megapixels)\"",
+   "new": "\"Largest image: %d x %d pixels (%.2f megapixels)\"",
+   "status": "killed",
+   "by": "FAILED: the report reads 'Largest image: 1000 x 1000 pixels (1.0 megapixels)'"
+  },
+  {
+   "desc": "report order height x width",
+   "old": "l.width, l.height, l.megapixels);",
+   "new": "l.height, l.width, l.megapixels);",
+   "status": "killed",
+   "by": "FAILED: the 512 MiB report shows its size with one decimal (11.2 megapixels)"
+  },
+  {
+   "desc": "refusal text changed",
+   "old": "return \"Largest image: none fits\";",
+   "new": "return \"Largest image: unknown\";",
+   "status": "killed",
+   "by": "FAILED: a refusal is reported as 'Largest image: none fits'"
+  },
+  {
+   "desc": "aspect applied inverted",
+   "old": "static_cast<double>(w) / aspect + 0.5",
+   "new": "static_cast<double>(w) * aspect + 0.5",
+   "status": "killed",
+   "by": "FAILED: 512 MiB at 3 x 16 bytes a pixel, 16:9, agrees with the linear scan and with sqrt(budget aspect / bytes)"
+  },
+  {
+   "desc": "one pixel check dropped",
+   "old": "out.ok = fits(1);",
+   "new": "out.ok = true;",
+   "status": "killed",
+   "by": "FAILED: a budget below one pixel is refused"
+  }
+ ]
+}

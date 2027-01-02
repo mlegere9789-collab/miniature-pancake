@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 58,
+"original": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 2, 64),",
+"mutated": "ms::MkWhole(\"analysisdisplay.colour_steps\", 11, 2, 64),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 58,
+"original": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 2, 64),",
+"mutated": "ms::MkWhole(\"analysisdisplay.colour_stepsx\", 10, 2, 64),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 58,
+"original": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 2, 64),",
+"mutated": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 3, 64),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 58,
+"original": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 2, 64),",
+"mutated": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 1, 64),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 58,
+"original": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 2, 64),",
+"mutated": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 2, 65),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 58,
+"original": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 2, 64),",
+"mutated": "ms::MkWhole(\"analysisdisplay.colour_steps\", 10, 2, 63),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

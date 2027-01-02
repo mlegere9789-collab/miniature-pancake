@@ -1,0 +1,1242 @@
+{"name": "Line", "category": "Curve > Line", "kind": "command", "note": "draw a straight segment between two points"}
+{"name": "Polyline", "category": "Curve > Line", "kind": "command", "note": "chain of connected straight segments"}
+{"name": "PolylineOnMesh", "category": "Curve > Line", "kind": "command", "note": "polyline whose points lie on a mesh"}
+{"name": "Curve", "category": "Curve > Free-form", "kind": "command", "note": "control-point curve of chosen degree"}
+{"name": "InterpCrv", "category": "Curve > Free-form", "kind": "command", "note": "curve through edit points"}
+{"name": "InterpCrvOnSrf", "category": "Curve > Free-form", "kind": "command", "note": "interpolated curve drawn on a surface"}
+{"name": "Sketch", "category": "Curve > Free-form", "kind": "command", "note": "freehand curve fitted to mouse movement"}
+{"name": "Spiral", "category": "Curve > Free-form", "kind": "command", "note": "spiral curve around an axis"}
+{"name": "Helix", "category": "Curve > Free-form", "kind": "command", "note": "helical curve"}
+{"name": "Conic", "category": "Curve > Free-form", "kind": "command", "note": "conic section curve from endpoints and shoulder"}
+{"name": "Parabola", "category": "Curve > Free-form", "kind": "command", "note": "parabola from focus and directrix"}
+{"name": "Hyperbola", "category": "Curve > Free-form", "kind": "command", "note": "hyperbola curve"}
+{"name": "CurveThroughPt", "category": "Curve > Free-form", "kind": "command", "note": "curve passing through chosen point objects"}
+{"name": "Circle", "category": "Curve > Circle, Arc, Ellipse, Rectangle, Polygon", "kind": "command", "note": "circle from center radius or diameter"}
+{"name": "Arc", "category": "Curve > Circle, Arc, Ellipse, Rectangle, Polygon", "kind": "command", "note": "arc from center start angle or three points"}
+{"name": "ArcBlend", "category": "Curve > Circle, Arc, Ellipse, Rectangle, Polygon", "kind": "command", "note": "arc blend curve between two curve ends"}
+{"name": "Ellipse", "category": "Curve > Circle, Arc, Ellipse, Rectangle, Polygon", "kind": "command", "note": "ellipse from center and axis endpoints"}
+{"name": "Rectangle", "category": "Curve > Circle, Arc, Ellipse, Rectangle, Polygon", "kind": "command", "note": "rectangle from corner or center"}
+{"name": "Polygon", "category": "Curve > Circle, Arc, Ellipse, Rectangle, Polygon", "kind": "command", "note": "regular polygon"}
+{"name": "Star", "category": "Curve > Circle, Arc, Ellipse, Rectangle, Polygon", "kind": "command", "note": "star curve"}
+{"name": "Text", "category": "Curve > Text and point", "kind": "command", "note": "create annotation text"}
+{"name": "TextObject", "category": "Curve > Text and point", "kind": "command", "note": "create text as curves or surfaces"}
+{"name": "Point", "category": "Curve > Text and point", "kind": "command", "note": "single point object"}
+{"name": "Points", "category": "Curve > Text and point", "kind": "command", "note": "many point objects"}
+{"name": "PointGrid", "category": "Curve > Text and point", "kind": "command", "note": "rectangular grid of points"}
+{"name": "PointCloud", "category": "Curve > Text and point", "kind": "command", "note": "create point cloud from points"}
+{"name": "PointsOff", "category": "Curve > Text and point", "kind": "command", "note": "hide control points"}
+{"name": "PointsOn", "category": "Curve > Text and point", "kind": "command", "note": "show control points"}
+{"name": "EditPtOn", "category": "Curve > Text and point", "kind": "command", "note": "show edit points"}
+{"name": "HidePt", "category": "Curve > Text and point", "kind": "command", "note": "hide selected control points"}
+{"name": "ShowPt", "category": "Curve > Text and point", "kind": "command", "note": "show hidden control points"}
+{"name": "Trim", "category": "Curve > Edit", "kind": "command", "note": "trim objects at cutting objects"}
+{"name": "Split", "category": "Curve > Edit", "kind": "command", "note": "divide objects at cutting objects"}
+{"name": "Join", "category": "Curve > Edit", "kind": "command", "note": "combine curves surfaces or meshes"}
+{"name": "Explode", "category": "Curve > Edit", "kind": "command", "note": "break objects into components"}
+{"name": "Extend", "category": "Curve > Edit", "kind": "command", "note": "extend curves to a boundary"}
+{"name": "ExtendCrvOnSrf", "category": "Curve > Edit", "kind": "command", "note": "extend curve on a surface"}
+{"name": "Fillet", "category": "Curve > Edit", "kind": "command", "note": "round corner between two curves"}
+{"name": "FilletCorners", "category": "Curve > Edit", "kind": "command", "note": "round all polyline corners"}
+{"name": "Chamfer", "category": "Curve > Edit", "kind": "command", "note": "bevel corner between two curves"}
+{"name": "Offset", "category": "Curve > Edit", "kind": "command", "note": "offset curve at a distance"}
+{"name": "OffsetCrvOnSrf", "category": "Curve > Edit", "kind": "command", "note": "offset curve along a surface"}
+{"name": "OffsetMultiple", "category": "Curve > Edit", "kind": "command", "note": "several offsets of a curve"}
+{"name": "BlendCrv", "category": "Curve > Edit", "kind": "command", "note": "blend curve between two curves"}
+{"name": "Match", "category": "Curve > Edit", "kind": "command", "note": "match continuity of curve ends"}
+{"name": "Rebuild", "category": "Curve > Edit", "kind": "command", "note": "rebuild curve with new degree and point count"}
+{"name": "RebuildCrvNonUniform", "category": "Curve > Edit", "kind": "command", "note": "rebuild curve keeping knot spacing proportional"}
+{"name": "FitCrv", "category": "Curve > Edit", "kind": "command", "note": "fit curve to tolerance with lower degree"}
+{"name": "SimplifyCrv", "category": "Curve > Edit", "kind": "command", "note": "simplify curve geometry"}
+{"name": "ChangeDegree", "category": "Curve > Edit", "kind": "command", "note": "change curve degree"}
+{"name": "CloseCrv", "category": "Curve > Edit", "kind": "command", "note": "close an open curve"}
+{"name": "Dir", "category": "Curve > Edit", "kind": "command", "note": "show and flip direction of curves and surfaces"}
+{"name": "CurveBoolean", "category": "Curve > Edit", "kind": "command", "note": "trim regions between overlapping curves"}
+{"name": "Smooth", "category": "Curve > Edit", "kind": "command", "note": "smooth curves surfaces or meshes"}
+{"name": "InsertKnot", "category": "Curve > Edit", "kind": "command", "note": "add knot to curve or surface"}
+{"name": "InsertEditPoint", "category": "Curve > Edit", "kind": "command", "note": "add edit point"}
+{"name": "InsertControlPoint", "category": "Curve > Edit", "kind": "command", "note": "add control point"}
+{"name": "RemoveKnot", "category": "Curve > Edit", "kind": "command", "note": "remove knot"}
+{"name": "RemoveMultiKnot", "category": "Curve > Edit", "kind": "command", "note": "remove multiple knots"}
+{"name": "InsertLineIntoCurve", "category": "Curve > Edit", "kind": "command", "note": "replace a section of curve with a line"}
+{"name": "Pull", "category": "Curve > Edit", "kind": "command", "note": "pull curves onto surface"}
+{"name": "Project", "category": "Curve > Edit", "kind": "command", "note": "project curves or points onto surfaces"}
+{"name": "ProjectToCPlane", "category": "Curve > Edit", "kind": "command", "note": "flatten objects onto the construction plane"}
+{"name": "Intersect", "category": "Curve > Edit", "kind": "command", "note": "curves or points at object intersections"}
+{"name": "Contour", "category": "Curve > Edit", "kind": "command", "note": "section curves at spacing"}
+{"name": "Section", "category": "Curve > Edit", "kind": "command", "note": "section curves through planes"}
+{"name": "MakeUniform", "category": "Curve > Edit", "kind": "command", "note": "make knots uniform"}
+{"name": "MakePeriodic", "category": "Curve > Edit", "kind": "command", "note": "make curve or surface periodic"}
+{"name": "Silhouette", "category": "Curve > Edit", "kind": "command", "note": "silhouette curves of objects"}
+{"name": "ConvertToBeziers", "category": "Curve > Edit", "kind": "command", "note": "split curve into Bezier segments"}
+{"name": "DupBorder", "category": "Curve > Edit", "kind": "command", "note": "duplicate border of surface"}
+{"name": "DupEdge", "category": "Curve > Edit", "kind": "command", "note": "duplicate edge curve of surface"}
+{"name": "DupFaceBorder", "category": "Curve > Edit", "kind": "command", "note": "duplicate border of face"}
+{"name": "DupMeshEdges", "category": "Curve > Edit", "kind": "command", "note": "duplicate mesh edges as curves"}
+{"name": "ExtractIsocurve", "category": "Curve > Edit", "kind": "command", "note": "extract isoparametric curve"}
+{"name": "ExtractWireframe", "category": "Curve > Edit", "kind": "command", "note": "extract wireframe curves"}
+{"name": "ExtractSubCrv", "category": "Curve > Edit", "kind": "command", "note": "extract part of curve"}
+{"name": "ExtractPt", "category": "Curve > Edit", "kind": "command", "note": "extract points from objects"}
+{"name": "TweenCurves", "category": "Curve > Edit", "kind": "command", "note": "create tween curves between two curves"}
+{"name": "Divide", "category": "Curve > Edit", "kind": "command", "note": "divide curve into equal segments with points"}
+{"name": "DivideAlongCrv", "category": "Curve > Edit", "kind": "command", "note": "place objects along a curve"}
+{"name": "CurvatureGraph", "category": "Curve > Edit", "kind": "command", "note": "show curvature comb on curve"}
+{"name": "CurvatureGraphOff", "category": "Curve > Edit", "kind": "command", "note": "hide curvature comb"}
+{"name": "CurvatureAnalysis", "category": "Curve > Edit", "kind": "command", "note": "colour surface by curvature"}
+{"name": "CurvatureAnalysisOff", "category": "Curve > Edit", "kind": "command", "note": "hide curvature colouring"}
+{"name": "PlanarSrf", "category": "Surface > Create", "kind": "command", "note": "planar surface from closed curves"}
+{"name": "EdgeSrf", "category": "Surface > Create", "kind": "command", "note": "surface from two three or four edge curves"}
+{"name": "Loft", "category": "Surface > Create", "kind": "command", "note": "surface through a sequence of curves"}
+{"name": "Sweep1", "category": "Surface > Create", "kind": "command", "note": "sweep profiles along one rail"}
+{"name": "Sweep2", "category": "Surface > Create", "kind": "command", "note": "sweep profiles along two rails"}
+{"name": "Revolve", "category": "Surface > Create", "kind": "command", "note": "revolve curve around an axis"}
+{"name": "RailRevolve", "category": "Surface > Create", "kind": "command", "note": "revolve profile along a rail curve"}
+{"name": "ExtrudeCrv", "category": "Surface > Create", "kind": "command", "note": "extrude a curve into a surface"}
+{"name": "ExtrudeSrf", "category": "Surface > Create", "kind": "command", "note": "extrude a surface into a solid"}
+{"name": "ExtrudeCrvTapered", "category": "Surface > Create", "kind": "command", "note": "extrude a curve with taper angle"}
+{"name": "ExtrudeCrvAlongCrv", "category": "Surface > Create", "kind": "command", "note": "extrude a curve along a path curve"}
+{"name": "ExtrudeCrvToPoint", "category": "Surface > Create", "kind": "command", "note": "extrude a curve to a point"}
+{"name": "ExtrudeSrfAlongCrv", "category": "Surface > Create", "kind": "command", "note": "extrude a surface along a path"}
+{"name": "ExtrudeSrfToPoint", "category": "Surface > Create", "kind": "command", "note": "extrude a surface to a point"}
+{"name": "ExtrudeSrfTapered", "category": "Surface > Create", "kind": "command", "note": "extrude a surface with taper angle"}
+{"name": "SrfPt", "category": "Surface > Create", "kind": "command", "note": "surface from three or four corner points"}
+{"name": "SrfPtGrid", "category": "Surface > Create", "kind": "command", "note": "surface through a grid of points"}
+{"name": "Patch", "category": "Surface > Create", "kind": "command", "note": "fit a surface to curves points and meshes"}
+{"name": "NetworkSrf", "category": "Surface > Create", "kind": "command", "note": "surface from a network of curves"}
+{"name": "BlendSrf", "category": "Surface > Create", "kind": "command", "note": "blend surface between two surface edges"}
+{"name": "MatchSrf", "category": "Surface > Create", "kind": "command", "note": "adjust surface edge to match another"}
+{"name": "MergeSrf", "category": "Surface > Create", "kind": "command", "note": "merge two surfaces into one"}
+{"name": "FilletSrf", "category": "Surface > Create", "kind": "command", "note": "rolling ball fillet between surfaces"}
+{"name": "ChamferSrf", "category": "Surface > Create", "kind": "command", "note": "bevel surface between two surfaces"}
+{"name": "OffsetSrf", "category": "Surface > Create", "kind": "command", "note": "offset surface at distance"}
+{"name": "Plane", "category": "Surface > Create", "kind": "command", "note": "rectangular planar surface"}
+{"name": "CutPlane", "category": "Surface > Create", "kind": "command", "note": "plane that cuts through objects"}
+{"name": "Cap", "category": "Surface > Create", "kind": "command", "note": "close planar holes in a surface or polysurface"}
+{"name": "CapPlanarHoles", "category": "Surface > Create", "kind": "command", "note": "cap holes in polysurface"}
+{"name": "Drape", "category": "Surface > Create", "kind": "command", "note": "drape a surface over objects"}
+{"name": "Pipe", "category": "Surface > Create", "kind": "command", "note": "pipe around a curve"}
+{"name": "ExtractSrf", "category": "Surface > Create", "kind": "command", "note": "extract surface from polysurface"}
+{"name": "ExtractRenderMesh", "category": "Surface > Create", "kind": "command", "note": "copy render mesh from objects"}
+{"name": "SplitFace", "category": "Surface > Create", "kind": "command", "note": "split a face of a polysurface"}
+{"name": "Untrim", "category": "Surface > Create", "kind": "command", "note": "remove trims from a surface"}
+{"name": "UntrimAll", "category": "Surface > Create", "kind": "command", "note": "remove all trims from polysurface"}
+{"name": "ShrinkTrimmedSrf", "category": "Surface > Create", "kind": "command", "note": "shrink underlying surface to trim boundary"}
+{"name": "ShrinkTrimmedSrfToEdge", "category": "Surface > Create", "kind": "command", "note": "shrink surface to edges"}
+{"name": "ShowEdges", "category": "Surface > Create", "kind": "command", "note": "show naked or joined edges"}
+{"name": "SrfSeam", "category": "Surface > Create", "kind": "command", "note": "move a closed surface seam"}
+{"name": "FlowAlongSrf", "category": "Surface > Create", "kind": "command", "note": "flow objects from one surface to another"}
+{"name": "Flow", "category": "Surface > Create", "kind": "command", "note": "flow objects along a curve"}
+{"name": "UnrollSrf", "category": "Surface > Create", "kind": "command", "note": "unroll developable surface to flat"}
+{"name": "Smash", "category": "Surface > Create", "kind": "command", "note": "flatten surface by smashing"}
+{"name": "Squish", "category": "Surface > Create", "kind": "command", "note": "flatten surface minimizing distortion"}
+{"name": "Developable", "category": "Surface > Create", "kind": "command", "note": "make surface developable with rulings"}
+{"name": "VariableFilletSrf", "category": "Surface > Edit", "kind": "command", "note": "fillet with varying radius"}
+{"name": "VariableChamferSrf", "category": "Surface > Edit", "kind": "command", "note": "bevel with varying distance"}
+{"name": "FilletEdge", "category": "Surface > Edit", "kind": "command", "note": "fillet solid edges"}
+{"name": "ChamferEdge", "category": "Surface > Edit", "kind": "command", "note": "bevel solid edges"}
+{"name": "BlendEdge", "category": "Surface > Edit", "kind": "command", "note": "blend edges of solid"}
+{"name": "Shell", "category": "Surface > Edit", "kind": "command", "note": "hollow out a solid"}
+{"name": "MoveFace", "category": "Surface > Edit", "kind": "command", "note": "move solid faces"}
+{"name": "MoveEdge", "category": "Surface > Edit", "kind": "command", "note": "move edges of solid"}
+{"name": "MergeFace", "category": "Surface > Edit", "kind": "command", "note": "merge two adjacent faces"}
+{"name": "MergeAllEdges", "category": "Surface > Edit", "kind": "command", "note": "merge all edges"}
+{"name": "MergeEdge", "category": "Surface > Edit", "kind": "command", "note": "merge edges"}
+{"name": "UnjoinEdge", "category": "Surface > Edit", "kind": "command", "note": "unjoin polysurface edges"}
+{"name": "JoinEdge", "category": "Surface > Edit", "kind": "command", "note": "join naked edges"}
+{"name": "Boss", "category": "Surface > Edit", "kind": "command", "note": "add boss to solids"}
+{"name": "Rib", "category": "Surface > Edit", "kind": "command", "note": "add rib to solids"}
+{"name": "Slab", "category": "Surface > Edit", "kind": "command", "note": "create slab solid"}
+{"name": "PushPull", "category": "Surface > Edit", "kind": "command", "note": "push or pull faces of solids"}
+{"name": "Box", "category": "Solid > Primitives", "kind": "command", "note": "solid box"}
+{"name": "Sphere", "category": "Solid > Primitives", "kind": "command", "note": "solid sphere"}
+{"name": "Cylinder", "category": "Solid > Primitives", "kind": "command", "note": "solid cylinder"}
+{"name": "Cone", "category": "Solid > Primitives", "kind": "command", "note": "solid cone"}
+{"name": "TruncatedCone", "category": "Solid > Primitives", "kind": "command", "note": "cone with flat top"}
+{"name": "Pyramid", "category": "Solid > Primitives", "kind": "command", "note": "solid pyramid"}
+{"name": "TruncatedPyramid", "category": "Solid > Primitives", "kind": "command", "note": "pyramid with flat top"}
+{"name": "Ellipsoid", "category": "Solid > Primitives", "kind": "command", "note": "solid ellipsoid"}
+{"name": "Paraboloid", "category": "Solid > Primitives", "kind": "command", "note": "solid paraboloid"}
+{"name": "Torus", "category": "Solid > Primitives", "kind": "command", "note": "solid torus"}
+{"name": "Tube", "category": "Solid > Primitives", "kind": "command", "note": "solid tube"}
+{"name": "BooleanUnion", "category": "Solid > Boolean", "kind": "command", "note": "merge solids"}
+{"name": "BooleanDifference", "category": "Solid > Boolean", "kind": "command", "note": "subtract solids"}
+{"name": "BooleanIntersection", "category": "Solid > Boolean", "kind": "command", "note": "keep common volume of solids"}
+{"name": "BooleanSplit", "category": "Solid > Boolean", "kind": "command", "note": "split solids with each other"}
+{"name": "CreateSolid", "category": "Solid > Boolean", "kind": "command", "note": "create solid from surfaces"}
+{"name": "SolidPtOn", "category": "Solid > Boolean", "kind": "command", "note": "show solid control points"}
+{"name": "Mesh", "category": "Mesh", "kind": "command", "note": "convert NURBS objects to polygon mesh"}
+{"name": "MeshPlane", "category": "Mesh", "kind": "command", "note": "create mesh plane"}
+{"name": "MeshBox", "category": "Mesh", "kind": "command", "note": "create mesh box"}
+{"name": "MeshSphere", "category": "Mesh", "kind": "command", "note": "create mesh sphere"}
+{"name": "MeshCylinder", "category": "Mesh", "kind": "command", "note": "create mesh cylinder"}
+{"name": "MeshCone", "category": "Mesh", "kind": "command", "note": "create mesh cone"}
+{"name": "MeshTorus", "category": "Mesh", "kind": "command", "note": "create mesh torus"}
+{"name": "MeshPatch", "category": "Mesh", "kind": "command", "note": "create mesh by fitting to curves points and meshes"}
+{"name": "MeshPolyline", "category": "Mesh", "kind": "command", "note": "create mesh from polyline"}
+{"name": "MeshRepair", "category": "Mesh", "kind": "command", "note": "repair mesh problems"}
+{"name": "MeshOutline", "category": "Mesh", "kind": "command", "note": "outline of mesh as curves"}
+{"name": "MeshTrim", "category": "Mesh", "kind": "command", "note": "trim mesh with cutting objects"}
+{"name": "MeshSplit", "category": "Mesh", "kind": "command", "note": "split mesh with cutting objects"}
+{"name": "MeshBooleanUnion", "category": "Mesh", "kind": "command", "note": "merge meshes with boolean"}
+{"name": "MeshBooleanDifference", "category": "Mesh", "kind": "command", "note": "subtract meshes with boolean"}
+{"name": "MeshBooleanIntersection", "category": "Mesh", "kind": "command", "note": "keep common mesh volume"}
+{"name": "MeshBooleanSplit", "category": "Mesh", "kind": "command", "note": "split meshes with each other"}
+{"name": "MeshIntersect", "category": "Mesh", "kind": "command", "note": "curves where meshes intersect"}
+{"name": "MeshToNURB", "category": "Mesh", "kind": "command", "note": "convert mesh to NURBS surfaces"}
+{"name": "QuadRemesh", "category": "Mesh", "kind": "command", "note": "generate quad dominant mesh from surface or mesh"}
+{"name": "ShrinkWrap", "category": "Mesh", "kind": "command", "note": "wrap a mesh around objects"}
+{"name": "ReduceMesh", "category": "Mesh", "kind": "command", "note": "reduce polygon count"}
+{"name": "OffsetMesh", "category": "Mesh", "kind": "command", "note": "offset mesh"}
+{"name": "Weld", "category": "Mesh", "kind": "command", "note": "weld mesh edges"}
+{"name": "Unweld", "category": "Mesh", "kind": "command", "note": "unweld mesh edges"}
+{"name": "UnifyMeshNormals", "category": "Mesh", "kind": "command", "note": "make mesh faces consistent"}
+{"name": "SplitMeshEdge", "category": "Mesh", "kind": "command", "note": "split a mesh edge"}
+{"name": "CollapseMeshEdge", "category": "Mesh", "kind": "command", "note": "collapse mesh edge"}
+{"name": "CollapseMeshFace", "category": "Mesh", "kind": "command", "note": "collapse mesh face"}
+{"name": "SwapMeshEdge", "category": "Mesh", "kind": "command", "note": "swap diagonal in quad"}
+{"name": "ExtractMeshFaces", "category": "Mesh", "kind": "command", "note": "extract mesh faces"}
+{"name": "ExtractMeshPart", "category": "Mesh", "kind": "command", "note": "extract part of mesh"}
+{"name": "FillMeshHole", "category": "Mesh", "kind": "command", "note": "fill one mesh hole"}
+{"name": "FillMeshHoles", "category": "Mesh", "kind": "command", "note": "fill all mesh holes"}
+{"name": "SplitDisjointMesh", "category": "Mesh", "kind": "command", "note": "separate disconnected mesh parts"}
+{"name": "TriangulateMesh", "category": "Mesh", "kind": "command", "note": "convert quads to triangles"}
+{"name": "SelMesh", "category": "Mesh", "kind": "command", "note": "select all meshes"}
+{"name": "SubDBox", "category": "SubD", "kind": "command", "note": "create SubD box"}
+{"name": "SubDSphere", "category": "SubD", "kind": "command", "note": "create SubD sphere"}
+{"name": "SubDCylinder", "category": "SubD", "kind": "command", "note": "create SubD cylinder"}
+{"name": "SubDCone", "category": "SubD", "kind": "command", "note": "create SubD cone"}
+{"name": "SubDTorus", "category": "SubD", "kind": "command", "note": "create SubD torus"}
+{"name": "SubDPlane", "category": "SubD", "kind": "command", "note": "create SubD plane"}
+{"name": "ToSubD", "category": "SubD", "kind": "command", "note": "convert objects to SubD"}
+{"name": "ToNURBS", "category": "SubD", "kind": "command", "note": "convert SubD to NURBS"}
+{"name": "Crease", "category": "SubD", "kind": "command", "note": "crease SubD edges or vertices"}
+{"name": "MultiPipe", "category": "SubD", "kind": "command", "note": "build SubD pipe network from curves"}
+{"name": "Distance", "category": "Analyze", "kind": "command", "note": "measure distance between two points"}
+{"name": "Angle", "category": "Analyze", "kind": "command", "note": "measure angle between lines"}
+{"name": "Length", "category": "Analyze", "kind": "command", "note": "measure curve length"}
+{"name": "Area", "category": "Analyze", "kind": "command", "note": "measure area"}
+{"name": "AreaCentroid", "category": "Analyze", "kind": "command", "note": "centroid of area"}
+{"name": "AreaMoments", "category": "Analyze", "kind": "command", "note": "area moments of inertia"}
+{"name": "Volume", "category": "Analyze", "kind": "command", "note": "measure volume"}
+{"name": "VolumeCentroid", "category": "Analyze", "kind": "command", "note": "volume centroid"}
+{"name": "VolumeMoments", "category": "Analyze", "kind": "command", "note": "volume moments of inertia"}
+{"name": "Radius", "category": "Analyze", "kind": "command", "note": "measure radius of curve"}
+{"name": "Curvature", "category": "Analyze", "kind": "command", "note": "curvature value at point"}
+{"name": "DraftAngleAnalysis", "category": "Analyze", "kind": "command", "note": "show draft angle with colors"}
+{"name": "EMap", "category": "Analyze", "kind": "command", "note": "environment map analysis"}
+{"name": "EMapOff", "category": "Analyze", "kind": "command", "note": "turn off environment map analysis"}
+{"name": "ThicknessAnalysis", "category": "Analyze", "kind": "command", "note": "measure thickness of solids"}
+{"name": "GCon", "category": "Analyze", "kind": "command", "note": "geometric continuity of curves or surfaces"}
+{"name": "Check", "category": "Analyze", "kind": "command", "note": "check object validity"}
+{"name": "SelBadObjects", "category": "Analyze", "kind": "command", "note": "select invalid objects"}
+{"name": "Audit3dmFile", "category": "Analyze", "kind": "command", "note": "check file for problems"}
+{"name": "Audit", "category": "Analyze", "kind": "command", "note": "check document for problems"}
+{"name": "List", "category": "Analyze", "kind": "command", "note": "list object information"}
+{"name": "What", "category": "Analyze", "kind": "command", "note": "show object properties summary"}
+{"name": "SystemInfo", "category": "Analyze", "kind": "command", "note": "show computer and Rhino information"}
+{"name": "ShowZBuffer", "category": "Analyze", "kind": "command", "note": "show depth buffer"}
+{"name": "BoundingBox", "category": "Analyze", "kind": "command", "note": "create bounding box objects"}
+{"name": "Properties", "category": "Analyze", "kind": "command", "note": "properties"}
+{"name": "Move", "category": "Transform", "kind": "command", "note": "move objects"}
+{"name": "Copy", "category": "Transform", "kind": "command", "note": "copy objects"}
+{"name": "Rotate", "category": "Transform", "kind": "command", "note": "rotate about a point in the CPlane"}
+{"name": "Rotate3D", "category": "Transform", "kind": "command", "note": "rotate about an arbitrary axis"}
+{"name": "Scale", "category": "Transform", "kind": "command", "note": "scale uniformly"}
+{"name": "Scale1D", "category": "Transform", "kind": "command", "note": "scale in one direction"}
+{"name": "Scale2D", "category": "Transform", "kind": "command", "note": "scale in the construction plane"}
+{"name": "ScaleNU", "category": "Transform", "kind": "command", "note": "non-uniform scaling"}
+{"name": "Mirror", "category": "Transform", "kind": "command", "note": "mirror across a plane"}
+{"name": "Array", "category": "Transform", "kind": "command", "note": "rectangular array"}
+{"name": "ArrayLinear", "category": "Transform", "kind": "command", "note": "linear array"}
+{"name": "ArrayPolar", "category": "Transform", "kind": "command", "note": "polar array"}
+{"name": "ArrayCrv", "category": "Transform", "kind": "command", "note": "array objects along a curve"}
+{"name": "ArrayCrvOnSrf", "category": "Transform", "kind": "command", "note": "array objects along a curve on a surface"}
+{"name": "ArraySrf", "category": "Transform", "kind": "command", "note": "array objects over a surface"}
+{"name": "Orient", "category": "Transform", "kind": "command", "note": "move rotate scale by reference points"}
+{"name": "Orient3Pt", "category": "Transform", "kind": "command", "note": "orient using three points"}
+{"name": "OrientOnSrf", "category": "Transform", "kind": "command", "note": "orient object onto a surface"}
+{"name": "OrientOnCrv", "category": "Transform", "kind": "command", "note": "orient object onto a curve"}
+{"name": "OrientCrvToEdge", "category": "Transform", "kind": "command", "note": "orient curve onto a surface edge"}
+{"name": "OrientCameraToSrf", "category": "Transform", "kind": "command", "note": "orient camera to surface"}
+{"name": "SetPt", "category": "Transform", "kind": "command", "note": "set point coordinates"}
+{"name": "Shear", "category": "Transform", "kind": "command", "note": "shear objects"}
+{"name": "Twist", "category": "Transform", "kind": "command", "note": "twist objects about axis"}
+{"name": "Bend", "category": "Transform", "kind": "command", "note": "bend objects"}
+{"name": "Taper", "category": "Transform", "kind": "command", "note": "taper objects"}
+{"name": "Stretch", "category": "Transform", "kind": "command", "note": "stretch objects"}
+{"name": "Sporph", "category": "Transform", "kind": "command", "note": "morph between two surfaces"}
+{"name": "Splop", "category": "Transform", "kind": "command", "note": "flow objects onto a surface in a different space"}
+{"name": "Maelstrom", "category": "Transform", "kind": "command", "note": "swirl deform objects"}
+{"name": "CageEdit", "category": "Transform", "kind": "command", "note": "deform objects with a cage"}
+{"name": "Cage", "category": "Transform", "kind": "command", "note": "create editing cage"}
+{"name": "SoftMove", "category": "Transform", "kind": "command", "note": "soft move with falloff"}
+{"name": "SoftEditCrv", "category": "Transform", "kind": "command", "note": "soft edit curve"}
+{"name": "SoftEditSrf", "category": "Transform", "kind": "command", "note": "soft edit surface"}
+{"name": "Align", "category": "Transform", "kind": "command", "note": "align objects to bounding box edges"}
+{"name": "Undo", "category": "Transform", "kind": "command", "note": "undo last command"}
+{"name": "Redo", "category": "Transform", "kind": "command", "note": "redo last undone command"}
+{"name": "Delete", "category": "Transform", "kind": "command", "note": "delete selected objects"}
+{"name": "Cut", "category": "Transform", "kind": "command", "note": "cut selection to clipboard"}
+{"name": "Paste", "category": "Transform", "kind": "command", "note": "paste from clipboard"}
+{"name": "MoveUVN", "category": "Transform", "kind": "command", "note": "move control points in UVN directions"}
+{"name": "Gumball", "category": "Transform", "kind": "command", "note": "show gumball transform widget"}
+{"name": "GumballAlignment", "category": "Transform", "kind": "command", "note": "set gumball alignment"}
+{"name": "GumballRelocate", "category": "Transform", "kind": "command", "note": "move gumball without moving object"}
+{"name": "Select", "category": "Selection", "kind": "command", "note": "select by picking"}
+{"name": "SelAll", "category": "Selection", "kind": "command", "note": "select all objects"}
+{"name": "SelNone", "category": "Selection", "kind": "command", "note": "deselect all"}
+{"name": "SelPrev", "category": "Selection", "kind": "command", "note": "reselect previous selection"}
+{"name": "SelLast", "category": "Selection", "kind": "command", "note": "select last created objects"}
+{"name": "SelLayer", "category": "Selection", "kind": "command", "note": "select by layer"}
+{"name": "SelLayerNumber", "category": "Selection", "kind": "command", "note": "select by layer number"}
+{"name": "SelCrv", "category": "Selection", "kind": "command", "note": "select all curves"}
+{"name": "SelOpenCrv", "category": "Selection", "kind": "command", "note": "select open curves"}
+{"name": "SelClosedCrv", "category": "Selection", "kind": "command", "note": "select closed curves"}
+{"name": "SelSrf", "category": "Selection", "kind": "command", "note": "select all surfaces"}
+{"name": "SelPolysrf", "category": "Selection", "kind": "command", "note": "select all polysurfaces"}
+{"name": "SelSubD", "category": "Selection", "kind": "command", "note": "select all SubD"}
+{"name": "SelPt", "category": "Selection", "kind": "command", "note": "select all points"}
+{"name": "SelPtCloud", "category": "Selection", "kind": "command", "note": "select point clouds"}
+{"name": "SelLight", "category": "Selection", "kind": "command", "note": "select all lights"}
+{"name": "SelDim", "category": "Selection", "kind": "command", "note": "select annotations"}
+{"name": "SelText", "category": "Selection", "kind": "command", "note": "select text objects"}
+{"name": "SelHatch", "category": "Selection", "kind": "command", "note": "select hatches"}
+{"name": "SelDot", "category": "Selection", "kind": "command", "note": "select text dots"}
+{"name": "SelGroup", "category": "Selection", "kind": "command", "note": "select by group"}
+{"name": "SelName", "category": "Selection", "kind": "command", "note": "select by name"}
+{"name": "SelColor", "category": "Selection", "kind": "command", "note": "select by object color"}
+{"name": "SelDup", "category": "Selection", "kind": "command", "note": "select duplicates"}
+{"name": "SelDupAll", "category": "Selection", "kind": "command", "note": "select all duplicate objects"}
+{"name": "SelID", "category": "Selection", "kind": "command", "note": "select by object id"}
+{"name": "SelVisible", "category": "Selection", "kind": "command", "note": "select visible objects"}
+{"name": "SelClosedSrf", "category": "Selection", "kind": "command", "note": "select closed surfaces"}
+{"name": "SelClosedPolysrf", "category": "Selection", "kind": "command", "note": "select closed polysurfaces"}
+{"name": "SelOpenPolysrf", "category": "Selection", "kind": "command", "note": "select open polysurfaces"}
+{"name": "SelOpenSrf", "category": "Selection", "kind": "command", "note": "select open surfaces"}
+{"name": "SelNakedMeshEdgePts", "category": "Selection", "kind": "command", "note": "select naked mesh edge vertices"}
+{"name": "SelShortCrv", "category": "Selection", "kind": "command", "note": "select short curves"}
+{"name": "SelBoundary", "category": "Selection", "kind": "command", "note": "select boundary of objects"}
+{"name": "SelBrush", "category": "Selection", "kind": "command", "note": "select by brushing across"}
+{"name": "SelChain", "category": "Selection", "kind": "command", "note": "select connected curves"}
+{"name": "Invert", "category": "Selection", "kind": "command", "note": "invert selection"}
+{"name": "SelUV", "category": "Selection", "kind": "command", "note": "select surface by UV"}
+{"name": "SelLine", "category": "Selection", "kind": "command", "note": "select all lines"}
+{"name": "SelClippingPlane", "category": "Selection", "kind": "command", "note": "select clipping planes"}
+{"name": "SelSubDEdges", "category": "Selection", "kind": "command", "note": "select SubD edges"}
+{"name": "SelEdgeLoop", "category": "Selection", "kind": "command", "note": "select edge loop"}
+{"name": "Group", "category": "Selection", "kind": "command", "note": "group objects"}
+{"name": "Ungroup", "category": "Selection", "kind": "command", "note": "dissolve groups"}
+{"name": "AddToGroup", "category": "Selection", "kind": "command", "note": "add objects to group"}
+{"name": "RemoveFromGroup", "category": "Selection", "kind": "command", "note": "remove objects from group"}
+{"name": "SetGroupName", "category": "Selection", "kind": "command", "note": "name group"}
+{"name": "Lock", "category": "Selection", "kind": "command", "note": "lock objects"}
+{"name": "Unlock", "category": "Selection", "kind": "command", "note": "unlock objects"}
+{"name": "UnlockSelected", "category": "Selection", "kind": "command", "note": "unlock selected"}
+{"name": "Hide", "category": "Selection", "kind": "command", "note": "hide objects"}
+{"name": "Show", "category": "Selection", "kind": "command", "note": "show hidden objects"}
+{"name": "ShowSelected", "category": "Selection", "kind": "command", "note": "show selected from hidden"}
+{"name": "HideSwap", "category": "Selection", "kind": "command", "note": "swap hidden and visible"}
+{"name": "Isolate", "category": "Selection", "kind": "command", "note": "hide everything except selected"}
+{"name": "Zoom", "category": "View", "kind": "command", "note": "zoom command"}
+{"name": "Pan", "category": "View", "kind": "command", "note": "pan the view"}
+{"name": "RotateView", "category": "View", "kind": "command", "note": "rotate view"}
+{"name": "SetView", "category": "View", "kind": "command", "note": "set viewport to standard view"}
+{"name": "NamedView", "category": "View", "kind": "command", "note": "save and restore view"}
+{"name": "SetActiveViewport", "category": "View", "kind": "command", "note": "set active viewport"}
+{"name": "MaxViewport", "category": "View", "kind": "command", "note": "maximize viewport"}
+{"name": "NewViewport", "category": "View", "kind": "command", "note": "new floating viewport"}
+{"name": "NewFloatingViewport", "category": "View", "kind": "command", "note": "new floating viewport"}
+{"name": "CloseViewport", "category": "View", "kind": "command", "note": "close viewport"}
+{"name": "Camera", "category": "View", "kind": "command", "note": "turn camera on"}
+{"name": "ViewportProperties", "category": "View", "kind": "command", "note": "viewport properties dialog"}
+{"name": "Grid", "category": "View", "kind": "command", "note": "toggle grid"}
+{"name": "Osnap", "category": "View", "kind": "command", "note": "toggle object snaps"}
+{"name": "Ortho", "category": "View", "kind": "command", "note": "toggle orthogonal constraint"}
+{"name": "Planar", "category": "View", "kind": "command", "note": "toggle planar mode"}
+{"name": "SmartTrack", "category": "View", "kind": "command", "note": "toggle smart track"}
+{"name": "History", "category": "View", "kind": "command", "note": "toggle history recording"}
+{"name": "CPlane", "category": "View", "kind": "command", "note": "set construction plane"}
+{"name": "NamedCPlane", "category": "View", "kind": "command", "note": "save or restore construction plane"}
+{"name": "Language", "category": "Options > Appearance", "kind": "setting", "note": "choose the interface language"}
+{"name": "Theme", "category": "Options > Appearance", "kind": "setting", "note": "light, dark or follow-system colour scheme"}
+{"name": "Appearance > Colors", "category": "Options > Appearance", "kind": "setting", "note": "options page for interface and viewport colours"}
+{"name": "Background color", "category": "Options > Appearance", "kind": "setting", "note": "colour behind the model in viewports"}
+{"name": "Grid line color", "category": "Options > Appearance", "kind": "setting", "note": "colour of thin grid lines"}
+{"name": "Thick grid line color", "category": "Options > Appearance", "kind": "setting", "note": "colour of heavier grid lines"}
+{"name": "Selected object color", "category": "Options > Appearance", "kind": "setting", "note": "highlight colour for selected objects"}
+{"name": "Locked object color", "category": "Options > Appearance", "kind": "setting", "note": "colour for locked objects"}
+{"name": "Crosshair color", "category": "Options > Appearance", "kind": "setting", "note": "colour of crosshair cursor"}
+{"name": "Appearance > Command list", "category": "Options > Appearance", "kind": "setting", "note": "options page listing commands and aliases"}
+{"name": "Appearance > Display modes", "category": "Options > Appearance", "kind": "setting", "note": "options page editing display modes"}
+{"name": "Appearance > Mouse", "category": "Options > Appearance", "kind": "setting", "note": "options page for pointer behaviour"}
+{"name": "Appearance > Toolbars", "category": "Options > Appearance", "kind": "setting", "note": "options page for toolbar sizes and layouts"}
+{"name": "General > Mouse", "category": "Options > General", "kind": "setting", "note": "options page for mouse behaviour"}
+{"name": "Double click action", "category": "Options > General", "kind": "setting", "note": "choose action of double clicking an object"}
+{"name": "Middle mouse popup toolbar", "category": "Options > General", "kind": "setting", "note": "toolbar shown by middle button"}
+{"name": "Ortho angle", "category": "Options > Modeling Aids", "kind": "setting", "note": "angle increment used by ortho constraint"}
+{"name": "Ortho limit", "category": "Options > Modeling Aids", "kind": "setting", "note": "ortho constraint along view axes only"}
+{"name": "SmartTrack tangent and perpendicular", "category": "Options > Modeling Aids", "kind": "setting", "note": "track from tangent and perpendicular points"}
+{"name": "SmartTrack orthogonal", "category": "Options > Modeling Aids", "kind": "setting", "note": "track along ortho directions"}
+{"name": "SmartTrack from CPlane axes", "category": "Options > Modeling Aids", "kind": "setting", "note": "track along construction plane axes"}
+{"name": "Auto-pan", "category": "Options > Modeling Aids", "kind": "setting", "note": "pan view when cursor reaches viewport edge"}
+{"name": "View > General", "category": "Options > View", "kind": "setting", "note": "options page for general view behaviour"}
+{"name": "View > OpenGL", "category": "Options > View", "kind": "setting", "note": "options page for graphics settings"}
+{"name": "View > Display modes", "category": "Options > View", "kind": "setting", "note": "display mode options page"}
+{"name": "Mipmapping", "category": "Options > View", "kind": "setting", "note": "use texture mip levels"}
+{"name": "Anisotropic filtering", "category": "Options > View", "kind": "setting", "note": "improve texture clarity at angles"}
+{"name": "GPU tessellation", "category": "Options > View", "kind": "setting", "note": "tessellate surfaces on the graphics card"}
+{"name": "Texture compression", "category": "Options > View", "kind": "setting", "note": "compress textures for speed"}
+{"name": "Files > Autosave", "category": "Options > Files", "kind": "setting", "note": "options page for autosave"}
+{"name": "Save small by default", "category": "Options > Files", "kind": "setting", "note": "save without render meshes"}
+{"name": "File locking", "category": "Options > Files", "kind": "setting", "note": "prevent conflicting edits of same file"}
+{"name": "Recent file list size", "category": "Options > Files", "kind": "setting", "note": "number of recent files kept"}
+{"name": "Always reload linked files", "category": "Options > Files", "kind": "setting", "note": "refresh linked blocks when opening"}
+{"name": "Search path", "category": "Options > Files", "kind": "setting", "note": "folders searched for textures and files"}
+{"name": "Aliases", "category": "Options > Others", "kind": "setting", "note": "options page for command aliases"}
+{"name": "Alias list", "category": "Options > Others", "kind": "setting", "note": "table mapping short names to command macros"}
+{"name": "Keyboard", "category": "Options > Others", "kind": "setting", "note": "options page for keyboard shortcuts"}
+{"name": "Keyboard shortcut list", "category": "Options > Others", "kind": "setting", "note": "table mapping keys to commands"}
+{"name": "Libraries", "category": "Options > Others", "kind": "setting", "note": "options page for material and texture libraries"}
+{"name": "License", "category": "Options > Others", "kind": "setting", "note": "options page for licence management"}
+{"name": "Mouse", "category": "Options > Others", "kind": "setting", "note": "options page for mouse buttons"}
+{"name": "Plug-ins", "category": "Options > Others", "kind": "setting", "note": "options page listing installed plug-ins"}
+{"name": "Toolbars", "category": "Options > Others", "kind": "setting", "note": "options page to edit toolbars"}
+{"name": "Update and Statistics", "category": "Options > Others", "kind": "setting", "note": "options page for updates and usage data"}
+{"name": "Update checks", "category": "Options > Others", "kind": "setting", "note": "check for new Rhino versions at startup"}
+{"name": "Statistics sharing", "category": "Options > Others", "kind": "setting", "note": "send anonymous usage data"}
+{"name": "Customer Involvement Program", "category": "Options > Others", "kind": "setting", "note": "send usage statistics to developer"}
+{"name": "Rhino Settings Manager", "category": "Options > Others", "kind": "setting", "note": "import and export settings"}
+{"name": "Import settings", "category": "Options > Others", "kind": "setting", "note": "load settings from file"}
+{"name": "Export settings", "category": "Options > Others", "kind": "setting", "note": "save settings to file"}
+{"name": "Advanced", "category": "Options > Others", "kind": "setting", "note": "options page for expert flags"}
+{"name": "3Dconnexion", "category": "Options > Others", "kind": "setting", "note": "space mouse configuration"}
+{"name": "IntelliPoint", "category": "Options > Others", "kind": "setting", "note": "options page for Microsoft mouse"}
+{"name": "Tablet", "category": "Options > Others", "kind": "setting", "note": "options page for pen tablets"}
+{"name": "Touch", "category": "Options > Others", "kind": "setting", "note": "options page for touch screens"}
+{"name": "Document Properties > Annotation Style", "category": "Document Properties pages", "kind": "setting", "note": "page for dimension and text styles"}
+{"name": "Document Properties > Grid", "category": "Document Properties pages", "kind": "setting", "note": "page for grid extent spacing and snap"}
+{"name": "Document Properties > Hatch", "category": "Document Properties pages", "kind": "setting", "note": "page for hatch patterns"}
+{"name": "Document Properties > Linetypes", "category": "Document Properties pages", "kind": "setting", "note": "page for linetype definitions"}
+{"name": "Document Properties > Mesh", "category": "Document Properties pages", "kind": "setting", "note": "page for render mesh quality"}
+{"name": "Document Properties > Notes", "category": "Document Properties pages", "kind": "setting", "note": "page for model notes"}
+{"name": "Document Properties > Properties", "category": "Document Properties pages", "kind": "setting", "note": "page for document title and description"}
+{"name": "Document Properties > Rendering", "category": "Document Properties pages", "kind": "setting", "note": "page for render settings"}
+{"name": "Document Properties > Units", "category": "Document Properties pages", "kind": "setting", "note": "page for model units and tolerances"}
+{"name": "Document Properties > Web Browser", "category": "Document Properties pages", "kind": "setting", "note": "page for hyperlink target browser"}
+{"name": "Document Properties > Document User Text", "category": "Document Properties pages", "kind": "setting", "note": "page for key value text stored in file"}
+{"name": "Absolute tolerance", "category": "Document Properties pages", "kind": "setting", "note": "distance below which points are considered equal"}
+{"name": "Relative tolerance", "category": "Document Properties pages", "kind": "setting", "note": "tolerance relative to object size"}
+{"name": "Angle tolerance", "category": "Document Properties pages", "kind": "setting", "note": "angle tolerance for tangency and parallel tests"}
+{"name": "Model units", "category": "Document Properties pages", "kind": "setting", "note": "unit system of the model"}
+{"name": "Unit display precision", "category": "Document Properties pages", "kind": "setting", "note": "number of decimals displayed"}
+{"name": "Angle display precision", "category": "Document Properties pages", "kind": "setting", "note": "number of decimals for angles"}
+{"name": "Distance display mode", "category": "Document Properties pages", "kind": "setting", "note": "decimal fractional or feet and inches display"}
+{"name": "Custom unit", "category": "Document Properties pages", "kind": "setting", "note": "user defined unit and scale"}
+{"name": "Model base point", "category": "Document Properties pages", "kind": "setting", "note": "reference point used for linked blocks"}
+{"name": "Earth anchor point", "category": "Document Properties pages", "kind": "setting", "note": "geographic location of model origin"}
+{"name": "Earth anchor north direction", "category": "Document Properties pages", "kind": "setting", "note": "north direction relative to model"}
+{"name": "Model location latitude", "category": "Document Properties pages", "kind": "setting", "note": "latitude of model origin"}
+{"name": "Model location longitude", "category": "Document Properties pages", "kind": "setting", "note": "longitude of model origin"}
+{"name": "Model elevation", "category": "Document Properties pages", "kind": "setting", "note": "elevation of model origin"}
+{"name": "Grid extents", "category": "Document Properties pages", "kind": "setting", "note": "how far grid lines extend"}
+{"name": "Grid spacing", "category": "Document Properties pages", "kind": "setting", "note": "distance between grid lines"}
+{"name": "Minor grid lines every", "category": "Document Properties pages", "kind": "setting", "note": "number of grid divisions between major lines"}
+{"name": "Major grid lines every", "category": "Document Properties pages", "kind": "setting", "note": "number of lines between thick lines"}
+{"name": "Snap spacing", "category": "Document Properties pages", "kind": "setting", "note": "spacing of grid snap"}
+{"name": "Show grid axes", "category": "Document Properties pages", "kind": "setting", "note": "show X and Y axis lines"}
+{"name": "Show world axes icon", "category": "Document Properties pages", "kind": "setting", "note": "show world axes at corner"}
+{"name": "Mesh density", "category": "Document Properties pages", "kind": "setting", "note": "slider between jagged and smooth meshes"}
+{"name": "Mesh maximum angle", "category": "Document Properties pages", "kind": "setting", "note": "largest angle between neighbouring faces"}
+{"name": "Mesh maximum aspect ratio", "category": "Document Properties pages", "kind": "setting", "note": "longest ratio of mesh face sides"}
+{"name": "Mesh minimum edge length", "category": "Document Properties pages", "kind": "setting", "note": "shortest allowed mesh edge"}
+{"name": "Mesh maximum edge length", "category": "Document Properties pages", "kind": "setting", "note": "longest allowed mesh edge"}
+{"name": "Mesh maximum distance edge to surface", "category": "Document Properties pages", "kind": "setting", "note": "deviation of mesh from surface"}
+{"name": "Mesh minimum initial grid quads", "category": "Document Properties pages", "kind": "setting", "note": "starting quad count"}
+{"name": "Refine mesh", "category": "Document Properties pages", "kind": "setting", "note": "extra refinement pass for render meshes"}
+{"name": "Jagged seams", "category": "Document Properties pages", "kind": "setting", "note": "permit unwelded seams between faces"}
+{"name": "Simple planes", "category": "Document Properties pages", "kind": "setting", "note": "use few polygons on flat surfaces"}
+{"name": "Pack textures", "category": "Document Properties pages", "kind": "setting", "note": "pack texture coordinates into one chart"}
+{"name": "Dimension text height", "category": "Document Properties pages", "kind": "setting", "note": "height of annotation text"}
+{"name": "Dimension arrow size", "category": "Document Properties pages", "kind": "setting", "note": "size of dimension arrow heads"}
+{"name": "Dimension arrowhead type", "category": "Document Properties pages", "kind": "setting", "note": "arrow head shape"}
+{"name": "Dimension extension line extension", "category": "Document Properties pages", "kind": "setting", "note": "how far witness lines pass the dimension line"}
+{"name": "Dimension extension line offset", "category": "Document Properties pages", "kind": "setting", "note": "gap between object and witness line"}
+{"name": "Dimension baseline spacing", "category": "Document Properties pages", "kind": "setting", "note": "spacing between stacked baseline dimensions"}
+{"name": "Dimension text alignment", "category": "Document Properties pages", "kind": "setting", "note": "text above in line or horizontal"}
+{"name": "Dimension length factor", "category": "Document Properties pages", "kind": "setting", "note": "multiplier applied to displayed lengths"}
+{"name": "Dimension prefix and suffix", "category": "Document Properties pages", "kind": "setting", "note": "text before and after the value"}
+{"name": "Dimension decimal separator", "category": "Document Properties pages", "kind": "setting", "note": "character used between whole and fraction"}
+{"name": "Dimension zero suppression", "category": "Document Properties pages", "kind": "setting", "note": "hide leading or trailing zeros"}
+{"name": "Dimension tolerance", "category": "Document Properties pages", "kind": "setting", "note": "plus minus tolerance display"}
+{"name": "Dimension alternate units", "category": "Document Properties pages", "kind": "setting", "note": "show second unit system"}
+{"name": "Dimension text mask", "category": "Document Properties pages", "kind": "setting", "note": "background rectangle behind text"}
+{"name": "Dimension font", "category": "Document Properties pages", "kind": "setting", "note": "font of dimension text"}
+{"name": "Dimension text color", "category": "Document Properties pages", "kind": "setting", "note": "colour of text"}
+{"name": "Dimension line color", "category": "Document Properties pages", "kind": "setting", "note": "colour of lines"}
+{"name": "Text mask color", "category": "Document Properties pages", "kind": "setting", "note": "colour of text mask"}
+{"name": "Text mask offset", "category": "Document Properties pages", "kind": "setting", "note": "border around text mask"}
+{"name": "Hatch pattern", "category": "Document Properties pages", "kind": "setting", "note": "pattern used for hatches"}
+{"name": "Hatch scale", "category": "Document Properties pages", "kind": "setting", "note": "size of hatch pattern"}
+{"name": "Hatch rotation", "category": "Document Properties pages", "kind": "setting", "note": "angle of hatch pattern"}
+{"name": "Linetype segments", "category": "Document Properties pages", "kind": "setting", "note": "dash and gap lengths"}
+{"name": "Render resolution", "category": "Document Properties pages", "kind": "setting", "note": "width and height of render"}
+{"name": "Render channels", "category": "Document Properties pages", "kind": "setting", "note": "separate image passes of a render"}
+{"name": "Render denoiser", "category": "Document Properties pages", "kind": "setting", "note": "noise reduction of raytraced images"}
+{"name": "Render exposure", "category": "Document Properties pages", "kind": "setting", "note": "image exposure"}
+{"name": "Render gamma", "category": "Document Properties pages", "kind": "setting", "note": "gamma setting"}
+{"name": "Render Window", "category": "Document Properties pages", "kind": "setting", "note": "window showing render result"}
+{"name": "Layer", "category": "Layers and organisation", "kind": "command", "note": "open layer panel or set layers by command"}
+{"name": "ChangeLayer", "category": "Layers and organisation", "kind": "command", "note": "move objects to another layer"}
+{"name": "ChangeToCurrentLayer", "category": "Layers and organisation", "kind": "command", "note": "move objects to the current layer"}
+{"name": "MatchLayer", "category": "Layers and organisation", "kind": "command", "note": "move objects to the layer of another object"}
+{"name": "LayerStateManager", "category": "Layers and organisation", "kind": "command", "note": "manage saved layer states"}
+{"name": "LayerStatesManager", "category": "Layers and organisation", "kind": "command", "note": "manage layer states dialog"}
+{"name": "Layer states", "category": "Layers and organisation", "kind": "feature", "note": "saved sets of layer visibility and colour"}
+{"name": "Layer filter", "category": "Layers and organisation", "kind": "feature", "note": "search and filter in layer panel"}
+{"name": "Sublayer", "category": "Layers and organisation", "kind": "feature", "note": "child layer under a parent layer"}
+{"name": "Layer visible in layout detail", "category": "Layers and organisation", "kind": "feature", "note": "per-detail layer visibility"}
+{"name": "Layer color in detail", "category": "Layers and organisation", "kind": "feature", "note": "override layer colour in a layout detail"}
+{"name": "Layer linetype in detail", "category": "Layers and organisation", "kind": "feature", "note": "override layer linetype in a layout detail"}
+{"name": "Layer print width in detail", "category": "Layers and organisation", "kind": "feature", "note": "override layer print width in detail"}
+{"name": "Layer print colour in detail", "category": "Layers and organisation", "kind": "feature", "note": "override layer print colour in detail"}
+{"name": "Object name", "category": "Layers and organisation", "kind": "feature", "note": "assign name to object"}
+{"name": "SetObjectDisplayMode", "category": "Layers and organisation", "kind": "command", "note": "set display mode override for objects"}
+{"name": "SetUserText", "category": "Layers and organisation", "kind": "command", "note": "add key value text to objects"}
+{"name": "BringToFront", "category": "Layers and organisation", "kind": "command", "note": "bring objects to front in draw order"}
+{"name": "SendToBack", "category": "Layers and organisation", "kind": "command", "note": "send objects to back in draw order"}
+{"name": "Hyperlink", "category": "Layers and organisation", "kind": "command", "note": "attach hyperlink to object"}
+{"name": "Block", "category": "Blocks", "kind": "command", "note": "create a block definition"}
+{"name": "BlockManager", "category": "Blocks", "kind": "command", "note": "manage block definitions"}
+{"name": "BlockEdit", "category": "Blocks", "kind": "command", "note": "edit a block definition"}
+{"name": "Insert", "category": "Blocks", "kind": "command", "note": "insert block or file"}
+{"name": "ExplodeBlock", "category": "Blocks", "kind": "command", "note": "explode block instances"}
+{"name": "BlockReplace", "category": "Blocks", "kind": "command", "note": "replace block instances"}
+{"name": "ReplaceBlock", "category": "Blocks", "kind": "command", "note": "replace block with another definition"}
+{"name": "SelBlockInstance", "category": "Blocks", "kind": "command", "note": "select instances of block"}
+{"name": "RescueBlockOrphans", "category": "Blocks", "kind": "command", "note": "find and fix orphan blocks"}
+{"name": "Purge", "category": "Blocks", "kind": "command", "note": "remove unused items"}
+{"name": "Worksession", "category": "History and worksession", "kind": "command", "note": "manage worksessions"}
+{"name": "Dim", "category": "Annotation", "kind": "command", "note": "general dimension command"}
+{"name": "DimAligned", "category": "Annotation", "kind": "command", "note": "aligned dimension"}
+{"name": "DimRotated", "category": "Annotation", "kind": "command", "note": "rotated dimension"}
+{"name": "DimAngle", "category": "Annotation", "kind": "command", "note": "angular dimension"}
+{"name": "DimRadius", "category": "Annotation", "kind": "command", "note": "radial dimension"}
+{"name": "DimDiameter", "category": "Annotation", "kind": "command", "note": "diameter dimension"}
+{"name": "DimOrdinate", "category": "Annotation", "kind": "command", "note": "ordinate dimension"}
+{"name": "DimArea", "category": "Annotation", "kind": "command", "note": "area dimension"}
+{"name": "Leader", "category": "Annotation", "kind": "command", "note": "leader annotation"}
+{"name": "FindText", "category": "Annotation", "kind": "command", "note": "find text"}
+{"name": "SpellCheck", "category": "Annotation", "kind": "command", "note": "check spelling of text"}
+{"name": "Dot", "category": "Annotation", "kind": "command", "note": "text dot"}
+{"name": "Hatch", "category": "Annotation", "kind": "command", "note": "fill closed curves with pattern"}
+{"name": "HatchBase", "category": "Annotation", "kind": "command", "note": "set hatch origin"}
+{"name": "Linetype", "category": "Annotation", "kind": "command", "note": "manage linetypes"}
+{"name": "Centermark", "category": "Annotation", "kind": "command", "note": "centre mark annotation"}
+{"name": "Layout", "category": "Layout and print", "kind": "command", "note": "create or switch layouts"}
+{"name": "Detail", "category": "Layout and print", "kind": "command", "note": "add a detail view to layout"}
+{"name": "SetDetailScale", "category": "Layout and print", "kind": "command", "note": "set scale of detail"}
+{"name": "Print", "category": "Layout and print", "kind": "command", "note": "print or plot"}
+{"name": "Make2D", "category": "Layout and print", "kind": "command", "note": "create 2D drawing from 3D model"}
+{"name": "ClippingPlane", "category": "Layout and print", "kind": "command", "note": "create clipping plane"}
+{"name": "ClippingDrawing", "category": "Layout and print", "kind": "command", "note": "create section drawing from clipping plane"}
+{"name": "Render", "category": "Render and material", "kind": "command", "note": "render the active viewport"}
+{"name": "RenderPreview", "category": "Render and material", "kind": "command", "note": "render a preview"}
+{"name": "RenderPreviewWindow", "category": "Render and material", "kind": "command", "note": "preview render window"}
+{"name": "Material", "category": "Render and material", "kind": "command", "note": "assign material"}
+{"name": "Materials", "category": "Render and material", "kind": "command", "note": "material panel"}
+{"name": "Textures", "category": "Render and material", "kind": "command", "note": "texture panel"}
+{"name": "Environments", "category": "Render and material", "kind": "command", "note": "environment panel"}
+{"name": "Environment", "category": "Render and material", "kind": "command", "note": "environment editor"}
+{"name": "Decal", "category": "Render and material", "kind": "command", "note": "add decal"}
+{"name": "Decals", "category": "Render and material", "kind": "command", "note": "decal panel"}
+{"name": "Sun", "category": "Render and material", "kind": "command", "note": "sun settings"}
+{"name": "GroundPlane", "category": "Render and material", "kind": "command", "note": "ground plane settings"}
+{"name": "Lights", "category": "Render and material", "kind": "command", "note": "light panel"}
+{"name": "Light", "category": "Render and material", "kind": "command", "note": "add light"}
+{"name": "SpotLight", "category": "Render and material", "kind": "command", "note": "add spot light"}
+{"name": "PointLight", "category": "Render and material", "kind": "command", "note": "add point light"}
+{"name": "DirectionalLight", "category": "Render and material", "kind": "command", "note": "add directional light"}
+{"name": "RectangularLight", "category": "Render and material", "kind": "command", "note": "add rectangular light"}
+{"name": "LinearLight", "category": "Render and material", "kind": "command", "note": "add linear light"}
+{"name": "MappingWidget", "category": "Render and material", "kind": "command", "note": "texture mapping widget"}
+{"name": "UVEditor", "category": "Render and material", "kind": "command", "note": "edit texture coordinates"}
+{"name": "RunScript", "category": "Scripting", "kind": "command", "note": "run RhinoScript or Python file"}
+{"name": "RunPythonScript", "category": "Scripting", "kind": "command", "note": "run a Python script"}
+{"name": "EditPythonScript", "category": "Scripting", "kind": "command", "note": "open Python editor"}
+{"name": "EditScript", "category": "Scripting", "kind": "command", "note": "edit RhinoScript"}
+{"name": "ScriptEditor", "category": "Scripting", "kind": "command", "note": "open the script editor"}
+{"name": "LoadScript", "category": "Scripting", "kind": "command", "note": "load RhinoScript"}
+{"name": "ReadCommandFile", "category": "Scripting", "kind": "command", "note": "run commands from a text file"}
+{"name": "Grasshopper", "category": "Scripting", "kind": "command", "note": "open Grasshopper"}
+{"name": "GrasshopperPlayer", "category": "Scripting", "kind": "command", "note": "run Grasshopper definition in Rhino"}
+{"name": "Rhino.Compute", "category": "Scripting", "kind": "feature", "note": "REST geometry server"}
+{"name": "Hops component", "category": "Scripting", "kind": "feature", "note": "Grasshopper component that calls compute servers"}
+{"name": "Yak", "category": "Scripting", "kind": "command", "note": "package manager for plug-ins"}
+{"name": "PackageManager", "category": "Scripting", "kind": "command", "note": "open package manager"}
+{"name": "Yak CLI", "category": "Scripting", "kind": "feature", "note": "command line package tool"}
+{"name": "Rhino.Inside", "category": "Scripting", "kind": "feature", "note": "run Rhino in other applications"}
+{"name": "CommandHistory", "category": "Scripting", "kind": "command", "note": "show command history window"}
+{"name": "Echo", "category": "Scripting", "kind": "command", "note": "echo commands"}
+{"name": "File menu", "category": "Menus", "kind": "feature", "note": "top-level menu for opening saving importing exporting printing"}
+{"name": "Edit menu", "category": "Menus", "kind": "feature", "note": "top-level menu for undo clipboard selection and visibility"}
+{"name": "View menu", "category": "Menus", "kind": "feature", "note": "top-level menu for viewports display modes and construction planes"}
+{"name": "Curve menu", "category": "Menus", "kind": "feature", "note": "top-level menu for curve drawing and editing"}
+{"name": "Surface menu", "category": "Menus", "kind": "feature", "note": "top-level menu for surface creation and editing"}
+{"name": "SubD menu", "category": "Menus", "kind": "feature", "note": "top-level menu for SubD creation and editing"}
+{"name": "Solid menu", "category": "Menus", "kind": "feature", "note": "top-level menu for solids and Booleans"}
+{"name": "Mesh menu", "category": "Menus", "kind": "feature", "note": "top-level menu for mesh creation and editing"}
+{"name": "Dimension menu", "category": "Menus", "kind": "feature", "note": "top-level menu for annotations"}
+{"name": "Transform menu", "category": "Menus", "kind": "feature", "note": "top-level menu for move rotate scale and deform"}
+{"name": "Tools menu", "category": "Menus", "kind": "feature", "note": "top-level menu for tools and options"}
+{"name": "Analyze menu", "category": "Menus", "kind": "feature", "note": "top-level menu for measurement and analysis"}
+{"name": "Render menu", "category": "Menus", "kind": "feature", "note": "top-level menu for rendering and lights"}
+{"name": "Panels menu", "category": "Menus", "kind": "feature", "note": "top-level menu for opening panels"}
+{"name": "Help menu", "category": "Menus", "kind": "feature", "note": "top-level menu for help and licence"}
+{"name": "Edit > Select Objects", "category": "Menus", "kind": "feature", "note": "submenu of selection commands"}
+{"name": "Edit > Visibility", "category": "Menus", "kind": "feature", "note": "submenu of hide show lock commands"}
+{"name": "Edit > Control Points", "category": "Menus", "kind": "feature", "note": "submenu of control point commands"}
+{"name": "Curve > Free-Form", "category": "Menus", "kind": "feature", "note": "submenu of curve drawing commands"}
+{"name": "Curve > Line", "category": "Menus", "kind": "feature", "note": "submenu of line commands"}
+{"name": "Curve > Arc", "category": "Menus", "kind": "feature", "note": "submenu of arc commands"}
+{"name": "Curve > Circle", "category": "Menus", "kind": "feature", "note": "submenu of circle commands"}
+{"name": "Curve > Ellipse", "category": "Menus", "kind": "feature", "note": "submenu of ellipse commands"}
+{"name": "Curve > Rectangle", "category": "Menus", "kind": "feature", "note": "submenu of rectangle commands"}
+{"name": "Curve > Polygon", "category": "Menus", "kind": "feature", "note": "submenu of polygon commands"}
+{"name": "Curve > Curve From Objects", "category": "Menus", "kind": "feature", "note": "submenu extracting curves from objects"}
+{"name": "Curve > Curve Edit Tools", "category": "Menus", "kind": "feature", "note": "submenu of curve editing commands"}
+{"name": "Curve > Point Objects", "category": "Menus", "kind": "feature", "note": "submenu of point commands"}
+{"name": "Surface > Extrude Curve", "category": "Menus", "kind": "feature", "note": "submenu of curve extrusions"}
+{"name": "Solid > Box", "category": "Menus", "kind": "feature", "note": "submenu of box variants"}
+{"name": "Solid > Create Solid", "category": "Menus", "kind": "feature", "note": "submenu making solids from curves and surfaces"}
+{"name": "Transform > Array", "category": "Menus", "kind": "feature", "note": "submenu of array commands"}
+{"name": "Help > Command Help", "category": "Menus", "kind": "feature", "note": "open help for a command"}
+{"name": "Layers panel", "category": "Panels", "kind": "feature", "note": "tree of layers with visibility lock colour material and linetype columns"}
+{"name": "Properties panel", "category": "Panels", "kind": "feature", "note": "object layer display material decal mapping details tabs"}
+{"name": "Display panel", "category": "Panels", "kind": "feature", "note": "display mode and viewport settings for active viewport"}
+{"name": "Named Views panel", "category": "Panels", "kind": "feature", "note": "list of saved views"}
+{"name": "Named CPlanes panel", "category": "Panels", "kind": "feature", "note": "list of saved construction planes"}
+{"name": "CPlanes panel", "category": "Panels", "kind": "feature", "note": "construction plane controls"}
+{"name": "Notes panel", "category": "Panels", "kind": "feature", "note": "model notes"}
+{"name": "Materials panel", "category": "Panels", "kind": "feature", "note": "material editor"}
+{"name": "Textures panel", "category": "Panels", "kind": "feature", "note": "texture list"}
+{"name": "Environments panel", "category": "Panels", "kind": "feature", "note": "environment list and editor"}
+{"name": "Decals panel", "category": "Panels", "kind": "feature", "note": "decal list on selected object"}
+{"name": "Lights panel", "category": "Panels", "kind": "feature", "note": "light list"}
+{"name": "Sun panel", "category": "Panels", "kind": "feature", "note": "sun position and strength"}
+{"name": "Library panel", "category": "Panels", "kind": "feature", "note": "store and drag materials and objects"}
+{"name": "Help panel", "category": "Panels", "kind": "feature", "note": "dockable help"}
+{"name": "Block Manager panel", "category": "Panels", "kind": "feature", "note": "block definition manager"}
+{"name": "Containers panel", "category": "Panels", "kind": "feature", "note": "container tree of document contents"}
+{"name": "Rendering panel", "category": "Panels", "kind": "feature", "note": "render settings"}
+{"name": "Render panel", "category": "Panels", "kind": "feature", "note": "render settings"}
+{"name": "Command history panel", "category": "Panels", "kind": "feature", "note": "log of command output"}
+{"name": "Properties > Object tab", "category": "Panels", "kind": "feature", "note": "name layer colour linetype print width"}
+{"name": "Properties > Display tab", "category": "Panels", "kind": "feature", "note": "per object display overrides"}
+{"name": "Properties > Material tab", "category": "Panels", "kind": "feature", "note": "material assignment"}
+{"name": "Properties > Decals tab", "category": "Panels", "kind": "feature", "note": "decals on objects"}
+{"name": "Properties > Texture Mapping tab", "category": "Panels", "kind": "feature", "note": "texture mapping assignment"}
+{"name": "Properties > Details tab", "category": "Panels", "kind": "feature", "note": "geometry details of object"}
+{"name": "Properties > Page Layout tab", "category": "Panels", "kind": "feature", "note": "layout page settings"}
+{"name": "Properties > Detail tab", "category": "Panels", "kind": "feature", "note": "detail view settings"}
+{"name": "CPlane readout", "category": "Status bar and interface", "kind": "feature", "note": "current construction plane coordinates in status bar"}
+{"name": "Layer readout", "category": "Status bar and interface", "kind": "feature", "note": "current layer display in status bar"}
+{"name": "Grid Snap toggle", "category": "Status bar and interface", "kind": "feature", "note": "status bar grid snap"}
+{"name": "Ortho toggle", "category": "Status bar and interface", "kind": "feature", "note": "status bar ortho"}
+{"name": "Planar toggle", "category": "Status bar and interface", "kind": "feature", "note": "status bar planar"}
+{"name": "Osnap toggle", "category": "Status bar and interface", "kind": "feature", "note": "status bar osnap"}
+{"name": "SmartTrack toggle", "category": "Status bar and interface", "kind": "feature", "note": "status bar smart track"}
+{"name": "Gumball toggle", "category": "Status bar and interface", "kind": "feature", "note": "status bar gumball"}
+{"name": "Record History toggle", "category": "Status bar and interface", "kind": "feature", "note": "status bar history"}
+{"name": "Filter toggle", "category": "Status bar and interface", "kind": "feature", "note": "status bar selection filter"}
+{"name": "Command prompt", "category": "Status bar and interface", "kind": "feature", "note": "text line at which commands are entered"}
+{"name": "Command line", "category": "Status bar and interface", "kind": "feature", "note": "text line at which commands are entered"}
+{"name": "Popup menu", "category": "Status bar and interface", "kind": "feature", "note": "context menu on right click"}
+{"name": "Enter key repeats command", "category": "Status bar and interface", "kind": "feature", "note": "enter repeats the last command"}
+{"name": "Space bar enter", "category": "Status bar and interface", "kind": "feature", "note": "space acts like enter"}
+{"name": "Right click enter", "category": "Status bar and interface", "kind": "feature", "note": "right mouse button acts like enter"}
+{"name": "Command alias", "category": "Status bar and interface", "kind": "feature", "note": "short name for a command"}
+{"name": "Command macro", "category": "Status bar and interface", "kind": "feature", "note": "stored sequence of commands"}
+{"name": "Command scripting hyphen prefix", "category": "Status bar and interface", "kind": "feature", "note": "prefix that suppresses dialogs"}
+{"name": "Command underscore prefix", "category": "Status bar and interface", "kind": "feature", "note": "prefix that uses English command name"}
+{"name": "Command arguments", "category": "Status bar and interface", "kind": "feature", "note": "options typed on the prompt"}
+{"name": "Command autocomplete", "category": "Status bar and interface", "kind": "feature", "note": "suggest command names"}
+{"name": "Relative coordinates", "category": "Status bar and interface", "kind": "feature", "note": "enter points relative to last point"}
+{"name": "Absolute coordinates", "category": "Status bar and interface", "kind": "feature", "note": "enter exact world coordinates"}
+{"name": "Polar coordinates", "category": "Status bar and interface", "kind": "feature", "note": "enter distance and angle"}
+{"name": "Distance constraint", "category": "Status bar and interface", "kind": "constraint", "note": "type a distance in direction of mouse"}
+{"name": "Direction constraint", "category": "Status bar and interface", "kind": "constraint", "note": "constrain next point by direction"}
+{"name": "Shift key ortho", "category": "Status bar and interface", "kind": "modifier", "note": "hold shift to constrain"}
+{"name": "Ctrl key elevator", "category": "Status bar and interface", "kind": "modifier", "note": "hold ctrl to move vertically"}
+{"name": "Alt key copy", "category": "Status bar and interface", "kind": "modifier", "note": "alt drag copies objects"}
+{"name": "Ctrl Shift sub-object select", "category": "Status bar and interface", "kind": "modifier", "note": "pick sub-objects"}
+{"name": "Shift click add", "category": "Status bar and interface", "kind": "modifier", "note": "add to selection"}
+{"name": "Ctrl click remove", "category": "Status bar and interface", "kind": "modifier", "note": "remove from selection"}
+{"name": "Drag window select", "category": "Status bar and interface", "kind": "modifier", "note": "window selection by dragging right"}
+{"name": "Drag crossing select", "category": "Status bar and interface", "kind": "modifier", "note": "crossing selection by dragging left"}
+{"name": "Selection polyline", "category": "Status bar and interface", "kind": "feature", "note": "polyline selection"}
+{"name": "Selection fence", "category": "Status bar and interface", "kind": "feature", "note": "selection by touching fence line"}
+{"name": "Selection filter", "category": "Status bar and interface", "kind": "feature", "note": "restrict selectable object types"}
+{"name": "Preselection", "category": "Status bar and interface", "kind": "feature", "note": "select objects before a command"}
+{"name": "Selection cycling", "category": "Status bar and interface", "kind": "feature", "note": "pick overlapping objects from a list"}
+{"name": "Subobject selection", "category": "Status bar and interface", "kind": "feature", "note": "select faces edges vertices of polysurfaces"}
+{"name": "Rhino", "category": "RhinoCommon namespaces", "kind": "component", "note": "root namespace of the Rhino SDK"}
+{"name": "Rhino.Collections", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace of list and dictionary helper types"}
+{"name": "Rhino.Commands", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for command classes and results"}
+{"name": "Rhino.Display", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for viewport drawing and conduits"}
+{"name": "Rhino.DocObjects", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for document object classes"}
+{"name": "Rhino.DocObjects.Custom", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for custom object data"}
+{"name": "Rhino.DocObjects.Tables", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for document tables"}
+{"name": "Rhino.FileIO", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for reading and writing 3dm files"}
+{"name": "Rhino.Geometry", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for geometry classes"}
+{"name": "Rhino.Geometry.Collections", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for geometry component lists"}
+{"name": "Rhino.Geometry.Intersect", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for intersection routines"}
+{"name": "Rhino.Geometry.Morphs", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for space morph classes"}
+{"name": "Rhino.Input", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for getting user input"}
+{"name": "Rhino.Input.Custom", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for custom get classes"}
+{"name": "Rhino.PlugIns", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for plug-in base classes"}
+{"name": "Rhino.Render", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for rendering classes"}
+{"name": "Rhino.Render.ChangeQueue", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for render change notifications"}
+{"name": "Rhino.Render.PostEffects", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for post effect classes"}
+{"name": "Rhino.Runtime", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for runtime and scripting helpers"}
+{"name": "Rhino.Runtime.InProcess", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for hosting Rhino in another process"}
+{"name": "Rhino.UI", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for user interface helpers"}
+{"name": "Rhino.UI.Controls", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for interface controls"}
+{"name": "Rhino.NodeInCode", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for calling Grasshopper components from code"}
+{"name": "Rhino.ApplicationSettings", "category": "RhinoCommon namespaces", "kind": "component", "note": "namespace for application settings"}
+{"name": "Eto.Forms", "category": "RhinoCommon namespaces", "kind": "component", "note": "cross-platform UI toolkit used by plug-ins"}
+{"name": "Eto.Drawing", "category": "RhinoCommon namespaces", "kind": "component", "note": "cross-platform drawing types used by plug-ins"}
+{"name": "RhinoCommon", "category": "RhinoCommon namespaces", "kind": "component", "note": "assembly containing the SDK"}
+{"name": "Rhino3dmIO", "category": "RhinoCommon namespaces", "kind": "component", "note": "library for reading and writing 3dm without Rhino"}
+{"name": "openNURBS", "category": "RhinoCommon namespaces", "kind": "component", "note": "open source 3dm geometry library"}
+{"name": "rhino3dm", "category": "RhinoCommon namespaces", "kind": "component", "note": "open source libraries for 3dm in Python and JavaScript"}
+{"name": "Point3d", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "double precision 3D point"}
+{"name": "Point3f", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "single precision 3D point"}
+{"name": "Point2d", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "double precision 2D point"}
+{"name": "Point4d", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "homogeneous 4D point"}
+{"name": "Vector3d", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "double precision 3D vector"}
+{"name": "Vector3f", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "single precision 3D vector"}
+{"name": "Vector2d", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "2D vector"}
+{"name": "PlaneSurface", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "planar surface class"}
+{"name": "Interval", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "numeric interval structure"}
+{"name": "Transform", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "4x4 transformation matrix"}
+{"name": "Quaternion", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "rotation quaternion"}
+{"name": "NurbsCurve", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "NURBS curve class"}
+{"name": "LineCurve", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "line as curve"}
+{"name": "ArcCurve", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "arc as curve"}
+{"name": "PolylineCurve", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "polyline as curve"}
+{"name": "PolyCurve", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "joined curve segments"}
+{"name": "Surface", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "base class of surfaces"}
+{"name": "NurbsSurface", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "NURBS surface class"}
+{"name": "RevSurface", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "surface of revolution"}
+{"name": "SumSurface", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "sum surface class"}
+{"name": "Extrusion", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "extrusion object geometry"}
+{"name": "Brep", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "boundary representation solid or surface"}
+{"name": "BrepFace", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "face of a brep"}
+{"name": "BrepEdge", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "edge of a brep"}
+{"name": "BrepLoop", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "loop of trims on a face"}
+{"name": "BrepTrim", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "trim on a brep face"}
+{"name": "BrepVertex", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "vertex of a brep"}
+{"name": "MeshFace", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "triangle or quad face structure"}
+{"name": "MeshNgon", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "polygon with more than four sides in a mesh"}
+{"name": "MeshingParameters", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "parameters controlling mesh generation"}
+{"name": "MeshVertexList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "vertex list of a mesh"}
+{"name": "MeshFaceList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "face list of a mesh"}
+{"name": "MeshVertexNormalList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "vertex normals of a mesh"}
+{"name": "MeshFaceNormalList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "face normals of a mesh"}
+{"name": "MeshTopologyVertexList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "topology vertices of a mesh"}
+{"name": "MeshTopologyEdgeList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "topology edges of a mesh"}
+{"name": "MeshTextureCoordinateList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "texture coordinates of a mesh"}
+{"name": "MeshVertexColorList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "vertex colours of a mesh"}
+{"name": "SubD", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "subdivision surface class"}
+{"name": "SubDFace", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "face of a SubD"}
+{"name": "SubDEdge", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "edge of a SubD"}
+{"name": "SubDVertex", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "vertex of a SubD"}
+{"name": "SubDDisplayParameters", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "display settings for SubD"}
+{"name": "PointCloudItem", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "single point of a point cloud"}
+{"name": "Dimension", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "base class of dimensions"}
+{"name": "LinearDimension", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "linear dimension geometry"}
+{"name": "AngularDimension", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "angular dimension geometry"}
+{"name": "RadialDimension", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "radial dimension geometry"}
+{"name": "OrdinateDimension", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "ordinate dimension geometry"}
+{"name": "TextEntity", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "text annotation geometry"}
+{"name": "Text3d", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "text drawn in 3D"}
+{"name": "DimensionStyle", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "dimension style definition"}
+{"name": "InstanceDefinitionGeometry", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "geometry of a block definition"}
+{"name": "InstanceReferenceGeometry", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "geometry of a block instance"}
+{"name": "ClippingPlaneSurface", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "clipping plane geometry"}
+{"name": "GeometryBase", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "base class of all geometry"}
+{"name": "CommonObject", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "base class for archivable objects"}
+{"name": "AreaMassProperties", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "area centroid and moments computation"}
+{"name": "VolumeMassProperties", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "volume centroid and moments computation"}
+{"name": "Intersection", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "static intersection methods"}
+{"name": "CurveIntersections", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "collection of curve intersection events"}
+{"name": "IntersectionEvent", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "one intersection result"}
+{"name": "RTree", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "spatial search tree"}
+{"name": "SpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "base class of space morphs"}
+{"name": "FlowSpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "flow along curve morph"}
+{"name": "TwistSpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "twist morph"}
+{"name": "BendSpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "bend morph"}
+{"name": "TaperSpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "taper morph"}
+{"name": "StretchSpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "stretch morph"}
+{"name": "MaelstromSpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "maelstrom morph"}
+{"name": "SplopSpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "splop morph"}
+{"name": "SporphSpaceMorph", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "sporph morph"}
+{"name": "BrepFaceList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "faces of a brep"}
+{"name": "BrepEdgeList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "edges of a brep"}
+{"name": "BrepVertexList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "vertices of a brep"}
+{"name": "BrepLoopList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "loops of a brep"}
+{"name": "BrepTrimList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "trims of a brep"}
+{"name": "NurbsCurvePointList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "control points of a NURBS curve"}
+{"name": "NurbsSurfacePointList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "control points of a NURBS surface"}
+{"name": "NurbsCurveKnotList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "knots of a NURBS curve"}
+{"name": "Collections.Point3dList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "list of points with bounding box"}
+{"name": "Collections.RhinoList", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "list class with fast access"}
+{"name": "Collections.ArchivableDictionary", "category": "RhinoCommon classes Rhino.Geometry", "kind": "component", "note": "dictionary storable in 3dm"}
+{"name": "RhinoDoc", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "Rhino document class"}
+{"name": "RhinoApp", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "application class"}
+{"name": "RhinoMath", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "math helpers"}
+{"name": "RhinoViewport", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "viewport class"}
+{"name": "RhinoView", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "view class"}
+{"name": "RhinoPageView", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "layout view class"}
+{"name": "RhinoObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "base class of document objects"}
+{"name": "CurveObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "curve in document"}
+{"name": "BrepObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "brep in document"}
+{"name": "MeshObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "mesh in document"}
+{"name": "PointObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "point in document"}
+{"name": "SubDObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "SubD in document"}
+{"name": "ExtrusionObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "extrusion in document"}
+{"name": "TextDotObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "text dot in document"}
+{"name": "HatchObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "hatch in document"}
+{"name": "InstanceObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "block instance in document"}
+{"name": "LightObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "light in document"}
+{"name": "ClippingPlaneObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "clipping plane in document"}
+{"name": "LinearDimensionObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "linear dimension in document"}
+{"name": "ObjectAttributes", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "attributes of a document object"}
+{"name": "InstanceDefinition", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "block definition"}
+{"name": "Font", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "font definition"}
+{"name": "ViewportInfo", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "camera and frustum description"}
+{"name": "ConstructionPlane", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "construction plane definition"}
+{"name": "ObjectTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "document object table"}
+{"name": "LayerTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "document layer table"}
+{"name": "MaterialTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "document material table"}
+{"name": "InstanceDefinitionTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "document block table"}
+{"name": "ViewTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "document view table"}
+{"name": "NamedViewTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "saved views table"}
+{"name": "NamedConstructionPlaneTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "saved construction plane table"}
+{"name": "LinetypeTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "linetype table"}
+{"name": "HatchPatternTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "hatch pattern table"}
+{"name": "DimStyleTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "dimension style table"}
+{"name": "GroupTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "group table"}
+{"name": "FontTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "font table"}
+{"name": "BitmapTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "bitmap table"}
+{"name": "StringTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "key value string table"}
+{"name": "TextureMappingTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "texture mapping table"}
+{"name": "LightTable", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "light table"}
+{"name": "Command", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "base class of plug-in commands"}
+{"name": "Result", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "command result enumeration"}
+{"name": "RhinoGet", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "static input helpers"}
+{"name": "GetObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "class that prompts to select objects"}
+{"name": "GetPoint", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "class that prompts for a point"}
+{"name": "GetNumber", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "class that prompts for a number"}
+{"name": "GetString", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "class that prompts for text"}
+{"name": "GetOption", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "class that prompts for options"}
+{"name": "GetBaseClass", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "base class of getters"}
+{"name": "OptionToggle", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "toggle option"}
+{"name": "OptionDouble", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "numeric option"}
+{"name": "OptionInteger", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "integer option"}
+{"name": "OptionColor", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "colour option"}
+{"name": "DisplayPipeline", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "viewport drawing pipeline"}
+{"name": "DisplayConduit", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "class to draw custom graphics in viewports"}
+{"name": "DisplayMaterial", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "material used for display"}
+{"name": "DisplayBitmap", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "bitmap for drawing"}
+{"name": "DisplayModeDescription", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "display mode definition"}
+{"name": "DisplayPipelineAttributes", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "attributes of a display mode"}
+{"name": "Color4f", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "floating point colour"}
+{"name": "RenderContent", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "base class of render content"}
+{"name": "RenderMaterial", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "render material class"}
+{"name": "RenderEnvironment", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "render environment class"}
+{"name": "RenderTexture", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "render texture class"}
+{"name": "RenderPlugIn", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "plug-in class for renderers"}
+{"name": "RenderPipeline", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "class that runs a render"}
+{"name": "PlugIn", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "base class for plug-ins"}
+{"name": "FileImportPlugIn", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "plug-in base for file import"}
+{"name": "FileExportPlugIn", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "plug-in base for file export"}
+{"name": "DigitizerPlugIn", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "plug-in base for digitizers"}
+{"name": "UtilityPlugIn", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "utility plug-in base class"}
+{"name": "PlugInManager", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "plug-in loading manager"}
+{"name": "PlugInInfo", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "description of installed plug-in"}
+{"name": "File3dm", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "class to read and write 3dm files"}
+{"name": "File3dmObject", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "object record inside File3dm"}
+{"name": "File3dmWriteOptions", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "options for writing 3dm"}
+{"name": "FileReadOptions", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "options for reading files"}
+{"name": "FileWriteOptions", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "options for writing files"}
+{"name": "PythonScript", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "python scripting host"}
+{"name": "HostUtils", "category": "RhinoCommon classes DocObjects Display Input", "kind": "component", "note": "runtime host helpers"}
+{"name": "3DM", "category": "File formats", "kind": "feature", "note": "Rhino native model format"}
+{"name": "3DMBAK", "category": "File formats", "kind": "feature", "note": "Rhino backup file format"}
+{"name": "3DS", "category": "File formats", "kind": "feature", "note": "3D Studio mesh format"}
+{"name": "3MF", "category": "File formats", "kind": "feature", "note": "3D manufacturing format"}
+{"name": "AI", "category": "File formats", "kind": "feature", "note": "Adobe Illustrator vector format"}
+{"name": "AMF", "category": "File formats", "kind": "feature", "note": "additive manufacturing format"}
+{"name": "BMP", "category": "File formats", "kind": "feature", "note": "bitmap image format"}
+{"name": "DGN", "category": "File formats", "kind": "feature", "note": "MicroStation drawing format"}
+{"name": "DWG", "category": "File formats", "kind": "feature", "note": "AutoCAD drawing format"}
+{"name": "DXF", "category": "File formats", "kind": "feature", "note": "drawing exchange format"}
+{"name": "EMF", "category": "File formats", "kind": "feature", "note": "enhanced metafile vector image"}
+{"name": "EPS", "category": "File formats", "kind": "feature", "note": "encapsulated PostScript"}
+{"name": "FBX", "category": "File formats", "kind": "feature", "note": "Autodesk interchange format"}
+{"name": "GLTF", "category": "File formats", "kind": "feature", "note": "glTF transmission format"}
+{"name": "GTS", "category": "File formats", "kind": "feature", "note": "GNU triangulated surface format"}
+{"name": "IGES", "category": "File formats", "kind": "feature", "note": "IGES neutral CAD format"}
+{"name": "IFC", "category": "File formats", "kind": "feature", "note": "building information exchange format"}
+{"name": "JPG", "category": "File formats", "kind": "feature", "note": "JPEG image format"}
+{"name": "KMZ", "category": "File formats", "kind": "feature", "note": "Google Earth packaged format"}
+{"name": "KML", "category": "File formats", "kind": "feature", "note": "Google Earth markup"}
+{"name": "LAS", "category": "File formats", "kind": "feature", "note": "lidar point cloud format"}
+{"name": "LWO", "category": "File formats", "kind": "feature", "note": "LightWave object format"}
+{"name": "OBJ", "category": "File formats", "kind": "feature", "note": "Wavefront OBJ mesh format"}
+{"name": "PDF", "category": "File formats", "kind": "feature", "note": "portable document format"}
+{"name": "PLY", "category": "File formats", "kind": "feature", "note": "polygon file format"}
+{"name": "PNG", "category": "File formats", "kind": "feature", "note": "png image format"}
+{"name": "PTS", "category": "File formats", "kind": "feature", "note": "point cloud text format"}
+{"name": "SAT", "category": "File formats", "kind": "feature", "note": "ACIS solid format"}
+{"name": "SKP", "category": "File formats", "kind": "feature", "note": "SketchUp format"}
+{"name": "SLC", "category": "File formats", "kind": "feature", "note": "stereolithography contour format"}
+{"name": "STEP", "category": "File formats", "kind": "feature", "note": "ISO CAD exchange format"}
+{"name": "STL", "category": "File formats", "kind": "feature", "note": "stereolithography mesh format"}
+{"name": "SVG", "category": "File formats", "kind": "feature", "note": "scalable vector graphics"}
+{"name": "TGA", "category": "File formats", "kind": "feature", "note": "targa image format"}
+{"name": "TIF", "category": "File formats", "kind": "feature", "note": "tagged image format"}
+{"name": "VRML", "category": "File formats", "kind": "feature", "note": "virtual reality modeling language format"}
+{"name": "WMF", "category": "File formats", "kind": "feature", "note": "Windows metafile"}
+{"name": "X_T", "category": "File formats", "kind": "feature", "note": "Parasolid format"}
+{"name": "XYZ", "category": "File formats", "kind": "feature", "note": "point list text format"}
+{"name": "E57", "category": "File formats", "kind": "feature", "note": "ASTM point cloud format"}
+{"name": "USD", "category": "File formats", "kind": "feature", "note": "Universal Scene Description format"}
+{"name": "RWS", "category": "File formats", "kind": "feature", "note": "Rhino worksession file"}
+{"name": "GHX", "category": "File formats", "kind": "feature", "note": "Grasshopper XML definition"}
+{"name": "GH", "category": "File formats", "kind": "feature", "note": "Grasshopper binary definition"}
+{"name": "RHP", "category": "File formats", "kind": "feature", "note": "Rhino plug-in file"}
+{"name": "RHI", "category": "File formats", "kind": "feature", "note": "Rhino installer file"}
+{"name": "RUI", "category": "File formats", "kind": "feature", "note": "Rhino interface customisation file"}
+{"name": "RMTL", "category": "File formats", "kind": "feature", "note": "Rhino material file"}
+{"name": "RENV", "category": "File formats", "kind": "feature", "note": "Rhino environment file"}
+{"name": "GHA", "category": "File formats", "kind": "feature", "note": "Grasshopper assembly"}
+{"name": "GHPY", "category": "File formats", "kind": "feature", "note": "Grasshopper Python component file"}
+{"name": "Selection filter Points", "category": "Selection filter", "kind": "feature", "note": "restrict selection to point objects"}
+{"name": "Selection filter Point clouds", "category": "Selection filter", "kind": "feature", "note": "restrict selection to point clouds"}
+{"name": "Selection filter Curves", "category": "Selection filter", "kind": "feature", "note": "restrict selection to curves"}
+{"name": "Selection filter Surfaces", "category": "Selection filter", "kind": "feature", "note": "restrict selection to surfaces"}
+{"name": "Selection filter Polysurfaces", "category": "Selection filter", "kind": "feature", "note": "restrict selection to polysurfaces"}
+{"name": "Selection filter Meshes", "category": "Selection filter", "kind": "feature", "note": "restrict selection to meshes"}
+{"name": "Selection filter SubDs", "category": "Selection filter", "kind": "feature", "note": "restrict selection to SubD objects"}
+{"name": "Selection filter Annotations", "category": "Selection filter", "kind": "feature", "note": "restrict selection to annotation objects"}
+{"name": "Selection filter Lights", "category": "Selection filter", "kind": "feature", "note": "restrict selection to lights"}
+{"name": "Selection filter Blocks", "category": "Selection filter", "kind": "feature", "note": "restrict selection to block instances"}
+{"name": "Selection filter Control points", "category": "Selection filter", "kind": "feature", "note": "restrict selection to control points"}
+{"name": "Selection filter Others", "category": "Selection filter", "kind": "feature", "note": "restrict selection to other object types"}
+{"name": "Selection filter Edges", "category": "Selection filter", "kind": "feature", "note": "restrict sub-object picks to edges"}
+{"name": "Selection filter Faces", "category": "Selection filter", "kind": "feature", "note": "restrict sub-object picks to faces"}
+{"name": "Selection filter Vertices", "category": "Selection filter", "kind": "feature", "note": "restrict sub-object picks to vertices"}
+{"name": "Osnap End", "category": "Object snaps", "kind": "setting", "note": "snap to curve end or mesh edge end"}
+{"name": "Osnap Near", "category": "Object snaps", "kind": "setting", "note": "snap to nearest point on curve or surface"}
+{"name": "Osnap Point", "category": "Object snaps", "kind": "setting", "note": "snap to point objects"}
+{"name": "Osnap Mid", "category": "Object snaps", "kind": "setting", "note": "snap to midpoints"}
+{"name": "Osnap Cen", "category": "Object snaps", "kind": "setting", "note": "snap to circle and arc centres"}
+{"name": "Osnap Int", "category": "Object snaps", "kind": "setting", "note": "snap to intersections"}
+{"name": "Osnap Perp", "category": "Object snaps", "kind": "setting", "note": "snap perpendicular to curve"}
+{"name": "Osnap Tan", "category": "Object snaps", "kind": "setting", "note": "snap tangent to curve"}
+{"name": "Osnap Quad", "category": "Object snaps", "kind": "setting", "note": "snap to circle quadrant points"}
+{"name": "Osnap Knot", "category": "Object snaps", "kind": "setting", "note": "snap to curve knots"}
+{"name": "Osnap Vertex", "category": "Object snaps", "kind": "setting", "note": "snap to mesh vertices"}
+{"name": "Osnap Project", "category": "Object snaps", "kind": "setting", "note": "project snap to construction plane"}
+{"name": "Osnap STrack", "category": "Object snaps", "kind": "setting", "note": "enable SmartTrack from snapped points"}
+{"name": "Osnap Disable", "category": "Object snaps", "kind": "setting", "note": "disable all object snaps"}
+{"name": "Osnap Between", "category": "Object snaps", "kind": "setting", "note": "snap midway between two picked points"}
+{"name": "Osnap From", "category": "Object snaps", "kind": "setting", "note": "offset from a reference point"}
+{"name": "Osnap Locked objects", "category": "Object snaps", "kind": "setting", "note": "allow snapping to locked objects"}
+{"name": "Osnap Tangent from", "category": "Object snaps", "kind": "setting", "note": "temporary tangent from a point"}
+{"name": "Osnap Perpendicular from", "category": "Object snaps", "kind": "setting", "note": "temporary perpendicular from a point"}
+{"name": "Osnap Disable All", "category": "Object snaps", "kind": "setting", "note": "toggle all snaps off"}
+{"name": "Wireframe display mode", "category": "Display modes", "kind": "feature", "note": "show objects as wires"}
+{"name": "Shaded display mode", "category": "Display modes", "kind": "feature", "note": "show surfaces shaded"}
+{"name": "Rendered display mode", "category": "Display modes", "kind": "feature", "note": "show materials and lights in viewport"}
+{"name": "Ghosted display mode", "category": "Display modes", "kind": "feature", "note": "show shaded transparent objects"}
+{"name": "X-Ray display mode", "category": "Display modes", "kind": "feature", "note": "show see-through shaded objects"}
+{"name": "Technical display mode", "category": "Display modes", "kind": "feature", "note": "show shaded with visible edges and silhouettes"}
+{"name": "Pen display mode", "category": "Display modes", "kind": "feature", "note": "show sketch-like silhouettes"}
+{"name": "Raytraced display mode", "category": "Display modes", "kind": "feature", "note": "show interactive raytraced preview"}
+{"name": "Display mode Custom", "category": "Display modes", "kind": "feature", "note": "user defined display mode"}
+{"name": "Display mode Duplicate", "category": "Display modes", "kind": "feature", "note": "copy a display mode"}
+{"name": "Display mode Import", "category": "Display modes", "kind": "feature", "note": "import display modes from file"}
+{"name": "Display mode Export", "category": "Display modes", "kind": "feature", "note": "export display modes to file"}
+{"name": "Display mode Restore defaults", "category": "Display modes", "kind": "feature", "note": "reset display modes"}
+{"name": "Display attribute Ambient occlusion", "category": "Display modes", "kind": "setting", "note": "darkens creases in shading"}
+{"name": "Display attribute Silhouettes", "category": "Display modes", "kind": "setting", "note": "draw outlines at object edges"}
+{"name": "Display attribute Backface display", "category": "Display modes", "kind": "setting", "note": "how back faces are drawn"}
+{"name": "Display attribute Clipping planes", "category": "Display modes", "kind": "setting", "note": "show clipping plane effect"}
+{"name": "Standard toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of common commands"}
+{"name": "Main1 toolbar", "category": "Toolbars", "kind": "feature", "note": "side toolbar with drawing commands"}
+{"name": "Main2 toolbar", "category": "Toolbars", "kind": "feature", "note": "side toolbar with editing commands"}
+{"name": "Osnap toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of object snap toggles"}
+{"name": "CPlanes toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of construction plane commands"}
+{"name": "Set View toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of view setting commands"}
+{"name": "Display toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of display mode commands"}
+{"name": "Select toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of selection commands"}
+{"name": "Viewport Layout toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar for viewport layouts"}
+{"name": "Visibility toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of hide show lock commands"}
+{"name": "Transform toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of transformation commands"}
+{"name": "Curve Tools toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of curve editing commands"}
+{"name": "Surface Tools toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of surface editing commands"}
+{"name": "Solid Tools toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of solid commands"}
+{"name": "SubD Tools toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of SubD commands"}
+{"name": "Mesh Tools toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of mesh commands"}
+{"name": "Render Tools toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of render commands"}
+{"name": "Drafting toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of dimension and layout commands"}
+{"name": "Layer toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of layer commands"}
+{"name": "Block toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of block commands"}
+{"name": "Properties toolbar", "category": "Toolbars", "kind": "feature", "note": "toolbar of object property commands"}
+{"name": "Pop-up toolbars", "category": "Toolbars", "kind": "feature", "note": "flyout toolbars on buttons"}
+{"name": "Toolbar flyouts", "category": "Toolbars", "kind": "feature", "note": "buttons that open more buttons"}
+{"name": "Button right click action", "category": "Toolbars", "kind": "feature", "note": "second command on right click of toolbar button"}
+{"name": "Viewport title menu", "category": "Viewport titles", "kind": "feature", "note": "menu on viewport title for view display and settings"}
+{"name": "Viewport Properties camera location", "category": "Viewport titles", "kind": "setting", "note": "position of camera"}
+{"name": "Viewport Properties target location", "category": "Viewport titles", "kind": "setting", "note": "target point of camera"}
+{"name": "Viewport Properties rotation", "category": "Viewport titles", "kind": "setting", "note": "rotation of camera"}
+{"name": "Line (from midpoint)", "category": "Curve command options", "kind": "feature", "note": "draw a line outward from its midpoint"}
+{"name": "Line (normal to surface)", "category": "Curve command options", "kind": "feature", "note": "line perpendicular to a picked surface"}
+{"name": "Line (tangent from curve)", "category": "Curve command options", "kind": "feature", "note": "line leaving a point tangent to a curve"}
+{"name": "Line (perpendicular from curve)", "category": "Curve command options", "kind": "feature", "note": "line leaving a point perpendicular to a curve"}
+{"name": "Line (vertical to CPlane)", "category": "Curve command options", "kind": "feature", "note": "line square to the construction plane"}
+{"name": "Line (bisector)", "category": "Curve command options", "kind": "feature", "note": "line halfway between two directions"}
+{"name": "Line (angled)", "category": "Curve command options", "kind": "feature", "note": "line at an entered angle from a reference line"}
+{"name": "Line (four points)", "category": "Curve command options", "kind": "feature", "note": "line defined by two reference points and two end points"}
+{"name": "Line (extend from curve)", "category": "Curve command options", "kind": "feature", "note": "line continuing a curve end"}
+{"name": "Line (both sides)", "category": "Curve command options", "kind": "feature", "note": "line extending equally on both sides of a point"}
+{"name": "Line (segments)", "category": "Curve command options", "kind": "feature", "note": "connected line segments drawn as separate objects"}
+{"name": "Circle (center radius)", "category": "Curve command options", "kind": "feature", "note": "circle from center point and radius"}
+{"name": "Circle (diameter)", "category": "Curve command options", "kind": "feature", "note": "circle from two diameter end points"}
+{"name": "Circle (three points)", "category": "Curve command options", "kind": "feature", "note": "circle through three points"}
+{"name": "Circle (tangent)", "category": "Curve command options", "kind": "feature", "note": "circle tangent to three curves"}
+{"name": "Circle (around curve)", "category": "Curve command options", "kind": "feature", "note": "circle perpendicular to a curve"}
+{"name": "Circle (vertical)", "category": "Curve command options", "kind": "feature", "note": "circle standing square to the construction plane"}
+{"name": "Circle (fit points)", "category": "Curve command options", "kind": "feature", "note": "circle fitted to several points"}
+{"name": "Circle (deformable)", "category": "Curve command options", "kind": "feature", "note": "circle built as an editable NURBS curve"}
+{"name": "Arc (center start angle)", "category": "Curve command options", "kind": "feature", "note": "arc by center start point and sweep angle"}
+{"name": "Arc (start end point on arc)", "category": "Curve command options", "kind": "feature", "note": "arc through three points"}
+{"name": "Arc (start end radius)", "category": "Curve command options", "kind": "feature", "note": "arc from end points and radius"}
+{"name": "Arc (tangent to curve)", "category": "Curve command options", "kind": "feature", "note": "arc leaving a curve end tangentially"}
+{"name": "Arc (start end direction)", "category": "Curve command options", "kind": "feature", "note": "arc from end points and start tangent direction"}
+{"name": "Ellipse (from center)", "category": "Curve command options", "kind": "feature", "note": "ellipse by center and two axis end points"}
+{"name": "Ellipse (diameter)", "category": "Curve command options", "kind": "feature", "note": "ellipse by one axis end points and second axis"}
+{"name": "Ellipse (from focus)", "category": "Curve command options", "kind": "feature", "note": "ellipse defined by foci"}
+{"name": "Ellipse (corners)", "category": "Curve command options", "kind": "feature", "note": "ellipse fitted inside a rectangle"}
+{"name": "Ellipse (around curve)", "category": "Curve command options", "kind": "feature", "note": "ellipse perpendicular to a curve"}
+{"name": "Rectangle (corner to corner)", "category": "Curve command options", "kind": "feature", "note": "rectangle by two opposite corners"}
+{"name": "Rectangle (three points)", "category": "Curve command options", "kind": "feature", "note": "rectangle with arbitrary orientation from three points"}
+{"name": "Rectangle (vertical)", "category": "Curve command options", "kind": "feature", "note": "rectangle standing square to the construction plane"}
+{"name": "Rectangle (from center)", "category": "Curve command options", "kind": "feature", "note": "rectangle from center and corner"}
+{"name": "Rectangle (around curve)", "category": "Curve command options", "kind": "feature", "note": "rectangle perpendicular to a curve"}
+{"name": "Rectangle (rounded corners)", "category": "Curve command options", "kind": "feature", "note": "rectangle with filleted corners"}
+{"name": "Polygon (center radius)", "category": "Curve command options", "kind": "feature", "note": "regular polygon by center and radius"}
+{"name": "Polygon (edge)", "category": "Curve command options", "kind": "feature", "note": "regular polygon by one edge"}
+{"name": "Polygon (circumscribed)", "category": "Curve command options", "kind": "feature", "note": "polygon whose sides touch a circle"}
+{"name": "Polygon (inscribed)", "category": "Curve command options", "kind": "feature", "note": "polygon whose vertices lie on a circle"}
+{"name": "Polygon (number of sides)", "category": "Curve command options", "kind": "feature", "note": "set number of polygon sides"}
+{"name": "Curve (degree)", "category": "Curve command options", "kind": "feature", "note": "set the degree of a control-point curve"}
+{"name": "Curve (knot style)", "category": "Curve command options", "kind": "feature", "note": "uniform chord length or sqrt chord knots for interpolated curves"}
+{"name": "InterpCrv (tangent ends)", "category": "Curve command options", "kind": "feature", "note": "specify tangent directions at interpolated curve ends"}
+{"name": "InterpCrv (periodic)", "category": "Curve command options", "kind": "feature", "note": "closed smooth interpolated curve"}
+{"name": "InterpCrv (knot spacing)", "category": "Curve command options", "kind": "feature", "note": "chord length or uniform knots for interpolation"}
+{"name": "Offset (corner style)", "category": "Curve command options", "kind": "feature", "note": "sharp round smooth or chamfer corners on offsets"}
+{"name": "Offset (both sides)", "category": "Curve command options", "kind": "feature", "note": "offset curve on both sides at once"}
+{"name": "Offset (through point)", "category": "Curve command options", "kind": "feature", "note": "offset curve to pass a picked point"}
+{"name": "Offset (distance and side)", "category": "Curve command options", "kind": "feature", "note": "offset by a numeric distance toward a chosen side"}
+{"name": "Fillet (radius)", "category": "Curve command options", "kind": "feature", "note": "set fillet radius"}
+{"name": "Fillet (join)", "category": "Curve command options", "kind": "feature", "note": "join fillet and trimmed curves into one"}
+{"name": "Fillet (trim)", "category": "Curve command options", "kind": "feature", "note": "trim or keep original curves after filleting"}
+{"name": "Chamfer (distance)", "category": "Curve command options", "kind": "feature", "note": "set chamfer distances along each curve"}
+{"name": "Chamfer (join)", "category": "Curve command options", "kind": "feature", "note": "join chamfer and trimmed curves"}
+{"name": "Loft (normal style)", "category": "Surface command options", "kind": "feature", "note": "loft with moderately smooth section transitions"}
+{"name": "Loft (loose style)", "category": "Surface command options", "kind": "feature", "note": "loft with a loose control point surface"}
+{"name": "Loft (tight style)", "category": "Surface command options", "kind": "feature", "note": "loft that tightly follows section curves"}
+{"name": "Loft (straight sections)", "category": "Surface command options", "kind": "feature", "note": "loft with ruled segments between curves"}
+{"name": "Loft (developable)", "category": "Surface command options", "kind": "feature", "note": "loft that can be unrolled"}
+{"name": "Loft (uniform)", "category": "Surface command options", "kind": "feature", "note": "loft with uniform knots"}
+{"name": "Loft (closed)", "category": "Surface command options", "kind": "feature", "note": "loft that closes back to the first curve"}
+{"name": "Loft (align curves)", "category": "Surface command options", "kind": "feature", "note": "reverse and align curve directions before lofting"}
+{"name": "Loft (rebuild points)", "category": "Surface command options", "kind": "feature", "note": "rebuild sections with a set number of points"}
+{"name": "Loft (refit tolerance)", "category": "Surface command options", "kind": "feature", "note": "refit section curves within a tolerance"}
+{"name": "Loft (simplify)", "category": "Surface command options", "kind": "feature", "note": "simplify the loft input by reducing control points"}
+{"name": "Loft (start and end points)", "category": "Surface command options", "kind": "feature", "note": "use point objects as loft ends"}
+{"name": "Sweep1 (free form)", "category": "Surface command options", "kind": "feature", "note": "sweep with twist set by rail only"}
+{"name": "Sweep1 (roadlike)", "category": "Surface command options", "kind": "feature", "note": "sweep that keeps orientation relative to a view plane"}
+{"name": "Sweep1 (align with surface)", "category": "Surface command options", "kind": "feature", "note": "sweep that matches a rail surface orientation"}
+{"name": "Sweep1 (closed)", "category": "Surface command options", "kind": "feature", "note": "closed sweep around a closed rail"}
+{"name": "Sweep1 (rebuild points)", "category": "Surface command options", "kind": "feature", "note": "rebuild cross sections before sweeping"}
+{"name": "Sweep1 (refit)", "category": "Surface command options", "kind": "feature", "note": "refit cross sections before sweeping"}
+{"name": "Sweep2 (maintain height)", "category": "Surface command options", "kind": "feature", "note": "sweep along two rails preserving shape height"}
+{"name": "Sweep2 (preserve first shape)", "category": "Surface command options", "kind": "feature", "note": "sweep keeping first shape's direction"}
+{"name": "Sweep2 (simplify)", "category": "Surface command options", "kind": "feature", "note": "sweep with simplified cross sections"}
+{"name": "Extrude (both sides)", "category": "Surface command options", "kind": "feature", "note": "extrude equally in two directions"}
+{"name": "Extrude (solid)", "category": "Surface command options", "kind": "feature", "note": "extrude a closed planar curve into a capped solid"}
+{"name": "Extrude (cap)", "category": "Surface command options", "kind": "feature", "note": "close the ends of an extrusion"}
+{"name": "Extrude (delete input)", "category": "Surface command options", "kind": "feature", "note": "remove original curve after extrusion"}
+{"name": "Extrude (to boundary)", "category": "Surface command options", "kind": "feature", "note": "extrude up to a boundary surface"}
+{"name": "Extrude (direction)", "category": "Surface command options", "kind": "feature", "note": "extrude along a picked direction"}
+{"name": "Extrude (taper angle)", "category": "Surface command options", "kind": "feature", "note": "taper angle for extrusion"}
+{"name": "Extrude (corner style)", "category": "Surface command options", "kind": "feature", "note": "sharp or round corners on tapered extrusion"}
+{"name": "Revolve (axis)", "category": "Surface command options", "kind": "feature", "note": "choose axis of revolution"}
+{"name": "Revolve (start and end angle)", "category": "Surface command options", "kind": "feature", "note": "partial revolution"}
+{"name": "Revolve (deformable)", "category": "Surface command options", "kind": "feature", "note": "revolve into a NURBS surface instead of a revolve surface"}
+{"name": "Boolean (delete input)", "category": "Surface command options", "kind": "feature", "note": "remove original objects after Boolean"}
+{"name": "Join (tolerance)", "category": "Surface command options", "kind": "feature", "note": "joining within a distance tolerance"}
+{"name": "Rebuild (point count)", "category": "Surface command options", "kind": "feature", "note": "number of control points after rebuild"}
+{"name": "Rebuild (degree)", "category": "Surface command options", "kind": "feature", "note": "degree after rebuild"}
+{"name": "Rebuild (delete input)", "category": "Surface command options", "kind": "feature", "note": "remove original after rebuild"}
+{"name": "Rebuild (UV point count)", "category": "Surface command options", "kind": "feature", "note": "separate U and V counts for surfaces"}
+{"name": "Trim (extend cutting curves)", "category": "Surface command options", "kind": "feature", "note": "trim with imaginary extension of cutters"}
+{"name": "Trim (keep original)", "category": "Surface command options", "kind": "feature", "note": "keep source objects after trim"}
+{"name": "Split (shrink)", "category": "Surface command options", "kind": "feature", "note": "shrink result surfaces after split"}
+{"name": "Project (delete input)", "category": "Surface command options", "kind": "feature", "note": "remove original after projection"}
+{"name": "Pull (delete input)", "category": "Surface command options", "kind": "feature", "note": "remove original after pull"}
+{"name": "Pull (to surface normal)", "category": "Surface command options", "kind": "feature", "note": "pull to nearest point on surface"}
+{"name": "Contour (distance spacing)", "category": "Surface command options", "kind": "feature", "note": "contours at a given spacing"}
+{"name": "Contour (number of contours)", "category": "Surface command options", "kind": "feature", "note": "contours from a set count"}
+{"name": "Contour (points)", "category": "Surface command options", "kind": "feature", "note": "point output instead of curves"}
+{"name": "Match (continuity position)", "category": "Surface command options", "kind": "feature", "note": "match to position G0"}
+{"name": "Match (continuity tangency)", "category": "Surface command options", "kind": "feature", "note": "match to tangency G1"}
+{"name": "Match (continuity curvature)", "category": "Surface command options", "kind": "feature", "note": "match to curvature G2"}
+{"name": "Match (join)", "category": "Surface command options", "kind": "feature", "note": "join the matched curves"}
+{"name": "Match (average)", "category": "Surface command options", "kind": "feature", "note": "average both curves toward the meeting point"}
+{"name": "BlendCrv (bulge)", "category": "Surface command options", "kind": "feature", "note": "adjust blend curve shape factor"}
+{"name": "DeleteSubCrv", "category": "Obscure and legacy commands", "kind": "command", "note": "trim away a portion of a curve by picking"}
+{"name": "CheckNewObjects", "category": "Obscure and legacy commands", "kind": "command", "note": "toggle validity check of newly created objects"}
+{"name": "ClearAllMeshes", "category": "Obscure and legacy commands", "kind": "command", "note": "delete render meshes from objects"}
+{"name": "Bridge", "category": "Obscure and legacy commands", "kind": "command", "note": "connect two surface edges or mesh edges with a surface"}
+{"name": "CreateUVCrv", "category": "Obscure and legacy commands", "kind": "command", "note": "create curves from surface UV space"}
+{"name": "ApplyCrv", "category": "Obscure and legacy commands", "kind": "command", "note": "apply flat curves to a surface in UV space"}
+{"name": "Physically Based material", "category": "Render materials and textures", "kind": "feature", "note": "material described by base colour metallic and roughness"}
+{"name": "Custom material", "category": "Render materials and textures", "kind": "feature", "note": "classic material with separate diffuse specular and reflection colours"}
+{"name": "Plaster material", "category": "Render materials and textures", "kind": "feature", "note": "preset matte wall-like material"}
+{"name": "Paint material", "category": "Render materials and textures", "kind": "feature", "note": "preset glossy painted material"}
+{"name": "Plastic material", "category": "Render materials and textures", "kind": "feature", "note": "preset plastic material"}
+{"name": "Metal material", "category": "Render materials and textures", "kind": "feature", "note": "preset metallic material"}
+{"name": "Glass material", "category": "Render materials and textures", "kind": "feature", "note": "preset transparent material with refraction"}
+{"name": "Gem material", "category": "Render materials and textures", "kind": "feature", "note": "preset faceted gemstone material"}
+{"name": "Picture material", "category": "Render materials and textures", "kind": "feature", "note": "flat unshaded image material"}
+{"name": "Material base color", "category": "Render materials and textures", "kind": "setting", "note": "main colour of a physically based material"}
+{"name": "Material metallic", "category": "Render materials and textures", "kind": "setting", "note": "how metal-like a physically based material is"}
+{"name": "Material roughness", "category": "Render materials and textures", "kind": "setting", "note": "blur of reflections on a physically based material"}
+{"name": "Material opacity", "category": "Render materials and textures", "kind": "setting", "note": "how see-through a material is"}
+{"name": "Material index of refraction", "category": "Render materials and textures", "kind": "setting", "note": "bending of light inside transparent material"}
+{"name": "Material emission", "category": "Render materials and textures", "kind": "setting", "note": "light given off by a material"}
+{"name": "Material bump map", "category": "Render materials and textures", "kind": "setting", "note": "texture that fakes small surface relief"}
+{"name": "Procedural texture Add", "category": "Render materials and textures", "kind": "feature", "note": "texture that adds two textures"}
+{"name": "Procedural texture Blend", "category": "Render materials and textures", "kind": "feature", "note": "texture that mixes two textures by a factor"}
+{"name": "Procedural texture Checker", "category": "Render materials and textures", "kind": "feature", "note": "alternating two-colour checker pattern"}
+{"name": "Procedural texture Exposure", "category": "Render materials and textures", "kind": "feature", "note": "texture that brightens or darkens another texture"}
+{"name": "Procedural texture Fbm", "category": "Render materials and textures", "kind": "feature", "note": "fractal noise pattern"}
+{"name": "Procedural texture Granite", "category": "Render materials and textures", "kind": "feature", "note": "speckled stone pattern"}
+{"name": "Procedural texture Gradient", "category": "Render materials and textures", "kind": "feature", "note": "smooth colour ramp"}
+{"name": "Procedural texture Grid", "category": "Render materials and textures", "kind": "feature", "note": "line grid pattern"}
+{"name": "Procedural texture Marble", "category": "Render materials and textures", "kind": "feature", "note": "veined stone pattern"}
+{"name": "Procedural texture Mask", "category": "Render materials and textures", "kind": "feature", "note": "texture limiting another texture"}
+{"name": "Procedural texture Multiply", "category": "Render materials and textures", "kind": "feature", "note": "texture that multiplies two textures"}
+{"name": "Procedural texture Noise", "category": "Render materials and textures", "kind": "feature", "note": "random noise pattern"}
+{"name": "Procedural texture Perlin Marble", "category": "Render materials and textures", "kind": "feature", "note": "marble pattern from Perlin noise"}
+{"name": "Procedural texture Perturbing", "category": "Render materials and textures", "kind": "feature", "note": "texture that distorts another texture"}
+{"name": "Procedural texture Projection Changer", "category": "Render materials and textures", "kind": "feature", "note": "texture that changes the mapping of another texture"}
+{"name": "Procedural texture Resample", "category": "Render materials and textures", "kind": "feature", "note": "texture that rescales another texture"}
+{"name": "Procedural texture Simple Bitmap", "category": "Render materials and textures", "kind": "feature", "note": "plain image texture"}
+{"name": "Procedural texture Tile", "category": "Render materials and textures", "kind": "feature", "note": "texture repeated as tiles"}
+{"name": "Procedural texture Turbulence", "category": "Render materials and textures", "kind": "feature", "note": "turbulent noise pattern"}
+{"name": "Procedural texture Waves", "category": "Render materials and textures", "kind": "feature", "note": "ripple pattern"}
+{"name": "Procedural texture Wave Warper", "category": "Render materials and textures", "kind": "feature", "note": "texture that warps another with waves"}
+{"name": "Procedural texture Wood", "category": "Render materials and textures", "kind": "feature", "note": "wood grain pattern"}
+{"name": "Environment usage Background", "category": "Render materials and textures", "kind": "setting", "note": "environment seen behind the model"}
+{"name": "Environment usage Skylighting", "category": "Render materials and textures", "kind": "setting", "note": "environment lighting the model"}
+{"name": "Environment usage Reflection", "category": "Render materials and textures", "kind": "setting", "note": "environment seen in reflective surfaces"}
+{"name": "Light Directional", "category": "Render materials and textures", "kind": "feature", "note": "parallel light type"}
+{"name": "Light Point", "category": "Render materials and textures", "kind": "feature", "note": "omnidirectional light type"}
+{"name": "Light Spot", "category": "Render materials and textures", "kind": "feature", "note": "cone light type"}
+{"name": "Light Rectangular", "category": "Render materials and textures", "kind": "feature", "note": "area light type"}
+{"name": "Light Linear", "category": "Render materials and textures", "kind": "feature", "note": "tube light type"}
+{"name": "Light Sun", "category": "Render materials and textures", "kind": "feature", "note": "sun position light type"}
+{"name": "Unit Angstroms", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Nanometers", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Microns", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Millimeters", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Centimeters", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Decimeters", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Meters", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Dekameters", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Hectometers", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Kilometers", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Megameters", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Gigameters", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Microinches", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Mils", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Inches", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Feet", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Yards", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Miles", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Nautical Miles", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Astronomical Units", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Light Years", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Parsecs", "category": "Units and display", "kind": "setting", "note": "unit system option"}
+{"name": "Unit Custom", "category": "Units and display", "kind": "setting", "note": "user defined unit system option"}
+{"name": "Distance display Decimal", "category": "Units and display", "kind": "setting", "note": "show lengths as decimal numbers"}
+{"name": "Distance display Fractional", "category": "Units and display", "kind": "setting", "note": "show lengths as fractions"}
+{"name": "Distance display Feet and Inches", "category": "Units and display", "kind": "setting", "note": "show lengths as feet plus inches"}
+{"name": "Hatch pattern Solid", "category": "Units and display", "kind": "feature", "note": "fill hatch with a solid colour"}
+{"name": "Hatch pattern Hatch1", "category": "Units and display", "kind": "feature", "note": "default line hatch pattern"}
+{"name": "Hatch pattern Hatch2", "category": "Units and display", "kind": "feature", "note": "default line hatch pattern with different spacing"}
+{"name": "Hatch pattern Hatch3", "category": "Units and display", "kind": "feature", "note": "default line hatch pattern at another angle"}
+{"name": "Hatch pattern Dash", "category": "Units and display", "kind": "feature", "note": "default dashed line hatch"}
+{"name": "Hatch pattern Grid", "category": "Units and display", "kind": "feature", "note": "default square grid hatch"}
+{"name": "Hatch pattern Grid60", "category": "Units and display", "kind": "feature", "note": "default grid hatch at sixty degrees"}
+{"name": "Hatch pattern Plus", "category": "Units and display", "kind": "feature", "note": "default plus sign hatch"}
+{"name": "Hatch pattern Squares", "category": "Units and display", "kind": "feature", "note": "default square cell hatch"}
+{"name": "Arrowhead Solid triangle", "category": "Units and display", "kind": "setting", "note": "dimension arrowhead style"}
+{"name": "Arrowhead Dot", "category": "Units and display", "kind": "setting", "note": "dimension arrowhead style"}
+{"name": "Arrowhead Tick", "category": "Units and display", "kind": "setting", "note": "dimension arrowhead style"}
+{"name": "Arrowhead Short triangle", "category": "Units and display", "kind": "setting", "note": "dimension arrowhead style"}
+{"name": "Arrowhead Open arrow", "category": "Units and display", "kind": "setting", "note": "dimension arrowhead style"}
+{"name": "Arrowhead Rectangle", "category": "Units and display", "kind": "setting", "note": "dimension arrowhead style"}
+{"name": "Arrowhead Long triangle", "category": "Units and display", "kind": "setting", "note": "dimension arrowhead style"}
+{"name": "Arrowhead Long open arrow", "category": "Units and display", "kind": "setting", "note": "dimension arrowhead style"}
+{"name": "Right mouse drag rotate view", "category": "Navigation and interaction", "kind": "modifier", "note": "rotate perspective view by dragging with the right button"}
+{"name": "Shift right mouse drag pan", "category": "Navigation and interaction", "kind": "modifier", "note": "pan by dragging the right button with shift"}
+{"name": "Ctrl right mouse drag zoom", "category": "Navigation and interaction", "kind": "modifier", "note": "zoom by dragging the right button with ctrl"}
+{"name": "Mouse wheel zoom", "category": "Navigation and interaction", "kind": "modifier", "note": "zoom with the scroll wheel"}
+{"name": "Arrow key nudge", "category": "Navigation and interaction", "kind": "modifier", "note": "move selection by arrow keys"}
+{"name": "Print output type Vector", "category": "Navigation and interaction", "kind": "feature", "note": "print as vector lines"}
+{"name": "Print output type Raster", "category": "Navigation and interaction", "kind": "feature", "note": "print as pixel image"}
+{"name": "Print output color Display color", "category": "Navigation and interaction", "kind": "feature", "note": "print using display colours"}
+{"name": "Print output color Print color", "category": "Navigation and interaction", "kind": "feature", "note": "print using object print colours"}
+{"name": "Print output color Black and white", "category": "Navigation and interaction", "kind": "feature", "note": "print everything in black on white"}
+{"name": "Print scale", "category": "Navigation and interaction", "kind": "feature", "note": "choose scale of printed view"}
+{"name": "Print extents", "category": "Navigation and interaction", "kind": "feature", "note": "print everything in view extents"}
+{"name": "Print window", "category": "Navigation and interaction", "kind": "feature", "note": "print a picked window area"}
+{"name": "Print view", "category": "Navigation and interaction", "kind": "feature", "note": "print the current view"}
+{"name": "Layer name", "category": "Navigation and interaction", "kind": "feature", "note": "text identifier of a layer"}
+{"name": "Layer visibility", "category": "Navigation and interaction", "kind": "feature", "note": "layer shown or hidden"}
+{"name": "Layer current", "category": "Navigation and interaction", "kind": "feature", "note": "layer where new objects are created"}
+{"name": "Seam", "category": "Curve > Edit", "kind": "command", "note": "uncertain: move the seam of a closed curve"}
+{"name": "DupMeshBorder", "category": "Curve > Edit", "kind": "command", "note": "uncertain: duplicate naked mesh edges"}
+{"name": "DivideByLength", "category": "Curve > Edit", "kind": "command", "note": "uncertain: divide curve by segment length"}
+{"name": "AdjustClosedSrfSeam", "category": "Surface > Create", "kind": "command", "note": "uncertain: move seam of closed surface"}
+{"name": "Hole", "category": "Surface > Edit", "kind": "command", "note": "uncertain: cut holes in solids"}
+{"name": "SolidPtOff", "category": "Solid > Boolean", "kind": "command", "note": "uncertain: hide solid control points"}
+{"name": "DeleteMeshFaces", "category": "Mesh", "kind": "command", "note": "uncertain: delete mesh faces"}
+{"name": "Pick box size", "category": "Options > General", "kind": "setting", "note": "uncertain: size of the selection square at the cursor"}
+{"name": "Snap radius", "category": "Options > General", "kind": "setting", "note": "uncertain: pixels within which object snaps engage"}
+{"name": "Layer persistent visibility", "category": "Layers and organisation", "kind": "setting", "note": "uncertain: layer visibility stays across files in worksession"}
+{"name": "Layer persistent locking", "category": "Layers and organisation", "kind": "setting", "note": "uncertain: layer lock persists in referenced files"}
+{"name": "RenderOptions", "category": "Render and material", "kind": "command", "note": "uncertain: open render settings"}
+{"name": "SaveRenderedImage", "category": "Render and material", "kind": "command", "note": "uncertain: save render result as image"}
+{"name": "WriteCommandFile", "category": "Scripting", "kind": "command", "note": "uncertain: write command log file"}
+{"name": "Properties > User Text tab", "category": "Panels", "kind": "feature", "note": "uncertain: key value text on object"}
+{"name": "Osnap Focus", "category": "Object snaps", "kind": "setting", "note": "uncertain: snap to focus points of ellipses and conics"}
+{"name": "CullControlPoints", "category": "Obscure and legacy commands", "kind": "command", "note": "uncertain: remove duplicate or selected control points"}
+{"name": "Heart", "category": "Obscure and legacy commands", "kind": "command", "note": "uncertain: draw a heart curve"}

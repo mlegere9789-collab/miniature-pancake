@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 49,
+"original": "ms::MkChoice(\"element.structural_function\", {\"undefined\", \"load_bearing\", \"non_load_bearing\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"element.structural_function\", {\"undefined\", \"load_bearing\", \"non_load_bearing\"}, \"load_bearing\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 49,
+"original": "ms::MkChoice(\"element.structural_function\", {\"undefined\", \"load_bearing\", \"non_load_bearing\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"element.structural_functionx\", {\"undefined\", \"load_bearing\", \"non_load_bearing\"}, \"undefined\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 49,
+"original": "ms::MkChoice(\"element.structural_function\", {\"undefined\", \"load_bearing\", \"non_load_bearing\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"element.structural_function\", {\"undefinedz\", \"load_bearing\", \"non_load_bearing\"}, \"undefined\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 49,
+"original": "ms::MkChoice(\"element.structural_function\", {\"undefined\", \"load_bearing\", \"non_load_bearing\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"element.structural_function\", {\"undefined\", \"load_bearing\"}, \"undefined\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 49,
+"original": "ms::MkChoice(\"element.structural_function\", {\"undefined\", \"load_bearing\", \"non_load_bearing\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"element.structural_function\", {\"undefined\", \"load_bearing\", \"non_load_bearing\", \"zz\"}, \"undefined\"),",
+"status": "killed",
+"round": "word added"
+}
+]

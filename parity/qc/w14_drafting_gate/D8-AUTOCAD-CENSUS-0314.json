@@ -1,0 +1,570 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19DimtdecToleranceDecimals"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h"
+ ],
+ "commit": "7cec9bbe6720274ed4d9eb0b15a30dfd99bbbab6",
+ "seed": "1",
+ "executed_line_count": 16,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::Sq19DimtdecToleranceDecimals": {
+   "seconds": 0.01,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19DimtdecToleranceDecimals"
+   ]
+  }
+ },
+ "mutants_tried": 17,
+ "killed": 14,
+ "survived": 1,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 96,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)::{lambda(double)#1}::operator()[abi:cxx11](double) const",
+   "original": "  auto num = [&](double v) { return sq16::DimNumber(std::fabs(v), places, dsep, 0); };",
+   "mutated": "  auto num = [&](double v) { return sq16::DimNumber(std::fabs(v), places, dsep, 1); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 97,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)::{lambda(double)#2}::operator()[abi:cxx11](double) const",
+   "original": "  auto signed_num = [&](double v) { return std::string(v > 0 ? \"+\" : v < 0 ? \"-\" : \"\") + num(v); };",
+   "mutated": "  auto signed_num = [&](double v) { return std::string(v > 0 ? \"+\" : v < 1 ? \"-\" : \"\") + num(v); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a lower value of zero has no sign",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 97,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)::{lambda(double)#2}::operator()[abi:cxx11](double) const",
+   "original": "  auto signed_num = [&](double v) { return std::string(v > 0 ? \"+\" : v < 0 ? \"-\" : \"\") + num(v); };",
+   "mutated": "  auto signed_num = [&](double v) { return std::string(v > 0 ? \"+\" : v <= 0 ? \"-\" : \"\") + num(v); };",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a lower value of zero has no sign",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "  if (tp == tm) {",
+   "mutated": "  if (!(tp == tm)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "  if (tp == tm) {",
+   "mutated": "  if (tp != tm) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 100,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "    t.symmetric = true;",
+   "mutated": "    t.symmetric = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 100,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "    t.symmetric = true;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 101,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "    t.upper = num(tp);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 102,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "    t.mtext = \"\\xC2\\xB1\" + t.upper;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 103,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "    return t;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 105,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "  t.upper = signed_num(tp);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "  t.lower = signed_num(-tm);",
+   "mutated": "  t.lower = signed_num(tm);",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "  t.lower = signed_num(-tm);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "  t.mtext = \"\\\\S\" + t.upper + \"^\" + t.lower + \";\";",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: stacked code: \\S+0.0200^-0.0100;",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 108,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 102,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    t.mtext = \"\\xC2\\xB1\" - t.upper;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h:102:26: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [3]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 107,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  t.mtext = \"\\\\S\" + t.upper + \"^\" - t.lower + \";\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h:107:35: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)::{lambda(double)#1}::operator()[abi:cxx11](double) const": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)::{lambda(double)#2}::operator()[abi:cxx11](double) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h :: dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 2
+  }
+ },
+ "seconds": {
+  "wall_total": 150.4,
+  "per_mutant_wall": 8.8,
+  "per_mutant_worker_mean": 8.8,
+  "build_mean": 8.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 96,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)::{lambda(double)#1}::operator()[abi:cxx11](double) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  auto num = [&](double v) { return sq16::DimNumber(std::fabs(v), places, dsep, 0); };",
+   "mutated": "  auto num = [&](double v) { return sq16::DimNumber(std::fabs(v), places, dsep, 1); };",
+   "build_seconds": 9.53,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 9.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 97,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)::{lambda(double)#2}::operator()[abi:cxx11](double) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  auto signed_num = [&](double v) { return std::string(v > 0 ? \"+\" : v < 0 ? \"-\" : \"\") + num(v); };",
+   "mutated": "  auto signed_num = [&](double v) { return std::string(v > 0 ? \"+\" : v < 1 ? \"-\" : \"\") + num(v); };",
+   "build_seconds": 9.67,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a lower value of zero has no sign",
+   "test_seconds": 0.01,
+   "seconds": 9.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 97,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)::{lambda(double)#2}::operator()[abi:cxx11](double) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  auto signed_num = [&](double v) { return std::string(v > 0 ? \"+\" : v < 0 ? \"-\" : \"\") + num(v); };",
+   "mutated": "  auto signed_num = [&](double v) { return std::string(v > 0 ? \"+\" : v <= 0 ? \"-\" : \"\") + num(v); };",
+   "build_seconds": 9.86,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a lower value of zero has no sign",
+   "test_seconds": 0.01,
+   "seconds": 9.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (tp == tm) {",
+   "mutated": "  if (!(tp == tm)) {",
+   "build_seconds": 9.58,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "test_seconds": 0.01,
+   "seconds": 9.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 99,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (tp == tm) {",
+   "mutated": "  if (tp != tm) {",
+   "build_seconds": 10.11,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "test_seconds": 0.02,
+   "seconds": 10.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 100,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    t.symmetric = true;",
+   "mutated": "    t.symmetric = false;",
+   "build_seconds": 9.69,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "test_seconds": 0.02,
+   "seconds": 9.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 100,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    t.symmetric = true;",
+   "mutated": "    ;",
+   "build_seconds": 9.6,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "test_seconds": 0.01,
+   "seconds": 9.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 101,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    t.upper = num(tp);",
+   "mutated": "    ;",
+   "build_seconds": 9.62,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "test_seconds": 0.01,
+   "seconds": 9.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 102,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    t.mtext = \"\\xC2\\xB1\" + t.upper;",
+   "mutated": "    t.mtext = \"\\xC2\\xB1\" - t.upper;",
+   "build_seconds": 2.33,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h:102:26: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [3]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 102,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    t.mtext = \"\\xC2\\xB1\" + t.upper;",
+   "mutated": "    ;",
+   "build_seconds": 9.36,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "test_seconds": 0.01,
+   "seconds": 9.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 103,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return t;",
+   "mutated": "    return {};",
+   "build_seconds": 9.85,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: equal values: one symmetrical tolerance, 3 places",
+   "test_seconds": 0.01,
+   "seconds": 9.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 105,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  t.upper = signed_num(tp);",
+   "mutated": "  ;",
+   "build_seconds": 9.46,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "test_seconds": 0.01,
+   "seconds": 9.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  t.lower = signed_num(-tm);",
+   "mutated": "  t.lower = signed_num(tm);",
+   "build_seconds": 8.71,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "test_seconds": 0.01,
+   "seconds": 8.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  t.lower = signed_num(-tm);",
+   "mutated": "  ;",
+   "build_seconds": 9.81,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "test_seconds": 0.01,
+   "seconds": 9.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  t.mtext = \"\\\\S\" + t.upper + \"^\" + t.lower + \";\";",
+   "mutated": "  t.mtext = \"\\\\S\" + t.upper + \"^\" - t.lower + \";\";",
+   "build_seconds": 2.44,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h:107:35: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  t.mtext = \"\\\\S\" + t.upper + \"^\" + t.lower + \";\";",
+   "mutated": "  ;",
+   "build_seconds": 10.22,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: stacked code: \\S+0.0200^-0.0100;",
+   "test_seconds": 0.02,
+   "seconds": 10.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+   "line": 108,
+   "function": "dino8::kernel::cad2d::sq19::DimToleranceText(dino8::kernel::cad2d::sv::Store const&, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "build_seconds": 9.88,
+   "killed_by": "extra::Sq19DimtdecToleranceDecimals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 places: +0.0126 over -0.0074",
+   "test_seconds": 0.01,
+   "seconds": 9.91
+  }
+ ]
+}

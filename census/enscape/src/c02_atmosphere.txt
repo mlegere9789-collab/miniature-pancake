@@ -1,0 +1,26 @@
+Time of Day|Visual Settings > Atmosphere|setting|Hour of the day driving sun and sky|Time of day|
+Date|Visual Settings > Atmosphere|setting|Calendar day used to place the sun|Date|
+Project Location|Visual Settings > Atmosphere|setting|Latitude and longitude taken from the host project|Geographic location|
+Sun Azimuth Offset|Visual Settings > Atmosphere|setting|Rotates the sun direction relative to the model north|Project north|U
+Sun Brightness|Visual Settings > Atmosphere|setting|Strength of direct sunlight|Sun brightness|
+Sun Size|Visual Settings > Atmosphere|setting|Apparent size of the sun disc and softness of shadows|Sun disc size|U
+Sky Brightness|Visual Settings > Atmosphere|setting|Strength of skylight|Sky brightness|
+Haze|Visual Settings > Atmosphere|setting|Amount of atmospheric turbidity softening distance|Haze|U
+Horizon Blending|Visual Settings > Atmosphere|setting|Blur between sky and ground at the horizon|Horizon blending|U
+Ground Colour|Visual Settings > Atmosphere|setting|Colour of the infinite ground plane beyond the model|Ground colour|U
+Show Ground|Visual Settings > Atmosphere|setting|Toggle the endless ground below the model|Horizon and ground visibility|U
+Custom Skybox|Visual Settings > Atmosphere|feature|Use a user image as the sky and light source|Environment image sky|
+Skybox Rotation|Visual Settings > Atmosphere|setting|Turns the custom sky image around the vertical axis|Environment image rotation|
+Skybox Brightness|Visual Settings > Atmosphere|setting|Scales the light coming from the custom sky image|Sky brightness|U
+Cloud Density|Visual Settings > Atmosphere|setting|How thick the clouds are|Cloud density|
+Cloud Variety|Visual Settings > Atmosphere|setting|Mix of cloud shapes from uniform to varied|Cloud variety|
+Cloud Altitude|Visual Settings > Atmosphere|setting|Height of the cloud layer|Cloud altitude|U
+Cloud Shadows|Visual Settings > Atmosphere|feature|Clouds darken the ground where they pass|Cloud shadows|U
+Fog Density|Visual Settings > Atmosphere|setting|How strongly mist hides distant objects|Fog density|
+Fog Height|Visual Settings > Atmosphere|setting|Vertical extent of the mist layer|Fog layer height|
+Fog Colour|Visual Settings > Atmosphere|setting|Tint of the mist|Fog colour|U
+Night Sky|Visual Settings > Atmosphere|feature|Stars and moon appear when the sun is below the horizon|Night sky|U
+Artificial Light Brightness|Visual Settings > Atmosphere|setting|Global multiplier for all artificial light sources||U
+Ambient Brightness|Visual Settings > Atmosphere|setting|Raises or lowers the fill light in shaded areas||U
+Sun Shadows|Visual Settings > Atmosphere|feature|The sun casts shadows into the scene|Sun shadows|
+Use Host Sun Settings|Visual Settings > Atmosphere|setting|Take date and time from the host sun settings|Sun position anchors|

@@ -1,0 +1,464 @@
+{"name": "Home page", "category": "Home and projects", "kind": "feature", "note": "landing view with recent projects and quick site creation"}
+{"name": "Hub switcher", "category": "Home and projects", "kind": "feature", "note": "switch between the hubs an account belongs to (uncertain)"}
+{"name": "Create project", "category": "Home and projects", "kind": "command", "note": "make a new project inside a hub"}
+{"name": "Project overview page", "category": "Home and projects", "kind": "feature", "note": "project landing page listing sites and shortcuts to the tools"}
+{"name": "Sites list", "category": "Home and projects", "kind": "feature", "note": "list of the sites in a project with thumbnails and dates"}
+{"name": "Rename site", "category": "Home and projects", "kind": "command", "note": "change the displayed name of a site"}
+{"name": "Delete site", "category": "Home and projects", "kind": "command", "note": "remove a site together with its proposals"}
+{"name": "Project members", "category": "Home and projects", "kind": "feature", "note": "invite people to a project and give each a role"}
+{"name": "Project roles", "category": "Home and projects", "kind": "setting", "note": "permission roles that decide who may view or edit"}
+{"name": "Project templates", "category": "Home and projects", "kind": "feature", "note": "preset folder structure applied when a project starts"}
+{"name": "Orbit", "category": "Navigation and view", "kind": "tool", "note": "rotate the camera about a pivot with the mouse"}
+{"name": "Pan", "category": "Navigation and view", "kind": "tool", "note": "slide the view sideways across the scene"}
+{"name": "Zoom", "category": "Navigation and view", "kind": "tool", "note": "move the camera closer or further with the wheel"}
+{"name": "Swivel", "category": "Navigation and view", "kind": "tool", "note": "look around from a fixed camera position"}
+{"name": "Zoom to selection", "category": "Navigation and view", "kind": "command", "note": "frame the selected element in the view"}
+{"name": "Top view", "category": "Navigation and view", "kind": "command", "note": "look straight down on the site"}
+{"name": "2D and 3D view toggle", "category": "Navigation and view", "kind": "feature", "note": "switch between a plan style view and the perspective scene"}
+{"name": "Camera projection", "category": "Navigation and view", "kind": "setting", "note": "choose perspective or orthographic projection (uncertain)"}
+{"name": "Quick access menu", "category": "Navigation and view", "kind": "feature", "note": "pop-up list of navigation help and shortcuts"}
+{"name": "Keyboard shortcuts", "category": "Navigation and view", "kind": "feature", "note": "hotkeys for tools, selection and navigation"}
+{"name": "Screenshot capture", "category": "Navigation and view", "kind": "command", "note": "save an image of the current 3D view (uncertain)"}
+{"name": "Saved views", "category": "Navigation and view", "kind": "feature", "note": "store and recall camera positions (uncertain)"}
+{"name": "Compass", "category": "Navigation and view", "kind": "feature", "note": "north indicator drawn in the scene (uncertain)"}
+{"name": "Satellite ground imagery", "category": "Scene and display", "kind": "setting", "note": "drape aerial imagery on the terrain (uncertain)"}
+{"name": "Ground texture overlay", "category": "Scene and display", "kind": "feature", "note": "extension supplied image draped over the terrain (uncertain)"}
+{"name": "Shadow display", "category": "Scene and display", "kind": "setting", "note": "switch cast shadows in the scene on or off"}
+{"name": "Date and time control", "category": "Scene and display", "kind": "setting", "note": "set the date and hour that drive sun and shadows"}
+{"name": "Terrain visibility", "category": "Scene and display", "kind": "setting", "note": "show or hide the terrain layer"}
+{"name": "Context visibility", "category": "Scene and display", "kind": "setting", "note": "show or hide surrounding context buildings"}
+{"name": "Layer visibility", "category": "Scene and display", "kind": "feature", "note": "eye toggles for the layers of a proposal"}
+{"name": "Colour by building function", "category": "Scene and display", "kind": "setting", "note": "tint buildings with the colour of their function"}
+{"name": "Element colour overrides", "category": "Scene and display", "kind": "feature", "note": "temporary tints applied to chosen elements by tools or extensions"}
+{"name": "Select tool", "category": "Selection and editing", "kind": "tool", "note": "click to pick elements in the scene"}
+{"name": "Multi-select", "category": "Selection and editing", "kind": "feature", "note": "add elements to the selection with a modifier key"}
+{"name": "Properties panel", "category": "Selection and editing", "kind": "feature", "note": "view and edit the attributes of the selected element"}
+{"name": "Rename element", "category": "Selection and editing", "kind": "command", "note": "give a drawn element a custom name"}
+{"name": "Move", "category": "Selection and editing", "kind": "tool", "note": "translate selected elements by handle or typed distance"}
+{"name": "Rotate", "category": "Selection and editing", "kind": "tool", "note": "turn selected elements about a vertical axis"}
+{"name": "Copy and paste", "category": "Selection and editing", "kind": "command", "note": "duplicate selected elements within or across proposals"}
+{"name": "Undo", "category": "Selection and editing", "kind": "command", "note": "reverse the last edit"}
+{"name": "Redo", "category": "Selection and editing", "kind": "command", "note": "reapply an undone edit"}
+{"name": "Delete element", "category": "Selection and editing", "kind": "command", "note": "remove the selected element from the proposal"}
+{"name": "Edit footprint corners", "category": "Selection and editing", "kind": "feature", "note": "drag the vertices of a footprint polygon"}
+{"name": "Typed dimension input", "category": "Drawing aids", "kind": "feature", "note": "type an exact length while drawing"}
+{"name": "Snapping", "category": "Drawing aids", "kind": "setting", "note": "snap the cursor to corners, edges and other elements"}
+{"name": "Create proposal", "category": "Proposals", "kind": "command", "note": "start a new design variant in the project"}
+{"name": "Duplicate proposal", "category": "Proposals", "kind": "command", "note": "copy a proposal as a starting point for a variant"}
+{"name": "Delete proposal", "category": "Proposals", "kind": "command", "note": "remove a proposal from the project"}
+{"name": "Switch proposal", "category": "Proposals", "kind": "command", "note": "change which proposal is shown in the scene"}
+{"name": "Rename proposal", "category": "Proposals", "kind": "command", "note": "change the name of a proposal"}
+{"name": "Base scene", "category": "Proposals", "kind": "feature", "note": "existing situation layer that all proposals sit on"}
+{"name": "Proposal comparison", "category": "Proposals", "kind": "feature", "note": "compare proposals on metrics and analysis results"}
+{"name": "Proposal version history", "category": "Proposals", "kind": "feature", "note": "restore earlier saved states of a proposal (uncertain)"}
+{"name": "Real-time co-editing", "category": "Collaboration", "kind": "feature", "note": "several people edit the same site at once with presence (uncertain)"}
+{"name": "Comment pins", "category": "Collaboration", "kind": "feature", "note": "pinned discussion threads placed in the 3D scene (uncertain)"}
+{"name": "Share link", "category": "Collaboration", "kind": "feature", "note": "view-only link to a proposal for outside reviewers (uncertain)"}
+{"name": "Presentation mode", "category": "Collaboration", "kind": "feature", "note": "clean full-screen view for presenting a proposal (uncertain)"}
+{"name": "Line building", "category": "Buildings", "kind": "tool", "note": "draw a building along a line with width and floor count"}
+{"name": "Line building width", "category": "Buildings", "kind": "setting", "note": "width of the volume extruded around the drawn line"}
+{"name": "Line building alignment", "category": "Buildings", "kind": "setting", "note": "whether the volume sits left, centred or right of the line"}
+{"name": "Section length", "category": "Buildings", "kind": "setting", "note": "split a line building into sections of chosen length"}
+{"name": "Basic structure", "category": "Buildings", "kind": "tool", "note": "simple extruded polygon volume used for early massing"}
+{"name": "House", "category": "Buildings", "kind": "tool", "note": "small detached house volume with preset size"}
+{"name": "Building function", "category": "Buildings", "kind": "setting", "note": "assign a use such as residential or office to a building"}
+{"name": "Number of floors", "category": "Buildings", "kind": "setting", "note": "storey count of a building"}
+{"name": "Floor height", "category": "Buildings", "kind": "setting", "note": "floor to floor height of a building"}
+{"name": "Building height", "category": "Buildings", "kind": "setting", "note": "total height derived from floors and floor height"}
+{"name": "Rename building", "category": "Buildings", "kind": "command", "note": "name a building for use in tables and reports"}
+{"name": "Building footprint tool", "category": "Building Design", "kind": "tool", "note": "draw the plan outline of a building in top or 3D view"}
+{"name": "Levels editor", "category": "Building Design", "kind": "editor", "note": "define levels and floor to floor heights of a building"}
+{"name": "Typical floors", "category": "Building Design", "kind": "feature", "note": "repeat one floor layout across a range of levels"}
+{"name": "Basement levels", "category": "Building Design", "kind": "feature", "note": "add levels below ground to a building"}
+{"name": "Level area report", "category": "Building Design", "kind": "feature", "note": "area per level shown while editing"}
+{"name": "Facade editing", "category": "Building Design", "kind": "tool", "note": "push, pull and reshape the facades of a building"}
+{"name": "Split facade", "category": "Building Design", "kind": "command", "note": "divide a facade with a drawn line or rectangle"}
+{"name": "Roof editing", "category": "Building Design", "kind": "tool", "note": "modify roof surfaces by dragging or typed offsets"}
+{"name": "Roof forms", "category": "Building Design", "kind": "feature", "note": "choose flat or pitched roof shapes (uncertain)"}
+{"name": "Dimension display", "category": "Building Design", "kind": "feature", "note": "automatic dimensions on selected edges, faces and facades"}
+{"name": "Driving dimensions", "category": "Building Design", "kind": "feature", "note": "edit a dimension value to move the geometry"}
+{"name": "Custom dimension", "category": "Building Design", "kind": "tool", "note": "add your own dimension between chosen points"}
+{"name": "Add window", "category": "Building Design", "kind": "tool", "note": "place windows on a facade"}
+{"name": "Add door", "category": "Building Design", "kind": "tool", "note": "place doors on a facade"}
+{"name": "Add balcony", "category": "Building Design", "kind": "tool", "note": "attach balconies to a facade"}
+{"name": "Add wall", "category": "Building Design", "kind": "tool", "note": "place wall elements on a facade"}
+{"name": "Window types", "category": "Building Design", "kind": "setting", "note": "typed window definitions that map to Revit families"}
+{"name": "Slab types", "category": "Building Design", "kind": "setting", "note": "typed floor slabs that map to Revit elements"}
+{"name": "Wall types", "category": "Building Design", "kind": "setting", "note": "typed walls that map to Revit elements"}
+{"name": "Floor plan editor", "category": "Building Design", "kind": "editor", "note": "edit interior layout of a level inside the massing"}
+{"name": "Core placement", "category": "Building Design", "kind": "tool", "note": "place vertical circulation cores in a floor plan"}
+{"name": "Stair placement", "category": "Building Design", "kind": "tool", "note": "add staircases to a floor plan"}
+{"name": "Corridor drawing", "category": "Building Design", "kind": "tool", "note": "draw corridors that connect units and cores"}
+{"name": "Egress sanity checks", "category": "Building Design", "kind": "feature", "note": "travel distance and width warnings for circulation"}
+{"name": "Apartment units", "category": "Building Design", "kind": "feature", "note": "divide floor plates into dwelling units with areas"}
+{"name": "Unit mix", "category": "Building Design", "kind": "feature", "note": "distribution of unit sizes per building or proposal"}
+{"name": "Area schedule", "category": "Building Design", "kind": "feature", "note": "table of areas and units generated from the model"}
+{"name": "Plan, elevation and perspective views", "category": "Building Design", "kind": "feature", "note": "linked views that update together while editing"}
+{"name": "Room autocomplete", "category": "Building Design", "kind": "feature", "note": "AI suggestions that finish room layouts from partial input"}
+{"name": "Open building in Building Design", "category": "Building Design", "kind": "command", "note": "switch a massing from site scene to detailed building editing (uncertain)"}
+{"name": "Window to wall ratio", "category": "Building Design", "kind": "setting", "note": "share of facade area that is glazed (uncertain)"}
+{"name": "Zone tool", "category": "Zones and areas", "kind": "tool", "note": "draw a polygon area with a land use type"}
+{"name": "Zone type", "category": "Zones and areas", "kind": "setting", "note": "category such as landscape, paving, water or parking"}
+{"name": "Landscape area", "category": "Zones and areas", "kind": "feature", "note": "planted or open ground zone"}
+{"name": "Paving area", "category": "Zones and areas", "kind": "feature", "note": "hard surface zone"}
+{"name": "Water area", "category": "Zones and areas", "kind": "feature", "note": "pond or watercourse zone"}
+{"name": "Parking area", "category": "Zones and areas", "kind": "feature", "note": "zone that carries parking spaces"}
+{"name": "Play area", "category": "Zones and areas", "kind": "feature", "note": "playground or recreation zone"}
+{"name": "Parking space count", "category": "Zones and areas", "kind": "setting", "note": "number of parking spaces attached to an element"}
+{"name": "Tree tool", "category": "Vegetation", "kind": "tool", "note": "place a single tree"}
+{"name": "Tree line", "category": "Vegetation", "kind": "tool", "note": "plant trees at spacing along a drawn line"}
+{"name": "Tree area", "category": "Vegetation", "kind": "tool", "note": "fill a polygon with trees"}
+{"name": "Tree species", "category": "Vegetation", "kind": "setting", "note": "species choice that sets height and crown size"}
+{"name": "Tree crown size", "category": "Vegetation", "kind": "setting", "note": "width of the crown used for shading and wind"}
+{"name": "Tree influence on analyses", "category": "Vegetation", "kind": "feature", "note": "trees shade and obstruct in sun, wind and microclimate runs"}
+{"name": "Road tool", "category": "Roads and rail", "kind": "tool", "note": "draw a road centreline with a width"}
+{"name": "Road width", "category": "Roads and rail", "kind": "setting", "note": "carriageway width of a road"}
+{"name": "Road traffic data", "category": "Roads and rail", "kind": "setting", "note": "vehicle volume and speed used by noise analysis"}
+{"name": "Rail line", "category": "Roads and rail", "kind": "feature", "note": "railway track with traffic used as noise source"}
+{"name": "Footpath", "category": "Roads and rail", "kind": "tool", "note": "narrow pedestrian way (uncertain)"}
+{"name": "Site limit", "category": "Limits and constraints", "kind": "tool", "note": "draw the plot boundary used for area figures"}
+{"name": "Building limit", "category": "Limits and constraints", "kind": "tool", "note": "area in which buildings may be placed"}
+{"name": "Height limit", "category": "Limits and constraints", "kind": "tool", "note": "maximum allowed height over a polygon"}
+{"name": "Constraint violation highlight", "category": "Limits and constraints", "kind": "feature", "note": "flag elements that break limits in the proposal"}
+{"name": "Coverage limit", "category": "Limits and constraints", "kind": "constraint", "note": "cap on share of site covered by buildings"}
+{"name": "Floor area ratio limit", "category": "Limits and constraints", "kind": "constraint", "note": "cap on total floor area relative to site area"}
+{"name": "Analysis area circle", "category": "Limits and constraints", "kind": "tool", "note": "movable circle that bounds where simulations run"}
+{"name": "Terrain layer", "category": "Terrain", "kind": "feature", "note": "height model forming the ground of the site"}
+{"name": "Terrain editing", "category": "Terrain", "kind": "tool", "note": "raise, lower or flatten parts of the ground"}
+{"name": "Terrain pad", "category": "Terrain", "kind": "tool", "note": "flat levelled platform with chosen elevation"}
+{"name": "Replace terrain", "category": "Terrain", "kind": "command", "note": "swap the terrain for an uploaded height model"}
+{"name": "Terrain elevation query", "category": "Terrain", "kind": "feature", "note": "read ground height at a point"}
+{"name": "Contour lines", "category": "Terrain", "kind": "setting", "note": "show elevation contours on the terrain (uncertain)"}
+{"name": "Slope map", "category": "Terrain", "kind": "feature", "note": "colour terrain by steepness (uncertain)"}
+{"name": "Cut and fill volumes", "category": "Terrain", "kind": "feature", "note": "earthwork volumes between original and edited ground (uncertain)"}
+{"name": "Starter pack", "category": "Context data", "kind": "feature", "note": "free building and road data pack ordered with a new site"}
+{"name": "Order data window", "category": "Context data", "kind": "feature", "note": "choose which context datasets to fetch for a site area"}
+{"name": "Data provider selection", "category": "Context data", "kind": "setting", "note": "pick the source per dataset type in the order window (uncertain)"}
+{"name": "Data coverage map", "category": "Context data", "kind": "feature", "note": "map showing which regions each provider covers"}
+{"name": "Context buildings", "category": "Context data", "kind": "feature", "note": "surrounding buildings shown as shadow casting volumes"}
+{"name": "Building height estimation", "category": "Context data", "kind": "feature", "note": "guess missing heights from level counts or defaults"}
+{"name": "Context roads", "category": "Context data", "kind": "feature", "note": "surrounding road network shown at the site"}
+{"name": "Context vegetation", "category": "Context data", "kind": "feature", "note": "trees and forest areas around the site (uncertain)"}
+{"name": "Context water", "category": "Context data", "kind": "feature", "note": "lakes, rivers and sea shown as ground areas (uncertain)"}
+{"name": "Context railways", "category": "Context data", "kind": "feature", "note": "rail lines near the site, usable as noise sources"}
+{"name": "Property boundaries", "category": "Context data", "kind": "feature", "note": "parcel outlines around and inside the site"}
+{"name": "Land use layer", "category": "Context data", "kind": "feature", "note": "zoning or land cover colouring of the ground (uncertain)"}
+{"name": "Higher resolution terrain", "category": "Context data", "kind": "feature", "note": "national height data ordered in place of the global model"}
+{"name": "Data Marketplace", "category": "Context data", "kind": "feature", "note": "catalogue where providers publish datasets for ordering"}
+{"name": "Context data attribution", "category": "Context data", "kind": "feature", "note": "source and licence shown for ordered datasets"}
+{"name": "Reorder context data", "category": "Context data", "kind": "command", "note": "fetch context again for an existing site (uncertain)"}
+{"name": "Extend site area", "category": "Context data", "kind": "command", "note": "enlarge the mapped area of an existing site (uncertain)"}
+{"name": "3D city mesh context", "category": "Context data", "kind": "feature", "note": "textured reality mesh as backdrop (uncertain)"}
+{"name": "IFC import", "category": "Import", "kind": "command", "note": "bring IFC building models into a proposal or as context"}
+{"name": "SketchUp import", "category": "Import", "kind": "command", "note": "bring SKP models into a proposal or as context"}
+{"name": "Rhino 3DM import", "category": "Import", "kind": "command", "note": "bring 3dm models into a proposal or as context"}
+{"name": "Revit link", "category": "Import", "kind": "feature", "note": "show a Revit model inside the site scene"}
+{"name": "GLB import", "category": "Import", "kind": "command", "note": "bring glTF binary models into the scene or library (uncertain)"}
+{"name": "OBJ import", "category": "Import", "kind": "command", "note": "bring Wavefront meshes into the scene (uncertain)"}
+{"name": "DWG import", "category": "Import", "kind": "command", "note": "read CAD linework as site geometry (uncertain)"}
+{"name": "GeoJSON import", "category": "Import", "kind": "command", "note": "load vector features with coordinates as layers"}
+{"name": "Shapefile import", "category": "Import", "kind": "command", "note": "load GIS shapefiles as layers"}
+{"name": "GeoTIFF import", "category": "Import", "kind": "command", "note": "load raster height or data grids"}
+{"name": "CityGML import", "category": "Import", "kind": "command", "note": "load city models as context"}
+{"name": "Imported mesh as element", "category": "Import", "kind": "feature", "note": "imported models become selectable and movable scene elements"}
+{"name": "OBJ export", "category": "Export", "kind": "command", "note": "write proposal geometry to Wavefront OBJ"}
+{"name": "IFC export", "category": "Export", "kind": "command", "note": "write buildings to an IFC file"}
+{"name": "Terrain OBJ export", "category": "Export", "kind": "command", "note": "write the terrain surface to OBJ"}
+{"name": "Send to Revit", "category": "Export", "kind": "command", "note": "hand a proposal to Revit as a geolocated model"}
+{"name": "Forma add-in for Revit", "category": "Export", "kind": "feature", "note": "Revit side add-in that pulls proposals and site context"}
+{"name": "glTF export", "category": "Export", "kind": "command", "note": "write the scene to glTF (uncertain)"}
+{"name": "DXF export", "category": "Export", "kind": "command", "note": "write plans to DXF (uncertain)"}
+{"name": "Area table export", "category": "Export", "kind": "command", "note": "export area and unit tables for spreadsheets"}
+{"name": "Analysis result export", "category": "Export", "kind": "command", "note": "export analysis grids and tables as data files"}
+{"name": "Image export", "category": "Export", "kind": "command", "note": "save scene or analysis views as pictures"}
+{"name": "BCF export", "category": "Export", "kind": "command", "note": "export issues as BCF packages"}
+{"name": "Library panel", "category": "Library", "kind": "feature", "note": "sidebar holding reusable 2D and 3D items"}
+{"name": "Add item to library", "category": "Library", "kind": "command", "note": "store a model or element for reuse"}
+{"name": "Drag library item into scene", "category": "Library", "kind": "feature", "note": "place stored models by dragging"}
+{"name": "Sun hours analysis", "category": "Analysis: sun", "kind": "feature", "note": "hours of direct sunlight on ground and surfaces"}
+{"name": "Sun hours on ground", "category": "Analysis: sun", "kind": "feature", "note": "direct sun hours at ground sample points"}
+{"name": "Sun hours on facades and roofs", "category": "Analysis: sun", "kind": "feature", "note": "direct sun hours per building surface cell"}
+{"name": "Sun analysis date range", "category": "Analysis: sun", "kind": "setting", "note": "single day, range or solstice and equinox dates"}
+{"name": "Sun analysis time window", "category": "Analysis: sun", "kind": "setting", "note": "limit sun study to daylight or chosen hours"}
+{"name": "Samples per hour", "category": "Analysis: sun", "kind": "setting", "note": "how many sun positions are tested each hour"}
+{"name": "Ground resolution", "category": "Analysis: sun", "kind": "setting", "note": "spacing between ground sample points"}
+{"name": "Sun hour thresholds", "category": "Analysis: sun", "kind": "setting", "note": "colour breaks for minimum hours of sun"}
+{"name": "Shadow study", "category": "Analysis: sun", "kind": "feature", "note": "shadow images or areas for chosen times of day"}
+{"name": "Daylight potential analysis", "category": "Analysis: daylight", "kind": "feature", "note": "daylight reaching facade points from the open sky"}
+{"name": "Vertical sky component", "category": "Analysis: daylight", "kind": "feature", "note": "share of visible sky seen from a point"}
+{"name": "Sky view factor", "category": "Analysis: daylight", "kind": "feature", "note": "openness of the sky above ground points"}
+{"name": "Daylight guidance levels", "category": "Analysis: daylight", "kind": "setting", "note": "selectable pass levels for daylight results"}
+{"name": "Daylight on windows", "category": "Analysis: daylight", "kind": "feature", "note": "daylight results at window positions"}
+{"name": "Wind analysis", "category": "Analysis: wind", "kind": "feature", "note": "pedestrian wind conditions around the proposal"}
+{"name": "Rapid wind analysis", "category": "Analysis: wind", "kind": "feature", "note": "instant wind result from a learned model"}
+{"name": "Detailed wind analysis", "category": "Analysis: wind", "kind": "feature", "note": "full simulation run for higher fidelity wind"}
+{"name": "Wind direction selection", "category": "Analysis: wind", "kind": "setting", "note": "choose individual wind directions or all"}
+{"name": "Wind rose", "category": "Analysis: wind", "kind": "feature", "note": "frequency of wind speed per direction for the site"}
+{"name": "Surface roughness", "category": "Analysis: wind", "kind": "setting", "note": "ground roughness used for the approach flow"}
+{"name": "Wind speed ratio", "category": "Analysis: wind", "kind": "feature", "note": "local speed relative to the reference wind"}
+{"name": "Lawson LDDC comfort scale", "category": "Analysis: wind", "kind": "setting", "note": "pedestrian comfort classes by exceeded speed and frequency"}
+{"name": "Lawson 2001 comfort scale", "category": "Analysis: wind", "kind": "setting", "note": "older Lawson comfort criteria set"}
+{"name": "Davenport comfort scale", "category": "Analysis: wind", "kind": "setting", "note": "comfort criteria after Davenport"}
+{"name": "NEN 8100 comfort scale", "category": "Analysis: wind", "kind": "setting", "note": "Dutch wind nuisance and danger criteria"}
+{"name": "CSTB comfort scale", "category": "Analysis: wind", "kind": "setting", "note": "French comfort criteria set"}
+{"name": "Wind at multiple heights", "category": "Analysis: wind", "kind": "feature", "note": "wind results above ground level such as terraces"}
+{"name": "Wind vectors", "category": "Analysis: wind", "kind": "feature", "note": "arrows or streamlines showing flow direction"}
+{"name": "Microclimate analysis", "category": "Analysis: microclimate", "kind": "feature", "note": "outdoor thermal comfort from sun, wind and weather"}
+{"name": "Universal thermal climate index", "category": "Analysis: microclimate", "kind": "feature", "note": "perceived temperature index used for thermal comfort"}
+{"name": "Thermal stress categories", "category": "Analysis: microclimate", "kind": "setting", "note": "classes from cold stress to heat stress"}
+{"name": "Microclimate season selection", "category": "Analysis: microclimate", "kind": "setting", "note": "choose season or hours for the comfort study"}
+{"name": "Rapid noise analysis", "category": "Analysis: noise", "kind": "feature", "note": "instant noise map from a learned model"}
+{"name": "Detailed noise analysis", "category": "Analysis: noise", "kind": "feature", "note": "propagation simulation with reflections and diffraction"}
+{"name": "Traffic noise sources", "category": "Analysis: noise", "kind": "setting", "note": "road and rail inputs that generate sound levels"}
+{"name": "Facade noise levels", "category": "Analysis: noise", "kind": "feature", "note": "sound level per building facade point"}
+{"name": "Noise limit values", "category": "Analysis: noise", "kind": "setting", "note": "day and night thresholds for colouring"}
+{"name": "Lden noise indicator", "category": "Analysis: noise", "kind": "setting", "note": "day evening night weighted level metric (uncertain)"}
+{"name": "Noise barriers", "category": "Analysis: noise", "kind": "feature", "note": "screens or walls that reduce noise propagation (uncertain)"}
+{"name": "Solar energy analysis", "category": "Analysis: solar", "kind": "feature", "note": "annual solar radiation on roofs and facades"}
+{"name": "Incident solar radiation", "category": "Analysis: solar", "kind": "feature", "note": "kilowatt hours per square metre over a year"}
+{"name": "Photovoltaic potential", "category": "Analysis: solar", "kind": "feature", "note": "estimated panel yield on chosen surfaces"}
+{"name": "PV system settings", "category": "Analysis: solar", "kind": "setting", "note": "panel efficiency and system loss inputs"}
+{"name": "Weather file selection", "category": "Analysis: weather", "kind": "setting", "note": "pick or upload typical year weather data"}
+{"name": "EPW weather file", "category": "Analysis: weather", "kind": "setting", "note": "energy plus weather file format accepted as input"}
+{"name": "Visual impact analysis", "category": "Analysis: views", "kind": "feature", "note": "how much of the proposal is visible from chosen points"}
+{"name": "Viewpoint placement", "category": "Analysis: views", "kind": "tool", "note": "place observer points for view analysis (uncertain)"}
+{"name": "View analysis", "category": "Analysis: views", "kind": "feature", "note": "what can be seen from selected points or facades"}
+{"name": "Cost analysis", "category": "Analysis: program", "kind": "feature", "note": "construction cost estimate from areas and unit rates"}
+{"name": "Parking analysis", "category": "Analysis: program", "kind": "feature", "note": "counts and areas of parking in the proposal"}
+{"name": "Slope analysis", "category": "Analysis: terrain", "kind": "feature", "note": "steepness result over terrain (uncertain)"}
+{"name": "Analysis overlay", "category": "Analysis display", "kind": "feature", "note": "coloured result drawn over the scene"}
+{"name": "Analysis legend", "category": "Analysis display", "kind": "feature", "note": "colour bar with range and units"}
+{"name": "Legend range adjustment", "category": "Analysis display", "kind": "setting", "note": "change minimum and maximum of the colour scale"}
+{"name": "Result opacity", "category": "Analysis display", "kind": "setting", "note": "control how transparent the overlay is"}
+{"name": "Result probe", "category": "Analysis display", "kind": "feature", "note": "hover to read the value at a point"}
+{"name": "Analysis status and progress", "category": "Analysis display", "kind": "feature", "note": "shows queued, running, done or failed analyses"}
+{"name": "Analysis refresh", "category": "Analysis display", "kind": "command", "note": "rerun an analysis after the proposal changed"}
+{"name": "Analysis history list", "category": "Analysis display", "kind": "feature", "note": "past analyses with type, status and time"}
+{"name": "Analysis detail view", "category": "Analysis display", "kind": "feature", "note": "enlarged view to adjust options and camera angle"}
+{"name": "Analysis screenshot", "category": "Analysis display", "kind": "command", "note": "annotated picture of an analysis result"}
+{"name": "Analysis comparison", "category": "Analysis display", "kind": "feature", "note": "compare results across proposals"}
+{"name": "Analysis on selection", "category": "Analysis scope", "kind": "setting", "note": "run analysis only for selected buildings or zones"}
+{"name": "Analysis context inclusion", "category": "Analysis scope", "kind": "setting", "note": "choose which context elements take part"}
+{"name": "Validity mask", "category": "Analysis scope", "kind": "feature", "note": "marks sample points that cannot be evaluated"}
+{"name": "Analysis method documentation", "category": "Analysis display", "kind": "feature", "note": "assumptions and data sources listed with results"}
+{"name": "Custom analysis extension", "category": "Analysis scope", "kind": "feature", "note": "user built analysis that draws results in the panel"}
+{"name": "Regulatory rule checks", "category": "Analysis scope", "kind": "feature", "note": "planning rule tests reported for a proposal"}
+{"name": "EN 17037 daylight guidance", "category": "Analysis: daylight", "kind": "setting", "note": "European daylight standard thresholds (uncertain)"}
+{"name": "Operational energy analysis", "category": "Energy and carbon", "kind": "feature", "note": "early estimate of yearly energy use per building"}
+{"name": "Energy use intensity", "category": "Energy and carbon", "kind": "feature", "note": "yearly energy per floor area shown per building"}
+{"name": "Energy inputs", "category": "Energy and carbon", "kind": "setting", "note": "glazing share, U-values, occupancy and systems for energy runs"}
+{"name": "Energy target standard", "category": "Energy and carbon", "kind": "setting", "note": "performance standard that energy results are compared with"}
+{"name": "Energy variant comparison", "category": "Energy and carbon", "kind": "feature", "note": "compare energy results between design variants"}
+{"name": "Operational carbon", "category": "Energy and carbon", "kind": "feature", "note": "carbon from energy use with grid factors"}
+{"name": "Grid carbon factor", "category": "Energy and carbon", "kind": "setting", "note": "emission factor of the regional electricity grid per year"}
+{"name": "Embodied carbon analysis", "category": "Energy and carbon", "kind": "feature", "note": "carbon of materials in the building from quantities"}
+{"name": "Total carbon", "category": "Energy and carbon", "kind": "feature", "note": "embodied plus operational carbon together"}
+{"name": "Life-cycle stage split", "category": "Energy and carbon", "kind": "feature", "note": "carbon reported per stage such as A1 to A3"}
+{"name": "Structural system choice", "category": "Energy and carbon", "kind": "setting", "note": "pick concrete, steel or timber frame for carbon runs (uncertain)"}
+{"name": "Material carbon database", "category": "Energy and carbon", "kind": "feature", "note": "emission factors for materials with regional values"}
+{"name": "Custom emission factors", "category": "Energy and carbon", "kind": "feature", "note": "user supplied factors added to the database"}
+{"name": "Carbon Insights dashboard", "category": "Energy and carbon", "kind": "feature", "note": "carbon by element, material and stage with hot spots"}
+{"name": "Carbon scenario comparison", "category": "Energy and carbon", "kind": "feature", "note": "compare design options over time against targets"}
+{"name": "Carbon report export", "category": "Energy and carbon", "kind": "command", "note": "compliance style carbon reports as PDF or CSV"}
+{"name": "Carbon benchmark targets", "category": "Energy and carbon", "kind": "setting", "note": "reference carbon budgets such as industry roadmaps (uncertain)"}
+{"name": "Area metrics", "category": "Program and area", "kind": "feature", "note": "table of floor area, coverage and counts for the proposal"}
+{"name": "Gross floor area by function", "category": "Program and area", "kind": "feature", "note": "floor area totals split by building use"}
+{"name": "Building coverage", "category": "Program and area", "kind": "feature", "note": "share of site covered by buildings"}
+{"name": "Site area", "category": "Program and area", "kind": "feature", "note": "plot area taken from the site limit"}
+{"name": "Floor area ratio", "category": "Program and area", "kind": "feature", "note": "total floor area divided by site area"}
+{"name": "Custom metrics", "category": "Program and area", "kind": "feature", "note": "user defined formulas shown in the area panel"}
+{"name": "Unit statistics", "category": "Program and area", "kind": "feature", "note": "apartment counts, sizes and mix with targets"}
+{"name": "Building function definitions", "category": "Program and area", "kind": "setting", "note": "named uses with colours used in all totals"}
+{"name": "Metric targets", "category": "Program and area", "kind": "setting", "note": "goal values shown beside computed figures (uncertain)"}
+{"name": "Proposal metrics table", "category": "Program and area", "kind": "feature", "note": "side by side figures for all proposals"}
+{"name": "Layout generation", "category": "Layout", "kind": "feature", "note": "automatic candidate building layouts from rules"}
+{"name": "Layout rules", "category": "Layout", "kind": "setting", "note": "building types, heights and spacing that drive generation"}
+{"name": "Layout ranking", "category": "Layout", "kind": "feature", "note": "order candidates by chosen metrics"}
+{"name": "Building Layout Explorer", "category": "Layout", "kind": "tool", "note": "generate unit and core layouts inside a building volume"}
+{"name": "Layout goals", "category": "Layout", "kind": "setting", "note": "targets such as unit mix, daylight or efficiency"}
+{"name": "Layout editing", "category": "Layout", "kind": "feature", "note": "adjust a generated layout by hand"}
+{"name": "Layout daylight scoring", "category": "Layout", "kind": "feature", "note": "rate options on daylight and views per unit"}
+{"name": "Apply layout to building", "category": "Layout", "kind": "command", "note": "write a chosen option back to the floors of a building"}
+{"name": "Street Design", "category": "Street design", "kind": "tool", "note": "parametric design of streets and intersections"}
+{"name": "Street cross section", "category": "Street design", "kind": "editor", "note": "lanes, medians and sidewalks across a street (uncertain)"}
+{"name": "Intersection generation", "category": "Street design", "kind": "feature", "note": "curb returns built where streets meet"}
+{"name": "Curb radius", "category": "Street design", "kind": "setting", "note": "corner radius at an intersection"}
+{"name": "Street standards checks", "category": "Street design", "kind": "feature", "note": "tests of widths, radii and sight distance against standards"}
+{"name": "Street hand-off to Civil 3D", "category": "Street design", "kind": "command", "note": "pass street geometry to Civil 3D"}
+{"name": "Streets in site model", "category": "Street design", "kind": "feature", "note": "designed streets feed noise and area figures"}
+{"name": "Lane types", "category": "Street design", "kind": "setting", "note": "vehicle, bicycle and parking lanes in a street (uncertain)"}
+{"name": "Board canvas", "category": "Forma Board", "kind": "feature", "note": "expandable shared canvas for design review"}
+{"name": "Boards list", "category": "Forma Board", "kind": "feature", "note": "home view of boards with filter, pin and archive"}
+{"name": "Create board", "category": "Forma Board", "kind": "command", "note": "new board from home, project or inside Board"}
+{"name": "Frame tool", "category": "Forma Board", "kind": "tool", "note": "container that groups canvas items and becomes a slide"}
+{"name": "Shape tool", "category": "Forma Board", "kind": "tool", "note": "draw basic shapes on the canvas"}
+{"name": "Pen tool", "category": "Forma Board", "kind": "tool", "note": "freehand drawing on the canvas"}
+{"name": "Sticky note", "category": "Forma Board", "kind": "tool", "note": "short coloured note card"}
+{"name": "Text box", "category": "Forma Board", "kind": "tool", "note": "free text on the canvas (uncertain)"}
+{"name": "Connector arrows", "category": "Forma Board", "kind": "tool", "note": "lines and arrows linking items (uncertain)"}
+{"name": "Image upload", "category": "Forma Board", "kind": "feature", "note": "place pictures on the canvas"}
+{"name": "Video embed", "category": "Forma Board", "kind": "feature", "note": "playable video from a link on the canvas"}
+{"name": "Analysis widget", "category": "Forma Board", "kind": "feature", "note": "analysis shown as snapshot or live synced item"}
+{"name": "Proposal widget", "category": "Forma Board", "kind": "feature", "note": "proposal view placed on a board"}
+{"name": "File widget", "category": "Forma Board", "kind": "feature", "note": "project file shown on the board with a version selector"}
+{"name": "Extract sheets", "category": "Forma Board", "kind": "command", "note": "pull PDF pages or Revit sheets onto the canvas"}
+{"name": "Metric cards", "category": "Forma Board", "kind": "feature", "note": "design metrics shown as cards and charts"}
+{"name": "Issue cards", "category": "Forma Board", "kind": "feature", "note": "project issues as cards or columns synced both ways"}
+{"name": "Board comments", "category": "Forma Board", "kind": "feature", "note": "threaded comments with mentions on board items"}
+{"name": "Slideshow", "category": "Forma Board", "kind": "feature", "note": "ordered frames shown full screen"}
+{"name": "Board PDF export", "category": "Forma Board", "kind": "command", "note": "print frames or whole board to PDF"}
+{"name": "AI rendering", "category": "Forma Board", "kind": "feature", "note": "picture generation from widget views"}
+{"name": "Board assistant", "category": "Forma Board", "kind": "feature", "note": "chat assistant that acts on the open board"}
+{"name": "Board roles", "category": "Forma Board", "kind": "setting", "note": "manager, editor and viewer access"}
+{"name": "Board templates", "category": "Forma Board", "kind": "feature", "note": "starter layouts for common reviews (uncertain)"}
+{"name": "Live cursors", "category": "Forma Board", "kind": "feature", "note": "see other members pointers on the canvas (uncertain)"}
+{"name": "Files tool", "category": "Data Management", "kind": "tool", "note": "browse and manage project documents in folders"}
+{"name": "Project folder structure", "category": "Data Management", "kind": "feature", "note": "hierarchy of folders that can come from a template"}
+{"name": "Upload files", "category": "Data Management", "kind": "command", "note": "add files or folders from a computer"}
+{"name": "File versions", "category": "Data Management", "kind": "feature", "note": "new version created when a same name file is uploaded"}
+{"name": "Set current version", "category": "Data Management", "kind": "command", "note": "promote an earlier version to be the latest"}
+{"name": "Download files", "category": "Data Management", "kind": "command", "note": "download selected files, also as a bundle"}
+{"name": "Move and copy files", "category": "Data Management", "kind": "command", "note": "relocate or duplicate files between folders"}
+{"name": "Copy file link", "category": "Data Management", "kind": "command", "note": "get a link that opens a file in the app"}
+{"name": "Recycle bin", "category": "Data Management", "kind": "feature", "note": "restore deleted files (uncertain)"}
+{"name": "Folder permissions", "category": "Data Management", "kind": "setting", "note": "per folder access levels for members, roles and companies"}
+{"name": "Permission levels", "category": "Data Management", "kind": "setting", "note": "graded rights from view only to full folder control"}
+{"name": "File activity log", "category": "Data Management", "kind": "feature", "note": "history of who did what to a file"}
+{"name": "Search files", "category": "Data Management", "kind": "feature", "note": "search by name, description, status and attributes"}
+{"name": "Saved searches", "category": "Data Management", "kind": "feature", "note": "stored search queries that can be shared"}
+{"name": "Custom attributes", "category": "Data Management", "kind": "feature", "note": "extra metadata fields on files"}
+{"name": "File naming standard", "category": "Data Management", "kind": "setting", "note": "name pattern built from attributes for chosen folders"}
+{"name": "Smart controls", "category": "Data Management", "kind": "feature", "note": "automatic file access rules from attribute values"}
+{"name": "File packages", "category": "Data Management", "kind": "feature", "note": "grouped file versions for milestones"}
+{"name": "Lock files", "category": "Data Management", "kind": "command", "note": "prevent others from changing or removing a file"}
+{"name": "Transmittals", "category": "Data Management", "kind": "feature", "note": "send selected files to recipients with tracking"}
+{"name": "Bridge", "category": "Data Management", "kind": "feature", "note": "keep copies of content in step across projects and hubs"}
+{"name": "Compare versions", "category": "Data Management", "kind": "tool", "note": "overlay or side by side comparison of file versions"}
+{"name": "Bulk upload tool", "category": "Data Management", "kind": "tool", "note": "desktop uploader for large folders with references kept"}
+{"name": "Desktop Connector", "category": "Data Management", "kind": "tool", "note": "sync project files to a local drive for design apps"}
+{"name": "Mobile app offline files", "category": "Data Management", "kind": "feature", "note": "download files for offline use and sync later"}
+{"name": "Public link sharing", "category": "Data Management", "kind": "feature", "note": "expiring links for people outside the project"}
+{"name": "Folder permission report", "category": "Data Management", "kind": "command", "note": "export permission levels of a folder tree"}
+{"name": "Region of storage", "category": "Data Management", "kind": "setting", "note": "choose the data region for project content"}
+{"name": "Issues", "category": "Data Management", "kind": "tool", "note": "track problems with type, assignee, due date and status"}
+{"name": "Issue pushpins", "category": "Data Management", "kind": "feature", "note": "issue marker placed on a sheet or model location"}
+{"name": "Issue types", "category": "Data Management", "kind": "setting", "note": "categories and subcategories for issues"}
+{"name": "Issue attachments", "category": "Data Management", "kind": "feature", "note": "photos and files added to an issue"}
+{"name": "Issue custom fields", "category": "Data Management", "kind": "setting", "note": "extra fields on issues (uncertain)"}
+{"name": "Reviews", "category": "Data Management", "kind": "tool", "note": "send documents through approval steps"}
+{"name": "Review workflows", "category": "Data Management", "kind": "setting", "note": "define the steps and reviewers of an approval"}
+{"name": "Review status", "category": "Data Management", "kind": "feature", "note": "approval state shown on a file"}
+{"name": "Sheets", "category": "Data Management", "kind": "tool", "note": "manage drawing sheets published from models"}
+{"name": "Sheet versions", "category": "Data Management", "kind": "feature", "note": "keep sheet revisions in sets"}
+{"name": "Markup tools", "category": "Data Management", "kind": "tool", "note": "draw notes and shapes on drawings and PDFs"}
+{"name": "Measure tool", "category": "Data Management", "kind": "tool", "note": "distance, area and angle measurement in the viewer"}
+{"name": "Model browser", "category": "Data Management", "kind": "feature", "note": "tree of model elements in the 3D viewer"}
+{"name": "Section plane", "category": "Data Management", "kind": "tool", "note": "cut through a 3D model in the viewer"}
+{"name": "Explode model", "category": "Data Management", "kind": "tool", "note": "spread out parts of a model in the viewer"}
+{"name": "Viewer properties panel", "category": "Data Management", "kind": "feature", "note": "element data shown in the file viewer"}
+{"name": "Project admin members", "category": "Data Management", "kind": "tool", "note": "add people, companies and roles to a project"}
+{"name": "Companies", "category": "Data Management", "kind": "setting", "note": "group members by firm for permissions"}
+{"name": "Bulk member import", "category": "Data Management", "kind": "command", "note": "add many members from a spreadsheet (uncertain)"}
+{"name": "Notifications", "category": "Data Management", "kind": "feature", "note": "alerts and email for uploads, issues and reviews"}
+{"name": "Publish Revit sheets", "category": "Data Management", "kind": "command", "note": "publish views and sheets from a cloud Revit model (uncertain)"}
+{"name": "Extension management page", "category": "Extensions", "kind": "feature", "note": "where extensions are registered and configured"}
+{"name": "Add extension dialog", "category": "Extensions", "kind": "feature", "note": "install an extension into a project from a list"}
+{"name": "Extension identifier", "category": "Extensions", "kind": "setting", "note": "unique id used to share and install an extension"}
+{"name": "Extension sharing", "category": "Extensions", "kind": "feature", "note": "share by id with chosen projects or everyone"}
+{"name": "Extension project allow list", "category": "Extensions", "kind": "setting", "note": "restrict an extension to listed projects"}
+{"name": "Extension store listing", "category": "Extensions", "kind": "feature", "note": "publish a reviewed extension in the app store"}
+{"name": "Extension design guidelines", "category": "Extensions", "kind": "feature", "note": "rules a panel extension must follow before listing"}
+{"name": "Extension configuration file", "category": "Extensions", "kind": "setting", "note": "YAML description of buttons, views and endpoints"}
+{"name": "Extension button", "category": "Extensions", "kind": "setting", "note": "toolbar entry that opens an embedded view"}
+{"name": "Floating panel", "category": "Extensions", "kind": "feature", "note": "movable window hosting an extension page"}
+{"name": "Left menu panel", "category": "Extensions", "kind": "feature", "note": "extension page docked in the left sidebar"}
+{"name": "Right menu analysis panel", "category": "Extensions", "kind": "feature", "note": "extension page docked in the analysis side"}
+{"name": "Preferred panel size", "category": "Extensions", "kind": "setting", "note": "width and height an extension asks for"}
+{"name": "Extension endpoint", "category": "Extensions", "kind": "setting", "note": "server route the host calls on behalf of the embedded view"}
+{"name": "Endpoint secret", "category": "Extensions", "kind": "setting", "note": "shared secret header proving a call came from the host"}
+{"name": "Extension script", "category": "Extensions", "kind": "feature", "note": "script run by the platform for generators"}
+{"name": "Extension service account", "category": "Extensions", "kind": "feature", "note": "backend identity with client credentials access"}
+{"name": "Extension storage", "category": "Extensions", "kind": "feature", "note": "per extension object storage"}
+{"name": "Local extension development", "category": "Extensions", "kind": "feature", "note": "run an extension page from a local server (uncertain)"}
+{"name": "Embedded view SDK", "category": "Extensions", "kind": "component", "note": "npm package that lets a web page talk to the host"}
+{"name": "SDK auto entry point", "category": "Extensions", "kind": "component", "note": "import path that wires the SDK automatically"}
+{"name": "Authentication module", "category": "SDK", "kind": "component", "note": "sign-in helper returning access tokens for embedded views"}
+{"name": "Token acquire overlay", "category": "SDK", "kind": "command", "note": "pop-up sign-in that returns an access token"}
+{"name": "Auth configure", "category": "SDK", "kind": "command", "note": "set client id, callback and scopes for sign-in"}
+{"name": "Project module", "category": "SDK", "kind": "component", "note": "read project name, country, SRID, reference point and time zone"}
+{"name": "Project id lookup", "category": "SDK", "kind": "command", "note": "get the id of the open project"}
+{"name": "Region lookup", "category": "SDK", "kind": "command", "note": "get the data region of the open project (uncertain)"}
+{"name": "Proposal module", "category": "SDK", "kind": "component", "note": "list, create, duplicate, delete and watch proposals"}
+{"name": "Proposal root urn", "category": "SDK", "kind": "command", "note": "get the identifier of the root element of the proposal"}
+{"name": "Elements module", "category": "SDK", "kind": "component", "note": "read and create elements by path or identifier"}
+{"name": "Element world transform", "category": "SDK", "kind": "command", "note": "get the placement matrix of an element"}
+{"name": "Element batch operations", "category": "SDK", "kind": "command", "note": "apply several element changes in sequence"}
+{"name": "Floor stack creation", "category": "SDK", "kind": "command", "note": "build a floor stack from floor polygons and heights"}
+{"name": "Geometry module", "category": "SDK", "kind": "component", "note": "read paths, footprints and triangles of proposal elements"}
+{"name": "Triangle mesh read", "category": "SDK", "kind": "command", "note": "read the mesh triangles of an element"}
+{"name": "Footprint read", "category": "SDK", "kind": "command", "note": "read the plan polygon of an element"}
+{"name": "Render module", "category": "SDK", "kind": "component", "note": "draw temporary overlays in the scene"}
+{"name": "Mesh overlay", "category": "SDK", "kind": "command", "note": "add a temporary triangle mesh to the scene"}
+{"name": "GLB overlay", "category": "SDK", "kind": "command", "note": "add a temporary GLB model to the scene"}
+{"name": "GeoJSON overlay", "category": "SDK", "kind": "command", "note": "add temporary GeoJSON shapes to the scene"}
+{"name": "Element colouring", "category": "SDK", "kind": "command", "note": "tint chosen elements without editing them"}
+{"name": "Hide elements", "category": "SDK", "kind": "command", "note": "temporarily hide chosen elements"}
+{"name": "Colorbar module", "category": "SDK", "kind": "component", "note": "add a colour legend to the scene"}
+{"name": "Selection module", "category": "SDK", "kind": "component", "note": "read and watch the current selection"}
+{"name": "Camera module", "category": "SDK", "kind": "component", "note": "read, move and capture the camera"}
+{"name": "Sun module", "category": "SDK", "kind": "component", "note": "read or set the scene date"}
+{"name": "Terrain module", "category": "SDK", "kind": "component", "note": "bounding box, elevation and pads of the terrain"}
+{"name": "Ground texture module", "category": "SDK", "kind": "component", "note": "paint images onto the terrain (uncertain)"}
+{"name": "Analysis module", "category": "SDK", "kind": "component", "note": "start sun and noise runs and read ground grids"}
+{"name": "Predictive analysis module", "category": "SDK", "kind": "component", "note": "instant wind prediction from rasters"}
+{"name": "Area metrics module", "category": "SDK", "kind": "component", "note": "compute area, unit and parking figures"}
+{"name": "Design tool module", "category": "SDK", "kind": "component", "note": "read what the user draws and editing events"}
+{"name": "Library module", "category": "SDK", "kind": "component", "note": "read and write the shared library of items"}
+{"name": "Integrate module", "category": "SDK", "kind": "component", "note": "create elements in the project store"}
+{"name": "Geodata module", "category": "SDK", "kind": "component", "note": "upload GeoJSON layers with a reference system"}
+{"name": "Settings module", "category": "SDK", "kind": "component", "note": "read project settings such as building functions"}
+{"name": "Generators module", "category": "SDK", "kind": "component", "note": "register parametric generators with a schema"}
+{"name": "Unified data model module", "category": "SDK", "kind": "component", "note": "switch and watch data models (uncertain)"}
+{"name": "Open floating panel", "category": "SDK", "kind": "command", "note": "open a floating panel from inside an embedded view (uncertain)"}
+{"name": "Integrate API", "category": "HTTP API", "kind": "component", "note": "HTTP service to create and update elements"}
+{"name": "Batch ingest", "category": "HTTP API", "kind": "command", "note": "send many elements in one request"}
+{"name": "Signed upload link", "category": "HTTP API", "kind": "command", "note": "obtain a link for uploading large payloads"}
+{"name": "Element revision urn", "category": "HTTP API", "kind": "feature", "note": "immutable id of one revision of an element"}
+{"name": "FormaElement", "category": "HTTP API", "kind": "component", "note": "typed element with properties, children and representations"}
+{"name": "Element representations", "category": "HTTP API", "kind": "feature", "note": "geometry forms attached to an element such as mesh or footprint"}
+{"name": "Virtual elements", "category": "HTTP API", "kind": "feature", "note": "elements marked to be ignored by analyses"}
+{"name": "Element category", "category": "HTTP API", "kind": "setting", "note": "class label such as building or vegetation on an element"}
+{"name": "Analysis figures", "category": "HTTP API", "kind": "feature", "note": "numbers on an element that feed area metrics"}
+{"name": "Three-legged authorisation", "category": "HTTP API", "kind": "feature", "note": "user token via code flow with PKCE"}
+{"name": "Two-legged authorisation", "category": "HTTP API", "kind": "feature", "note": "service token via client credentials"}
+{"name": "OpenAPI specification", "category": "HTTP API", "kind": "feature", "note": "published machine readable description of the HTTP services"}
+{"name": "Data Exchange GraphQL API", "category": "Integrations", "kind": "component", "note": "query and edit exchanges through a GraphQL service"}
+{"name": "Data Exchange SDK", "category": "Integrations", "kind": "component", "note": "dotnet library for reading and writing exchanges"}
+{"name": "Exchange container", "category": "Integrations", "kind": "component", "note": "holder of exchanges inside a project"}
+{"name": "Exchange revision", "category": "Integrations", "kind": "feature", "note": "numbered version of an exchange"}
+{"name": "Exchange subset", "category": "Integrations", "kind": "feature", "note": "share only selected elements of a source model"}
+{"name": "Revit connector", "category": "Integrations", "kind": "feature", "note": "publish and read exchanges from Revit"}
+{"name": "Rhino connector", "category": "Integrations", "kind": "feature", "note": "publish and read exchanges from Rhino"}
+{"name": "Grasshopper connector", "category": "Integrations", "kind": "feature", "note": "exchange data from Grasshopper definitions"}
+{"name": "Inventor connector", "category": "Integrations", "kind": "feature", "note": "exchange data from Inventor"}
+{"name": "Dynamo connector", "category": "Integrations", "kind": "feature", "note": "exchange data from Dynamo graphs"}
+{"name": "Power Automate connector", "category": "Integrations", "kind": "feature", "note": "use exchanges in Power Automate flows"}
+{"name": "Excel connector", "category": "Integrations", "kind": "feature", "note": "exchange tabular data with Excel (uncertain)"}
+{"name": "IFC cloud connector", "category": "Integrations", "kind": "feature", "note": "create exchanges from IFC files in the cloud"}
+{"name": "Datasets", "category": "Integrations", "kind": "feature", "note": "granular data such as properties or analysis results kept as files"}
+{"name": "Connected Clients", "category": "Integrations", "kind": "feature", "note": "desktop apps such as Revit exchange project data with the cloud"}
+{"name": "Autodesk Assistant", "category": "AI", "kind": "feature", "note": "in-product chat helper for project tasks"}
+{"name": "Assistant MCP tools", "category": "AI", "kind": "feature", "note": "tool calls the assistant uses to manage projects and members"}
+{"name": "Create site", "category": "Home and projects", "kind": "command", "note": "start a geolocated site from an address search and map area"}
+{"name": "Address search", "category": "Home and projects", "kind": "feature", "note": "find a site location by address, city or coordinates"}
+{"name": "Map area selection", "category": "Home and projects", "kind": "feature", "note": "adjust the rectangular area of the site on the map"}
+{"name": "Project units", "category": "Project settings", "kind": "setting", "note": "choose metric or imperial display units"}
+{"name": "Project time zone", "category": "Project settings", "kind": "setting", "note": "time zone used for sun and weather timing"}
+{"name": "Site reference point", "category": "Project settings", "kind": "setting", "note": "geographic origin that places the model on the globe"}
+{"name": "Spatial reference identifier", "category": "Project settings", "kind": "setting", "note": "coordinate system code of the project"}
+{"name": "Measure distance", "category": "Navigation and view", "kind": "tool", "note": "read distances between points in the scene (uncertain)"}
+{"name": "Hub region", "category": "Project settings", "kind": "setting", "note": "data region in which a hub stores content"}
+{"name": "Edit building from context", "category": "Selection and editing", "kind": "feature", "note": "turn an existing context building into an editable proposal element (uncertain)"}
+{"name": "Remove context building", "category": "Selection and editing", "kind": "command", "note": "take an existing building out of the proposal scene"}
+{"name": "Reference wind speed", "category": "Analysis: wind", "kind": "setting", "note": "speed at a reference height used to scale results (uncertain)"}
+{"name": "Sun path diagram", "category": "Analysis: sun", "kind": "feature", "note": "sky chart of sun tracks over the year (uncertain)"}

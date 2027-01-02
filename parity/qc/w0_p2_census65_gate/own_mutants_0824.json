@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 37,
+"original": "MkSwitch(\"phase.demolish_mode\", false),",
+"mutated": "MkSwitch(\"phase.demolish_mode\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 37,
+"original": "MkSwitch(\"phase.demolish_mode\", false),",
+"mutated": "MkSwitch(\"phase.demolish_modex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

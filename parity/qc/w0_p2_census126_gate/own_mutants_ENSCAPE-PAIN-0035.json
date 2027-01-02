@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 42,
+"original": "MkSwitch(\"wind.animate_imported_plants\", true),",
+"mutated": "MkSwitch(\"wind.animate_imported_plants\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 42,
+"original": "MkSwitch(\"wind.animate_imported_plants\", true),",
+"mutated": "MkSwitch(\"wind.animate_imported_plantsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

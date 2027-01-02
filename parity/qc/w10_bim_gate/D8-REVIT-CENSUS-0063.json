@@ -1,0 +1,168 @@
+{
+ "row": "D8-REVIT-CENSUS-0063",
+ "tests": [
+  "extra::Sq10BimEdgeThatDefinesSlope"
+ ],
+ "group_tests": [
+  "extra::Sq10MepFlowRateVelocityDiameter",
+  "extra::Sq10BimEdgeThatDefinesSlope",
+  "extra::Sq10BimBoundaryLineSlopeFromArrowAndParallelLines",
+  "extra::Sq10BimRoomLimitOffsets",
+  "extra::Sq10MepRoundDuctSizing"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim3_calc.h"
+ ],
+ "group": "bim3_group",
+ "evidence": "final run",
+ "commit": "ef5c1d1f6dc7668beccdb86e829c8de05fdacb10",
+ "seed": "1",
+ "max": 60,
+ "executed_line_count": 69,
+ "mutants_tried": 60,
+ "killed": 46,
+ "survived": 14,
+ "compile_failed": 0,
+ "kill_rate": 0.7667,
+ "first_run": {
+  "tried": 60,
+  "killed": 46,
+  "kill_rate": 0.7667
+ },
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 55,
+   "function": "dino8::kernel::bim3::SlopeFromParallelLines(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  if (la < 1e-12 || lb < 1e-12) return false;",
+   "mutated": "  if (la < 1e-9 || lb < 1e-12) return false;",
+   "operator": "literal-tolerance",
+   "reason": "tolerance flip of the zero-length threshold from 1e-12 to 1e-9, beyond what the row claims (a line of no length)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 70,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  const double s = side >= 0 ? 1.0 : -1.0;",
+   "mutated": "  const double s = side >= 1 ? 1.0 : -1.0;",
+   "operator": "literal-int",
+   "reason": "equivalent for the specified inputs: the option side is +1 or -1, side 0 is not specified"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 71,
+   "function": "dino8::kernel::bim3::SlopeFromDefiningLine(dino8::kernel::bim3::P2, dino8::kernel::bim3::P2, double, double, int, dino8::kernel::bim3::SlopePlane&)",
+   "original": "  out = SlopePlane{a0.x, a0.y, z_line, -ay / la * s, ax / la * s, slope};",
+   "mutated": "  out = SlopePlane{a0.x, a0.y, z_line, -ay / la / s, ax / la * s, slope};",
+   "operator": "arith",
+   "reason": "equivalent: s is +1 or -1, so dividing by s equals multiplying by s"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 454,
+   "function": "dino8::kernel::bim3::RoomVolume(double, dino8::kernel::bim3::RoomLimits const&)",
+   "original": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() > 0 ? area * l.Height() : 0.0; }",
+   "mutated": "inline double RoomVolume(double area, const RoomLimits& l) { return l.Height() >= 0 ? area * l.Height() : 0.0; }",
+   "operator": "relational",
+   "reason": "equivalent: a height of exactly 0 gives the volume area x 0 = 0 either way"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 540,
+   "function": "dino8::kernel::bim3::DarcyFriction(double, double)",
+   "original": "  double x = 1.0 / std::sqrt(0.02); // 1/sqrt(f)",
+   "mutated": "  double x = 1.0 / std::sqrt(0.04); // 1/sqrt(f)",
+   "operator": "literal-float",
+   "reason": "equivalent: another starting value of the Colebrook fixed-point iteration converges to the same friction factor"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 541,
+   "function": "dino8::kernel::bim3::DarcyFriction(double, double)",
+   "original": "  for (int i = 0; i < 200; ++i) {",
+   "mutated": "  for (int i = 0; i < 201; ++i) {",
+   "operator": "literal-int",
+   "reason": "equivalent: 201 against 200 iterations, the iteration converges after a dozen"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 543,
+   "function": "dino8::kernel::bim3::DarcyFriction(double, double)",
+   "original": "    if (std::fabs(nx - x) < 1e-13) {",
+   "mutated": "    if (std::fabs(nx - x) < 1e-10) {",
+   "operator": "literal-tolerance",
+   "reason": "tolerance flip of the Colebrook convergence test from 1e-13 to 1e-10, below the 1e-6 the row pins"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 545,
+   "function": "dino8::kernel::bim3::DarcyFriction(double, double)",
+   "original": "      break;",
+   "mutated": "      continue;",
+   "operator": "break-continue",
+   "reason": "equivalent: continuing the converged iteration instead of leaving it gives the same value"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 544,
+   "function": "dino8::kernel::bim3::DarcyFriction(double, double)",
+   "original": "      x = nx;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "reason": "equivalent: the last update is below the convergence test, the friction factor agrees to 1e-13"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 568,
+   "function": "dino8::kernel::bim3::SizeRoundDuctEqualFriction(double, double, dino8::kernel::bim3::Fluid const&, double, std::vector<double, std::allocator<double> > const&)",
+   "original": "  if (FrictionGradient(q, hi, fl, roughness) > target) return r;",
+   "mutated": "  if (FrictionGradient(q, hi, fl, roughness) >= target) return r;",
+   "operator": "relational",
+   "reason": "equivalent: a friction exactly equal to the target at 5 m does not occur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 567,
+   "function": "dino8::kernel::bim3::SizeRoundDuctEqualFriction(double, double, dino8::kernel::bim3::Fluid const&, double, std::vector<double, std::allocator<double> > const&)",
+   "original": "  double lo = 0.01, hi = 5.0;",
+   "mutated": "  double lo = 0.01, hi = 10.0;",
+   "operator": "literal-float",
+   "reason": "equivalent: a larger upper bound of the bisection does not change the diameter it converges to"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 569,
+   "function": "dino8::kernel::bim3::SizeRoundDuctEqualFriction(double, double, dino8::kernel::bim3::Fluid const&, double, std::vector<double, std::allocator<double> > const&)",
+   "original": "  for (int i = 0; i < 200; ++i) {",
+   "mutated": "  for (int i = 0; i < 201; ++i) {",
+   "operator": "literal-int",
+   "reason": "equivalent: 201 against 200 bisection steps, the interval is already at machine precision"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 571,
+   "function": "dino8::kernel::bim3::SizeRoundDuctEqualFriction(double, double, dino8::kernel::bim3::Fluid const&, double, std::vector<double, std::allocator<double> > const&)",
+   "original": "    (FrictionGradient(q, mid, fl, roughness) > target ? lo : hi) = mid;",
+   "mutated": "    (FrictionGradient(q, mid, fl, roughness) >= target ? lo : hi) = mid;",
+   "operator": "relational",
+   "reason": "equivalent: a friction exactly equal to the target at a bisection midpoint does not occur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "line": 576,
+   "function": "dino8::kernel::bim3::SizeRoundDuctEqualFriction(double, double, dino8::kernel::bim3::Fluid const&, double, std::vector<double, std::allocator<double> > const&)",
+   "original": "  if (r.selected == 0) return r;",
+   "mutated": "  if (r.selected == 0) return {};",
+   "operator": "return-default",
+   "reason": "equivalent: an empty braced return is the default-constructed refused result, the same value"
+  }
+ ],
+ "reapplied": [],
+ "own_mutants": {
+  "n": 4,
+  "killed": 3,
+  "survivors": [
+   "side 0 treated as right (unspecified input)"
+  ]
+ }
+}

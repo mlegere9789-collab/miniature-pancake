@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 62,
+"original": "MkSwitch(\"options.keep_layout_paper_size\", true),",
+"mutated": "MkSwitch(\"options.keep_layout_paper_size\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 62,
+"original": "MkSwitch(\"options.keep_layout_paper_size\", true),",
+"mutated": "MkSwitch(\"options.keep_layout_paper_sizex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

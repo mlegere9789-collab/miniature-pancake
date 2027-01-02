@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 55,
+"original": "ms::MkWhole(\"drawing.scale_denominator\", 100, 1, 100000),",
+"mutated": "ms::MkWhole(\"drawing.scale_denominator\", 101, 1, 100000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 55,
+"original": "ms::MkWhole(\"drawing.scale_denominator\", 100, 1, 100000),",
+"mutated": "ms::MkWhole(\"drawing.scale_denominatorx\", 100, 1, 100000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 55,
+"original": "ms::MkWhole(\"drawing.scale_denominator\", 100, 1, 100000),",
+"mutated": "ms::MkWhole(\"drawing.scale_denominator\", 100, 2, 100000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 55,
+"original": "ms::MkWhole(\"drawing.scale_denominator\", 100, 1, 100000),",
+"mutated": "ms::MkWhole(\"drawing.scale_denominator\", 100, 0, 100000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 55,
+"original": "ms::MkWhole(\"drawing.scale_denominator\", 100, 1, 100000),",
+"mutated": "ms::MkWhole(\"drawing.scale_denominator\", 100, 1, 100001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 55,
+"original": "ms::MkWhole(\"drawing.scale_denominator\", 100, 1, 100000),",
+"mutated": "ms::MkWhole(\"drawing.scale_denominator\", 100, 1, 99999),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false && v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "whole number overflow guard neutralised"
+}
+]

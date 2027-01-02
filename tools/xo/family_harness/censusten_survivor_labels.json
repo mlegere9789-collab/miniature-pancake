@@ -1,0 +1,56 @@
+[
+ {
+  "gate": "core",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "line": 113,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "outside the claim",
+  "reason": "Sqrt of a negative number: the row is narrowed to zero and positive inputs and lists the negative case in its remainder row"
+ },
+ {
+  "gate": "core",
+  "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+  "line": 113,
+  "operator": "relational",
+  "mutation": ">= -> >",
+  "label": "outside the claim",
+  "reason": "the two forms differ only at an input of negative zero (sqrt gives -0, the else branch +0); the tables compare numbers, which cannot tell the sign of a zero, and the row names the sign of a zero result in its remainder"
+ },
+ {
+  "gate": "rows",
+  "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+  "line": 61,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "Factorial: the loop then multiplies the running product by 1 once more, which leaves a double unchanged exactly"
+ },
+ {
+  "gate": "rows2",
+  "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+  "line": 35,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "AddUnary: the initial value of out is never read, because the function pointer assigns it before every return of true and the result is only output after true (every caller in the file does so)"
+ },
+ {
+  "gate": "vector",
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "line": 88,
+  "operator": "bool-literal",
+  "mutation": "true -> false",
+  "label": "outside the claim",
+  "reason": "the last argument of the Unitize port is its 'optional' mark, which only changes how the interface marks the port; the row's remainder names it"
+ },
+ {
+  "gate": "vector",
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "line": 93,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "outside the claim",
+  "reason": "the fallback of the Unitize read, used only when the connected value is not a boolean; the rows feed booleans or nothing, and the remainder names a non-boolean Unitize input"
+ }
+]

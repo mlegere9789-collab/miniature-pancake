@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 72,
+"original": "ms::MkWhole(\"request.release_link_days\", 30, 1, 365),",
+"mutated": "ms::MkWhole(\"request.release_link_days\", 31, 1, 365),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 72,
+"original": "ms::MkWhole(\"request.release_link_days\", 30, 1, 365),",
+"mutated": "ms::MkWhole(\"request.release_link_daysx\", 30, 1, 365),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 72,
+"original": "ms::MkWhole(\"request.release_link_days\", 30, 1, 365),",
+"mutated": "ms::MkWhole(\"request.release_link_days\", 30, 2, 365),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 72,
+"original": "ms::MkWhole(\"request.release_link_days\", 30, 1, 365),",
+"mutated": "ms::MkWhole(\"request.release_link_days\", 30, 0, 365),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 72,
+"original": "ms::MkWhole(\"request.release_link_days\", 30, 1, 365),",
+"mutated": "ms::MkWhole(\"request.release_link_days\", 30, 1, 366),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 72,
+"original": "ms::MkWhole(\"request.release_link_days\", 30, 1, 365),",
+"mutated": "ms::MkWhole(\"request.release_link_days\", 30, 1, 364),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

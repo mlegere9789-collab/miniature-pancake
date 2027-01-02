@@ -1,0 +1,351 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0327FileRename",
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany",
+  "extra::Sq22R2FileRenameTakesExactlyTwoArgumentsAndTouchesNothingOtherwise"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:3025-3035"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "f331eac008a16a1a89146c9d4a448a9b9ea659b9",
+ "seed": "2",
+ "executed_line_count": 8,
+ "candidate_mutants": 17,
+ "baseline": {
+  "extra::Sq8ScriptLisp0327FileRename": {
+   "seconds": 0.02,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0327FileRename"
+   ]
+  },
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany": {
+   "seconds": 0.03,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+   ]
+  },
+  "extra::Sq22R2FileRenameTakesExactlyTwoArgumentsAndTouchesNothingOtherwise": {
+   "seconds": 0.02,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileRenameTakesExactlyTwoArgumentsAndTouchesNothingOtherwise"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3026,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-file-rename\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vl-file-rename\", a, 2, 1);",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got error: too many arguments to vl-file-rename]",
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3026,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-file-rename\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vl-file-rename\", a, 2, -2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP arity: (vl-file-rename \"x\" \"x\" \"x\") is the error 'too many arguments' [got nil (type 0)]",
+   "killed_by": "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3029,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+   "mutated": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3029,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+   "mutated": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[2]));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got error: bad argument type: stringp: nil in vl-file-rename]",
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3030,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+   "mutated": "      if (!fs::exists(from, ec) && fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"c.txt\" \"b.txt\") -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3030,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+   "mutated": "      if (fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3031,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      fs::rename(from, to, ec);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327: the old name is gone and the new name holds the content",
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3032,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3032:15: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3032,
+   "operator": "negation",
+   "desc": "remove !",
+   "mutated": "      return Bool(ec);",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3032:19: error: cannot convert \u2018std::error_code\u2019 to \u2018bool\u2019"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 2
+  }
+ },
+ "seconds": {
+  "wall_total": 418.8,
+  "per_mutant_wall": 46.5,
+  "per_mutant_worker_mean": 46.5,
+  "build_mean": 46.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3026,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "      NeedArgs(\"vl-file-rename\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vl-file-rename\", a, 2, 1);",
+   "build_seconds": 49.92,
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got error: too many arguments to vl-file-rename]",
+   "test_seconds": 0.02,
+   "seconds": 49.98
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3026,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      NeedArgs(\"vl-file-rename\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vl-file-rename\", a, 2, -2);",
+   "build_seconds": 57.98,
+   "killed_by": "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP arity: (vl-file-rename \"x\" \"x\" \"x\") is the error 'too many arguments' [got nil (type 0)]",
+   "test_seconds": 0.05,
+   "seconds": 58.07
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3029,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+   "mutated": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+   "build_seconds": 55.77,
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 55.82
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3029,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+   "mutated": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[2]));",
+   "build_seconds": 54.38,
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got error: bad argument type: stringp: nil in vl-file-rename]",
+   "test_seconds": 0.03,
+   "seconds": 54.45
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3030,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+   "mutated": "      if (!fs::exists(from, ec) && fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+   "build_seconds": 48.8,
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"c.txt\" \"b.txt\") -> nil   [got T (type 1)]",
+   "test_seconds": 0.03,
+   "seconds": 48.89
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3030,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+   "mutated": "      if (fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+   "build_seconds": 65.58,
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 65.64
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3031,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      fs::rename(from, to, ec);",
+   "mutated": "      ;",
+   "build_seconds": 64.64,
+   "killed_by": "extra::Sq8ScriptLisp0327FileRename",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0327: the old name is gone and the new name holds the content",
+   "test_seconds": 0.02,
+   "seconds": 64.7
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3032,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Bool(!ec);",
+   "mutated": "      return {};",
+   "build_seconds": 10.71,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3032:15: error: returning initializer list",
+   "seconds": 10.76
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3032,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#147}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      return Bool(!ec);",
+   "mutated": "      return Bool(ec);",
+   "build_seconds": 10.48,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3032:19: error: cannot convert \u2018std::error_code\u2019 to \u2018bool\u2019",
+   "seconds": 10.52
+  }
+ ]
+}

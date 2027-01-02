@@ -1,0 +1,278 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSurface.cpp:184-196"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSurface.cpp"
+ ],
+ "commit": "e82de4ec7f3a9b214f2d389322904e804574e0a0",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 13,
+ "baseline": {
+  "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid": {
+   "seconds": 0.02,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 190,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      kernel::Mesh m = MeshOfValue(c.In(0));",
+   "mutated": "      kernel::Mesh m = MeshOfValue(c.In(1));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: volume [8] (got [0])",
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 191,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Out(0, Value::Number(0)); return; }",
+   "mutated": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Out(1, Value::Number(0)); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: an open mesh has volume 0 and no centroid",
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 191,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Out(0, Value::Number(0)); return; }",
+   "mutated": "      if (m.FaceCount() == 0 || m.IsClosedManifold()) { c.Out(0, Value::Number(0)); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: volume [8] (got [0])",
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 193,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(std::fabs(vol)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: volume [8] (got [nan])",
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 193,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(std::fabs(vol)));",
+   "mutated": "      c.Out(1, Value::Number(std::fabs(vol)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: volume [8] (got [nan])",
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 194,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      try { c.Out(1, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }",
+   "mutated": "      try { c.Out(2, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: centroid ([2, 3, 4])",
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 194,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      try { c.Out(1, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }",
+   "mutated": "      try { c.Out(-1, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSurface.cpp :: dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 71.2,
+  "per_mutant_wall": 10.2,
+  "per_mutant_worker_mean": 10.2,
+  "build_mean": 10.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 190,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      kernel::Mesh m = MeshOfValue(c.In(0));",
+   "mutated": "      kernel::Mesh m = MeshOfValue(c.In(1));",
+   "build_seconds": 9.62,
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: volume [8] (got [0])",
+   "test_seconds": 0.01,
+   "seconds": 9.66
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 191,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Out(0, Value::Number(0)); return; }",
+   "mutated": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Out(1, Value::Number(0)); return; }",
+   "build_seconds": 9.81,
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an open mesh has volume 0 and no centroid",
+   "test_seconds": 0.02,
+   "seconds": 9.89
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 191,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Out(0, Value::Number(0)); return; }",
+   "mutated": "      if (m.FaceCount() == 0 || m.IsClosedManifold()) { c.Out(0, Value::Number(0)); return; }",
+   "build_seconds": 10.31,
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: volume [8] (got [0])",
+   "test_seconds": 0.02,
+   "seconds": 10.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 193,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Number(std::fabs(vol)));",
+   "mutated": "      ;",
+   "build_seconds": 9.75,
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: volume [8] (got [nan])",
+   "test_seconds": 0.03,
+   "seconds": 9.8
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 193,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Number(std::fabs(vol)));",
+   "mutated": "      c.Out(1, Value::Number(std::fabs(vol)));",
+   "build_seconds": 10.84,
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: volume [8] (got [nan])",
+   "test_seconds": 0.02,
+   "seconds": 10.88
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 194,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      try { c.Out(1, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }",
+   "mutated": "      try { c.Out(2, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }",
+   "build_seconds": 10.8,
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume box mesh [solved]: centroid ([2, 3, 4])",
+   "test_seconds": 0.02,
+   "seconds": 10.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSurface.cpp",
+   "line": 194,
+   "function": "dino8::flow::(anonymous namespace)::AddSurface()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      try { c.Out(1, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }",
+   "mutated": "      try { c.Out(-1, Value::Point(m.GetCentroid())); } catch (const std::exception&) { /* a solid with no volume has no centroid */ }",
+   "build_seconds": 9.73,
+   "killed_by": "extra::Sq21FlowVolumeGivesVolumeAndCentroidOfASolid",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 9.77
+  }
+ ]
+}

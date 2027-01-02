@@ -1,0 +1,126 @@
+{
+ "g1arc": {
+  "survivors": [
+   {
+    "file": "cad2d_census2.h",
+    "line": 28,
+    "mutant": "d < 0 -> d <= 0 in Norm360",
+    "label": "equivalent",
+    "proof": "d == 0 takes the added branch 0 + 360 = 360, which the following clamp (up < 360 ? up : 0) turns back into 0, the value the plain branch returns"
+   },
+   {
+    "file": "cad2d_census2.h",
+    "line": 70,
+    "mutant": "cross > 0 -> cross >= 0 in ArcThroughThreePoints",
+    "label": "equivalent",
+    "proof": "the statement is inside the block guarded by cross != 0, so cross == 0 never reaches it"
+   }
+  ]
+ },
+ "g2tan": {
+  "survivors": [
+   {
+    "file": "cad2d_census2.h",
+    "line": 39,
+    "mutant": "return 0 -> return {} in ContactPoints",
+    "label": "equivalent",
+    "proof": "{} for an int return type is the value 0"
+   }
+  ],
+  "hand_mutants": {
+   "lines": "87-223",
+   "note": "call-site tolerance mutants of the tangent-circle code, each a build and run of extra::Census2: det == 0, fabs(det) < 1e-7 and fabs(det) < 1e-11 in LineLine; d == 0, fabs(d) < 1e-7 and 1e-11 in CircleCircle; c.r != 0, fabs(c.r) > 1e-7 and > 1e-11 for the inner circle of Loci; det != 0, > 1e-7 and > 1e-11 and r != 0, > 1e-7 and > 1e-11 in CirclesTangentToThreeLines: 15 mutants, all 15 killed"
+  }
+ },
+ "g34": {
+  "survivors": [
+   {
+    "file": "cad2d_census2.h",
+    "line": 319,
+    "mutant": "remainder(x, 360.0) -> remainder(x, -360.0) in SetSegmentTangent",
+    "label": "equivalent",
+    "proof": "the IEEE remainder is x - n y with n the integer nearest x / y; replacing y by -y replaces n by -n and leaves the result unchanged"
+   }
+  ],
+  "hand_mutants": {
+   "lines": "229-363",
+   "note": "two more hand mutants, build and run of extra::Census2, both killed: the 1e-9 degree margin of the straight-back test of SetSegmentTangent removed, and the not-finite test removed from SetRadiusFromGrip (killed by the infinite and not-a-number grip cases)"
+  }
+ },
+ "g5grid": {
+  "survivors": [
+   {
+    "file": "cad2d_sq11_snap.h",
+    "line": 191,
+    "mutant": "return out -> return {} in GridLines",
+    "label": "equivalent",
+    "proof": "out is still empty at that point, {} is the empty vector"
+   },
+   {
+    "file": "cad2d_sq11_snap.h",
+    "line": 193,
+    "mutant": "k0 tolerance 1e-9 -> 1e-6",
+    "label": "equivalent except for floating-point rounding at the tolerance edge, a zone the statement leaves unpinned",
+    "proof": "k0 only starts the scan: a candidate below the window by more than the edge tolerance is skipped by the p < lo - eps test that follows, so a larger fudge adds only candidates that test skips; the two differ only when a line lies within a few units of rounding of exactly 1e-9 of a spacing outside the window, and the statement says that such a line is not pinned (the kernel's own expression hi + spacing x 1e-9 and exact rational arithmetic on the same doubles disagree there, so no oracle can name the right answer). The claim pins the edge on both sides with offsets of 1e-10 and 1e-8 of a spacing"
+   },
+   {
+    "file": "cad2d_sq11_snap.h",
+    "line": 196,
+    "mutant": "continue -> break when p < lo - eps",
+    "label": "equivalent except for floating-point rounding at the tolerance edge, a zone the statement leaves unpinned",
+    "proof": "the first candidate k0 = ceil((lo - origin) / spacing - 1e-9) lies at or above lo - eps up to rounding, and a candidate p == lo - eps exactly (the < versus <= mutant) or one rounding step below the edge (the continue versus break mutant) is the same unpinned zone of a few units of rounding around 1e-9 of a spacing"
+   },
+   {
+    "file": "cad2d_sq11_snap.h",
+    "line": 194,
+    "mutant": "<= -> < in the loop test origin + k x spacing <= hi + eps",
+    "label": "equivalent except for floating-point rounding at the tolerance edge, a zone the statement leaves unpinned",
+    "proof": "the two differ only for a line exactly at hi + eps in doubles, that is exactly at the tolerance edge to the rounding of the sum; the edge cases that used to pin it took their expected value from the kernel's own IEEE expression, which exact rational arithmetic on the same doubles contradicts (4 lines against 5), so they were removed and the statement no longer claims that point"
+   }
+  ],
+  "hand_mutants": {
+   "line": 100,
+   "note": "the gate tool makes no mutants on a namespace-scope constant (no executed line); hand mutants of kMinGridPixels = 8.0 (7.5, 8.5, 7.0, 9.0, 16.0, 4.0), build and run of extra::Census2, all 6 killed (by the 28 displayed-spacing cases and the 44 grid windows)"
+  }
+ },
+ "g6osnap": {
+  "survivors": [
+   {
+    "file": "cad2d_sysvars.h",
+    "line": 73,
+    "mutant": "a < b -> a <= b and a < b -> a + 1 < b in Trim",
+    "label": "equivalent for the claim",
+    "proof": "they differ only for a blank-only or empty item; trimmed or not, such an item is empty or a blank word, matches no mode word and is refused, so ParseOsnap3d answers the same; a == b reads the terminating zero of a std::string, which is not blank"
+   },
+   {
+    "file": "cad2d_sysvars.h",
+    "line": 74,
+    "mutant": "b > a -> b >= a in Trim",
+    "label": "equivalent for the result of the claim; a real out-of-range read that only an assertions-hardened library observes",
+    "proof": "when b == a the mutated loop either stops at once or backs b below a, and substr(a, b - a) returns the empty rest, so ParseOsnap3d answers the same on all 65 texts (checked: the 65 texts give no difference with the mutant); for an empty or blank-only text the mutated test reads s[b - 1] with b == 0, one byte before the string. Checked with a test program over the 65 texts built four ways, original and mutant each: plain (no difference, passes), -fsanitize=address (passes, ASAN does not abort on it: the byte is inside the std::string object, not outside an allocation), -D_GLIBCXX_ASSERTIONS (the mutant aborts with 'Assertion __pos <= size() failed' in basic_string::operator[], the original passes) and both together (same abort). The assertions-hardened abort is the kill evidence; the plain-build gate cannot see it"
+   }
+  ],
+  "hand_mutants": {
+   "line": 56,
+   "note": "the gate tool makes no mutants on the namespace-scope constants kZVertex 1, kZMidpoint 2, kZCenter 4, kZKnot 8, kZPerpendicular 16, kZNearest 32; hand mutants set each to 0 and to 64 (12 mutants), build and run of extra::Census2, all 12 killed"
+  }
+ },
+ "g7sel": {
+  "survivors": [
+   {
+    "file": "cad2d_sq12_select.h",
+    "line": 44,
+    "mutant": "l2 == 0 ? 0 -> l2 == 0 ? 1 in DistSeg",
+    "label": "equivalent",
+    "proof": "l2 == 0 means the segment has one point, dx = dy = 0, so the foot point a + t (b - a) is a for any t"
+   },
+   {
+    "file": "cad2d_sq12_select.h",
+    "line": 198,
+    "mutant": "double bd = 0 -> double bd = 1 in PickId",
+    "label": "equivalent",
+    "proof": "bd is read only when best != 0 (best == 0 || d <= bd short-circuits), and best != 0 only after bd was assigned"
+   }
+  ]
+ }
+}

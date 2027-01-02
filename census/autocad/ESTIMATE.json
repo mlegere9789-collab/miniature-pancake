@@ -1,0 +1,44 @@
+{
+ "program": "autocad",
+ "scope": "commands, aliases, system variables, dimension/text/hatch/layer/plot/xref/block/dynamic-block/annotative features, ribbon and menu items, Options and Drafting Settings, Express Tools, 3D solid/surface/mesh commands, Sheet Set Manager, data extraction, AutoLISP and ActiveX main objects (names only)",
+ "method": "Lincoln-Petersen capture-recapture, N = n1*n2/m. List A = Register rows (all domains except PAIN, REQ, UX, CENSUS): normalised source.ref, its parts, upper-case alias tokens and code-like function names from statements. List B = census/autocad/recall.jsonl. Match tiers: 1 exact ref, 2 alias token in statement, 3 same words or phrase in a statement, 4 option words in the base command's row or all content words in one row (rare word).",
+ "n1_register": 4240,
+ "n2_recalled": 3704,
+ "m_overlap": 2271,
+ "N_estimate": 6915,
+ "union_AB": 5673,
+ "unseen_estimate": 1242,
+ "unseen_pct_of_N": 18.0,
+ "unseen_pct_range": "15% to 28% (point estimate 18%)",
+ "alternatives": {
+  "strict_match_tiers_1_2": {
+   "m": 1405,
+   "N": 11178,
+   "unseen": 4639,
+   "unseen_pct": 41.5
+  },
+  "match_tiers_1_3": {
+   "m": 1870,
+   "N": 8398,
+   "unseen": 2324,
+   "unseen_pct": 27.7
+  },
+  "match_tiers_1_4_primary": {
+   "m": 2271,
+   "N": 6915,
+   "unseen": 1242,
+   "unseen_pct": 18.0
+  },
+  "single_word_identifier_universe": {
+   "n1": 2110,
+   "n2": 2370,
+   "m": 1377,
+   "N": 3632,
+   "unseen": 529,
+   "unseen_pct": 14.6
+  }
+ },
+ "gaps_found": 1433,
+ "register_rows_added": 1433,
+ "caveats": "The two lists are not independent: both follow the structure of public documentation and menus, which biases N downward, so the true unseen share is more likely above the point estimate. List A contains page-title names and prose tokens that list B cannot contain, which biases N upward for the strict tiers. The largest real gap is system variables, with about 450 individual variables recalled that the Register only mentions in groups or not at all. The list B items are recalled from memory and need Observer confirmation; items I was unsure of were left out."
+}

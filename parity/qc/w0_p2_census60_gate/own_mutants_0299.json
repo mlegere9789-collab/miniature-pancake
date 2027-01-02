@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 71,
+"original": "ms::MkSwitch(\"dwg.paper_space_export\", true),",
+"mutated": "ms::MkSwitch(\"dwg.paper_space_export\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 71,
+"original": "ms::MkSwitch(\"dwg.paper_space_export\", true),",
+"mutated": "ms::MkSwitch(\"dwg.paper_space_exportx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

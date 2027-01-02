@@ -1,0 +1,51 @@
+[
+ {
+  "row": "D8-BLENDER-CENSUS-0438",
+  "test": "extra::Sq11FlowCheckerTextureCellParity",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "wrong default Scale",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0438",
+  "test": "extra::Sq11FlowCheckerTextureCellParity",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "wrong default Color1",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0438",
+  "test": "extra::Sq11FlowCheckerTextureCellParity",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "z truncates instead of flooring",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0438",
+  "test": "extra::Sq11FlowCheckerTextureCellParity",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "z axis ignored",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0438",
+  "test": "extra::Sq11FlowCheckerTextureCellParity",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "colours swapped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0438",
+  "test": "extra::Sq11FlowCheckerTextureCellParity",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "negative Scale mirrored",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0438",
+  "test": "extra::Sq11FlowCheckerTextureCellParity",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "non-finite z accepted",
+  "result": "killed"
+ }
+]

@@ -1,0 +1,122 @@
+{
+ "tests": [
+  "extra::Sq10UxTextureSizeLimit"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_limits.cpp"
+ ],
+ "commit": "fe933e9db3da1be1a353d2e35068d6739f050aa4",
+ "seed": "1",
+ "executed_line_count": 39,
+ "mutants_tried": 41,
+ "killed": 37,
+ "survived": 2,
+ "compile_failed": 2,
+ "kill_rate": 0.9487,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_limits.cpp",
+   "line": 26,
+   "function": "dino8::kernel::ux::TextureSizeLimit::Halvings(int, int) const",
+   "original": "    height = std::max(1, height / 2);",
+   "mutated": "    height = std::max(2, height / 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-kernel/src/ux_limits.cpp",
+   "line": 51,
+   "function": "dino8::kernel::ux::TextureSizeLimit::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::TextureSizeLimit&)",
+   "original": "    if (v.empty() || v.size() > 6) return false;",
+   "mutated": "    if (v.empty() || v.size() > -6) return false;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::TextureSizeLimit::Choices()": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::TextureSizeLimit::SetLimit(int)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::TextureSizeLimit::Halvings(int, int) const": {
+   "killed": 10,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::TextureSizeLimit::Capped(int, int) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::TextureSizeLimit::ToText[abi:cxx11]() const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/ux_limits.cpp :: dino8::kernel::ux::TextureSizeLimit::FromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::ux::TextureSizeLimit&)": {
+   "killed": 12,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "group": "texture",
+ "survivors_note": "equivalent: the height floor in the halving counter (the longer side decides the count); the length guard before a SetLimit that refuses the same text; own mutant X2 (width floor 0 in the halving counter) is the same longer-side case"
+}

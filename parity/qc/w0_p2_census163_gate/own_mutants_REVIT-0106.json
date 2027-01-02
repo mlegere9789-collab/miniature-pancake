@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 33,
+"original": "ms::MkChoice(\"stair.system_family\", {\"assembled\", \"cast_in_place\", \"precast\", \"monolithic\"}, \"assembled\"),",
+"mutated": "ms::MkChoice(\"stair.system_family\", {\"assembled\", \"cast_in_place\", \"precast\", \"monolithic\"}, \"cast_in_place\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 33,
+"original": "ms::MkChoice(\"stair.system_family\", {\"assembled\", \"cast_in_place\", \"precast\", \"monolithic\"}, \"assembled\"),",
+"mutated": "ms::MkChoice(\"stair.system_familyx\", {\"assembled\", \"cast_in_place\", \"precast\", \"monolithic\"}, \"assembled\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 33,
+"original": "ms::MkChoice(\"stair.system_family\", {\"assembled\", \"cast_in_place\", \"precast\", \"monolithic\"}, \"assembled\"),",
+"mutated": "ms::MkChoice(\"stair.system_family\", {\"assembledz\", \"cast_in_place\", \"precast\", \"monolithic\"}, \"assembled\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 33,
+"original": "ms::MkChoice(\"stair.system_family\", {\"assembled\", \"cast_in_place\", \"precast\", \"monolithic\"}, \"assembled\"),",
+"mutated": "ms::MkChoice(\"stair.system_family\", {\"assembled\", \"cast_in_place\", \"precast\"}, \"assembled\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 33,
+"original": "ms::MkChoice(\"stair.system_family\", {\"assembled\", \"cast_in_place\", \"precast\", \"monolithic\"}, \"assembled\"),",
+"mutated": "ms::MkChoice(\"stair.system_family\", {\"assembled\", \"cast_in_place\", \"precast\", \"monolithic\", \"zz\"}, \"assembled\"),",
+"status": "killed",
+"round": "word added"
+}
+]

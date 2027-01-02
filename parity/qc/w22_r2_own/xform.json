@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "const double f = c.Num(2, 2);",
+  "new": "const double f = c.Num(2, 1);",
+  "why": "unreadable Factor takes 1 instead of the default 2",
+  "status": "killed",
+  "first": [
+   "FAILED: a text Factor is unset: the default 2 gives (2, 4, 6)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "const double f = c.Num(2, 2);",
+  "new": "const double f = c.Num(2, -2);",
+  "why": "unreadable Factor takes -2",
+  "status": "killed",
+  "first": [
+   "FAILED: a text Factor is unset: the default 2 gives (2, 4, 6)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "if (!std::isfinite(f) || f == 0) {",
+  "new": "if (!std::isfinite(f)) {",
+  "why": "Factor 0 accepted",
+  "status": "killed",
+  "first": [
+   "FAILED: a factor of [0] is flagged, no output"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "if (!std::isfinite(f) || f == 0) {",
+  "new": "if (f == 0) {",
+  "why": "non-finite Factor accepted",
+  "status": "killed",
+  "first": [
+   "FAILED: a factor of [nan] is flagged, no output"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "if (!std::isfinite(f) || f == 0) {",
+  "new": "if (!std::isfinite(f) || f <= 0) {",
+  "why": "negative Factor refused",
+  "status": "killed",
+  "first": [
+   "FAILED: Scale point negative [solved]: the point is Center + Factor (p - Center)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+  "new": "c.Out(0, c.In(0).Transformed(ScaleXform(Point3d(0, 0, 0), f)));",
+  "why": "Center ignored",
+  "status": "killed",
+  "first": [
+   "FAILED: Scale point about a point [solved]: the point is Center + Factor (p - Center)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+  "new": "c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f * f)));",
+  "why": "Factor squared",
+  "status": "killed",
+  "first": [
+   "FAILED: Scale point about a point [solved]: the point is Center + Factor (p - Center)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));",
+  "new": "c.Out(0, c.In(0));",
+  "why": "geometry not scaled",
+  "status": "killed",
+  "first": [
+   "FAILED: Scale point about a point [solved]: the point is Center + Factor (p - Center)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "old": "c.Fail(\"The factor must be a finite number other than 0\"); return; }",
+  "new": "return; }",
+  "why": "refusal without a flag",
+  "status": "killed",
+  "first": [
+   "FAILED: a factor of [0] is flagged, no output"
+  ]
+ }
+]

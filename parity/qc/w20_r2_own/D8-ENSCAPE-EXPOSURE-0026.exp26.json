@@ -1,0 +1,205 @@
+[
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o1",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "inline double ToneReinhard(double l)",
+  "old": "l / (1.0 + l)",
+  "new": "l / (1.0 - l)",
+  "why": "Reinhard denominator sign",
+  "line": 71,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN: FAILED: display range: NaN, negatives and -inf give exact black, +inf gives exact white"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o2",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "inline double ToneReinhard(double l)",
+  "old": "l <= 0.0 ? 0.0",
+  "new": "l <= 0.5 ? 0.0",
+  "why": "Reinhard zero threshold",
+  "line": 71,
+  "result": "killed",
+  "first": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas: FAILED: Reinhard L / (1 + L)"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o3",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "if (x >= 1e30) return 1.0;",
+  "old": "return 1.0",
+  "new": "return 2.0",
+  "why": "huge input exceeds white",
+  "line": 89,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN: FAILED: display range: the ACES fit saturates at white for huge inputs instead of overflowing to NaN"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o4",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "if (x >= 1e30) return 1.0;",
+  "old": "x >= 1e30",
+  "new": "x >= 1e300",
+  "why": "overflow guard moved",
+  "line": 89,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN: FAILED: display range: the ACES fit saturates at white for huge inputs instead of overflowing to NaN"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o5",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "if (x <= 0.0) return 0.0;  ",
+  "old": "x <= 0.0",
+  "new": "x <= 0.05",
+  "why": "ACES zero threshold",
+  "result": "bad-spec",
+  "count": 0
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o6",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "const double v = (x * (2.51 * x + 0.03))",
+  "old": "2.51",
+  "new": "2.5",
+  "why": "ACES constant",
+  "line": 90,
+  "result": "killed",
+  "first": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas: FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o7",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "const double v = (x * (2.51 * x + 0.03))",
+  "old": "0.03",
+  "new": "0.3",
+  "why": "ACES constant 0.03",
+  "line": 90,
+  "result": "killed",
+  "first": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas: FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o8",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "const double v = (x * (2.51 * x + 0.03))",
+  "old": "0.59",
+  "new": "0.69",
+  "why": "ACES constant 0.59",
+  "line": 90,
+  "result": "killed",
+  "first": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas: FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o9",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "const double v = (x * (2.51 * x + 0.03))",
+  "old": "+ 0.14)",
+  "new": "+ 0.41)",
+  "why": "ACES constant 0.14",
+  "line": 90,
+  "result": "killed",
+  "first": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas: FAILED: ACES fit (2.51 x^2 + 0.03 x) / (2.43 x^2 + 0.59 x + 0.14)"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o10",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "find": "return rendermath::Clamp(v, 0.0, 1.0);",
+  "old": "Clamp(v, 0.0, 1.0)",
+  "new": "Clamp(v, 0.0, 2.0)",
+  "why": "no white clamp",
+  "line": 91,
+  "result": "killed",
+  "first": "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas: FAILED: ACES fit: clamped to 1 above its crossing, 0 for x <= 0"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o11",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "find": "inline double SanitizeDisplay",
+  "old": "std::min(1.0, std::max(0.0, v))",
+  "new": "std::max(0.0, v)",
+  "why": "display top clamp removed",
+  "line": 216,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN: FAILED: display range: SanitizeDisplay clamps to 0..1 and maps NaN to 0"
+ },
+ {
+  "id": "D8-ENSCAPE-EXPOSURE-0026#o12",
+  "row": "D8-ENSCAPE-EXPOSURE-0026",
+  "tests": [
+   "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN",
+   "extra::Sq20R2ToneCurvesFollowTheirPublishedFormulas",
+   "extra::Sq20R2OutputEncodingSaturatesAtExactWhiteAndLinearKeepsTheExposedValue"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "find": "if (std::isnan(v) || v < 0.0) return 0.0;",
+  "old": "std::isnan(v) || v < 0.0",
+  "new": "v < 0.0",
+  "why": "NaN scene value kept",
+  "line": 212,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeDisplayValuesStayInRangeNoNaN: FAILED: display range: linear output removes NaN and negatives, keeps finite values and turns +inf into a huge "
+ }
+]

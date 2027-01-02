@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"view.startup_sourcex\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"iew.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"view.startup_source\", {\"host_camera\"}, \"host_camera\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\", \"zz\"}, \"host_camera\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\", \"host\"}, \"host_camera\"),",
+  "status": "killed",
+  "round": "neighbour word added: host"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\", \"first\"}, \"host_camera\"),",
+  "status": "killed",
+  "round": "neighbour word added: first"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\", \"hostcamera\"}, \"host_camera\"),",
+  "status": "killed",
+  "round": "neighbour word added: hostcamera"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"view.startup_source\", {\"host_camerax\", \"first_view\"}, \"host_camera\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 38,
+  "original": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"host_camera\"),",
+  "mutated": "ms::MkChoice(\"view.startup_source\", {\"host_camera\", \"first_view\"}, \"first_view\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

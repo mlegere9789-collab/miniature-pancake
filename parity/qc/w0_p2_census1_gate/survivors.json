@@ -1,0 +1,269 @@
+{
+ "note": "Survivors of the three mutgate2 runs at the branch tip (seed 17). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "falloff": {
+   "tried": 114,
+   "killed": 107,
+   "survived": 5,
+   "compile_failed": 2,
+   "kill_rate": 0.9554,
+   "seed": "17"
+  },
+  "transform": {
+   "tried": 367,
+   "killed": 344,
+   "survived": 17,
+   "compile_failed": 6,
+   "kill_rate": 0.9529,
+   "seed": "17"
+  },
+  "meshedit": {
+   "tried": 229,
+   "killed": 207,
+   "survived": 19,
+   "compile_failed": 3,
+   "kill_rate": 0.9159,
+   "seed": "17"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 290,
+   "original": "    for (int i = 0; i < n; ++i)",
+   "mutated": "    for (int i = 0; i <= n; ++i)",
+   "status": "killed (asan)",
+   "asan": "==23587==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50b0000110e8 at pc 0x5563a43b218d bp 0x7fff5b321690 sp 0x7fff5b321680",
+   "group": "falloff",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 297,
+   "original": "      for (int i = 0; i < k; ++i) {",
+   "mutated": "      for (int i = 0; i <= k; ++i) {",
+   "status": "killed (asan)",
+   "asan": "==23696==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x507000004fa0 at pc 0x55df784b1569 bp 0x7fff28ecd9a0 sp 0x7fff28ecd990",
+   "group": "falloff",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 51,
+   "original": "  for (int j = 0; j < 3; ++j) c[j] = Vector3d(m[0][j], m[1][j], m[2][j]);",
+   "mutated": "  for (int j = 0; j <= 3; ++j) c[j] = Vector3d(m[0][j], m[1][j], m[2][j]);",
+   "status": "killed (asan)",
+   "asan": "==23793==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f53ba90a1f8 at pc 0x55cb68a63a29 bp 0x7ffd129eb6a0 sp 0x7ffd129eb690",
+   "group": "transform",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 51,
+   "original": "  for (int j = 0; j < 3; ++j) c[j] = Vector3d(m[0][j], m[1][j], m[2][j]);",
+   "mutated": "  for (int j = 0; j < 4; ++j) c[j] = Vector3d(m[0][j], m[1][j], m[2][j]);",
+   "status": "killed (asan)",
+   "asan": "==23890==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f8b6610a1f8 at pc 0x55cb31b95a29 bp 0x7ffcc47ba330 sp 0x7ffcc47ba320",
+   "group": "transform",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 71,
+   "original": "  for (int j = 0; j < 3; ++j)",
+   "mutated": "  for (int j = 0; j < 4; ++j)",
+   "status": "killed (asan)",
+   "asan": "==24053==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fa33570a188 at pc 0x55a3ab02a6d8 bp 0x7ffff54d58f0 sp 0x7ffff54d58e0",
+   "group": "transform",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 71,
+   "original": "  for (int j = 0; j < 3; ++j)",
+   "mutated": "  for (int j = 0; j <= 3; ++j)",
+   "status": "killed (asan)",
+   "asan": "==23980==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fd963f0a188 at pc 0x561b97f5b6d8 bp 0x7ffd98d9f560 sp 0x7ffd98d9f550",
+   "group": "transform",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 259,
+   "original": "  for (int j = 0; j < 3; ++j) col[j] = Vector3d(orientation[0][j], orientation[1][j], orientation[2][j]);",
+   "mutated": "  for (int j = 0; j < 4; ++j) col[j] = Vector3d(orientation[0][j], orientation[1][j], orientation[2][j]);",
+   "status": "killed (asan)",
+   "asan": "==24167==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fcc8fe06d78 at pc 0x564e4d961795 bp 0x7ffc55b674a0 sp 0x7ffc55b67490",
+   "group": "transform",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 259,
+   "original": "  for (int j = 0; j < 3; ++j) col[j] = Vector3d(orientation[0][j], orientation[1][j], orientation[2][j]);",
+   "mutated": "  for (int j = 0; j <= 3; ++j) col[j] = Vector3d(orientation[0][j], orientation[1][j], orientation[2][j]);",
+   "status": "killed (asan)",
+   "asan": "==24080==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fc6c9606d78 at pc 0x56338573f795 bp 0x7ffc5c233f70 sp 0x7ffc5c233f60",
+   "group": "transform",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 271,
+   "original": "  for (int j = 0; j < 3; ++j)",
+   "mutated": "  for (int j = 0; j <= 3; ++j)",
+   "status": "killed (asan)",
+   "asan": "==24266==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f13cf206d23 at pc 0x55eec48508a8 bp 0x7ffdf4a85530 sp 0x7ffdf4a85520",
+   "group": "transform",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 271,
+   "original": "  for (int j = 0; j < 3; ++j)",
+   "mutated": "  for (int j = 0; j < 4; ++j)",
+   "status": "killed (asan)",
+   "asan": "==24291==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f673ee06d23 at pc 0x5583143c18a8 bp 0x7ffd981f79d0 sp 0x7ffd981f79c0",
+   "group": "transform",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 120,
+   "original": "    for (size_t k = 0; k < poly.size(); ++k) m[Key(poly[k], poly[(k + 1) % poly.size()])].push_back(static_cast<int>(fi));",
+   "mutated": "    for (size_t k = 0; k <= poly.size(); ++k) m[Key(poly[k], poly[(k + 1) % poly.size()])].push_back(static_cast<int>(fi));",
+   "status": "killed (asan)",
+   "asan": "==24330==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200001ff00 at pc 0x563e39a5fd88 bp 0x7ffeb38ef8a0 sp 0x7ffeb38ef890",
+   "group": "meshedit",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1188,
+   "original": "    for (size_t w = 0; w < s.p.size(); ++w) {",
+   "mutated": "    for (size_t w = 0; w <= s.p.size(); ++w) {",
+   "status": "killed (libstdc++ bounds assertion)",
+   "asan": "o/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = ON_3dPo",
+   "group": "meshedit",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "mesh_edit.cpp",
+   "line": 36,
+   "mutants": 1,
+   "reason": "vi[3] for vi[2] in the triangle branch: IsQuad() is false exactly when vi[2] == vi[3]"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 81,
+   "mutants": 1,
+   "reason": "remap entries are only tested with < 0, so -2 and -1 behave the same"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 95,
+   "mutants": 2,
+   "reason": "used[] = -1 or 2 instead of 1: the entries are only tested for non-zero; two mutants"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 96,
+   "mutants": 1,
+   "reason": "i + 1 < size skips the last vertex in the pre-numbering: that vertex has the highest index, so it is numbered last whether pre-numbered or numbered at its first use"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 130,
+   "mutants": 1,
+   "reason": "deleting the path-halving step of the union-find changes only the length of later searches, never a root"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 182,
+   "mutants": 1,
+   "reason": "starting the union loop at 0 unites fl[0] with itself, which changes nothing"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 199,
+   "mutants": 1,
+   "reason": "face 0 is the first face around each of its vertices, and the first group keeps the original vertex number, so its corners are mapped to themselves"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 217,
+   "mutants": 2,
+   "reason": "count != 1 or == 0 for != 0 swaps the names of the inside and outside flags; an edge is split when both are set, which is symmetric; two mutants"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1186,
+   "mutants": 1,
+   "reason": "best is only tested with >= 0, so -2 and -1 behave the same"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1674,
+   "mutants": 4,
+   "reason": "every face is in its own edge list, so the seed face is marked seen in the first round whatever the seed's own flag holds; four mutants (0, deleted, 2, -1)"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1682,
+   "mutants": 2,
+   "reason": "seen flags are only tested for non-zero: -1 and 2 behave like 1; two mutants"
+  },
+  {
+   "file": "mesh_sq21.cpp",
+   "line": 266,
+   "mutants": 1,
+   "reason": "return {} for return 0.0: both are the double 0.0"
+  },
+  {
+   "file": "mesh_sq21.cpp",
+   "line": 296,
+   "mutants": 1,
+   "reason": "k = 4 for a triangle: its fourth corner repeats the third, so the extra step adds the self edge (v,v) and nothing else; shortest paths are unchanged"
+  },
+  {
+   "file": "mesh_sq21.cpp",
+   "line": 311,
+   "mutants": 1,
+   "reason": "d < dist[v] continue: an entry popped from the queue never has d below the final dist[v], so the test is never true; skipping a stale entry (d > dist[v]) is only an optimisation because processing it relaxes with distances that are not smaller"
+  },
+  {
+   "file": "object_transform.h",
+   "line": 30,
+   "mutants": 2,
+   "reason": "row 3 of the rotation matrix is (0,0,0,1) (a pure rotation, documented), so scaling its first three entries multiplies zeros; two mutants"
+  },
+  {
+   "file": "object_transform.h",
+   "line": 49,
+   "mutants": 1,
+   "reason": "fabs(m[3][3] - 1.0) >= tolerance: the difference of a double near 1 and 1.0 is a multiple of 2^-52, and 1e-9 / 2^-52 is not an integer, so the difference can never equal the tolerance exactly (checked: 1e-9 / 2^-52 and 1e-9 / 2^-53 are not integers)"
+  },
+  {
+   "file": "object_transform.h",
+   "line": 278,
+   "mutants": 1,
+   "reason": "j is only compared with 0 (j < 0) and used as an index after that check, so -2 and -1 behave the same"
+  },
+  {
+   "file": "object_transform.h",
+   "line": 316,
+   "mutants": 1,
+   "reason": "factor > 0.0 for >= 0.0: at factor 0 the fraction is 0 and SlideAlongEdge returns the point whichever rail end is named"
+  }
+ ],
+ "outside_claim": [
+  {
+   "file": "object_transform.h",
+   "line": 74,
+   "mutants": 4,
+   "reason": "out.scale = Vector3d(sign[a] * len[b], ...) with an index mixed up: sign[] is 1.0 for every axis when the determinant is positive (line 59 sets all three; only lines 60-69, which are not gated, change them), so the mutants differ from the original only for a matrix of negative determinant (a mirror). The statements say 'positive scale' and claim no mirrored matrix; the mirror case belongs to D8-BLENDER-SPLITB-4709, which stays open. Not an equivalence proof for mirrors."
+  }
+ ]
+}

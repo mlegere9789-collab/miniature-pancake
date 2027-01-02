@@ -1,0 +1,227 @@
+[
+ {
+  "id": "ifc-guid-first",
+  "result": "killed",
+  "by": "Sq12InteropIfcStoredGuid",
+  "desc": "guid first character 4 accepted",
+  "tests": [
+   "Sq12InteropIfcStoredGuid"
+  ]
+ },
+ {
+  "id": "ifc-angle-sign",
+  "result": "killed",
+  "by": "Sq12InteropIfcGeorefSitePosition",
+  "desc": "minutes lose the sign",
+  "tests": [
+   "Sq12InteropIfcGeorefSitePosition"
+  ]
+ },
+ {
+  "id": "ifc-lat-limit",
+  "result": "killed",
+  "by": "Sq12InteropIfcGeorefSitePosition",
+  "desc": "latitude 90 refused",
+  "tests": [
+   "Sq12InteropIfcGeorefSitePosition"
+  ]
+ },
+ {
+  "id": "ifc-geo-east",
+  "result": "killed",
+  "by": "Sq12InteropIfcGeorefMapConversion",
+  "desc": "survey conversion sign of rotation term",
+  "tests": [
+   "Sq12InteropIfcGeorefMapConversion"
+  ]
+ },
+ {
+  "id": "ifc-geo-height",
+  "result": "killed",
+  "by": "Sq12InteropIfcGeorefMapConversion",
+  "desc": "survey height ignores scale",
+  "tests": [
+   "Sq12InteropIfcGeorefMapConversion"
+  ]
+ },
+ {
+  "id": "ifc-geo-scale",
+  "result": "killed",
+  "by": "Sq12InteropIfcGeorefMapConversion",
+  "desc": "scale zero accepted",
+  "tests": [
+   "Sq12InteropIfcGeorefMapConversion"
+  ]
+ },
+ {
+  "id": "ifc-mat-offset",
+  "result": "killed",
+  "by": "Sq12InteropIfcMaterialLayers",
+  "desc": "wall layer offset not half thickness",
+  "tests": [
+   "Sq12InteropIfcMaterialLayers"
+  ]
+ },
+ {
+  "id": "ifc-mat-axis",
+  "result": "killed",
+  "by": "Sq12InteropIfcMaterialLayers",
+  "desc": "axis swapped",
+  "tests": [
+   "Sq12InteropIfcMaterialLayers"
+  ]
+ },
+ {
+  "id": "ifc-mat-tol",
+  "result": "killed",
+  "by": "Sq12InteropIfcMaterialLayers",
+  "desc": "layer sum tolerance widened",
+  "tests": [
+   "Sq12InteropIfcMaterialLayers"
+  ]
+ },
+ {
+  "id": "ifc-mat-list-dedupe",
+  "result": "killed",
+  "by": "Sq12InteropIfcMaterialLayers",
+  "desc": "material list not deduplicated",
+  "tests": [
+   "Sq12InteropIfcMaterialLayers"
+  ]
+ },
+ {
+  "id": "ifc-type-lintel",
+  "result": "killed",
+  "by": "Sq12InteropIfcPredefinedType",
+  "desc": "beam item missing",
+  "tests": [
+   "Sq12InteropIfcPredefinedType"
+  ]
+ },
+ {
+  "id": "ifc-ext-profile",
+  "result": "killed",
+  "by": "Sq12InteropIfcExtrudedGeometry",
+  "desc": "profile dimensions swapped",
+  "tests": [
+   "Sq12InteropIfcExtrudedGeometry"
+  ]
+ },
+ {
+  "id": "ifc-ext-type",
+  "result": "killed",
+  "by": "Sq12InteropIfcExtrudedGeometry",
+  "desc": "profile type curve",
+  "tests": [
+   "Sq12InteropIfcExtrudedGeometry"
+  ]
+ },
+ {
+  "id": "iges-flag-cm",
+  "result": "killed",
+  "by": "Sq12InteropIgesUnitsAndRead",
+  "desc": "centimetre name",
+  "tests": [
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "iges-flag-ft",
+  "result": "killed",
+  "by": "Sq12InteropIgesUnitsAndRead",
+  "desc": "foot name",
+  "tests": [
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "iges-load-micron",
+  "result": "killed",
+  "by": "Sq12InteropIgesUnitsAndRead",
+  "desc": "flag 9 read as millimetre",
+  "tests": [
+   "Sq12InteropIgesUnitsAndRead"
+  ]
+ },
+ {
+  "id": "iges-poly",
+  "result": "killed",
+  "by": "Sq12InteropIgesWriteDecoded",
+  "desc": "polynomial flag inverted",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded"
+  ]
+ },
+ {
+  "id": "iges-normal",
+  "result": "killed",
+  "by": "Sq12InteropIgesWriteDecoded",
+  "desc": "normal components swapped",
+  "tests": [
+   "Sq12InteropIgesWriteDecoded"
+  ]
+ },
+ {
+  "id": "png-avg",
+  "result": "killed",
+  "by": "Sq12InteropPngReadVariants",
+  "desc": "average filter rounds up",
+  "tests": [
+   "Sq12InteropPngReadVariants"
+  ]
+ },
+ {
+  "id": "png-paeth-tie",
+  "result": "SURVIVED",
+  "by": "",
+  "desc": "paeth tie b vs c",
+  "tests": [
+   "Sq12InteropPngReadVariants"
+  ]
+ },
+ {
+  "id": "png-gray-scale",
+  "result": "killed",
+  "by": "Sq12InteropPngReadVariants",
+  "desc": "low-depth gray scale",
+  "tests": [
+   "Sq12InteropPngReadVariants"
+  ]
+ },
+ {
+  "id": "tga-origin",
+  "result": "killed",
+  "by": "Sq12InteropTgaWriteDecoded",
+  "desc": "tga descriptor bottom-left",
+  "tests": [
+   "Sq12InteropTgaWriteDecoded"
+  ]
+ },
+ {
+  "id": "tga-5bit",
+  "result": "killed",
+  "by": "Sq12InteropTgaReadVariants",
+  "desc": "5-to-8-bit scale truncated",
+  "tests": [
+   "Sq12InteropTgaReadVariants"
+  ]
+ },
+ {
+  "id": "tiff-packbits",
+  "result": "killed",
+  "by": "Sq12InteropTiffReadVariants",
+  "desc": "packbits run length",
+  "tests": [
+   "Sq12InteropTiffReadVariants"
+  ]
+ },
+ {
+  "id": "bmp-pad",
+  "result": "killed",
+  "by": "Sq12InteropBmpWriteDecoded",
+  "desc": "bmp row padding",
+  "tests": [
+   "Sq12InteropBmpWriteDecoded"
+  ]
+ }
+]

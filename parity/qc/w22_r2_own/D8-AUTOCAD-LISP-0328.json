@@ -1,0 +1,94 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-size\", a, 1, 1);",
+  "new": "      NeedArgs(\"vl-file-size\", a, 0, 1);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-size\", a, 1, 1);",
+  "new": "      NeedArgs(\"vl-file-size\", a, 1, 2);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"a\" \"b\") -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-size\", a[0]));",
+  "new": "      const fs::path p = in.ResolvePath(a[0].s);",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0328 vl-file-size: (vl-file-size 5) -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-size\", a[0]));",
+  "new": "      const fs::path p = std::filesystem::path(NeedStr(\"vl-file-size\", a[0]));",
+  "why": "drawing directory resolution dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (fs::is_directory(p, ec)) return Int(0);",
+  "new": "      if (!(fs::is_directory(p, ec))) return Int(0);",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got 0 (type 2)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (fs::is_directory(p, ec)) return Int(0);\n      if (!fs::is_regular_file(p, ec)) return Nil();",
+  "new": "      if (fs::is_directory(p, ec)) return Int(0);\n      if (!fs::is_regular_file(p, ec)) return True();",
+  "why": "nil result becomes T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"missing.txt\") -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      std::fclose(fp);",
+  "new": "      ;",
+  "why": "statement deleted",
+  "status": "equivalent",
+  "how": "crash/exit",
+  "first": "",
+  "equiv_why": "see own_note of the row: leaked handle not observable / root can read any file"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (fs::is_directory(p, ec)) return Int(0);\n      if (!fs::is_regular_file(p, ec)) return Nil();",
+  "new": "      if (fs::is_directory(p, ec)) return Int(0);\n      if (!(!fs::is_regular_file(p, ec))) return Nil();",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fp) return Nil();   // there but not readable",
+  "new": "      if (!fp) return True();   // there but not readable",
+  "why": "nil result becomes T",
+  "status": "equivalent",
+  "how": "crash/exit",
+  "first": "",
+  "equiv_why": "see own_note of the row: leaked handle not observable / root can read any file"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fp) return Nil();   // there but not readable",
+  "new": "      if (!(!fp)) return Nil();   // there but not readable",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0328 vl-file-size: (vl-file-size \"ten.bin\") -> integer 10   [got nil (type 0)]"
+ }
+]

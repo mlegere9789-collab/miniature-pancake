@@ -1,0 +1,304 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h"
+ ],
+ "commit": "23ea8fd4749073b96b0e24ba0467d37048ce32b0",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 31,
+ "baseline": {
+  "extra::Sq8OutscapeContrastCurveAroundMiddleGrey": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 85,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "original": "inline double ContrastCurve(double x, double contrast, double mid = 0.18) {",
+   "mutated": "inline double ContrastCurve(double x, double contrast, double mid = -0.18) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.18",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 85,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "original": "inline double ContrastCurve(double x, double contrast, double mid = 0.18) {",
+   "mutated": "inline double ContrastCurve(double x, double contrast, double mid = 0.36) {",
+   "operator": "literal-float",
+   "desc": "0.18 -> 0.36",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(2.0, std::max(0.0, x));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: inputs outside 0..1 are clamped",
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(-1.0, std::max(0.0, x));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "original": "  if (v <= mid) return mid * std::pow(v / mid, k);",
+   "mutated": "  if (v <= mid) return mid * std::pow(v * mid, k);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "original": "  if (v <= mid) return mid * std::pow(v / mid, k);",
+   "mutated": "  if (v <= mid) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 89,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "original": "  return 1.0 - (1.0 - mid) * std::pow((1.0 - v) / (1.0 - mid), k);",
+   "mutated": "  return 1.0 + (1.0 - mid) * std::pow((1.0 - v) / (1.0 - mid), k);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 89,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "original": "  return 1.0 - (1.0 - mid) * std::pow((1.0 - v) / (1.0 - mid), k);",
+   "mutated": "  return 1.0 - (1.0 - mid) * std::pow((1.0 - v) / (2.0 - mid), k);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::ContrastCurve(double, double, double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 92.2,
+  "per_mutant_wall": 11.5,
+  "per_mutant_worker_mean": 11.5,
+  "build_mean": 11.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 85,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.18",
+   "original": "inline double ContrastCurve(double x, double contrast, double mid = 0.18) {",
+   "mutated": "inline double ContrastCurve(double x, double contrast, double mid = -0.18) {",
+   "build_seconds": 10.55,
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "test_seconds": 0.01,
+   "seconds": 10.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 85,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "operator": "literal-float",
+   "desc": "0.18 -> 0.36",
+   "original": "inline double ContrastCurve(double x, double contrast, double mid = 0.18) {",
+   "mutated": "inline double ContrastCurve(double x, double contrast, double mid = 0.36) {",
+   "build_seconds": 11.82,
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "test_seconds": 0.01,
+   "seconds": 11.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(2.0, std::max(0.0, x));",
+   "build_seconds": 11.16,
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: inputs outside 0..1 are clamped",
+   "test_seconds": 0.01,
+   "seconds": 11.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double v = std::min(1.0, std::max(0.0, x));",
+   "mutated": "  const double v = std::min(-1.0, std::max(0.0, x));",
+   "build_seconds": 11.59,
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "test_seconds": 0.01,
+   "seconds": 11.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  if (v <= mid) return mid * std::pow(v / mid, k);",
+   "mutated": "  if (v <= mid) return mid * std::pow(v * mid, k);",
+   "build_seconds": 12.59,
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "test_seconds": 0.01,
+   "seconds": 12.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (v <= mid) return mid * std::pow(v / mid, k);",
+   "mutated": "  if (v <= mid) return {};",
+   "build_seconds": 12.15,
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "test_seconds": 0.01,
+   "seconds": 12.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 89,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return 1.0 - (1.0 - mid) * std::pow((1.0 - v) / (1.0 - mid), k);",
+   "mutated": "  return 1.0 + (1.0 - mid) * std::pow((1.0 - v) / (1.0 - mid), k);",
+   "build_seconds": 11.66,
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "test_seconds": 0.01,
+   "seconds": 11.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 89,
+   "function": "dino8::kernel::outscape::ContrastCurve(double, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  return 1.0 - (1.0 - mid) * std::pow((1.0 - v) / (1.0 - mid), k);",
+   "mutated": "  return 1.0 - (1.0 - mid) * std::pow((1.0 - v) / (2.0 - mid), k);",
+   "build_seconds": 10.45,
+   "killed_by": "extra::Sq8OutscapeContrastCurveAroundMiddleGrey",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: contrast: +1 gives 0.045, 0.695122 and 0.987805 at 0.09, 0.5 and 0.9",
+   "test_seconds": 0.01,
+   "seconds": 10.47
+  }
+ ]
+}

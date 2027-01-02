@@ -1,0 +1,20 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.1416;",
+  "why": "constant kPi changed to 3.1416",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0112 [6 winders] c1 value 0: got 0.52359999999999995, want 0.52359877559829882, tolerance 1e-10"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.14159266;",
+  "why": "constant kPi changed to 3.14159266",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0112 [6 winders] c1 value 0: got 0.52359877666666665, want 0.52359877559829882, tolerance 1e-10"
+ }
+]

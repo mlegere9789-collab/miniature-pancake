@@ -1,0 +1,342 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/select_sq17.cpp"
+ ],
+ "commit": "799a0d5500b51fa050987d23c206869d402eb618",
+ "seed": "1",
+ "executed_line_count": 15,
+ "candidate_mutants": 16,
+ "baseline": {
+  "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType": {
+   "seconds": 0.02,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 18,
+   "function": "dino8::kernel::(anonymous namespace)::CheckIndex(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, char const*)",
+   "original": "  if (i < 0 || i >= static_cast<int>(scene.size())) throw std::invalid_argument(what);",
+   "mutated": "  if (i < 0 || i <= static_cast<int>(scene.size())) throw std::invalid_argument(what);",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SelectByTypeSelectsEveryObjectOfTheType threw an uncaught exception instead of completing (dino8::kernel: a selected index is outside the scene)",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 18,
+   "function": "dino8::kernel::(anonymous namespace)::CheckIndex(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, char const*)",
+   "original": "  if (i < 0 || i >= static_cast<int>(scene.size())) throw std::invalid_argument(what);",
+   "mutated": "  if (!(i < 0 || i >= static_cast<int>(scene.size()))) throw std::invalid_argument(what);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SelectByTypeSelectsEveryObjectOfTheType threw an uncaught exception instead of completing (dino8::kernel: a selected index is outside the scene)",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 24,
+   "function": "dino8::kernel::(anonymous namespace)::Combine(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, std::vector<int, std::allocator<int> > const&, bool, std::vector<int, std::allocator<int> > const&)",
+   "original": "  if (extend) out.insert(current.begin(), current.end());",
+   "mutated": "  if (!(extend)) out.insert(current.begin(), current.end());",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: a type nobody has, without extend: nothing selected (the old selection is dropped)",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 25,
+   "function": "dino8::kernel::(anonymous namespace)::Combine(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, std::vector<int, std::allocator<int> > const&, bool, std::vector<int, std::allocator<int> > const&)",
+   "original": "  return std::vector<int>(out.begin(), out.end());",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 94,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "original": "  for (size_t i = 0; i < scene.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i + 1 < scene.size(); ++i)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 3: 3, 4; type 4: 6; type 2: 2",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 94,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "original": "  for (size_t i = 0; i < scene.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i > scene.size(); ++i)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 95,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "original": "    if (scene[i].type == type) found.push_back(static_cast<int>(i));",
+   "mutated": "    if (!(scene[i].type == type)) found.push_back(static_cast<int>(i));",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 95,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "original": "    if (scene[i].type == type) found.push_back(static_cast<int>(i));",
+   "mutated": "    if (scene[i].type != type) found.push_back(static_cast<int>(i));",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 96,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "original": "  return Combine(scene, found, extend, current);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/select_sq17.cpp :: dino8::kernel::(anonymous namespace)::CheckIndex(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, char const*)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/select_sq17.cpp :: dino8::kernel::(anonymous namespace)::Combine(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, std::vector<int, std::allocator<int> > const&, bool, std::vector<int, std::allocator<int> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/select_sq17.cpp :: dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 16.4,
+  "per_mutant_wall": 1.8,
+  "per_mutant_worker_mean": 1.8,
+  "build_mean": 1.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 18,
+   "function": "dino8::kernel::(anonymous namespace)::CheckIndex(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, char const*)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  if (i < 0 || i >= static_cast<int>(scene.size())) throw std::invalid_argument(what);",
+   "mutated": "  if (i < 0 || i <= static_cast<int>(scene.size())) throw std::invalid_argument(what);",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SelectByTypeSelectsEveryObjectOfTheType threw an uncaught exception instead of completing (dino8::kernel: a selected index is outside the scene)",
+   "test_seconds": 0.02,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 18,
+   "function": "dino8::kernel::(anonymous namespace)::CheckIndex(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, char const*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (i < 0 || i >= static_cast<int>(scene.size())) throw std::invalid_argument(what);",
+   "mutated": "  if (!(i < 0 || i >= static_cast<int>(scene.size()))) throw std::invalid_argument(what);",
+   "build_seconds": 1.72,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17SelectByTypeSelectsEveryObjectOfTheType threw an uncaught exception instead of completing (dino8::kernel: a selected index is outside the scene)",
+   "test_seconds": 0.01,
+   "seconds": 1.77
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 24,
+   "function": "dino8::kernel::(anonymous namespace)::Combine(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, std::vector<int, std::allocator<int> > const&, bool, std::vector<int, std::allocator<int> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (extend) out.insert(current.begin(), current.end());",
+   "mutated": "  if (!(extend)) out.insert(current.begin(), current.end());",
+   "build_seconds": 1.86,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a type nobody has, without extend: nothing selected (the old selection is dropped)",
+   "test_seconds": 0.02,
+   "seconds": 1.92
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 25,
+   "function": "dino8::kernel::(anonymous namespace)::Combine(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, std::vector<int, std::allocator<int> > const&, bool, std::vector<int, std::allocator<int> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::vector<int>(out.begin(), out.end());",
+   "mutated": "  return {};",
+   "build_seconds": 1.7,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "test_seconds": 0.02,
+   "seconds": 1.74
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 94,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t i = 0; i < scene.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i + 1 < scene.size(); ++i)",
+   "build_seconds": 2.05,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 3: 3, 4; type 4: 6; type 2: 2",
+   "test_seconds": 0.02,
+   "seconds": 2.08
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 94,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < scene.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i > scene.size(); ++i)",
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 95,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (scene[i].type == type) found.push_back(static_cast<int>(i));",
+   "mutated": "    if (!(scene[i].type == type)) found.push_back(static_cast<int>(i));",
+   "build_seconds": 1.48,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "test_seconds": 0.02,
+   "seconds": 1.51
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 95,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (scene[i].type == type) found.push_back(static_cast<int>(i));",
+   "mutated": "    if (scene[i].type != type) found.push_back(static_cast<int>(i));",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "test_seconds": 0.01,
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-kernel/src/select_sq17.cpp",
+   "line": 96,
+   "function": "dino8::kernel::SelectObjectsByType(std::vector<dino8::kernel::SceneObj, std::allocator<dino8::kernel::SceneObj> > const&, int, bool, std::vector<int, std::allocator<int> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return Combine(scene, found, extend, current);",
+   "mutated": "  return {};",
+   "build_seconds": 1.96,
+   "killed_by": "extra::Sq17SelectByTypeSelectsEveryObjectOfTheType",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: type 1: objects 0, 1, 5",
+   "test_seconds": 0.01,
+   "seconds": 2.0
+  }
+ ]
+}

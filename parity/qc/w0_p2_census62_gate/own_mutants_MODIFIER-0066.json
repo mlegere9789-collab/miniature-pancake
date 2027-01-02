@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 95,
+"original": "{\"soft_body\", \"Soft Body\", \"mesh,curve,lattice\"},",
+"mutated": "{\"soft_body~\", \"Soft Body\", \"mesh,curve,lattice\"},",
+"status": "killed",
+"literal": "\"soft_body\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 95,
+"original": "{\"soft_body\", \"Soft Body\", \"mesh,curve,lattice\"},",
+"mutated": "{\"soft_body\", \"Soft Body~\", \"mesh,curve,lattice\"},",
+"status": "killed",
+"literal": "\"Soft Body\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 95,
+"original": "{\"soft_body\", \"Soft Body\", \"mesh,curve,lattice\"},",
+"mutated": "{\"soft_body\", \"Soft Body\", \"mesh,curve,lattice~\"},",
+"status": "killed",
+"literal": "\"mesh,curve,lattice\""
+}
+]

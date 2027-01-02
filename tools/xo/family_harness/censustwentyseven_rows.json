@@ -1,0 +1,872 @@
+[
+ {
+  "id": "D8-BLENDER-ACTION-0021",
+  "split_id": "D8-BLENDER-SPLITB-8001",
+  "test": "extra::FamCensusTwentySevenActionSelectAll",
+  "program": "blender",
+  "op": "the Select All function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select All\" operation sets every key selected (action 0), deselected (1), flipped (2) or toggled (3: all deselected when any key is selected, else all selected); an action outside 0 to 3 is refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 13, c2 3, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "select all, deselect all, invert and toggle on mixed, empty-selection and full-selection lists, and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "toggle follows whether any key is selected, invert flips each key on its own"
+   },
+   {
+    "id": "c3",
+    "text": "an action of 4 or -1 is refused"
+   }
+  ],
+  "rest": "the reference application's keyframe, handle and curve selection flags, its toggle default and the active key",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8001."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0049",
+  "split_id": "D8-BLENDER-SPLITB-8002",
+  "test": "extra::FamCensusTwentySevenGraphSelectAll",
+  "program": "blender",
+  "op": "the Select All function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select All\" operation sets every key selected (action 0), deselected (1), flipped (2) or toggled (3: all deselected when any key is selected, else all selected); an action outside 0 to 3 is refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 13, c2 3, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "select all, deselect all, invert and toggle on mixed, empty-selection and full-selection lists, and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "toggle follows whether any key is selected, invert flips each key on its own"
+   },
+   {
+    "id": "c3",
+    "text": "an action of 4 or -1 is refused"
+   }
+  ],
+  "rest": "the reference application's keyframe, handle and curve selection flags, its toggle default and the active key",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8002."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0025",
+  "split_id": "D8-BLENDER-SPLITB-8003",
+  "test": "extra::FamCensusTwentySevenActionSelectColumn",
+  "program": "blender",
+  "op": "the Select Column function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select Column\" operation selects every key that lies on the frame of a selected key (column mode 0; selected keys stay selected) or exactly the keys on a given frame (mode 1; all others deselected); a column mode outside 0 to 1 and a non-finite frame are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 4, c2 4, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mode 0 selects all keys on the frames of selected keys, nothing selected selects nothing, mode 1 selects the keys on the frame"
+   },
+   {
+    "id": "c2",
+    "text": "a frame with no key clears the selection in mode 1, frames compare exactly, an empty list is returned empty"
+   },
+   {
+    "id": "c3",
+    "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
+   }
+  ],
+  "rest": "the marker-based and between-marker column modes, the current frame of the scene and the reference application's tolerance on frames",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8003."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0052",
+  "split_id": "D8-BLENDER-SPLITB-8004",
+  "test": "extra::FamCensusTwentySevenGraphSelectColumn",
+  "program": "blender",
+  "op": "the Select Column function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select Column\" operation selects every key that lies on the frame of a selected key (column mode 0; selected keys stay selected) or exactly the keys on a given frame (mode 1; all others deselected); a column mode outside 0 to 1 and a non-finite frame are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 4, c2 4, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mode 0 selects all keys on the frames of selected keys, nothing selected selects nothing, mode 1 selects the keys on the frame"
+   },
+   {
+    "id": "c2",
+    "text": "a frame with no key clears the selection in mode 1, frames compare exactly, an empty list is returned empty"
+   },
+   {
+    "id": "c3",
+    "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
+   }
+  ],
+  "rest": "the marker-based and between-marker column modes, the current frame of the scene and the reference application's tolerance on frames",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8004."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0022",
+  "split_id": "D8-BLENDER-SPLITB-8005",
+  "test": "extra::FamCensusTwentySevenActionBoxSelect",
+  "program": "blender",
+  "op": "the Box Select function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Box Select\" operation hits the keys whose point lies in the closed rectangle [x0, x1] x [y0, y1] in the dope-sheet space (a key's point is its frame and the index of its curve in the list), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a rectangle with x0 above x1 or y0 above y1, a non-finite bound, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 50 cases in 3 clause groups (c1 8, c2 14, c3 28 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "rectangles over the middle, over everything, over nothing, a degenerate rectangle on one key and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "edges exactly on and just beside a key frame or row, the three modes, and no hit under each mode"
+   },
+   {
+    "id": "c3",
+    "text": "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's pointer-driven rectangle, its handle selection, its tweak and wait-for-input behaviour and its channel filtering",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8005."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0050",
+  "split_id": "D8-BLENDER-SPLITB-8006",
+  "test": "extra::FamCensusTwentySevenGraphBoxSelect",
+  "program": "blender",
+  "op": "the Box Select function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Box Select\" operation hits the keys whose point lies in the closed rectangle [x0, x1] x [y0, y1] in the graph space (a key's point is its frame and value), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a rectangle with x0 above x1 or y0 above y1, a non-finite bound, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 49 cases in 3 clause groups (c1 7, c2 14, c3 28 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "rectangles over the middle, over everything, over nothing, a degenerate rectangle on one key and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "edges exactly on and just beside a key frame or row, the three modes, and no hit under each mode"
+   },
+   {
+    "id": "c3",
+    "text": "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's pointer-driven rectangle, its handle selection, its tweak and wait-for-input behaviour and its channel filtering",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8006."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0024",
+  "split_id": "D8-BLENDER-SPLITB-8007",
+  "test": "extra::FamCensusTwentySevenActionCircleSelect",
+  "program": "blender",
+  "op": "the Circle Select function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Circle Select\" operation hits the keys whose point lies at a distance of at most the radius from the centre in the dope-sheet space (a key's point is its frame and the index of its curve in the list), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a negative or non-finite radius, a non-finite centre, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 27 cases in 3 clause groups (c1 3, c2 9, c3 15 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a radius that reaches keys exactly on its circle, a far centre and keys in several curves"
+   },
+   {
+    "id": "c2",
+    "text": "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes"
+   },
+   {
+    "id": "c3",
+    "text": "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's brush radius from the pointer, its wheel resizing, its handle selection and its channel filtering",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8007."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0051",
+  "split_id": "D8-BLENDER-SPLITB-8008",
+  "test": "extra::FamCensusTwentySevenGraphCircleSelect",
+  "program": "blender",
+  "op": "the Circle Select function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Circle Select\" operation hits the keys whose point lies at a distance of at most the radius from the centre in the graph space (a key's point is its frame and value), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a negative or non-finite radius, a non-finite centre, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 32 cases in 3 clause groups (c1 3, c2 14, c3 15 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a radius that reaches keys exactly on its circle, a far centre and keys in several curves"
+   },
+   {
+    "id": "c2",
+    "text": "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes"
+   },
+   {
+    "id": "c3",
+    "text": "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's brush radius from the pointer, its wheel resizing, its handle selection and its channel filtering",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8008."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0026",
+  "split_id": "D8-BLENDER-SPLITB-8009",
+  "test": "extra::FamCensusTwentySevenActionLassoSelect",
+  "program": "blender",
+  "op": "the Lasso Select function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Lasso Select\" operation hits the keys inside a polygon (an edge counts for a point when exactly one of its ends has a value or row strictly above the point and the edge meets that horizontal line strictly right of the point; an odd count is inside) in the dope-sheet space (a key's point is its frame and the index of its curve in the list), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a polygon of fewer than 3 points, an odd coordinate count, a non-finite coordinate, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 27 cases in 3 clause groups (c1 6, c2 6, c3 15 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a square, a triangle, an L shape, a reversed winding order, a polygon holding no key and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "keys on each edge and level with a vertex follow the stated edge rule, and the extend and subtract modes"
+   },
+   {
+    "id": "c3",
+    "text": "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's pointer-driven freehand path, its handle selection, its simplification of the path and its channel filtering",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8009."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0054",
+  "split_id": "D8-BLENDER-SPLITB-8010",
+  "test": "extra::FamCensusTwentySevenGraphLassoSelect",
+  "program": "blender",
+  "op": "the Lasso Select function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Lasso Select\" operation hits the keys inside a polygon (an edge counts for a point when exactly one of its ends has a value or row strictly above the point and the edge meets that horizontal line strictly right of the point; an odd count is inside) in the graph space (a key's point is its frame and value), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a polygon of fewer than 3 points, an odd coordinate count, a non-finite coordinate, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 27 cases in 3 clause groups (c1 6, c2 6, c3 15 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a square, a triangle, an L shape, a reversed winding order, a polygon holding no key and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "keys on each edge and level with a vertex follow the stated edge rule, and the extend and subtract modes"
+   },
+   {
+    "id": "c3",
+    "text": "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's pointer-driven freehand path, its handle selection, its simplification of the path and its channel filtering",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8010."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0027",
+  "split_id": "D8-BLENDER-SPLITB-8011",
+  "test": "extra::FamCensusTwentySevenActionSelectLeftRight",
+  "program": "blender",
+  "op": "the Select Left/Right function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select Left/Right\" operation hits the keys with a frame before (side 0) or after (side 1) the given frame, a key exactly on the frame is not hit, and combines the hit keys with the selection by mode (0 set, 1 extend, 2 subtract); a non-finite frame, a side outside 0 to 1 and a mode outside 0 to 2 are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 23 cases in 3 clause groups (c1 7, c2 7, c3 9 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "both sides, a frame before and after every key and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "a key on the frame is not hit, frames just either side of a key, and the three modes"
+   },
+   {
+    "id": "c3",
+    "text": "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's choice of the frame from the pointer or the current frame, its handling of the key on the frame and its channel filtering",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8011."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0055",
+  "split_id": "D8-BLENDER-SPLITB-8012",
+  "test": "extra::FamCensusTwentySevenGraphSelectLeftRight",
+  "program": "blender",
+  "op": "the Select Left/Right function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select Left/Right\" operation hits the keys with a frame before (side 0) or after (side 1) the given frame, a key exactly on the frame is not hit, and combines the hit keys with the selection by mode (0 set, 1 extend, 2 subtract); a non-finite frame, a side outside 0 to 1 and a mode outside 0 to 2 are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 23 cases in 3 clause groups (c1 7, c2 7, c3 9 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "both sides, a frame before and after every key and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "a key on the frame is not hit, frames just either side of a key, and the three modes"
+   },
+   {
+    "id": "c3",
+    "text": "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's choice of the frame from the pointer or the current frame, its handling of the key on the frame and its channel filtering",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8012."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0028",
+  "split_id": "D8-BLENDER-SPLITB-8013",
+  "test": "extra::FamCensusTwentySevenActionSelectLess",
+  "program": "blender",
+  "op": "the Select Less function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select Less\" operation keeps a selected key selected only when every neighbour it has in its curve (previous and next) is selected, and leaves unselected keys unselected",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 4, c2 8, c3 1 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mixed patterns, nothing selected, everything selected and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "lone selected key stays, first, last and middle keys, runs of two and separated keys"
+   },
+   {
+    "id": "c3",
+    "text": "selection never crosses from one curve into another"
+   }
+  ],
+  "rest": "the reference application's shrink rule across handles, curves and channels, which keys it counts as neighbours when keys are hidden or filtered",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8013."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0056",
+  "split_id": "D8-BLENDER-SPLITB-8014",
+  "test": "extra::FamCensusTwentySevenGraphSelectLess",
+  "program": "blender",
+  "op": "the Select Less function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select Less\" operation keeps a selected key selected only when every neighbour it has in its curve (previous and next) is selected, and leaves unselected keys unselected",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 4, c2 8, c3 1 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mixed patterns, nothing selected, everything selected and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "lone selected key stays, first, last and middle keys, runs of two and separated keys"
+   },
+   {
+    "id": "c3",
+    "text": "selection never crosses from one curve into another"
+   }
+  ],
+  "rest": "the reference application's shrink rule across handles, curves and channels, which keys it counts as neighbours when keys are hidden or filtered",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8014."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0029",
+  "split_id": "D8-BLENDER-SPLITB-8015",
+  "test": "extra::FamCensusTwentySevenActionSelectLinked",
+  "program": "blender",
+  "op": "the Select Linked function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select Linked\" operation selects every key of each curve that has at least one selected key and changes no other key",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 4, c2 8, c3 1 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mixed patterns, nothing selected, everything selected and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "lone keys, first, last and middle keys and runs"
+   },
+   {
+    "id": "c3",
+    "text": "other curves are left as they were"
+   }
+  ],
+  "rest": "the reference application's linking through handles and through shared channels or groups",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8015."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0057",
+  "split_id": "D8-BLENDER-SPLITB-8016",
+  "test": "extra::FamCensusTwentySevenGraphSelectLinked",
+  "program": "blender",
+  "op": "the Select Linked function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select Linked\" operation selects every key of each curve that has at least one selected key and changes no other key",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 4, c2 8, c3 1 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mixed patterns, nothing selected, everything selected and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "lone keys, first, last and middle keys and runs"
+   },
+   {
+    "id": "c3",
+    "text": "other curves are left as they were"
+   }
+  ],
+  "rest": "the reference application's linking through handles and through shared channels or groups",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8016."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0030",
+  "split_id": "D8-BLENDER-SPLITB-8017",
+  "test": "extra::FamCensusTwentySevenActionSelectMore",
+  "program": "blender",
+  "op": "the Select More function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select More\" operation selects a key when it or its previous or next key in the same curve is selected",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 4, c2 8, c3 1 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mixed patterns, nothing selected, everything selected and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "lone keys, first, last and middle keys, runs and curves that do not influence one another"
+   },
+   {
+    "id": "c3",
+    "text": "selection never crosses from one curve into another"
+   }
+  ],
+  "rest": "the reference application's growth rule across handles, curves and channels, which keys it counts as neighbours when keys are hidden or filtered",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8017."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0058",
+  "split_id": "D8-BLENDER-SPLITB-8018",
+  "test": "extra::FamCensusTwentySevenGraphSelectMore",
+  "program": "blender",
+  "op": "the Select More function of census27_sq31.h",
+  "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select More\" operation selects a key when it or its previous or next key in the same curve is selected",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 4, c2 8, c3 1 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mixed patterns, nothing selected, everything selected and an empty list"
+   },
+   {
+    "id": "c2",
+    "text": "lone keys, first, last and middle keys, runs and curves that do not influence one another"
+   },
+   {
+    "id": "c3",
+    "text": "selection never crosses from one curve into another"
+   }
+  ],
+  "rest": "the reference application's growth rule across handles, curves and channels, which keys it counts as neighbours when keys are hidden or filtered",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8018."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0015",
+  "split_id": "D8-BLENDER-SPLITB-8019",
+  "test": "extra::FamCensusTwentySevenAnimSelectAllChannels",
+  "program": "blender",
+  "op": "the Select All Channels function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Select All Channels\" operation sets every channel selected (action 0), deselected (1), flipped (2) or toggled (3: all deselected when any channel is selected, else all selected) and changes no other field; an action outside 0 to 3 is refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 13, c2 1, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "select all, deselect all, invert and toggle on mixed, empty-selection and full-selection lists"
+   },
+   {
+    "id": "c2",
+    "text": "other flags and names are kept and an empty list is returned empty"
+   },
+   {
+    "id": "c3",
+    "text": "an action of 4 or -1 is refused"
+   }
+  ],
+  "rest": "the reference application's channel selection side effects on the active channel, on groups and on the keys of the channels",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8019."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0016",
+  "split_id": "D8-BLENDER-SPLITB-8020",
+  "test": "extra::FamCensusTwentySevenAnimBoxSelectChannels",
+  "program": "blender",
+  "op": "the Box Select Channels function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Box Select Channels\" operation hits the channels whose list index lies in the closed range [first, last] and combines them with the selection by mode (0 set, 1 extend, 2 subtract); a range with first above last, a negative first, a last beyond the list, a mode outside 0 to 2 and an empty list are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 3, c2 6, c3 7 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ranges in the middle, a single row and all rows"
+   },
+   {
+    "id": "c2",
+    "text": "first and last rows, the three modes and other flags kept"
+   },
+   {
+    "id": "c3",
+    "text": "inverted, negative and too long ranges, modes 3, 4 and -1 and an empty list are refused"
+   }
+  ],
+  "rest": "the reference application's pointer-rectangle to row mapping, its group and sub-channel selection rules and the extend/subtract picking by pointer",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8020."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0007",
+  "split_id": "D8-BLENDER-SPLITB-8021",
+  "test": "extra::FamCensusTwentySevenAnimCollapseChannels",
+  "program": "blender",
+  "op": "the Collapse Channels function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Collapse Channels\" operation clears the expanded flag of the group channels (scope 0 the selected groups, scope 1 every group) and leaves curve channels and every other flag alone; a scope outside 0 to 1 is refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 9 cases in 3 clause groups (c1 4, c2 3, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "selected groups only, every group, and no selected group"
+   },
+   {
+    "id": "c2",
+    "text": "a list with one group, a selected curve channel is untouched and an empty list"
+   },
+   {
+    "id": "c3",
+    "text": "scope 2 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's collapse of nested groups, of object and data-block channels and its all-or-selected default",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8021."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0010",
+  "split_id": "D8-BLENDER-SPLITB-8022",
+  "test": "extra::FamCensusTwentySevenAnimExpandChannels",
+  "program": "blender",
+  "op": "the Expand Channels function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Expand Channels\" operation sets the expanded flag of the group channels (scope 0 the selected groups, scope 1 every group) and leaves curve channels and every other flag alone; a scope outside 0 to 1 is refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 9 cases in 3 clause groups (c1 4, c2 3, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "selected groups only, every group, and no selected group"
+   },
+   {
+    "id": "c2",
+    "text": "a list with one group, a selected curve channel is not expanded and an empty list"
+   },
+   {
+    "id": "c3",
+    "text": "scope 2 and -1 are refused"
+   }
+  ],
+  "rest": "the reference application's expansion of nested groups, of object and data-block channels and its all-or-selected default",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8022."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0018",
+  "split_id": "D8-BLENDER-SPLITB-8023",
+  "test": "extra::FamCensusTwentySevenAnimDisableChannelSetting",
+  "program": "blender",
+  "op": "the Disable Channel Setting function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Disable Channel Setting\" operation clears the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 3, c2 7, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each of the three settings on a mixed list"
+   },
+   {
+    "id": "c2",
+    "text": "nothing selected, everything selected and unselected channels keep every flag"
+   },
+   {
+    "id": "c3",
+    "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
+   }
+  ],
+  "rest": "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups and its type argument",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8023."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0019",
+  "split_id": "D8-BLENDER-SPLITB-8024",
+  "test": "extra::FamCensusTwentySevenAnimEnableChannelSetting",
+  "program": "blender",
+  "op": "the Enable Channel Setting function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Enable Channel Setting\" operation sets the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 3, c2 7, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each of the three settings on a mixed list"
+   },
+   {
+    "id": "c2",
+    "text": "nothing selected, everything selected and unselected channels keep every flag"
+   },
+   {
+    "id": "c3",
+    "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
+   }
+  ],
+  "rest": "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups and its type argument",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8024."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0020",
+  "split_id": "D8-BLENDER-SPLITB-8025",
+  "test": "extra::FamCensusTwentySevenAnimToggleChannelSetting",
+  "program": "blender",
+  "op": "the Toggle Channel Setting function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Toggle Channel Setting\" operation flips the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel on that channel's own flag and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 3, c2 7, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each of the three settings on a mixed list"
+   },
+   {
+    "id": "c2",
+    "text": "nothing selected, everything selected and unselected channels keep every flag"
+   },
+   {
+    "id": "c3",
+    "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
+   }
+  ],
+  "rest": "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups, its choice of one common new value for all channels and its type argument",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8025."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0014",
+  "split_id": "D8-BLENDER-SPLITB-8026",
+  "test": "extra::FamCensusTwentySevenAnimRenameChannel",
+  "program": "blender",
+  "op": "the Rename Channel function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Rename Channel\" operation gives the channel with the given id a new name; an unknown id, an empty name, a name longer than 63 bytes and an empty list are refused with an invalid-argument error and nothing else changes",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 9 cases in 3 clause groups (c1 2, c2 3, c3 4 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a curve channel and a group are renamed"
+   },
+   {
+    "id": "c2",
+    "text": "the same name again, a name of exactly 63 bytes and the other channels untouched"
+   },
+   {
+    "id": "c3",
+    "text": "a name of 64 bytes, an empty name, an unknown id and an empty list are refused"
+   }
+  ],
+  "rest": "the reference application's pop-up rename interaction, its limits on name length and characters and its renaming of the underlying curve or group data",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8026."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0012",
+  "split_id": "D8-BLENDER-SPLITB-8027",
+  "test": "extra::FamCensusTwentySevenAnimGroupChannels",
+  "program": "blender",
+  "op": "the Group Channels function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Group Channels\" operation gathers the selected curve channels, in their order, behind a new expanded group channel (given id and name, not selected) placed where the first of them stood and makes it their group; other channels keep their order, a selected group is left alone; no selected curve channel, an id already in use and an empty name are refused with an invalid-argument error",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 12 cases in 3 clause groups (c1 2, c2 4, c3 6 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "two separated channels and one channel are grouped under a new group"
+   },
+   {
+    "id": "c2",
+    "text": "a selected group is left alone, members of another group are re-grouped, selected channels at the start and at the end"
+   },
+   {
+    "id": "c3",
+    "text": "no selected curve channel, only a selected group, a used id, an empty name and an empty list are refused"
+   }
+  ],
+  "rest": "the reference application's group naming, its handling of channels of several objects or data blocks and its ordering in the underlying action",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8027."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0021",
+  "split_id": "D8-BLENDER-SPLITB-8028",
+  "test": "extra::FamCensusTwentySevenAnimUngroupChannels",
+  "program": "blender",
+  "op": "the Ungroup Channels function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Ungroup Channels\" operation sets the group of every selected curve channel to none and changes nothing else (group channels, order, flags)",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 7 cases in 3 clause groups (c1 2, c2 4, c3 1 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "selected members leave their group and unselected members stay"
+   },
+   {
+    "id": "c2",
+    "text": "nothing selected, a selected group keeps its own group value, channels without a group and an empty list"
+   },
+   {
+    "id": "c3",
+    "text": "order, names and flags are unchanged"
+   }
+  ],
+  "rest": "the reference application's removal of emptied groups and of channels of several data blocks",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8028."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0034",
+  "split_id": "D8-BLENDER-SPLITB-8029",
+  "test": "extra::FamCensusTwentySevenGraphHideCurves",
+  "program": "blender",
+  "op": "the Hide Curves function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the Graph Editor \"Hide Curves\" operation makes the selected channels (or, with the unselected option, the unselected ones) invisible and deselects them, leaving all other channels and fields as they were",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 10 cases in 3 clause groups (c1 2, c2 6, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "hide the selected and hide the unselected"
+   },
+   {
+    "id": "c2",
+    "text": "nothing or everything selected, a hidden channel stays hidden and an empty list"
+   },
+   {
+    "id": "c3",
+    "text": "the other flags and names are kept"
+   }
+  ],
+  "rest": "the reference application's curve visibility versus channel visibility, keyframe handle display and the effect on the drawn curves",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8029."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0045",
+  "split_id": "D8-BLENDER-SPLITB-8030",
+  "test": "extra::FamCensusTwentySevenGraphRevealCurves",
+  "program": "blender",
+  "op": "the Reveal Curves function of census27_sq31.h",
+  "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the Graph Editor \"Reveal Curves\" operation makes every channel visible and, with the select option, selects the channels that were hidden, leaving the selection of the others unchanged",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 8 cases in 3 clause groups (c1 2, c2 4, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "reveal with and without selection"
+   },
+   {
+    "id": "c2",
+    "text": "nothing hidden changes nothing, an already selected hidden channel stays selected and an empty list"
+   },
+   {
+    "id": "c3",
+    "text": "the other flags and names are kept"
+   }
+  ],
+  "rest": "the reference application's curve visibility versus channel visibility, keyframe handle display and the effect on the drawn curves",
+  "notes": "P2 census27 2026-12-30: narrowed to the census27 model of census27_sq31.h; the reference application's own behaviour stays in D8-BLENDER-SPLITB-8030."
+ }
+]

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 68,
+"original": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\", \"fill_available\"}, \"fixed_distance\"),",
+"mutated": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\", \"fill_available\"}, \"fixed_number\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 68,
+"original": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\", \"fill_available\"}, \"fixed_distance\"),",
+"mutated": "ms::MkChoice(\"repeating_detail.layout_rulex\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\", \"fill_available\"}, \"fixed_distance\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 68,
+"original": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\", \"fill_available\"}, \"fixed_distance\"),",
+"mutated": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distancez\", \"fixed_number\", \"maximum_spacing\", \"fill_available\"}, \"fixed_distance\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 68,
+"original": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\", \"fill_available\"}, \"fixed_distance\"),",
+"mutated": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\"}, \"fixed_distance\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 68,
+"original": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\", \"fill_available\"}, \"fixed_distance\"),",
+"mutated": "ms::MkChoice(\"repeating_detail.layout_rule\", {\"fixed_distance\", \"fixed_number\", \"maximum_spacing\", \"fill_available\", \"zz\"}, \"fixed_distance\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

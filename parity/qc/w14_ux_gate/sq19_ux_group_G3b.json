@@ -1,0 +1,638 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/ux_text.cpp"
+ ],
+ "commit": "be2b56bcb57c6ab24829c62dd9a51eedee8a93c2",
+ "seed": "1",
+ "executed_line_count": 13,
+ "candidate_mutants": 30,
+ "baseline": {
+  "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength": {
+   "seconds": 0.01,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+   ]
+  }
+ },
+ "mutants_tried": 20,
+ "killed": 13,
+ "survived": 5,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.7222,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (decimals < 0) decimals = 0;",
+   "mutated": "  if (decimals < 1) decimals = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (decimals < 0) decimals = 0;",
+   "mutated": "  if (decimals <= 0) decimals = 0;",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (decimals > 12) decimals = 12;",
+   "mutated": "  if (decimals > 11) decimals = 12;",
+   "operator": "literal-int",
+   "desc": "12 -> 11"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (decimals > 12) decimals = 12;",
+   "mutated": "  if (decimals >= 12) decimals = 12;",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 21,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "original": "  const double length = curve.LengthToTolerance(1e-9);",
+   "mutated": "  const double length = curve.LengthToTolerance(1e-6);",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (decimals < 0) decimals = 0;",
+   "mutated": "  if (!(decimals < 0)) decimals = 0;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1 digit: 1234.6 m",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (decimals > 12) decimals = 12;",
+   "mutated": "  if (decimals > -12) decimals = 12;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 12",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 11,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  std::snprintf(buf, sizeof buf, \"%.*f\", decimals, value);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 13,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (unit != UnitSystem::None) {",
+   "mutated": "  if (unit == UnitSystem::None) {",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 13,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  if (unit != UnitSystem::None) {",
+   "mutated": "  if (!(unit != UnitSystem::None)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 14,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "    s += \" \";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 15,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "    s += UnitAbbreviation(unit);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 17,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 22,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "original": "  if (model_unit == UnitSystem::None || display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "mutated": "  if (model_unit != UnitSystem::None || display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 m shown in feet with 2 digits: 9.84 ft",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 22,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "original": "  if (model_unit == UnitSystem::None || display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "mutated": "  if (model_unit == UnitSystem::None && display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a model or display unit of None: the model number without unit text",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 22,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "original": "  if (model_unit == UnitSystem::None || display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "mutated": "  if (model_unit == UnitSystem::None || display_unit == UnitSystem::None) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a model or display unit of None: the model number without unit text",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 23,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "original": "  return FormatLength(length * UnitScaleFactor(model_unit, display_unit), display_unit, decimals);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 m shown in feet with 2 digits: 9.84 ft",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 23,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "original": "  return FormatLength(length * UnitScaleFactor(model_unit, display_unit), display_unit, decimals);",
+   "mutated": "  return FormatLength(length / UnitScaleFactor(model_unit, display_unit), display_unit, decimals);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 m shown in feet with 2 digits: 9.84 ft",
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 14,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "    s -= \" \";",
+   "message": "../src/dino8-kernel/src/ux_text.cpp:14:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 15,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "    s -= UnitAbbreviation(unit);",
+   "message": "../src/dino8-kernel/src/ux_text.cpp:15:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_text.cpp :: dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)": {
+   "killed": 8,
+   "survived": 4,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/ux_text.cpp :: dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 52.8,
+  "per_mutant_wall": 2.6,
+  "per_mutant_worker_mean": 2.6,
+  "build_mean": 2.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (decimals < 0) decimals = 0;",
+   "mutated": "  if (!(decimals < 0)) decimals = 0;",
+   "build_seconds": 2.27,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 1 digit: 1234.6 m",
+   "test_seconds": 0.01,
+   "seconds": 2.3
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (decimals < 0) decimals = 0;",
+   "mutated": "  if (decimals < 1) decimals = 0;",
+   "build_seconds": 2.18,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.21
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 8,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (decimals < 0) decimals = 0;",
+   "mutated": "  if (decimals <= 0) decimals = 0;",
+   "build_seconds": 4.15,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 4.19
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 12",
+   "original": "  if (decimals > 12) decimals = 12;",
+   "mutated": "  if (decimals > -12) decimals = 12;",
+   "build_seconds": 2.16,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "test_seconds": 0.01,
+   "seconds": 2.19
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "literal-int",
+   "desc": "12 -> 11",
+   "original": "  if (decimals > 12) decimals = 12;",
+   "mutated": "  if (decimals > 11) decimals = 12;",
+   "build_seconds": 2.32,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.39
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 9,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (decimals > 12) decimals = 12;",
+   "mutated": "  if (decimals >= 12) decimals = 12;",
+   "build_seconds": 4.72,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 4.75
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 11,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(buf, sizeof buf, \"%.*f\", decimals, value);",
+   "mutated": "  ;",
+   "build_seconds": 2.52,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "test_seconds": 0.01,
+   "seconds": 2.56
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 13,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (unit != UnitSystem::None) {",
+   "mutated": "  if (unit == UnitSystem::None) {",
+   "build_seconds": 1.99,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "test_seconds": 0.01,
+   "seconds": 2.02
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 13,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (unit != UnitSystem::None) {",
+   "mutated": "  if (!(unit != UnitSystem::None)) {",
+   "build_seconds": 2.46,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "test_seconds": 0.01,
+   "seconds": 2.49
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 14,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    s += \" \";",
+   "mutated": "    s -= \" \";",
+   "build_seconds": 2.01,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_text.cpp:14:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 2.04
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 14,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    s += \" \";",
+   "mutated": "    ;",
+   "build_seconds": 2.46,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "test_seconds": 0.01,
+   "seconds": 2.48
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 15,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    s += UnitAbbreviation(unit);",
+   "mutated": "    s -= UnitAbbreviation(unit);",
+   "build_seconds": 2.29,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_text.cpp:15:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char*\u2019)",
+   "seconds": 2.31
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 15,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    s += UnitAbbreviation(unit);",
+   "mutated": "    ;",
+   "build_seconds": 2.37,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "test_seconds": 0.01,
+   "seconds": 2.4
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 17,
+   "function": "dino8::kernel::ux::FormatLength[abi:cxx11](double, dino8::kernel::UnitSystem, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 2.45,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0 digits: 1235 m",
+   "test_seconds": 0.01,
+   "seconds": 2.49
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 21,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "original": "  const double length = curve.LengthToTolerance(1e-9);",
+   "mutated": "  const double length = curve.LengthToTolerance(1e-6);",
+   "build_seconds": 2.41,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.45
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 22,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (model_unit == UnitSystem::None || display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "mutated": "  if (model_unit != UnitSystem::None || display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "build_seconds": 2.53,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 m shown in feet with 2 digits: 9.84 ft",
+   "test_seconds": 0.01,
+   "seconds": 2.55
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 22,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (model_unit == UnitSystem::None || display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "mutated": "  if (model_unit == UnitSystem::None && display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "build_seconds": 2.33,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a model or display unit of None: the model number without unit text",
+   "test_seconds": 0.01,
+   "seconds": 2.37
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 22,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (model_unit == UnitSystem::None || display_unit == UnitSystem::None) return FormatLength(length, UnitSystem::None, decimals);",
+   "mutated": "  if (model_unit == UnitSystem::None || display_unit == UnitSystem::None) return {};",
+   "build_seconds": 4.08,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a model or display unit of None: the model number without unit text",
+   "test_seconds": 0.01,
+   "seconds": 4.12
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 23,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return FormatLength(length * UnitScaleFactor(model_unit, display_unit), display_unit, decimals);",
+   "mutated": "  return {};",
+   "build_seconds": 2.22,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 m shown in feet with 2 digits: 9.84 ft",
+   "test_seconds": 0.01,
+   "seconds": 2.27
+  },
+  {
+   "file": "dino8-kernel/src/ux_text.cpp",
+   "line": 23,
+   "function": "dino8::kernel::ux::CurveLengthReadout[abi:cxx11](dino8::kernel::NurbsCurve const&, dino8::kernel::UnitSystem, dino8::kernel::UnitSystem, int)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return FormatLength(length * UnitScaleFactor(model_unit, display_unit), display_unit, decimals);",
+   "mutated": "  return FormatLength(length / UnitScaleFactor(model_unit, display_unit), display_unit, decimals);",
+   "build_seconds": 2.19,
+   "killed_by": "extra::Sq19UxLengthPrecisionSetsTheDigitsOfEveryLength",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 m shown in feet with 2 digits: 9.84 ft",
+   "test_seconds": 0.01,
+   "seconds": 2.22
+  }
+ ]
+}

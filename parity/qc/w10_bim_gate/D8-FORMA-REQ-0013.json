@@ -1,0 +1,69 @@
+{
+ "row": "D8-FORMA-REQ-0013",
+ "tests": [
+  "extra::Sq10BimCutFillAndSlopeLimit"
+ ],
+ "group_tests": [
+  "extra::Sq10BimNoiseAgainstDayAndNightLimits",
+  "extra::Sq10BimDaylightClassShareTable",
+  "extra::Sq10BimCutFillAndSlopeLimit",
+  "extra::Sq10BimSurveyPointMapsProjectToMapCoordinates"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim10_site.h"
+ ],
+ "group": "site_group",
+ "evidence": "first run, survivors re-applied after test fixes",
+ "commit": "1e6724d9d4194707976396f8ecd15edf78351a6c",
+ "seed": "1",
+ "max": 90,
+ "executed_line_count": 110,
+ "mutants_tried": 90,
+ "killed": 89,
+ "survived": 1,
+ "compile_failed": 3,
+ "kill_rate": 0.9889,
+ "first_run": {
+  "tried": 90,
+  "killed": 86,
+  "kill_rate": 0.9556
+ },
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
+   "line": 43,
+   "function": "dino8::kernel::bim10::NoiseColourClass(double, double)",
+   "original": "  if (!(e > 0)) return 0;",
+   "mutated": "  if (!(e >= 0)) return 0;",
+   "operator": "relational",
+   "reason": "equivalent: an excess of exactly 0 gives class ceil(0) = 0 either way"
+  }
+ ],
+ "reapplied": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
+   "line": 43,
+   "result": "survived"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
+   "line": 176,
+   "result": "killed"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
+   "line": 186,
+   "result": "killed"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_site.h",
+   "line": 217,
+   "result": "killed"
+  }
+ ],
+ "own_mutants": {
+  "n": 6,
+  "killed": 6,
+  "survivors": []
+ }
+}

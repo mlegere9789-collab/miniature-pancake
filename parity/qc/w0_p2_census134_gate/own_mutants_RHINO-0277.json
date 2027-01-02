@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 34,
+"original": "ms::MkChoice(\"view_table.default_projection\", {\"parallel\", \"perspective\", \"two_point\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view_table.default_projection\", {\"parallel\", \"perspective\", \"two_point\"}, \"parallel\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 34,
+"original": "ms::MkChoice(\"view_table.default_projection\", {\"parallel\", \"perspective\", \"two_point\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view_table.default_projectionx\", {\"parallel\", \"perspective\", \"two_point\"}, \"perspective\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 34,
+"original": "ms::MkChoice(\"view_table.default_projection\", {\"parallel\", \"perspective\", \"two_point\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view_table.default_projection\", {\"parallelz\", \"perspective\", \"two_point\"}, \"perspective\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 34,
+"original": "ms::MkChoice(\"view_table.default_projection\", {\"parallel\", \"perspective\", \"two_point\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view_table.default_projection\", {\"parallel\", \"perspective\"}, \"perspective\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 34,
+"original": "ms::MkChoice(\"view_table.default_projection\", {\"parallel\", \"perspective\", \"two_point\"}, \"perspective\"),",
+"mutated": "ms::MkChoice(\"view_table.default_projection\", {\"parallel\", \"perspective\", \"two_point\", \"zz\"}, \"perspective\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 155,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 155,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

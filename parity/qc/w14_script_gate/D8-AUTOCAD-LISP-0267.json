@@ -1,0 +1,41 @@
+{
+ "row": "D8-AUTOCAD-LISP-0267",
+ "test": "extra::Sq16ScriptLisp0267Set",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1508,
+   "operator": "unary-minus",
+   "original": "    NeedArgs(\"set\", a, 2, 2);",
+   "mutated": "    NeedArgs(\"set\", a, -2, 2);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1509,
+   "operator": "literal-int",
+   "original": "    const std::string& n = NeedSymName(\"set\", a[0]);",
+   "mutated": "    const std::string& n = NeedSymName(\"set\", a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1510,
+   "operator": "logical",
+   "original": "    if (IsBuiltinName(n) && n != \"pi\") Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "mutated": "    if (IsBuiltinName(n) || n != \"pi\") Fail(\"cannot redefine the built-in function \" + Upper(n));",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1511,
+   "operator": "delete-statement",
+   "original": "    in.Globals()[n] = a[1];",
+   "mutated": "    ;",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

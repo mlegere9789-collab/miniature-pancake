@@ -1,0 +1,552 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_export.h"
+ ],
+ "commit": "2024f70da40b58a6eaaaccefe9dfd96cbc703bb3",
+ "seed": "1",
+ "executed_line_count": 11,
+ "candidate_mutants": 19,
+ "baseline": {
+  "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking": {
+   "seconds": 0.03,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+   ]
+  }
+ },
+ "mutants_tried": 17,
+ "killed": 14,
+ "survived": 0,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  if (!exists(name)) return name;",
+   "mutated": "  if (!exists(name)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a free name stays",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  if (!exists(name)) return name;",
+   "mutated": "  if (exists(name)) return name;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: a free name stays",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 54,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  const std::string stem = dot == std::string::npos ? name : name.substr(0, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "mutated": "  const std::string stem = dot == std::string::npos ? name : name.substr(1, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 54,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  const std::string stem = dot == std::string::npos ? name : name.substr(0, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "mutated": "  const std::string stem = dot != std::string::npos ? name : name.substr(0, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 54,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  const std::string stem = dot == std::string::npos ? name : name.substr(0, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "mutated": "  const std::string stem = dot == std::string::npos ? name : name.substr(0, dot), ext = dot != std::string::npos ? \"\" : name.substr(dot);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 1; n < 100000; ++n) {",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 2; n > 100000; ++n) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 2; n + 1 < 100000; ++n) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: when every name up to -99999 is taken it gives up after 99999 questions and returns the name asked for",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = -2; n < 100000; ++n) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 3; n < 100000; ++n) {",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 2; n < 99999; ++n) {",
+   "operator": "literal-int",
+   "desc": "100000 -> 99999",
+   "tag": "check",
+   "first_failing_check": "FAILED: when every name up to -99999 is taken it gives up after 99999 questions and returns the name asked for",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "    if (!exists(candidate)) return candidate;",
+   "mutated": "    if (exists(candidate)) return candidate;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "    if (!exists(candidate)) return candidate;",
+   "mutated": "    if (!exists(candidate)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 59,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  return name;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: when every name up to -99999 is taken it gives up after 99999 questions and returns the name asked for",
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 56,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    const std::string candidate = stem + \"-\" + std::to_string(n) - ext;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:56:66: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 56,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    const std::string candidate = stem + \"-\" - std::to_string(n) + ext;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:56:46: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 56,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    const std::string candidate = stem - \"-\" + std::to_string(n) + ext;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:56:40: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 3
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_export.h :: dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)": {
+   "killed": 14,
+   "survived": 0,
+   "compile_failed": 3
+  }
+ },
+ "seconds": {
+  "wall_total": 87.3,
+  "per_mutant_wall": 5.1,
+  "per_mutant_worker_mean": 5.1,
+  "build_mean": 5.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!exists(name)) return name;",
+   "mutated": "  if (!exists(name)) return {};",
+   "build_seconds": 5.79,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a free name stays",
+   "test_seconds": 0.02,
+   "seconds": 5.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 52,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!exists(name)) return name;",
+   "mutated": "  if (exists(name)) return name;",
+   "build_seconds": 5.79,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a free name stays",
+   "test_seconds": 0.01,
+   "seconds": 5.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 54,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  const std::string stem = dot == std::string::npos ? name : name.substr(0, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "mutated": "  const std::string stem = dot == std::string::npos ? name : name.substr(1, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "build_seconds": 5.59,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.02,
+   "seconds": 5.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 54,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  const std::string stem = dot == std::string::npos ? name : name.substr(0, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "mutated": "  const std::string stem = dot != std::string::npos ? name : name.substr(0, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "build_seconds": 5.01,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.02,
+   "seconds": 5.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 54,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  const std::string stem = dot == std::string::npos ? name : name.substr(0, dot), ext = dot == std::string::npos ? \"\" : name.substr(dot);",
+   "mutated": "  const std::string stem = dot == std::string::npos ? name : name.substr(0, dot), ext = dot != std::string::npos ? \"\" : name.substr(dot);",
+   "build_seconds": 4.57,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.01,
+   "seconds": 4.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 1; n < 100000; ++n) {",
+   "build_seconds": 5.49,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.02,
+   "seconds": 5.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 2; n > 100000; ++n) {",
+   "build_seconds": 6.69,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.01,
+   "seconds": 6.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 2; n + 1 < 100000; ++n) {",
+   "build_seconds": 6.64,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: when every name up to -99999 is taken it gives up after 99999 questions and returns the name asked for",
+   "test_seconds": 0.02,
+   "seconds": 6.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = -2; n < 100000; ++n) {",
+   "build_seconds": 6.3,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.02,
+   "seconds": 6.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 3; n < 100000; ++n) {",
+   "build_seconds": 6.74,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.02,
+   "seconds": 6.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "literal-int",
+   "desc": "100000 -> 99999",
+   "original": "  for (int n = 2; n < 100000; ++n) {",
+   "mutated": "  for (int n = 2; n < 99999; ++n) {",
+   "build_seconds": 7.13,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: when every name up to -99999 is taken it gives up after 99999 questions and returns the name asked for",
+   "test_seconds": 0.02,
+   "seconds": 7.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    const std::string candidate = stem + \"-\" + std::to_string(n) + ext;",
+   "mutated": "    const std::string candidate = stem + \"-\" + std::to_string(n) - ext;",
+   "build_seconds": 1.28,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:56:66: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    const std::string candidate = stem + \"-\" + std::to_string(n) + ext;",
+   "mutated": "    const std::string candidate = stem + \"-\" - std::to_string(n) + ext;",
+   "build_seconds": 1.12,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:56:46: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    const std::string candidate = stem + \"-\" + std::to_string(n) + ext;",
+   "mutated": "    const std::string candidate = stem - \"-\" + std::to_string(n) + ext;",
+   "build_seconds": 1.16,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_export.h:56:40: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 1.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!exists(candidate)) return candidate;",
+   "mutated": "    if (exists(candidate)) return candidate;",
+   "build_seconds": 5.53,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.03,
+   "seconds": 5.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (!exists(candidate)) return candidate;",
+   "mutated": "    if (!exists(candidate)) return {};",
+   "build_seconds": 6.38,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a.png taken gives a-2.png",
+   "test_seconds": 0.03,
+   "seconds": 6.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 59,
+   "function": "dino8::kernel::outscape::FirstFreeExportName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return name;",
+   "mutated": "  return {};",
+   "build_seconds": 5.38,
+   "killed_by": "extra::Sq15OutscapeExportNeverOverwritesWithoutAsking",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: when every name up to -99999 is taken it gives up after 99999 questions and returns the name asked for",
+   "test_seconds": 0.03,
+   "seconds": 5.44
+  }
+ ],
+ "survivor_justifications": []
+}

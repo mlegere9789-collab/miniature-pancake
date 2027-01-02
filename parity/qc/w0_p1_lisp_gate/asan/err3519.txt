@@ -1,0 +1,1 @@
+FAILED: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 1114112 "a") ->    [got nil (type 0)]

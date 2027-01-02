@@ -1,0 +1,287 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0335ListToString",
+  "extra::Sq20R1ListToStringTakesExactlyOneList"
+ ],
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "lines": [
+  "Lisp.cpp:3310-3318"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 8,
+ "candidate_mutants": 23,
+ "baseline": {
+  "extra::Sq8ScriptLisp0335ListToString": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0335ListToString"
+   ]
+  },
+  "extra::Sq20R1ListToStringTakesExactlyOneList": {
+   "seconds": 0.01,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R1ListToStringTakesExactlyOneList"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3311,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-list->string\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-list->string\", a, -1, 1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 98 99)) -> string \"abc\"   [got error: too few arguments to vl-list->string]",
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3311,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-list->string\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-list->string\", a, 0, 1);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3313,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      for (const Value& v : NeedList(\"vl-list->string\", a[0])) {",
+   "mutated": "      for (const Value& v : NeedList(\"vl-list->string\", a[1])) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 98 99)) -> string \"abc\"   [got error: bad argument type: listp:  in vl-list->string]",
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3314,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        if (v.t != Value::T::Int || v.i < 1 || v.i > 65536) Fail(\"bad argument type: character code 1..65536 in vl-list->string\");",
+   "mutated": "        if (v.t != Value::T::Int || v.i < 1 || v.i > 65537) Fail(\"bad argument type: character code 1..65536 in vl-list->string\");",
+   "operator": "literal-int",
+   "desc": "65536 -> 65537",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 65537)) -> an error   [got \"a\ud800\udc01\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3314,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        if (v.t != Value::T::Int || v.i < 1 || v.i > 65536) Fail(\"bad argument type: character code 1..65536 in vl-list->string\");",
+   "mutated": "        if (v.t != Value::T::Int || v.i > 1 || v.i > 65536) Fail(\"bad argument type: character code 1..65536 in vl-list->string\");",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 98 99)) -> string \"abc\"   [got error: bad argument type: character code 1..65536 in vl-list->string]",
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3315,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        Utf8Append(s, static_cast<uint32_t>(v.i));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 98 99)) -> string \"abc\"   [got \"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3317,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3317:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 122.1,
+  "per_mutant_wall": 17.4,
+  "per_mutant_worker_mean": 17.4,
+  "build_mean": 17.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3311,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      NeedArgs(\"vl-list->string\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-list->string\", a, -1, 1);",
+   "build_seconds": 22.04,
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 98 99)) -> string \"abc\"   [got error: too few arguments to vl-list->string]",
+   "test_seconds": 0.01,
+   "seconds": 22.06
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3311,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      NeedArgs(\"vl-list->string\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-list->string\", a, 0, 1);",
+   "build_seconds": 18.67,
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 18.7
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3313,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (const Value& v : NeedList(\"vl-list->string\", a[0])) {",
+   "mutated": "      for (const Value& v : NeedList(\"vl-list->string\", a[1])) {",
+   "build_seconds": 17.88,
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 98 99)) -> string \"abc\"   [got error: bad argument type: listp:  in vl-list->string]",
+   "test_seconds": 0.01,
+   "seconds": 17.9
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3314,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "65536 -> 65537",
+   "original": "        if (v.t != Value::T::Int || v.i < 1 || v.i > 65536) Fail(\"bad argument type: character code 1..65536 in vl-list->string\");",
+   "mutated": "        if (v.t != Value::T::Int || v.i < 1 || v.i > 65537) Fail(\"bad argument type: character code 1..65536 in vl-list->string\");",
+   "build_seconds": 19.84,
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 65537)) -> an error   [got \"a\ud800\udc01\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 19.87
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3314,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "        if (v.t != Value::T::Int || v.i < 1 || v.i > 65536) Fail(\"bad argument type: character code 1..65536 in vl-list->string\");",
+   "mutated": "        if (v.t != Value::T::Int || v.i > 1 || v.i > 65536) Fail(\"bad argument type: character code 1..65536 in vl-list->string\");",
+   "build_seconds": 20.5,
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 98 99)) -> string \"abc\"   [got error: bad argument type: character code 1..65536 in vl-list->string]",
+   "test_seconds": 0.01,
+   "seconds": 20.53
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3315,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        Utf8Append(s, static_cast<uint32_t>(v.i));",
+   "mutated": "        ;",
+   "build_seconds": 19.75,
+   "killed_by": "extra::Sq8ScriptLisp0335ListToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0335 vl-list->string: (vl-list->string '(97 98 99)) -> string \"abc\"   [got \"\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 19.81
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3317,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#173}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Str(s);",
+   "mutated": "      return {};",
+   "build_seconds": 3.17,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3317:15: error: returning initializer list",
+   "seconds": 3.2
+  }
+ ]
+}

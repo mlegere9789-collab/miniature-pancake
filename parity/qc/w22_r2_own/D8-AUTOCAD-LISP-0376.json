@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"write-char\", a, 1, 2);",
+  "new": "      NeedArgs(\"write-char\", a, 0, 2);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"write-char\", a, 1, 2);",
+  "new": "      NeedArgs(\"write-char\", a, 1, 3);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376 write-char: (write-char 65 f f) -> an error   [got 65 (type 2)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > 65536) Fail(\"bad argument type: character code 1..65536 in write-char\");",
+  "new": "      if (!(a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > 65536)) Fail(\"bad argument type: character code 1..65536 in write-char\");",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376 write-char: (write-char 65 f) -> integer 65   [got error: bad argument type: character code 1..65536 in write-char]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > 65536) Fail(\"bad argument type: character code 1..65536 in write-char\");",
+  "new": "      if (a[0].t == Value::T::Int || a[0].i < 1 || a[0].i > 65536) Fail(\"bad argument type: character code 1..65536 in write-char\");",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376 write-char: (write-char 65 f) -> integer 65   [got error: bad argument type: character code 1..65536 in write-char]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > 65536) Fail(\"bad argument type: character code 1..65536 in write-char\");",
+  "new": "      if (a[0].t != Value::T::Int || a[0].i <= 1 || a[0].i > 65536) Fail(\"bad argument type: character code 1..65536 in write-char\");",
+  "why": "comparison < flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376 write-char: (write-char 1 f) -> integer 1   [got error: bad argument type: character code 1..65536 in write-char]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i > 65536) Fail(\"bad argument type: character code 1..65536 in write-char\");",
+  "new": "      if (a[0].t != Value::T::Int || a[0].i < 1 || a[0].i >= 65536) Fail(\"bad argument type: character code 1..65536 in write-char\");",
+  "why": "comparison > flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376 write-char: (write-char 65536 f) -> integer 65536   [got error: bad argument type: character code 1..65536 in write-char]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      Utf8Append(text, static_cast<uint32_t>(a[0].i));",
+  "new": "      ;",
+  "why": "statement deleted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376: the file holds the UTF-8 bytes of the six codes in order and nothing from the refused calls"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a.size() == 1) { in.Emit(text); return a[0]; }",
+  "new": "      if (a.size() != 1) { in.Emit(text); return a[0]; }",
+  "why": "comparison == flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376 write-char: (write-char 65 5) -> an error   [got 65 (type 2)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a.size() == 1) { in.Emit(text); return a[0]; }",
+  "new": "      if (!(a.size() == 1)) { in.Emit(text); return a[0]; }",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376 write-char: (write-char 65 5) -> an error   [got 65 (type 2)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-char\");",
+  "new": "      if (a[1].t == Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-char\");",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0376 write-char: (write-char 65 f) -> integer 65   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_wc_3518557854462/c.txt\"> in write-char]"
+ }
+]

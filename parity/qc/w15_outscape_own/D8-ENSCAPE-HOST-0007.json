@@ -1,0 +1,84 @@
+{
+ "row": "D8-ENSCAPE-HOST-0007",
+ "tests": [
+  "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets"
+ ],
+ "mutants": [
+  {
+   "name": "h7_foot",
+   "status": "killed",
+   "detail": "FAILED: one ft is 0.3048 m"
+  },
+  {
+   "name": "h7_inch",
+   "status": "killed",
+   "detail": "FAILED: one in is 0.0254 m"
+  },
+  {
+   "name": "h7_mile",
+   "status": "killed",
+   "detail": "FAILED: one mile is 1609.34 m"
+  },
+  {
+   "name": "h7_yard",
+   "status": "killed",
+   "detail": "FAILED: one yd is 0.9144 m"
+  },
+  {
+   "name": "h7_from_mul",
+   "status": "killed",
+   "detail": "FAILED: 7.5 mm converts to metres and back"
+  },
+  {
+   "name": "h7_light_radius",
+   "status": "killed",
+   "detail": "FAILED: a light in feet: position and radius in metres, the lumens untouched"
+  },
+  {
+   "name": "h7_light_lumens",
+   "status": "killed",
+   "detail": "FAILED: a light in feet: position and radius in metres, the lumens untouched"
+  },
+  {
+   "name": "h7_sun_dir",
+   "status": "killed",
+   "detail": "FAILED: the sun: its origin converts, its direction does not"
+  },
+  {
+   "name": "h7_sun_origin",
+   "status": "killed",
+   "detail": "FAILED: the sun: its origin converts, its direction does not"
+  },
+  {
+   "name": "h7_cam_far",
+   "status": "killed",
+   "detail": "FAILED: a camera in feet: positions, focus distance and clip range in metres, the field of view untouched"
+  },
+  {
+   "name": "h7_cam_fov",
+   "status": "killed",
+   "detail": "FAILED: a camera in feet: positions, focus distance and clip range in metres, the field of view untouched"
+  },
+  {
+   "name": "h7_cam_target",
+   "status": "killed",
+   "detail": "FAILED: a camera in feet: positions, focus distance and clip range in metres, the field of view untouched"
+  },
+  {
+   "name": "h7_cam_focus",
+   "status": "killed",
+   "detail": "FAILED: a camera in feet: positions, focus distance and clip range in metres, the field of view untouched"
+  },
+  {
+   "name": "h7_asset_height",
+   "status": "killed",
+   "detail": "FAILED: an asset 6 ft tall is 1.8288 m tall"
+  },
+  {
+   "name": "h7_point_z",
+   "status": "killed",
+   "detail": "FAILED: a point converts component by component"
+  }
+ ],
+ "justified_equivalent": {}
+}

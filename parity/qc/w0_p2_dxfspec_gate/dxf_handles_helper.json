@@ -1,0 +1,1958 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "FamDxfSpecDwg0191",
+  "FamDxfSpecDwg0192",
+  "FamDxfSpecDwg0193",
+  "FamDxfSpecDwg0194",
+  "FamDxfSpecDwg0195",
+  "FamDxfSpecDwg0196",
+  "FamDxfSpecDwg0197",
+  "FamDxfSpecDwg0201",
+  "FamDxfSpecDwg0209",
+  "FamDxfSpecDwg0213",
+  "FamDxfSpecDwg0218",
+  "FamDxfSpecDwg0219",
+  "FamDxfSpecDwg0221",
+  "FamDxfSpecDwg0222",
+  "FamDxfSpecDwg0106",
+  "FamDxfSpecDwg0107",
+  "FamDxfSpecDwg0104",
+  "FamDxfSpecDwg0029",
+  "FamDxfSpecXref0003",
+  "FamDxfSpecXref0079",
+  "FamDxfSpecXref0016",
+  "FamDxfSpecXref0017",
+  "FamDxfSpecXref0018",
+  "FamDxfSpecXref0059",
+  "FamDxfSpecXref0029",
+  "FamDxfSpecXref0070",
+  "FamDxfSpecXref0041",
+  "FamDxfSpecXref0046",
+  "FamDxfSpecXref0020",
+  "FamDxfSpecXref0019",
+  "Sq16InteropDxfObjectsSectionRoundTrip",
+  "Sq16InteropDxfCommonEntityCodes",
+  "Sq19InteropDxfHandleForms",
+  "Sq19InteropDxfHandlesAcrossSave",
+  "Sq19InteropDxfHandleSeedAssignment",
+  "Sq19InteropDxfHandleRefusals",
+  "Sq14InteropDxfTablesBuildAndParse",
+  "Sq14InteropDxfTablesRoundTripThroughFiles",
+  "Sq14InteropDxfObjectsHeapOrder",
+  "Sq14InteropDxfObjectOwnership"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/dxf_handles.cpp:26-40"
+ ],
+ "files": [
+  "dino8-kernel/src/dxf_handles.cpp"
+ ],
+ "commit": "fee305751b0a1a056f016dad3f6c2b0c9916b6bd",
+ "seed": "59",
+ "executed_line_count": 12,
+ "candidate_mutants": 51,
+ "baseline": {
+  "FamDxfSpecDwg0191": {
+   "seconds": 0.02,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0191"
+   ],
+   "ok_hash": "d145ce18bf7011aa"
+  },
+  "FamDxfSpecDwg0192": {
+   "seconds": 0.03,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0192"
+   ],
+   "ok_hash": "a6a5036156858732"
+  },
+  "FamDxfSpecDwg0193": {
+   "seconds": 0.02,
+   "checks_ok": 64,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0193"
+   ],
+   "ok_hash": "86b8e933c1a329cb"
+  },
+  "FamDxfSpecDwg0194": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0194"
+   ],
+   "ok_hash": "4202d06b081977c0"
+  },
+  "FamDxfSpecDwg0195": {
+   "seconds": 0.02,
+   "checks_ok": 38,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0195"
+   ],
+   "ok_hash": "5faefe2dfadb4def"
+  },
+  "FamDxfSpecDwg0196": {
+   "seconds": 0.03,
+   "checks_ok": 65,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0196"
+   ],
+   "ok_hash": "18534a82b8e151dc"
+  },
+  "FamDxfSpecDwg0197": {
+   "seconds": 0.03,
+   "checks_ok": 53,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0197"
+   ],
+   "ok_hash": "94b9e47e8e4b6fd0"
+  },
+  "FamDxfSpecDwg0201": {
+   "seconds": 0.03,
+   "checks_ok": 55,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0201"
+   ],
+   "ok_hash": "db2d9ec6bfa634dd"
+  },
+  "FamDxfSpecDwg0209": {
+   "seconds": 0.03,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0209"
+   ],
+   "ok_hash": "58de2e06ffff3a40"
+  },
+  "FamDxfSpecDwg0213": {
+   "seconds": 0.02,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0213"
+   ],
+   "ok_hash": "3d18bd37eaef025b"
+  },
+  "FamDxfSpecDwg0218": {
+   "seconds": 0.03,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0218"
+   ],
+   "ok_hash": "6a11b191fa4e634f"
+  },
+  "FamDxfSpecDwg0219": {
+   "seconds": 0.02,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0219"
+   ],
+   "ok_hash": "9a113ddaa8646cfe"
+  },
+  "FamDxfSpecDwg0221": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0221"
+   ],
+   "ok_hash": "7f5e315f4befc752"
+  },
+  "FamDxfSpecDwg0222": {
+   "seconds": 0.02,
+   "checks_ok": 94,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0222"
+   ],
+   "ok_hash": "07799f4eb6789b83"
+  },
+  "FamDxfSpecDwg0106": {
+   "seconds": 0.02,
+   "checks_ok": 29,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0106"
+   ],
+   "ok_hash": "ea13fe52dc858382"
+  },
+  "FamDxfSpecDwg0107": {
+   "seconds": 0.02,
+   "checks_ok": 34,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0107"
+   ],
+   "ok_hash": "3d5798d38330d13e"
+  },
+  "FamDxfSpecDwg0104": {
+   "seconds": 0.03,
+   "checks_ok": 160,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0104"
+   ],
+   "ok_hash": "332384f76943aadf"
+  },
+  "FamDxfSpecDwg0029": {
+   "seconds": 0.02,
+   "checks_ok": 757,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecDwg0029"
+   ],
+   "ok_hash": "f5aea38541888417"
+  },
+  "FamDxfSpecXref0003": {
+   "seconds": 0.03,
+   "checks_ok": 115,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0003"
+   ],
+   "ok_hash": "28d8da4da97a6c2c"
+  },
+  "FamDxfSpecXref0079": {
+   "seconds": 0.02,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0079"
+   ],
+   "ok_hash": "78cd710f0eda2ce8"
+  },
+  "FamDxfSpecXref0016": {
+   "seconds": 0.02,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0016"
+   ],
+   "ok_hash": "8375154ee49cb41d"
+  },
+  "FamDxfSpecXref0017": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0017"
+   ],
+   "ok_hash": "87ea012bda99fa07"
+  },
+  "FamDxfSpecXref0018": {
+   "seconds": 0.02,
+   "checks_ok": 37,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0018"
+   ],
+   "ok_hash": "ca8d5aac3d77d6ce"
+  },
+  "FamDxfSpecXref0059": {
+   "seconds": 0.03,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0059"
+   ],
+   "ok_hash": "645a54c6b9e4a558"
+  },
+  "FamDxfSpecXref0029": {
+   "seconds": 0.02,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0029"
+   ],
+   "ok_hash": "04e3a98e429c14f7"
+  },
+  "FamDxfSpecXref0070": {
+   "seconds": 0.03,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0070"
+   ],
+   "ok_hash": "fa2208be65c298d8"
+  },
+  "FamDxfSpecXref0041": {
+   "seconds": 0.02,
+   "checks_ok": 51,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0041"
+   ],
+   "ok_hash": "71c674aba4da5579"
+  },
+  "FamDxfSpecXref0046": {
+   "seconds": 0.02,
+   "checks_ok": 31,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0046"
+   ],
+   "ok_hash": "4dbfd1ba87407188"
+  },
+  "FamDxfSpecXref0020": {
+   "seconds": 0.02,
+   "checks_ok": 51,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0020"
+   ],
+   "ok_hash": "3837096300938499"
+  },
+  "FamDxfSpecXref0019": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfSpecXref0019"
+   ],
+   "ok_hash": "6e6477dc2ea3e10e"
+  },
+  "Sq16InteropDxfObjectsSectionRoundTrip": {
+   "seconds": 0.03,
+   "checks_ok": 154,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16InteropDxfObjectsSectionRoundTrip"
+   ],
+   "ok_hash": "430e93a2c2251505"
+  },
+  "Sq16InteropDxfCommonEntityCodes": {
+   "seconds": 0.03,
+   "checks_ok": 64,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16InteropDxfCommonEntityCodes"
+   ],
+   "ok_hash": "14b79797af035637"
+  },
+  "Sq19InteropDxfHandleForms": {
+   "seconds": 0.02,
+   "checks_ok": 30,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19InteropDxfHandleForms"
+   ],
+   "ok_hash": "8f04bd684afd5725"
+  },
+  "Sq19InteropDxfHandlesAcrossSave": {
+   "seconds": 0.03,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19InteropDxfHandlesAcrossSave"
+   ],
+   "ok_hash": "223372b0e99a4b8c"
+  },
+  "Sq19InteropDxfHandleSeedAssignment": {
+   "seconds": 0.03,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19InteropDxfHandleSeedAssignment"
+   ],
+   "ok_hash": "a5c0e02de964368e"
+  },
+  "Sq19InteropDxfHandleRefusals": {
+   "seconds": 0.02,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19InteropDxfHandleRefusals"
+   ],
+   "ok_hash": "828deec8d701d7a9"
+  },
+  "Sq14InteropDxfTablesBuildAndParse": {
+   "seconds": 0.03,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfTablesBuildAndParse"
+   ],
+   "ok_hash": "84bf74273f866d7f"
+  },
+  "Sq14InteropDxfTablesRoundTripThroughFiles": {
+   "seconds": 0.03,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfTablesRoundTripThroughFiles"
+   ],
+   "ok_hash": "ac8cedd7dcee5fa9"
+  },
+  "Sq14InteropDxfObjectsHeapOrder": {
+   "seconds": 0.03,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfObjectsHeapOrder"
+   ],
+   "ok_hash": "b8820d04ebcfec94"
+  },
+  "Sq14InteropDxfObjectOwnership": {
+   "seconds": 0.04,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfObjectOwnership"
+   ],
+   "ok_hash": "6d72c98df6f297c6"
+  }
+ },
+ "mutants_tried": 47,
+ "killed": 47,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() >= 16) return false;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0194 [class version 0 and a reactor (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0194"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() > 15) return false;",
+   "operator": "literal-int",
+   "desc": "16 -> 15",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0194 [class version 0 and a reactor (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0194"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() > 16) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value '' refused (build)] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (!(text.empty() || text.size() > 16)) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() > -16) return false;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 16",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: not a handle: '10000000000000001'",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() && text.size() > 16) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: not a handle: '10000000000000001'",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() < 16) return false;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() > 17) return false;",
+   "operator": "literal-int",
+   "desc": "16 -> 17",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: not a handle: '10000000000000001'",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 28,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  unsigned long long v = 0;",
+   "mutated": "  unsigned long long v = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value '0' refused (build)] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c >= '0' && c >= '9') d = c - '0';",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c >= '0' || c <= '9') d = c - '0';",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value 'XY' refused (build)] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (!(c >= '0' && c <= '9')) d = c - '0';",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c >= '0' && c <= '9') d = c + '0';",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value '0' refused (build)] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c <= '0' && c <= '9') d = c - '0';",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c > '0' && c <= '9') d = c - '0';",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [with a reactor block (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c >= '0' && c < '9') d = c - '0';",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [member order is kept (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c <= 'f') d = 10 - (c - 'a');",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: scan: 1f after 1F is a repeat by value; zz and 0 are invalid",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c <= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [no members, unnamed and not selectable (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' || c <= 'f') d = 10 + (c - 'a');",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value 'XY' refused (build)] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c <= 'f') d = 9 + (c - 'a');",
+   "operator": "literal-int",
+   "desc": "10 -> 9",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: a3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (!(c >= 'a' && c <= 'f')) d = 10 + (c - 'a');",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [no members, unnamed and not selectable (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c <= 'f') d = -10 + (c - 'a');",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: a3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c <= 'f') d = 10 + (c + 'a');",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: a3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c >= 'f') d = 10 + (c - 'a');",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0104 [$HANDSEED not hexadecimal is refused] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0104"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c < 'f') d = 10 + (c - 'a');",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [no members, unnamed and not selectable (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c < 'F') d = 10 + (c - 'A');",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0192 [two references (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0192"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c <= 'F') d = 9 + (c - 'A');",
+   "operator": "literal-int",
+   "desc": "10 -> 9",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' || c <= 'F') d = 10 + (c - 'A');",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value 'XY' refused (build)] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (!(c >= 'A' && c <= 'F')) d = 10 + (c - 'A');",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c <= 'F') d = 10 + (c + 'A');",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c <= 'F') d = -10 + (c - 'A');",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c >= 'F') d = 10 + (c - 'A');",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c <= 'F') d = 10 - (c - 'A');",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: sixteen F is the largest",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c <= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 34,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    else return false;",
+   "mutated": "    else return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value 'XY' refused (build)] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v * 16 - static_cast<unsigned long long>(d);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v * -16 + static_cast<unsigned long long>(d);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 16",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v * 15 + static_cast<unsigned long long>(d);",
+   "operator": "literal-int",
+   "desc": "16 -> 15",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v / 16 + static_cast<unsigned long long>(d);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [with a reactor block (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v * 17 + static_cast<unsigned long long>(d);",
+   "operator": "literal-int",
+   "desc": "16 -> 17",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 37,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (v == 0) return false;",
+   "mutated": "  if (!(v == 0)) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 37,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (v == 0) return false;",
+   "mutated": "  if (v != 0) return false;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 37,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (v == 0) return false;",
+   "mutated": "  if (v == 1) return false;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [with a reactor block (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 37,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  if (v == 0) return false;",
+   "mutated": "  if (v == 0) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value '0' refused (build)] invalid input refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 38,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  value = v;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "killed_by": "Sq19InteropDxfHandleForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 39,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "killed_by": "FamDxfSpecDwg0191"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 13,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/dxf_handles.cpp :: dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)": {
+   "killed": 47,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 32.9,
+  "per_mutant_wall": 0.7,
+  "per_mutant_worker_mean": 0.31,
+  "build_mean": null,
+  "test_mean": 0.31,
+  "baseline_tests": 1.0,
+  "jobs": 2,
+  "schemata_build_total": 3.3,
+  "end_to_end": 42.7
+ },
+ "jobs": 2,
+ "max": 5000,
+ "paths": {
+  "schemata": 47,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 47,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() >= 16) return false;",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0194",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0194 [class version 0 and a reactor (build)] matches the model: threw object refused",
+   "test_seconds": 0.1,
+   "seconds": 0.1,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "literal-int",
+   "desc": "16 -> 15",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() > 15) return false;",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0194",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0194 [class version 0 and a reactor (build)] matches the model: threw object refused",
+   "test_seconds": 0.1,
+   "seconds": 0.1,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() > 16) return true;",
+   "mutant_id": 17,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value '' refused (build)] invalid input refused",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (!(text.empty() || text.size() > 16)) return false;",
+   "mutant_id": 23,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 16",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() > -16) return false;",
+   "mutant_id": 29,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: not a handle: '10000000000000001'",
+   "test_seconds": 0.83,
+   "seconds": 0.83,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() && text.size() > 16) return false;",
+   "mutant_id": 34,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: not a handle: '10000000000000001'",
+   "test_seconds": 0.81,
+   "seconds": 0.81,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() < 16) return false;",
+   "mutant_id": 39,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 27,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "literal-int",
+   "desc": "16 -> 17",
+   "original": "  if (text.empty() || text.size() > 16) return false;",
+   "mutated": "  if (text.empty() || text.size() > 17) return false;",
+   "mutant_id": 43,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: not a handle: '10000000000000001'",
+   "test_seconds": 0.81,
+   "seconds": 0.81,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 28,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  unsigned long long v = 0;",
+   "mutated": "  unsigned long long v = 1;",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value '0' refused (build)] invalid input refused",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c >= '0' && c >= '9') d = c - '0';",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c >= '0' || c <= '9') d = c - '0';",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value 'XY' refused (build)] invalid input refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (!(c >= '0' && c <= '9')) d = c - '0';",
+   "mutant_id": 20,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c >= '0' && c <= '9') d = c + '0';",
+   "mutant_id": 26,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value '0' refused (build)] invalid input refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c <= '0' && c <= '9') d = c - '0';",
+   "mutant_id": 32,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c > '0' && c <= '9') d = c - '0';",
+   "mutant_id": 37,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [with a reactor block (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 31,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "    if (c >= '0' && c <= '9') d = c - '0';",
+   "mutated": "    if (c >= '0' && c < '9') d = c - '0';",
+   "mutant_id": 41,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [member order is kept (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c <= 'f') d = 10 - (c - 'a');",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: scan: 1f after 1F is a repeat by value; zz and 0 are invalid",
+   "test_seconds": 0.82,
+   "seconds": 0.82,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c <= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [no members, unnamed and not selectable (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' || c <= 'f') d = 10 + (c - 'a');",
+   "mutant_id": 21,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value 'XY' refused (build)] invalid input refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "literal-int",
+   "desc": "10 -> 9",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c <= 'f') d = 9 + (c - 'a');",
+   "mutant_id": 27,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: a3 is 163",
+   "test_seconds": 0.85,
+   "seconds": 0.86,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (!(c >= 'a' && c <= 'f')) d = 10 + (c - 'a');",
+   "mutant_id": 33,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [no members, unnamed and not selectable (build)] matches the model: threw object refused",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c <= 'f') d = -10 + (c - 'a');",
+   "mutant_id": 38,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: a3 is 163",
+   "test_seconds": 0.81,
+   "seconds": 0.82,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c <= 'f') d = 10 + (c + 'a');",
+   "mutant_id": 42,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: a3 is 163",
+   "test_seconds": 0.8,
+   "seconds": 0.81,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c >= 'f') d = 10 + (c - 'a');",
+   "mutant_id": 45,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0104",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0104 [$HANDSEED not hexadecimal is refused] invalid input refused",
+   "test_seconds": 0.41,
+   "seconds": 0.41,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 32,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "    else if (c >= 'a' && c <= 'f') d = 10 + (c - 'a');",
+   "mutated": "    else if (c >= 'a' && c < 'f') d = 10 + (c - 'a');",
+   "mutant_id": 47,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [no members, unnamed and not selectable (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c < 'F') d = 10 + (c - 'A');",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0192",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0192 [two references (build)] matches the model: threw object refused",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "literal-int",
+   "desc": "10 -> 9",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c <= 'F') d = 9 + (c - 'A');",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "test_seconds": 0.82,
+   "seconds": 0.82,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' || c <= 'F') d = 10 + (c - 'A');",
+   "mutant_id": 18,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value 'XY' refused (build)] invalid input refused",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (!(c >= 'A' && c <= 'F')) d = 10 + (c - 'A');",
+   "mutant_id": 24,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c <= 'F') d = 10 + (c + 'A');",
+   "mutant_id": 30,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "test_seconds": 0.85,
+   "seconds": 0.86,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c <= 'F') d = -10 + (c - 'A');",
+   "mutant_id": 35,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "test_seconds": 0.82,
+   "seconds": 0.82,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c >= 'F') d = 10 + (c - 'A');",
+   "mutant_id": 40,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c >= 'A' && c <= 'F') d = 10 - (c - 'A');",
+   "mutant_id": 44,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: sixteen F is the largest",
+   "test_seconds": 0.85,
+   "seconds": 0.85,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 33,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "    else if (c >= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutated": "    else if (c <= 'A' && c <= 'F') d = 10 + (c - 'A');",
+   "mutant_id": 46,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 34,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    else return false;",
+   "mutated": "    else return true;",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value 'XY' refused (build)] invalid input refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v * 16 - static_cast<unsigned long long>(d);",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "test_seconds": 0.84,
+   "seconds": 0.85,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 16",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v * -16 + static_cast<unsigned long long>(d);",
+   "mutant_id": 13,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "test_seconds": 0.85,
+   "seconds": 0.86,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "literal-int",
+   "desc": "16 -> 15",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v * 15 + static_cast<unsigned long long>(d);",
+   "mutant_id": 19,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "test_seconds": 0.81,
+   "seconds": 0.82,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    ;",
+   "mutant_id": 25,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v / 16 + static_cast<unsigned long long>(d);",
+   "mutant_id": 31,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [with a reactor block (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "literal-int",
+   "desc": "16 -> 17",
+   "original": "    v = v * 16 + static_cast<unsigned long long>(d);",
+   "mutated": "    v = v * 17 + static_cast<unsigned long long>(d);",
+   "mutant_id": 36,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "test_seconds": 0.89,
+   "seconds": 0.9,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 37,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (v == 0) return false;",
+   "mutated": "  if (!(v == 0)) return false;",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 37,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (v == 0) return false;",
+   "mutated": "  if (v != 0) return false;",
+   "mutant_id": 16,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 37,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (v == 0) return false;",
+   "mutated": "  if (v == 1) return false;",
+   "mutant_id": 22,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [with a reactor block (build)] matches the model: threw object refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 37,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (v == 0) return false;",
+   "mutated": "  if (v == 0) return true;",
+   "mutant_id": 28,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [GROUP: group 340 value '0' refused (build)] invalid input refused",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 38,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  value = v;",
+   "mutated": "  ;",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "Sq19InteropDxfHandleForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: handle: A3 is 163",
+   "test_seconds": 0.88,
+   "seconds": 0.88,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/dxf_handles.cpp",
+   "line": 39,
+   "function": "dino8::kernel::dxf::ParseHandle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long long&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "FamDxfSpecDwg0191",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0191 [three members (build)] matches the model: threw object refused",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  }
+ ]
+}

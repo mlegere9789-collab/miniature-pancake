@@ -1,0 +1,763 @@
+[
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "map_[AliasUp(alias)] = AliasUp(command);",
+  "new": "map_.emplace(AliasUp(alias), AliasUp(command));",
+  "note": "earlier definition wins",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "map_[AliasUp(alias)] = AliasUp(command);",
+  "new": "map_[alias] = AliasUp(command);",
+  "note": "alias case-sensitive on set",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "      if (semi != std::string::npos) line.erase(semi);\n",
+  "new": "",
+  "note": "comments not stripped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (cmd.empty() || cmd[0] != '*') { ++bad; continue; }",
+  "new": "if (cmd.empty()) { ++bad; continue; }",
+  "note": "star not required",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "s.find_first_of(\" \\t,;*\")",
+  "new": "s.find_first_of(\",;*\")",
+  "note": "space allowed inside a name",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "for (const auto& kv : map_) out += kv.first + \", *\" + kv.second + \"\\n\";",
+  "new": "for (auto it = map_.rbegin(); it != map_.rend(); ++it) out += it->first + \", *\" + it->second + \"\\n\";",
+  "note": "saved in reverse order",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "return it == map_.end() ? AliasUp(word) : it->second;",
+  "new": "return it == map_.end() ? word : it->second;",
+  "note": "non-alias not upper-cased",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "return map_.erase(AliasUp(alias)) > 0;",
+  "new": "return true;",
+  "note": "Remove always true",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "for (const std::string& dir : support_paths) {",
+  "new": "for (auto rit = support_paths.rbegin(); rit != support_paths.rend(); ++rit) {\n    const std::string& dir = *rit;",
+  "note": "last path wins",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "dir.empty() || dir.back() == '/' ? dir + PgpFileName() : dir + \"/\" + PgpFileName()",
+  "new": "dir + \"/\" + PgpFileName()",
+  "note": "slash doubled",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (!Set(alias, cmd)) ++bad;",
+  "new": "if (!Set(alias, cmd)) {}",
+  "note": "invalid alias not counted bad",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (comma == std::string::npos) { ++bad; continue; }",
+  "new": "if (comma == std::string::npos) { continue; }",
+  "note": "comma-less line not counted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "const auto it = map_.find(AliasUp(word));",
+  "new": "const auto it = map_.find(word);",
+  "note": "Resolve case-sensitive",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "map_[AliasUp(alias)] = AliasUp(command);",
+  "new": "map_[AliasUp(alias)] = command;",
+  "note": "command not upper-cased",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (found_path) *found_path = path;",
+  "new": "if (found_path) *found_path = dir;",
+  "note": "found path is the directory",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CMDLINE-0172",
+  "tests": [
+   "extra::Sq11DraftingPgpAliases"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "return \"dino8.pgp\";",
+  "new": "return \"acad.pgp\";",
+  "note": "file name changed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0120",
+  "tests": [
+   "extra::Sq11DraftingAliasUn"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"UN,  *UNITS\\n\"",
+  "new": "\"UN,  *UNIT\\n\"",
+  "note": "UN stands for UNIT",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0120",
+  "tests": [
+   "extra::Sq11DraftingAliasUn"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"UN,  *UNITS\\n\"",
+  "new": "\"UM,  *UNITS\\n\"",
+  "note": "alias letter changed",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0120",
+  "tests": [
+   "extra::Sq11DraftingAliasUn"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"UN,  *UNITS\\n\"",
+  "new": "\"U,   *UNITS\\n\"",
+  "note": "alias shortened",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0120",
+  "tests": [
+   "extra::Sq11DraftingAliasUn"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "const auto it = map_.find(AliasUp(word));",
+  "new": "const auto it = map_.find(word);",
+  "note": "Resolve case-sensitive",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0120",
+  "tests": [
+   "extra::Sq11DraftingAliasUn"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "return it == map_.end() ? AliasUp(word) : it->second;",
+  "new": "return it == map_.end() ? word : it->second;",
+  "note": "full word not upper-cased",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0120",
+  "tests": [
+   "extra::Sq11DraftingAliasUn"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"UN,  *UNITS\\n\"",
+  "new": "",
+  "note": "UN removed from the file",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0057",
+  "tests": [
+   "extra::Sq11DraftingAliasImp"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"IMP, *IMPORT\\n\"",
+  "new": "\"IMP, *IMPORTS\\n\"",
+  "note": "IMP stands for IMPORTS",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0057",
+  "tests": [
+   "extra::Sq11DraftingAliasImp"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"IMP, *IMPORT\\n\"",
+  "new": "\"IM,  *IMPORT\\n\"",
+  "note": "alias shortened",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0057",
+  "tests": [
+   "extra::Sq11DraftingAliasImp"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"IMP, *IMPORT\\n\"",
+  "new": "\"IMP, *EXPORT\\n\"",
+  "note": "IMP stands for EXPORT",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0057",
+  "tests": [
+   "extra::Sq11DraftingAliasImp"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "const auto it = map_.find(AliasUp(word));",
+  "new": "const auto it = map_.find(word);",
+  "note": "Resolve case-sensitive",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0057",
+  "tests": [
+   "extra::Sq11DraftingAliasImp"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"IMP, *IMPORT\\n\"",
+  "new": "",
+  "note": "IMP removed from the file",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0011",
+  "tests": [
+   "extra::Sq11DraftingAliasAa"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"AA,  *AREA\\n\"",
+  "new": "\"AA,  *ARE\\n\"",
+  "note": "AA stands for ARE",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0011",
+  "tests": [
+   "extra::Sq11DraftingAliasAa"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"AA,  *AREA\\n\"",
+  "new": "\"AA,  *ARC\\n\"",
+  "note": "AA stands for ARC",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0011",
+  "tests": [
+   "extra::Sq11DraftingAliasAa"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"A,   *ARC\\n\"",
+  "new": "\"A,   *AREA\\n\"",
+  "note": "A stands for AREA",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0011",
+  "tests": [
+   "extra::Sq11DraftingAliasAa"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "const auto it = map_.find(AliasUp(word));",
+  "new": "const auto it = map_.find(word);",
+  "note": "Resolve case-sensitive",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-CENSUS-0011",
+  "tests": [
+   "extra::Sq11DraftingAliasAa"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"AA,  *AREA\\n\"",
+  "new": "",
+  "note": "AA removed from the file",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "case 'O': flush(); cur.overline = true; break;",
+  "new": "case 'O': flush(); cur.underline = true; break;",
+  "note": "\\O underlines",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "case 'l': flush(); cur.underline = false; break;",
+  "new": "case 'l': flush(); cur.underline = true; break;",
+  "note": "\\l does not switch off",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "case 'K': flush(); cur.strike = true; break;",
+  "new": "case 'K': flush(); cur.overline = true; break;",
+  "note": "\\K overlines",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "case '~': pending += \"\\xC2\\xA0\"; break;",
+  "new": "case '~': pending += \" \"; break;",
+  "note": "\\~ is a plain space",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "case 'P': pending.push_back('\\n'); break;",
+  "new": "case 'P': pending.push_back(' '); break;",
+  "note": "\\P is a space",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "v > 256)) return false;",
+  "new": "v > 255)) return false;",
+  "note": "colour index 256 refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "v > 16777215",
+  "new": "v > 16777216",
+  "note": "true colour above 0xFFFFFF accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "case 'b': if (n != 0 && n != 1) return false; f.bold = n == 1; break;",
+  "new": "case 'b': if (n != 0 && n != 1) return false; f.italic = n == 1; break;",
+  "note": "bold sets italic",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "        if (k == 'F' && parts.size() != 1) return false;\n",
+  "new": "",
+  "note": "SHX font with options accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "cur.height_factor = x;",
+  "new": "cur.height_factor = false;",
+  "note": "height factor dropped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (!detail::ReadNumber(s, i, v, true, &x) || !(v > 0)) return false;",
+  "new": "if (!detail::ReadNumber(s, i, v, true, &x) || v < 0) return false;",
+  "note": "zero height accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (k != 'Q' && !(v > 0)) return false;",
+  "new": "if (!(v > 0)) return false;",
+  "note": "negative oblique refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "(k == 'W' ? cur.width : k == 'T' ? cur.tracking : cur.oblique) = v;",
+  "new": "(k == 'W' ? cur.tracking : k == 'T' ? cur.width : cur.oblique) = v;",
+  "note": "width and tracking swapped",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "(v != 0 && v != 1 && v != 2)",
+  "new": "(v != 0 && v != 1)",
+  "note": "alignment 2 refused",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "r.stack_kind = body[at];",
+  "new": "r.stack_kind = '/';",
+  "note": "stack kind lost",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "      cur = stack.back();\n",
+  "new": "",
+  "note": "group does not restore the format",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "      if (stack.empty()) return false;\n",
+  "new": "",
+  "note": "stray } accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "      default: return false;\n    }\n  }\n  flush();",
+  "new": "      default: break;\n    }\n  }\n  flush();",
+  "note": "unknown code ignored",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (!out.empty() && !out.back().stack && out.back().format == cur)",
+  "new": "if (false)",
+  "note": "equal-format text not merged",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (f.overline) codes += \"\\\\O\";",
+  "new": "if (f.overline) codes += \"\\\\L\";",
+  "note": "writer: overline as underline",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "(f.height_factor ? \"x\" : \"\")",
+  "new": "\"\"",
+  "note": "writer: x factor lost",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (f.align != plain.align)",
+  "new": "if (f.align > 1)",
+  "note": "writer: alignment 1 lost",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "\"|b\" + (f.font.bold ? \"1\" : \"0\")",
+  "new": "\"|b\" + (f.font.bold ? \"0\" : \"1\")",
+  "note": "writer: bold inverted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "else if (c == '\\n') o += \"\\\\P\";",
+  "new": "else if (c == '\\n') o += \"\\\\n\";",
+  "note": "writer: newline escaped wrongly",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (c == '\\\\') o += \"\\\\\\\\\";",
+  "new": "if (c == '\\\\') o += \"\\\\\";",
+  "note": "writer: backslash not doubled",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "std::string(1, r.stack_kind)",
+  "new": "std::string(\"/\")",
+  "note": "writer: stack kind always /",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "|| v != std::floor(v)) return false;",
+  "new": ") return false;",
+  "note": "fractional colour accepted",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "codes += \"\\\\c\" + std::to_string(f.color.value) + \";\";",
+  "new": "codes += \"\\\\C\" + std::to_string(f.color.value) + \";\";",
+  "note": "writer: true colour as index",
+  "status": "killed"
+ },
+ {
+  "row": "D8-AUTOCAD-TEXT-0073",
+  "tests": [
+   "extra::Sq11DraftingMTextCodes",
+   "extra::Sq11DraftingMTextWriter"
+  ],
+  "tu": "sq11_drafting_text.cpp",
+  "header": "cad2d_sq11_text.h",
+  "old": "if (allow_x && !v.empty() && (v.back() == 'x' || v.back() == 'X')) {",
+  "new": "if (allow_x && !v.empty() && (v.back() == 'x')) {",
+  "note": "capital X factor refused",
+  "status": "killed"
+ }
+]

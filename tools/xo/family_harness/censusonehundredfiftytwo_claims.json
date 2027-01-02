@@ -1,0 +1,44 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/draft_session_commands.h",
+ "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-597 (whole-number parsing, range, gcd, lower-casing, name and cell-text checks, the text dump, the command splitter and dispatcher, every command, undo and redo, selection and visibility helpers, the zoom history). Commands that no row names (select, sched_set, sched_hide) are relied on by the rows' setups and are gated and tested in the same corpus. Mutants that do not compile or cannot be built as schemata fall back to a rebuild of the test; the gate run is at the branch tip with a seed different from the tuning run.",
+ "tests_run": "all 28 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census152_gate/dsc.json",
+   "file": "dino8-kernel/include/dino8/kernel/draft_session_commands.h",
+   "lines": "1-597",
+   "what": "the whole draft session command model",
+   "excluded": "nothing",
+   "rows": [
+    "D8-REVIT-CENSUS-0935",
+    "D8-REVIT-CENSUS-0924",
+    "D8-REVIT-CENSUS-0927",
+    "D8-REVIT-CENSUS-0933",
+    "D8-REVIT-CENSUS-0014",
+    "D8-REVIT-CENSUS-0395",
+    "D8-REVIT-CENSUS-0032",
+    "D8-REVIT-CENSUS-0788",
+    "D8-REVIT-CENSUS-0794",
+    "D8-REVIT-CENSUS-0795",
+    "D8-REVIT-CENSUS-0796",
+    "D8-REVIT-CENSUS-0652",
+    "D8-REVIT-CENSUS-0653",
+    "D8-REVIT-CENSUS-0839",
+    "D8-REVIT-CENSUS-0856",
+    "D8-REVIT-CENSUS-0857",
+    "D8-REVIT-CENSUS-0850",
+    "D8-REVIT-CENSUS-0851",
+    "D8-REVIT-CENSUS-1337",
+    "D8-REVIT-CENSUS-1338",
+    "D8-REVIT-CENSUS-1339",
+    "D8-REVIT-CENSUS-1343",
+    "D8-REVIT-CENSUS-1341",
+    "D8-REVIT-CENSUS-0754",
+    "D8-REVIT-CENSUS-0755",
+    "D8-REVIT-CENSUS-0758",
+    "D8-REVIT-CENSUS-0759",
+    "D8-AUTOCAD-CENSUS-0005"
+   ]
+  }
+ ]
+}

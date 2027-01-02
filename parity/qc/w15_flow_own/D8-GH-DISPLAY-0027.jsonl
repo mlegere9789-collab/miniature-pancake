@@ -1,0 +1,10 @@
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "hue does not wrap", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "sector 4 treated as sector 3", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "sector 1 treated as sector 2", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "falling ramp uses the rising fraction", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "rising ramp uses the falling fraction", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "default saturation 0", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "saturation not clamped", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "value not clamped", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "alpha not clamped", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}
+{"row": "D8-GH-DISPLAY-0027", "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp", "note": "alpha forced to 1", "result": "killed", "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"}

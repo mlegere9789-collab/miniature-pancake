@@ -1,0 +1,275 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0325FileDelete",
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:3017-3024"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "f331eac008a16a1a89146c9d4a448a9b9ea659b9",
+ "seed": "2",
+ "executed_line_count": 7,
+ "candidate_mutants": 13,
+ "baseline": {
+  "extra::Sq8ScriptLisp0325FileDelete": {
+   "seconds": 0.03,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0325FileDelete"
+   ]
+  },
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3018,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-file-delete\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-delete\", a, 1, 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"a\" \"b\") -> an error   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3018,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-file-delete\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-delete\", a, -1, 1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got error: too few arguments to vl-file-delete]",
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3021,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-delete\", a[0]));",
+   "mutated": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-delete\", a[1]));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got error: bad argument type: stringp: nil in vl-file-delete]",
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3022,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted",
+   "mutated": "      if (fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3023,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      return Bool(fs::remove(p, ec) && !ec);",
+   "mutated": "      return Bool(fs::remove(p, ec) && ec);",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3022,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      if (!fs::is_regular_file(p, ec)) return {};   // a missing name, and a directory, are not deleted",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3022:48: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3023,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3023:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 2
+  }
+ },
+ "seconds": {
+  "wall_total": 297.6,
+  "per_mutant_wall": 42.5,
+  "per_mutant_worker_mean": 42.5,
+  "build_mean": 42.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3018,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      NeedArgs(\"vl-file-delete\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-delete\", a, 1, 2);",
+   "build_seconds": 48.69,
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"a\" \"b\") -> an error   [got nil (type 0)]",
+   "test_seconds": 0.04,
+   "seconds": 48.79
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3018,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      NeedArgs(\"vl-file-delete\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-file-delete\", a, -1, 1);",
+   "build_seconds": 58.47,
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got error: too few arguments to vl-file-delete]",
+   "test_seconds": 0.02,
+   "seconds": 58.53
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3021,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-delete\", a[0]));",
+   "mutated": "      const fs::path p = in.ResolvePath(NeedStr(\"vl-file-delete\", a[1]));",
+   "build_seconds": 51.74,
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got error: bad argument type: stringp: nil in vl-file-delete]",
+   "test_seconds": 0.02,
+   "seconds": 51.78
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3022,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted",
+   "mutated": "      if (!fs::is_regular_file(p, ec)) return {};   // a missing name, and a directory, are not deleted",
+   "build_seconds": 10.48,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3022:48: error: returning initializer list",
+   "seconds": 10.51
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3022,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted",
+   "mutated": "      if (fs::is_regular_file(p, ec)) return Nil();   // a missing name, and a directory, are not deleted",
+   "build_seconds": 56.97,
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 57.02
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3023,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Bool(fs::remove(p, ec) && !ec);",
+   "mutated": "      return {};",
+   "build_seconds": 9.34,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3023:15: error: returning initializer list",
+   "seconds": 9.39
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3023,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#146}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      return Bool(fs::remove(p, ec) && !ec);",
+   "mutated": "      return Bool(fs::remove(p, ec) && ec);",
+   "build_seconds": 61.49,
+   "killed_by": "extra::Sq8ScriptLisp0325FileDelete",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0325 vl-file-delete: (vl-file-delete \"gone.txt\") -> T   [got nil (type 0)]",
+   "test_seconds": 0.03,
+   "seconds": 61.55
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "file": "three files, see the groups",
+ "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines, at the branch tip. The tool was run with --max-per-line 100 and --max 3000; the largest per-line candidate count is 16 in the filter group (line 258), 14 in the phase group (line 1159) and 56 in the dim group (line 51), and the candidate counts are 95, 67 and 200, so in every group mutants_tried equals candidate_mutants and no mutant is sampled out. Lines left out are named under 'excluded'; the rows' statements do not claim them.",
+ "tests_run": "all tests of the group against its ranges",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census5_gate/filter.json",
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "lines": "39,44-45,56,58-60,235,242-244,246,248-265",
+   "what": "Value::Defined, Get, the negative-decimals path of FormatNumber, and Test for the operators Eq, Ne, Gt, Ge, Lt, Le, Contains, NotContains, BeginsWith, NotBeginsWith, EndsWith, NotEndsWith, HasValue, HasNoValue (absent-parameter rule included)",
+   "excluded": "lines 236-241 (the global-parameter operators), 245 (the absent-parameter rule of ClassIsNot), 266-270 (AssocGlobal, ClassIs, ClassIsNot, ClassUnder and the default arm): operators that no row of this batch claims; line 57 (FormatNumber with a non-negative decimals argument), which Test never calls",
+   "rows": [
+    "D8-REVIT-CENSUS-0636",
+    "D8-REVIT-CENSUS-0637",
+    "D8-REVIT-CENSUS-0638",
+    "D8-REVIT-CENSUS-0639",
+    "D8-REVIT-CENSUS-0640",
+    "D8-REVIT-CENSUS-0641",
+    "D8-REVIT-CENSUS-0642",
+    "D8-REVIT-CENSUS-0643",
+    "D8-REVIT-CENSUS-0644",
+    "D8-REVIT-CENSUS-0645",
+    "D8-REVIT-CENSUS-0646",
+    "D8-REVIT-CENSUS-0647",
+    "D8-REVIT-CENSUS-0648",
+    "D8-REVIT-CENSUS-0649"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census5_gate/phase.json",
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "lines": "1157-1164,1170-1172,1174-1176,1181-1191",
+   "what": "StatusInPhase, PhasePreset (Show All, Show Complete, Show New, Show Previous + New, Show Previous + Demo and the unknown-name result) and FilterByPhase",
+   "excluded": "line 1173 (the preset named Show Demo), which no row of this batch claims",
+   "rows": [
+    "D8-REVIT-CENSUS-0816",
+    "D8-REVIT-CENSUS-0817",
+    "D8-REVIT-CENSUS-0818",
+    "D8-REVIT-CENSUS-0819",
+    "D8-REVIT-CENSUS-0820",
+    "D8-REVIT-CENSUS-0821"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census5_gate/dim.json",
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "lines": "50-52,57-59,64-66,103-117,130-131,136-138,143-145",
+   "what": "StyleValid, SetDimStyle, RoundToMultiple, the decimal branch of Number, LinearText, AlternateText and DimensionText",
+   "excluded": "lines 118-125 of Number (feet-and-inches, scientific and fractional formats), SuppressFeetInchesZeros, StackFraction and AngularText: formats that no row of this batch claims",
+   "rows": [
+    "D8-AUTOCAD-CENSUS-0271",
+    "D8-AUTOCAD-CENSUS-0272",
+    "D8-AUTOCAD-CENSUS-0274",
+    "D8-AUTOCAD-CENSUS-0278",
+    "D8-AUTOCAD-CENSUS-0280",
+    "D8-AUTOCAD-CENSUS-1018",
+    "D8-AUTOCAD-CENSUS-1019",
+    "D8-AUTOCAD-CENSUS-1023",
+    "D8-REVIT-CENSUS-0390"
+   ]
+  }
+ ]
+}

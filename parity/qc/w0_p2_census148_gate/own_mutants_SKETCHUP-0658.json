@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 73,
+"original": "ms::MkText(\"entity.material_name\", \"Default\", 64, false),",
+"mutated": "ms::MkText(\"entity.material_name\", \"DefaultX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 73,
+"original": "ms::MkText(\"entity.material_name\", \"Default\", 64, false),",
+"mutated": "ms::MkText(\"entity.material_namex\", \"Default\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 73,
+"original": "ms::MkText(\"entity.material_name\", \"Default\", 64, false),",
+"mutated": "ms::MkText(\"entity.material_name\", \"Default\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 73,
+"original": "ms::MkText(\"entity.material_name\", \"Default\", 64, false),",
+"mutated": "ms::MkText(\"entity.material_name\", \"Default\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 73,
+"original": "ms::MkText(\"entity.material_name\", \"Default\", 64, false),",
+"mutated": "ms::MkText(\"entity.material_name\", \"Default\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

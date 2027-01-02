@@ -1,0 +1,303 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 67). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "gA": {
+   "tried": 186,
+   "killed": 176,
+   "survived": 10,
+   "compile_failed": 0,
+   "kill_rate": 0.9462,
+   "seed": "67"
+  },
+  "gB": {
+   "tried": 230,
+   "killed": 222,
+   "survived": 5,
+   "compile_failed": 3,
+   "kill_rate": 0.978,
+   "seed": "67"
+  },
+  "gC": {
+   "tried": 32,
+   "killed": 29,
+   "survived": 1,
+   "compile_failed": 2,
+   "kill_rate": 0.9667,
+   "seed": "67"
+  },
+  "gD": {
+   "tried": 219,
+   "killed": 201,
+   "survived": 16,
+   "compile_failed": 2,
+   "kill_rate": 0.9263,
+   "seed": "67"
+  },
+  "gE": {
+   "tried": 102,
+   "killed": 99,
+   "survived": 3,
+   "compile_failed": 0,
+   "kill_rate": 0.9706,
+   "seed": "67"
+  },
+  "gF": {
+   "tried": 106,
+   "killed": 100,
+   "survived": 6,
+   "compile_failed": 0,
+   "kill_rate": 0.9434,
+   "seed": "67"
+  },
+  "gG": {
+   "tried": 30,
+   "killed": 29,
+   "survived": 1,
+   "compile_failed": 0,
+   "kill_rate": 0.9667,
+   "seed": "67"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 118,
+   "original": "  if (k.size() < 2 || time < k.front().time || time > k.back().time) return 0.0;",
+   "mutated": "  if (k.size() < 1 || time < k.front().time || time > k.back().time) return 0.0;",
+   "status": "killed (asan)",
+   "asan": "==12399==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000016df8 at pc 0x5606324fe329 bp 0x7ffc7ba33f80 sp 0x7ffc7ba33f70",
+   "group": "gA",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 221,
+   "original": "      c3 = 0.0;",
+   "mutated": "      ;",
+   "status": "killed (uninitialised read, pattern fill)",
+   "asan": "",
+   "group": "gB",
+   "method": "the mutant deletes the initialisation of a local that the claimed code then reads (an uninitialised read is undefined behaviour and its value is whatever the stack holds, so a plain run may or may not notice it); compiled with -ftrivial-auto-var-init=pattern (every uninitialised local starts with a fixed non-zero byte pattern) and linked with the family tests, the tests fail (kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh.cpp",
+   "line": 8086,
+   "original": "  if (face_index < 0 || face_index >= mesh_.m_F.Count()) {",
+   "mutated": "  if (face_index < 0 && face_index >= mesh_.m_F.Count()) {",
+   "status": "killed (asan)",
+   "asan": "==13631==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000004060 at pc 0x5569b2783b49 bp 0x7ffc7e361840 sp 0x7ffc7e361830",
+   "group": "gD",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh.cpp",
+   "line": 8086,
+   "original": "  if (face_index < 0 || face_index >= mesh_.m_F.Count()) {",
+   "mutated": "  if (face_index < 0 || face_index > mesh_.m_F.Count()) {",
+   "status": "killed (asan)",
+   "asan": "==14334==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000004160 at pc 0x5563dd8bcb4b bp 0x7ffff4569640 sp 0x7ffff4569630",
+   "group": "gD",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh.cpp",
+   "line": 8141,
+   "original": "    for (int i = 0; i < n; ++i) {",
+   "mutated": "    for (int i = 0; i <= n; ++i) {",
+   "status": "killed (test failed)",
+   "asan": "",
+   "group": "gD",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh.cpp",
+   "line": 8217,
+   "original": "  inner.vi[3] = (n == 4) ? base + 3 : base + 2;",
+   "mutated": "  inner.vi[4] = (n == 4) ? base + 3 : base + 2;",
+   "status": "killed (asan)",
+   "asan": "==14924==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f73a4e02d10 at pc 0x563175440ad5 bp 0x7ffea97429b0 sp 0x7ffea97429a0",
+   "group": "gD",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/blender_census6.h",
+   "line": 98,
+   "original": "  double lowest = items[0].lo, highest = items[0].hi;",
+   "mutated": "  double lowest = items[0].lo, highest = items[1].hi;",
+   "status": "killed (asan)",
+   "asan": "==15133==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000002768 at pc 0x556ef6fae890 bp 0x7ffe2549b0c0 sp 0x7ffe2549b0b0",
+   "group": "gF",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+   "line": 204,
+   "original": "  Point3d lo = pts[0], hi = pts[0];",
+   "mutated": "  Point3d lo = pts[0], hi = pts[1];",
+   "status": "killed (asan)",
+   "asan": "==15202==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5030000468e8 at pc 0x55a1317e8111 bp 0x7fff669a3cb0 sp 0x7fff669a3ca0",
+   "group": "gG",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "blender_census6.h",
+   "line": 44,
+   "mutants": 1,
+   "reason": "x <= first x to x < first x: at the first point the line interpolation gives exactly its y (u = 0); for a one-point curve the next line returns the same y"
+  },
+  {
+   "file": "blender_census6.h",
+   "line": 45,
+   "mutants": 1,
+   "reason": "x >= last x to x > last x: at the last point the interpolation of the last segment gives p.y + (q.y - p.y) = q.y up to one rounding, below the 1e-12 relative test tolerance"
+  },
+  {
+   "file": "blender_census6.h",
+   "line": 46,
+   "mutants": 1,
+   "reason": "hi = 1 to hi = 0: the two lines above leave only x inside the curve, so pts[0].x < x holds and the loop moves from 0 to 1 at once"
+  },
+  {
+   "file": "blender_census6.h",
+   "line": 47,
+   "mutants": 1,
+   "reason": "pts[hi].x < x to <= x: at an inner point the search moves one further and the segment that starts there gives exactly that point's y (u = 0), the value the original gets as the end of the segment before it up to one rounding; it cannot run off the end because x is below the last x"
+  },
+  {
+   "file": "blender_census6.h",
+   "line": 104,
+   "mutants": 1,
+   "reason": "double place = 0.0 to 1.0: every branch of the three-way choice below assigns place before it is read"
+  },
+  {
+   "file": "mesh.cpp",
+   "line": 8140,
+   "mutants": 1,
+   "reason": "double sign = 0.0 to 1.0: the turns are measured against the face's own Newell normal, so every non-straight corner of a simple convex face counts positive; with sign preset to 1 the first positive corner matches, and a mixed face still meets a negative corner and is refused, exactly as with the first-corner rule (a face reaching this code is simple, the check before it refuses crossing boundaries)"
+  },
+  {
+   "file": "mesh.cpp",
+   "line": 8146,
+   "mutants": 4,
+   "reason": "four mutants of the two values 1.0 and -1.0 (>= 0, 2.0, -2.0, < 0 swapping them): this_sign is only compared for equality with the earlier sign and with 0.0, so any pair of distinct non-zero values (and the swap) give the same decisions; cross is never 0 here because |cross| > 1e-9 was checked"
+  },
+  {
+   "file": "mesh.cpp",
+   "line": 8201,
+   "mutants": 2,
+   "reason": "two mutants of Reserve(raw.m_F.Count() + n): Reserve only sets the capacity of the array the faces are appended to, it has no effect on its contents"
+  },
+  {
+   "file": "mesh.cpp",
+   "line": 8214,
+   "mutants": 1,
+   "reason": "base + 0 to base - 0: the same integer"
+  },
+  {
+   "file": "mesh_sq15.cpp",
+   "line": 210,
+   "mutants": 3,
+   "reason": "three mutants (i > last, max(last - 1, 1), max(last - 0, 0)) all evaluate the time of the last key through the segment that starts at the last key (i = last, f = 0) instead of the segment that ends there (i = last - 1, f = 1); the cubic pieces of the three modes are continuous across a key, and the clamped end repeats the last key, so both parametrisations use the same four control values with the same weights (0,0,1,0 against 0,1,0,0 on shifted keys, and the B-spline weights 0,1/6,4/6,1/6 against 1/6,4/6,1/6,0); results can differ only by floating-point rounding below the test tolerance of 1e-12 relative"
+  },
+  {
+   "file": "mesh_sq15.cpp",
+   "line": 211,
+   "mutants": 1,
+   "reason": "f = 0 to f = 1 for a single key: all four control keys are the one key and every weight set of the three modes adds up to 1, so the result is that key whatever f is (rounding only)"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 82,
+   "mutants": 1,
+   "reason": "i + 1 >= n to i + 2 >= n in b = min(i + 1, n - 1): for i <= n - 3 both tests are false and b = i + 1; for i = n - 2 the mutant is true and gives n - 1 = i + 1; for i >= n - 1 both are true and give n - 1; so b is the same for every i"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 83,
+   "mutants": 1,
+   "reason": "return 0.0 to return {}: a value-initialised double is 0.0"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 91,
+   "mutants": 1,
+   "reason": "return 0.0 to return {}: a value-initialised double is 0.0"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 92,
+   "mutants": 1,
+   "reason": "time <= first time to time < first time: at the first key time (two or more keys, the one-key case is caught by the next line) the interpolation of segment 0 has u = 0, and the three modes then give exactly the first value (constant: v0; linear: v0 (1 - 0) + v1 0; smooth: the Hermite basis at u = 0 is 1, 0, 0, 0)"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 93,
+   "mutants": 1,
+   "reason": "time >= last time to time > last time: at the last key time the search stops at the last key and the equality test returns its value, the same value as the line above"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 94,
+   "mutants": 1,
+   "reason": "hi = 1 to hi = 0: the two lines above leave only times after the first key, so k[0].time < time holds and the loop moves from 0 to 1 at once"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 95,
+   "mutants": 1,
+   "reason": "k[hi].time < time to k[hi].time <= time: at an inner key time the search moves one key further and the segment that starts at that key has u = 0, which gives exactly that key's value in every mode, the value the original returns by the equality test; the search cannot run off the end because time is below the last key time"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 118,
+   "mutants": 1,
+   "reason": "return 0.0 to return {}: a value-initialised double is 0.0 (the other mutant of this line, k.size() < 1, reads past the end of a one-key channel and was killed in the AddressSanitizer run)"
+  },
+  {
+   "file": "outscape_anim.h",
+   "line": 119,
+   "mutants": 1,
+   "reason": "hi = 1 to hi = 0: the line above leaves time at or after the first key, so k[0].time <= time holds and the loop moves from 0 to 1 at once (two or more keys)"
+  },
+  {
+   "file": "render_math.h",
+   "line": 22,
+   "mutants": 2,
+   "reason": "two mutants of Clamp (v <= lo and v >= hi): at v equal to a limit the result is that limit either way"
+  },
+  {
+   "file": "render_math.h",
+   "line": 112,
+   "mutants": 1,
+   "reason": "a < 0.5 to a <= 0.5 in the overlay: at a = 0.5 the two formulas agree, 0.5 (1 - fac + 2 fac b) = 1 - (1 - fac + 2 fac (1 - b)) 0.5 = 0.5 (1 - fac) + fac b"
+  },
+  {
+   "file": "vertex_weights.cpp",
+   "line": 123,
+   "mutants": 1,
+   "reason": "min(1.0, w * scale) to min(2.0, w * scale): w is one of the terms of free_sum and scale <= 1 / free_sum, so w * scale <= 1 up to one rounding; a product above 1 by rounding is cast to float 1.0f anyway, so the cap never changes a float result"
+  }
+ ],
+ "outside_claim": [
+  {
+   "file": "mesh.cpp",
+   "line": 8145,
+   "mutants": 2,
+   "reason": "two mutants: fabs(cross) < 1e-9 differs from <= 1e-9 only when the cross product is exactly 1e-9, a tie of a tolerance that no input can be built for with float vertices; and continue to break, which is equivalent for a triangle or quad (a straight corner leaves a triangle whose remaining corners all turn the same way); the claim covers corners above and below the 1e-9 limit by two orders of magnitude, not the tie"
+  },
+  {
+   "file": "mesh.cpp",
+   "line": 8165,
+   "mutants": 1,
+   "reason": "denom < 1e-9 differs from denom <= 1e-9 only when 1 + n0.n1 is exactly 1e-9, a tie of a tolerance; the claim covers a corner thinner than the limit (refused) and one thicker (accepted) by a factor 4"
+  },
+  {
+   "file": "mesh.cpp",
+   "line": 8217,
+   "mutants": 1,
+   "reason": "removing the assignment of inner.vi[3] leaves an indeterminate value (ON_MeshFace has no initialiser); on this build the stack slot still holds the last frame face whose fourth index is the right one, so no deterministic test can tell the mutant apart (undefined behaviour, only a memory sanitizer sees it); the other mutant of this line, vi[4], writes past the array and was killed in the AddressSanitizer run"
+  }
+ ]
+}

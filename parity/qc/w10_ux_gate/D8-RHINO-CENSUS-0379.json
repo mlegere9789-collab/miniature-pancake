@@ -1,0 +1,22 @@
+{
+ "row": "D8-RHINO-CENSUS-0379",
+ "group": "select",
+ "group_file": "parity/qc/w10_ux_gate/select_group.json",
+ "tests": [
+  "extra::Sq10UxSelFilterSurfaces",
+  "extra::Sq10UxSelFilterPolysurfaces",
+  "extra::Sq10UxSelFilterSubDs",
+  "extra::Sq10UxSelFilterControlPoints",
+  "extra::Sq10UxSelFilterPointClouds"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_select.cpp"
+ ],
+ "mutants_tried": 42,
+ "killed": 40,
+ "survived": 2,
+ "compile_failed": 0,
+ "kill_rate": 0.9524,
+ "seed": "1",
+ "survivors_note": "equivalent: swapping two equal corner values is a no-op (> to >=)"
+}

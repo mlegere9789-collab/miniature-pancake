@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-copy\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-copy\", a[1]));",
+  "new": "      const fs::path from = in.ResolvePath(a[0].s), to = in.ResolvePath(NeedStr(\"vl-file-copy\", a[1]));",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0324 vl-file-copy: (vl-file-copy 1 \"b\") -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-copy\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-copy\", a[1]));",
+  "new": "      const fs::path from = std::filesystem::path(NeedStr(\"vl-file-copy\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-copy\", a[1]));",
+  "why": "drawing directory resolution dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0324 vl-file-copy: (numberp (vl-file-copy \"a.bin\" \"b.bin\")) -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const bool append = a.size() == 3 && Truthy(a[2]);",
+  "new": "      const bool append = a.size() != 3 && Truthy(a[2]);",
+  "why": "comparison == flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0324 vl-file-copy: (vl-file-copy \"c.bin\" \"b.bin\") -> nil   [got 4 (type 2)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const bool append = a.size() == 3 && Truthy(a[2]);\n      if (!fs::is_regular_file(from, ec)) return Nil();",
+  "new": "      const bool append = a.size() == 3 && Truthy(a[2]);\n      if (!fs::is_regular_file(from, ec)) return True();",
+  "why": "nil result becomes T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0324 vl-file-copy: (vl-file-copy \"missing.bin\" \"m.bin\") -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const bool append = a.size() == 3 && Truthy(a[2]);\n      if (!fs::is_regular_file(from, ec)) return Nil();",
+  "new": "      const bool append = a.size() == 3 && Truthy(a[2]);\n      if (!(!fs::is_regular_file(from, ec))) return Nil();",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0324 vl-file-copy: (numberp (vl-file-copy \"a.bin\" \"b.bin\")) -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      while ((got = std::fread(buf, 1, sizeof buf, src)) > 0) { std::fwrite(buf, 1, got, dst); n += static_cast<long long>(got); }",
+  "new": "      while ((got = std::fread(buf, 1, sizeof buf, src)) >= 0) { std::fwrite(buf, 1, got, dst); n += static_cast<long long>(got); }",
+  "why": "comparison > flipped",
+  "status": "killed",
+  "how": "timeout",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-copy\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-copy\", a[1]));",
+  "new": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-copy\", a[0])), to = in.ResolvePath(a[1].s);",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0324 vl-file-copy: (vl-file-copy \"a\" 2) -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-copy\", a, 2, 3);",
+  "new": "      NeedArgs(\"vl-file-copy\", a, 1, 3);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP arity: (vl-file-copy \"x\") is the error 'too few arguments' [got error: bad argument type: stringp: nil in vl-file-copy]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-copy\", a, 2, 3);",
+  "new": "      NeedArgs(\"vl-file-copy\", a, 2, 4);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP arity: (vl-file-copy \"x\" \"x\" \"x\" \"x\") is the error 'too many arguments' [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      while ((got = std::fread(buf, 1, sizeof buf, src)) > 0) { std::fwrite(buf, 1, got, dst); n += static_cast<long long>(got); }\n      std::fclose(src);",
+  "new": "      while ((got = std::fread(buf, 1, sizeof buf, src)) > 0) { std::fwrite(buf, 1, got, dst); n += static_cast<long long>(got); }\n      ;",
+  "why": "statement deleted",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ }
+]

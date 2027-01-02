@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 66,
+"original": "MkSwitch(\"noise.rail_source_enabled\", true),",
+"mutated": "MkSwitch(\"noise.rail_source_enabled\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 66,
+"original": "MkSwitch(\"noise.rail_source_enabled\", true),",
+"mutated": "MkSwitch(\"noise.rail_source_enabledx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

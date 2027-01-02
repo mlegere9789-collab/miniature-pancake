@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 50,
+"original": "ms::MkSwitch(\"object.instance_on_vertices\", false),",
+"mutated": "ms::MkSwitch(\"object.instance_on_vertices\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 50,
+"original": "ms::MkSwitch(\"object.instance_on_vertices\", false),",
+"mutated": "ms::MkSwitch(\"object.instance_on_verticesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

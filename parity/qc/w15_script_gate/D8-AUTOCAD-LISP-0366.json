@@ -1,0 +1,92 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0366",
+ "tests": [
+  "extra::Sq23ScriptLisp0366VlSymbolName"
+ ],
+ "group_run": "grp_str.json (tests extra::Sq23ScriptLisp0357VlStringElt,extra::Sq23ScriptLisp0359VlStringMismatch,extra::Sq23ScriptLisp0364VlStringTranslate,extra::Sq23ScriptLisp0366VlSymbolName,extra::Sq23ScriptLisp0538StrEqual,extra::Sq23ScriptLisp0320VlDocSet,extra::Sq23ScriptLisp0546KeyState, lines ['Lisp.cpp:3696-3741,3757-3772,1516-1522'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "35495326a074c989ab90190962238acc22c045ee",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3736,
+   3741
+  ]
+ ],
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3738,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#207}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (a[0].t == Value::T::True) return Str(\"T\");",
+   "mutated": "      if (a[1].t == Value::T::True) return Str(\"T\");",
+   "build_seconds": 90.71,
+   "killed_by": "extra::Sq23ScriptLisp0366VlSymbolName",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0366 vl-symbol-name: (vl-symbol-name 't) -> string \"T\"   [got error: bad argument type: symbolp: T in vl-symbol-name]",
+   "test_seconds": 0.09,
+   "seconds": 90.84
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3737,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#207}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      NeedArgs(\"vl-symbol-name\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-symbol-name\", a, -1, 1);",
+   "build_seconds": 90.97,
+   "killed_by": "extra::Sq23ScriptLisp0366VlSymbolName",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0366 vl-symbol-name: (vl-symbol-name 'my-var) -> string \"MY-VAR\"   [got error: too few arguments to vl-symbol-name]",
+   "test_seconds": 0.1,
+   "seconds": 91.11
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3739,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#207}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (a[0].t != Value::T::Sym) Fail(\"bad argument type: symbolp: \" + Interp::Format(a[0], true) + \" in vl-symbol-name\");",
+   "mutated": "      if (a[0].t == Value::T::Sym) Fail(\"bad argument type: symbolp: \" + Interp::Format(a[0], true) + \" in vl-symbol-name\");",
+   "build_seconds": 101.43,
+   "killed_by": "extra::Sq23ScriptLisp0366VlSymbolName",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0366 vl-symbol-name: (vl-symbol-name 'my-var) -> string \"MY-VAR\"   [got error: bad argument type: symbolp: MY-VAR in vl-symbol-name]",
+   "test_seconds": 0.07,
+   "seconds": 101.59
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3740,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#207}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      return Str(Upper(a[0].s));",
+   "mutated": "      return Str(Upper(a[1].s));",
+   "build_seconds": 92.93,
+   "killed_by": "extra::Sq23ScriptLisp0366VlSymbolName",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23ScriptLisp0366VlSymbolName threw an uncaught exception instead of completing (std::bad_alloc)",
+   "test_seconds": 0.11,
+   "seconds": 93.08
+  }
+ ]
+}

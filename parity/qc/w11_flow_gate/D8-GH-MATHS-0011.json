@@ -1,0 +1,255 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11FlowRemapNumbersLinearMapping"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "dino8-app/src/flow/FlowNodesCore.cpp:166-178"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCore.cpp"
+ ],
+ "commit": "eb541e07746f71ca9c31a8c23e59b1773cc07d0e",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 23,
+ "baseline": {
+  "extra::Sq11FlowRemapNumbersLinearMapping": {
+   "seconds": 0.01,
+   "checks_ok": 48,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11FlowRemapNumbersLinearMapping"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 174,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double v = c.Num(0), s0 = c.Num(1), s1 = c.Num(2), t0 = c.Num(3), t1 = c.Num(4);",
+   "mutated": "      const double v = c.Num(0), s0 = c.Num(1), s1 = c.Num(2), t0 = c.Num(-3), t1 = c.Num(4);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 100.000000..0.000000 [solved]: 50.000000 (got 0.000000)",
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 174,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double v = c.Num(0), s0 = c.Num(1), s1 = c.Num(2), t0 = c.Num(3), t1 = c.Num(4);",
+   "mutated": "      const double v = c.Num(0), s0 = c.Num(2), s1 = c.Num(2), t0 = c.Num(3), t1 = c.Num(4);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 0.000000..100.000000 [solved]: 50.000000 (got 0.000000)",
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 175,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double t = (s1 != s0) ? (v - s0) / (s1 - s0) : 0.0;",
+   "mutated": "      const double t = (s1 != s0) ? (v + s0) / (s1 - s0) : 0.0;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 3.000000 from 10.000000..0.000000 to 0.000000..100.000000 [solved]: 70.000000 (got -130.000000)",
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 175,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double t = (s1 != s0) ? (v - s0) / (s1 - s0) : 0.0;",
+   "mutated": "      const double t = (s1 == s0) ? (v - s0) / (s1 - s0) : 0.0;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 0.000000..100.000000 [solved]: 50.000000 (got 0.000000)",
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 176,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(t0 + t * (t1 - t0)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 0.000000..100.000000 [solved]: 50.000000 (got nan)",
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 176,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Number(t0 + t * (t1 - t0)));",
+   "mutated": "      c.Out(0, Value::Number(t0 + t / (t1 - t0)));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 0.000000..100.000000 [solved]: 50.000000 (got 0.005000)",
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCore.cpp :: dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 28.2,
+  "per_mutant_wall": 4.7,
+  "per_mutant_worker_mean": 4.7,
+  "build_mean": 4.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 174,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "      const double v = c.Num(0), s0 = c.Num(1), s1 = c.Num(2), t0 = c.Num(3), t1 = c.Num(4);",
+   "mutated": "      const double v = c.Num(0), s0 = c.Num(1), s1 = c.Num(2), t0 = c.Num(-3), t1 = c.Num(4);",
+   "build_seconds": 5.27,
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 100.000000..0.000000 [solved]: 50.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 174,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const double v = c.Num(0), s0 = c.Num(1), s1 = c.Num(2), t0 = c.Num(3), t1 = c.Num(4);",
+   "mutated": "      const double v = c.Num(0), s0 = c.Num(2), s1 = c.Num(2), t0 = c.Num(3), t1 = c.Num(4);",
+   "build_seconds": 4.74,
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 0.000000..100.000000 [solved]: 50.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 175,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      const double t = (s1 != s0) ? (v - s0) / (s1 - s0) : 0.0;",
+   "mutated": "      const double t = (s1 != s0) ? (v + s0) / (s1 - s0) : 0.0;",
+   "build_seconds": 4.38,
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 3.000000 from 10.000000..0.000000 to 0.000000..100.000000 [solved]: 70.000000 (got -130.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 175,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      const double t = (s1 != s0) ? (v - s0) / (s1 - s0) : 0.0;",
+   "mutated": "      const double t = (s1 == s0) ? (v - s0) / (s1 - s0) : 0.0;",
+   "build_seconds": 4.76,
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 0.000000..100.000000 [solved]: 50.000000 (got 0.000000)",
+   "test_seconds": 0.01,
+   "seconds": 4.78
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 176,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Number(t0 + t * (t1 - t0)));",
+   "mutated": "      ;",
+   "build_seconds": 4.46,
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 0.000000..100.000000 [solved]: 50.000000 (got nan)",
+   "test_seconds": 0.01,
+   "seconds": 4.47
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 176,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      c.Out(0, Value::Number(t0 + t * (t1 - t0)));",
+   "mutated": "      c.Out(0, Value::Number(t0 + t / (t1 - t0)));",
+   "build_seconds": 4.49,
+   "killed_by": "extra::Sq11FlowRemapNumbersLinearMapping",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Remap 5.000000 from 0.000000..10.000000 to 0.000000..100.000000 [solved]: 50.000000 (got 0.005000)",
+   "test_seconds": 0.01,
+   "seconds": 4.51
+  }
+ ]
+}

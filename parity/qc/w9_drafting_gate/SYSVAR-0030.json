@@ -1,0 +1,379 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0030",
+ "tests": [
+  "extra::Sq9DraftingHatchDefaults"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 20,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   20
+  ],
+  "own": [
+   8,
+   8
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 452,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  s.GetPoint(\"HPORIGIN\", h.origin_x, h.origin_y);",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 450,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  h.layer = l == \".\" ? current_layer : l;",
+   "mutated": "  h.layer = l != \".\" ? current_layer : l;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 155,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"HPASSOC\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"HPASSOC\", 0).Min(0).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 449,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  h.color = c == \".\" ? current_color : c;",
+   "mutated": "  h.color = c != \".\" ? current_color : c;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 455,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return h;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 453,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  h.associative = s.Num(\"HPASSOC\") != 0;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 446,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  h.scale = s.Num(\"HPSCALE\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 445,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  h.pattern = s.Str(\"HPNAME\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 454,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  h.gap_tolerance = s.Num(\"HPGAPTOL\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 447,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  h.angle = s.Num(\"HPANG\");",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 451,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  h.transparency = t == \".\" ? current_transparency : t;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 156,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 5000",
+   "original": "      MkReal(\"HPGAPTOL\", 0).Min(0).Max(5000),",
+   "mutated": "      MkReal(\"HPGAPTOL\", 0).Min(0).Max(-5000),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 154,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkPt(\"HPORIGIN\", 0, 0).Saved(),",
+   "mutated": "      MkPt(\"HPORIGIN\", 0, 1).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 450,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  h.layer = l == \".\" ? current_layer : l;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 449,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  h.color = c == \".\" ? current_color : c;",
+   "mutated": "  ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 155,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"HPASSOC\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"HPASSOC\", -1).Min(0).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 453,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  h.associative = s.Num(\"HPASSOC\") != 0;",
+   "mutated": "  h.associative = s.Num(\"HPASSOC\") == 0;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 451,
+   "function": "dino8::kernel::cad2d::sv::NewHatchDefaults(dino8::kernel::cad2d::sv::Store const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  h.transparency = t == \".\" ? current_transparency : t;",
+   "mutated": "  h.transparency = t != \".\" ? current_transparency : t;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 156,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "literal-int",
+   "desc": "5000 -> 4999",
+   "original": "      MkReal(\"HPGAPTOL\", 0).Min(0).Max(5000),",
+   "mutated": "      MkReal(\"HPGAPTOL\", 0).Min(0).Max(4999),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 154,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkPt(\"HPORIGIN\", 0, 0).Saved(),",
+   "mutated": "      MkPt(\"HPORIGIN\", 1, 0).Saved(),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingHatchDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"HPNAME\", \"ANSI31\").MetricText(\"ANGLE\"),",
+   "new": "MkText(\"HPNAME\", \"ANSI31\").MetricText(\"ANSI31\"),",
+   "desc": "metric HPNAME default ANSI31",
+   "status": "KILLED",
+   "first": [
+    "FAILED: HPNAME: metric default text ANGLE"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingHatchDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkPt(\"HPORIGIN\", 0, 0).Saved(),",
+   "new": "MkPt(\"HPORIGIN\", 0, 0),",
+   "desc": "HPORIGIN not drawing-saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: reals, points and text come back from the drawing text exactly"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingHatchDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"HPNAME\", \"ANSI31\").MetricText(\"ANGLE\"),",
+   "new": "MkText(\"HPNAME\", \"ANSI31\").MetricText(\"ANGLE\").Saved(),",
+   "desc": "HPNAME drawing-saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: HPNAME, HPSCALE, HPANG, HPASSOC and HPGAPTOL are kept for the session, not written into the drawing"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingHatchDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "h.layer = l == \".\" ? current_layer : l;",
+   "new": "h.layer = l;",
+   "desc": "\".\" layer not resolved to the current layer",
+   "status": "KILLED",
+   "first": [
+    "FAILED: new hatch from the defaults: ANSI31, scale 1, angle 0, current colour 3, layer WALLS, transparency 20, origin (0,0), associative, gap 0"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingHatchDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "h.transparency = t == \".\" ? current_transparency : t;",
+   "new": "h.transparency = t == \".\" ? current_color : t;",
+   "desc": "transparency default takes the colour",
+   "status": "KILLED",
+   "first": [
+    "FAILED: new hatch from the defaults: ANSI31, scale 1, angle 0, current colour 3, layer WALLS, transparency 20, origin (0,0), associative, gap 0"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingHatchDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "h.associative = s.Num(\"HPASSOC\") != 0;",
+   "new": "h.associative = true;",
+   "desc": "association always on",
+   "status": "KILLED",
+   "first": [
+    "FAILED: new hatch with every default set: the explicit values win over the current layer, colour and transparency"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingHatchDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"HPASSOC\", 1).Min(0).Max(1),",
+   "new": "MkInt(\"HPASSOC\", 1).Min(0).Max(2),",
+   "desc": "HPASSOC accepts 2",
+   "status": "KILLED",
+   "first": [
+    "FAILED: HPASSOC: 2.000000 above the range refused, value kept"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0030",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingHatchDefaults",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkReal(\"HPGAPTOL\", 0).Min(0).Max(5000),",
+   "new": "MkReal(\"HPGAPTOL\", 0).Min(0).Max(5000).Saved(),",
+   "desc": "HPGAPTOL drawing-saved",
+   "status": "KILLED",
+   "first": [
+    "FAILED: HPNAME, HPSCALE, HPANG, HPASSOC and HPGAPTOL are kept for the session, not written into the drawing"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

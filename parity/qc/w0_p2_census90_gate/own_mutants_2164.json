@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 55,
+"original": "MkSwitch(\"render.texture_cache\", false),",
+"mutated": "MkSwitch(\"render.texture_cache\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 55,
+"original": "MkSwitch(\"render.texture_cache\", false),",
+"mutated": "MkSwitch(\"render.texture_cachex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

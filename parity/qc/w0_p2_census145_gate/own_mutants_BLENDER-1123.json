@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 75,
+"original": "ms::MkSwitch(\"prefs.duplicate_data_speaker\", false),",
+"mutated": "ms::MkSwitch(\"prefs.duplicate_data_speaker\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 75,
+"original": "ms::MkSwitch(\"prefs.duplicate_data_speaker\", false),",
+"mutated": "ms::MkSwitch(\"prefs.duplicate_data_speakerx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

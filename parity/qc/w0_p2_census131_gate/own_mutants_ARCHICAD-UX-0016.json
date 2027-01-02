@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 86,
+"original": "ms::MkColour(\"canvas.background\", \"#FFFFFF\"),",
+"mutated": "ms::MkColour(\"canvas.background\", \"#0FFFFF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 86,
+"original": "ms::MkColour(\"canvas.background\", \"#FFFFFF\"),",
+"mutated": "ms::MkColour(\"canvas.backgroundx\", \"#FFFFFF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "row": "D8-BLENDER-CENSUS-0439",
+  "test": "extra::Sq11FlowGradientTextureSevenTypes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "smoothstep without t^2",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0439",
+  "test": "extra::Sq11FlowGradientTextureSevenTypes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "diagonal includes z",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0439",
+  "test": "extra::Sq11FlowGradientTextureSevenTypes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "wrong default Type",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0439",
+  "test": "extra::Sq11FlowGradientTextureSevenTypes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "quadratic sphere not squared",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0439",
+  "test": "extra::Sq11FlowGradientTextureSevenTypes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "radial axes swapped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0439",
+  "test": "extra::Sq11FlowGradientTextureSevenTypes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "quadratic of a negative x",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0439",
+  "test": "extra::Sq11FlowGradientTextureSevenTypes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "Type 7 accepted",
+  "result": "killed"
+ }
+]

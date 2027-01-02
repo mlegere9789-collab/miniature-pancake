@@ -1,0 +1,1523 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+  "extra::Sq8BimTakeoffEmbodiedEnergy",
+  "extra::Sq8BimMergedListLineBreaks",
+  "extra::Sq8BimScheduleThreeSortLevels",
+  "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText",
+  "extra::Sq25R4NumberFormatsKeysAndTheOrderOfValues",
+  "extra::Sq25R4CellAndTotalTextsFollowTheFieldSettings",
+  "extra::Sq25R4MergedRowsShowUniformSumAndListValues",
+  "extra::Sq25R4FootersAndGrandTotalsAggregateTheShownValues",
+  "extra::Sq25R4PercentFiltersSheetsAndSelectionsPickTheRecords",
+  "extra::Sq25R4FormulaAndCombinedFieldsAreEvaluatedInOrder"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h"
+ ],
+ "commit": "5eb97630383f93dcc9006c6eac89cb2842769935",
+ "seed": "2",
+ "executed_line_count": 405,
+ "candidate_mutants": 846,
+ "baseline": {
+  "extra::Sq8BimScheduleFieldOrderAndSortKinds": {
+   "seconds": 0.02,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+   ]
+  },
+  "extra::Sq8BimTakeoffEmbodiedEnergy": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimTakeoffEmbodiedEnergy"
+   ]
+  },
+  "extra::Sq8BimMergedListLineBreaks": {
+   "seconds": 0.02,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimMergedListLineBreaks"
+   ]
+  },
+  "extra::Sq8BimScheduleThreeSortLevels": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimScheduleThreeSortLevels"
+   ]
+  },
+  "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText": {
+   "seconds": 0.01,
+   "checks_ok": 116,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText"
+   ]
+  },
+  "extra::Sq25R4NumberFormatsKeysAndTheOrderOfValues": {
+   "seconds": 0.02,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4NumberFormatsKeysAndTheOrderOfValues"
+   ]
+  },
+  "extra::Sq25R4CellAndTotalTextsFollowTheFieldSettings": {
+   "seconds": 0.01,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4CellAndTotalTextsFollowTheFieldSettings"
+   ]
+  },
+  "extra::Sq25R4MergedRowsShowUniformSumAndListValues": {
+   "seconds": 0.02,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4MergedRowsShowUniformSumAndListValues"
+   ]
+  },
+  "extra::Sq25R4FootersAndGrandTotalsAggregateTheShownValues": {
+   "seconds": 0.02,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4FootersAndGrandTotalsAggregateTheShownValues"
+   ]
+  },
+  "extra::Sq25R4PercentFiltersSheetsAndSelectionsPickTheRecords": {
+   "seconds": 0.02,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4PercentFiltersSheetsAndSelectionsPickTheRecords"
+   ]
+  },
+  "extra::Sq25R4FormulaAndCombinedFieldsAreEvaluatedInOrder": {
+   "seconds": 0.02,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4FormulaAndCombinedFieldsAreEvaluatedInOrder"
+   ]
+  }
+ },
+ "mutants_tried": 43,
+ "killed": 32,
+ "survived": 8,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 3,
+ "kill_rate": 0.8,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 73,
+   "function": "dino8::kernel::bimdoc::Formula::Eval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, dino8::kernel::bimdoc::Value&)",
+   "original": "    f.SkipWs();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 114,
+   "function": "dino8::kernel::bimdoc::Formula::Add(dino8::kernel::bimdoc::Value&)",
+   "original": "      SkipWs();",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 125,
+   "function": "dino8::kernel::bimdoc::Formula::Mul(dino8::kernel::bimdoc::Value&)",
+   "original": "      SkipWs();",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 247,
+   "function": "dino8::kernel::bimdoc::Test(dino8::kernel::bimdoc::Condition const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)::{lambda(dino8::kernel::bimdoc::Value const&)#1}::operator()[abi:cxx11](dino8::kernel::bimdoc::Value const&) const",
+   "original": "  auto text = [](const Value& x) { return x.kind == Value::Str ? x.s : FormatNumber(x.n, -1); };",
+   "mutated": "  auto text = [](const Value& x) { return x.kind == Value::Str ? x.s : FormatNumber(x.n, -2); };",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 257,
+   "function": "dino8::kernel::bimdoc::Test(dino8::kernel::bimdoc::Condition const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)",
+   "original": "      return c.op == Op::Gt ? cmp > 0 : c.op == Op::Ge ? cmp >= 0 : c.op == Op::Lt ? cmp < 0 : cmp <= 0;",
+   "mutated": "      return c.op == Op::Gt ? cmp > 0 : c.op == Op::Ge ? cmp >= 0 : c.op != Op::Lt ? cmp < 0 : cmp <= 0;",
+   "operator": "relational",
+   "desc": "== -> !="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 430,
+   "function": "dino8::kernel::bimdoc::detail::CompareValues(dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Value const&)",
+   "original": "  return 0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 769,
+   "function": "dino8::kernel::bimdoc::TakeoffRecords[abi:cxx11](std::vector<dino8::kernel::bimdoc::LayeredElement, std::allocator<dino8::kernel::bimdoc::LayeredElement> > const&, std::vector<dino8::kernel::bimdoc::MaterialDef, std::allocator<dino8::kernel::bimdoc::MaterialDef> > const&)",
+   "original": "      r[\"Element\"] = Value::Of(e.id);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 551,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const",
+   "original": "      if (c) return k.descending ? c > 0 : c < 0;",
+   "mutated": "      if (c) return k.descending ? c > 0 : c <= 0;",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 39,
+   "function": "dino8::kernel::bimdoc::Value::Defined() const",
+   "original": "  bool Defined() const { return kind != Undef; }",
+   "mutated": "  bool Defined() const { return kind == Undef; }",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 45,
+   "function": "dino8::kernel::bimdoc::Get(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return it == r.end() ? Value() : it->second;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 49,
+   "function": "dino8::kernel::bimdoc::RoundTo(double, int)",
+   "original": "  double k = std::pow(10.0, decimals);",
+   "mutated": "  double k = std::pow(20.0, decimals);",
+   "operator": "literal-float",
+   "desc": "10.0 -> 20.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: round: places 2, 0, 3 and -2",
+   "killed_by": "extra::Sq25R4NumberFormatsKeysAndTheOrderOfValues"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 59,
+   "function": "dino8::kernel::bimdoc::FormatNumber[abi:cxx11](double, int)",
+   "original": "  if (s == \"-0\" ) s = \"0\";",
+   "mutated": "  if (!(s == \"-0\") ) s = \"0\";",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: field order: columns Mark, Width, Area; first row D2, 0.9, 1.89",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 83,
+   "function": "dino8::kernel::bimdoc::Formula::SkipWs()",
+   "original": "  void SkipWs() { while (p_ < t_.size() && (t_[p_] == ' ' || t_[p_] == '\\t')) ++p_; }",
+   "mutated": "  void SkipWs() { while (p_ < t_.size() && (t_[p_] == ' ' && t_[p_] == '\\t')) ++p_; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 84,
+   "function": "dino8::kernel::bimdoc::Formula::Eat(char)",
+   "original": "  bool Eat(char c) { SkipWs(); if (p_ < t_.size() && t_[p_] == c) { ++p_; return true; } return false; }",
+   "mutated": "  bool Eat(char c) { SkipWs(); if (p_ < t_.size() || t_[p_] == c) { ++p_; return true; } return false; }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 86,
+   "function": "dino8::kernel::bimdoc::Formula::Both(dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Value const&)",
+   "original": "  static bool Both(const Value& a, const Value& b) { return a.kind == Value::Num && b.kind == Value::Num; }",
+   "mutated": "  static bool Both(const Value& a, const Value& b) { return a.kind == Value::Num || b.kind == Value::Num; }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: zzz+1 is not evaluated",
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 104,
+   "function": "dino8::kernel::bimdoc::Formula::Cmp(dino8::kernel::bimdoc::Value&)",
+   "original": "    if (!Add(r)) return false;",
+   "mutated": "    if (Add(r)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: a<b = 1.000000",
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 112,
+   "function": "dino8::kernel::bimdoc::Formula::Add(dino8::kernel::bimdoc::Value&)",
+   "original": "    if (!Mul(out)) return false;",
+   "mutated": "    if (Mul(out)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 142,
+   "function": "dino8::kernel::bimdoc::Formula::Unary(dino8::kernel::bimdoc::Value&)",
+   "original": "    return Pow(out);",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 149,
+   "function": "dino8::kernel::bimdoc::Formula::Pow(dino8::kernel::bimdoc::Value&)",
+   "original": "      if (!Unary(r)) return false;",
+   "mutated": "      if (Unary(r)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: 2^3^2 = 512.000000",
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 158,
+   "function": "dino8::kernel::bimdoc::Formula::Primary(dino8::kernel::bimdoc::Value&)",
+   "original": "    if (c == '(') { ++p_; if (!Cmp(out)) return false; return Eat(')'); }",
+   "mutated": "    if (!(c == '(')) { ++p_; if (!Cmp(out)) return false; return Eat(')'); }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 179,
+   "function": "dino8::kernel::bimdoc::Formula::Primary(dino8::kernel::bimdoc::Value&)",
+   "original": "            args.push_back(a);",
+   "mutated": "            ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: sqrt(16) = 4.000000",
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 193,
+   "function": "dino8::kernel::bimdoc::Formula::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::bimdoc::Value, std::allocator<dino8::kernel::bimdoc::Value> > const&, dino8::kernel::bimdoc::Value&)::{lambda()#1}::operator()() const",
+   "original": "    auto allNum = [&] { for (auto& v : a) if (v.kind != Value::Num) return false; return true; };",
+   "mutated": "    auto allNum = [&] { for (auto& v : a) if (v.kind != Value::Num) return true; return true; };",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: max(1,zzz) is not evaluated",
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 196,
+   "function": "dino8::kernel::bimdoc::Formula::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::bimdoc::Value, std::allocator<dino8::kernel::bimdoc::Value> > const&, dino8::kernel::bimdoc::Value&)",
+   "original": "      if (a[0].kind != Value::Num) { out = Und(); return true; }",
+   "mutated": "      if (a[1].kind != Value::Num) { out = Und(); return true; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: if(zzz,1,2) is not evaluated",
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 210,
+   "function": "dino8::kernel::bimdoc::Formula::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::bimdoc::Value, std::allocator<dino8::kernel::bimdoc::Value> > const&, dino8::kernel::bimdoc::Value&)",
+   "original": "      for (size_t i = 1; i < a.size(); ++i) {",
+   "mutated": "      for (size_t i = 1; i + 1 < a.size(); ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: max(a,b) = 4.000000",
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 421,
+   "function": "dino8::kernel::bimdoc::detail::KeyText[abi:cxx11](dino8::kernel::bimdoc::Value const&)",
+   "original": "  if (v.kind == Value::Num) return \"n\" + FormatNumber(v.n, 17);",
+   "mutated": "  if (v.kind == Value::Num) return \"n\" + FormatNumber(v.n, 16);",
+   "operator": "literal-int",
+   "desc": "17 -> 16",
+   "tag": "check",
+   "first_failing_check": "FAILED: key text: n and 17 places, s and the text, u",
+   "killed_by": "extra::Sq25R4NumberFormatsKeysAndTheOrderOfValues"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 434,
+   "function": "dino8::kernel::bimdoc::detail::Plain[abi:cxx11](dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Field const&)",
+   "original": "  if (!v.Defined()) return f.notEvaluated;",
+   "mutated": "  if (!v.Defined()) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: cell: not evaluated shows -, text as it is, a number in the shortest form",
+   "killed_by": "extra::Sq25R4CellAndTotalTextsFollowTheFieldSettings"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 451,
+   "function": "dino8::kernel::bimdoc::detail::TotalText[abi:cxx11](double, dino8::kernel::bimdoc::Field const&, bool)",
+   "original": "  return s + f.totalSuffix;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: embodied energy: footers concrete 16368, timber 3400, plaster not evaluated; grand total 19768 MJ",
+   "killed_by": "extra::Sq8BimTakeoffEmbodiedEnergy"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 457,
+   "function": "dino8::kernel::bimdoc::FindField(dino8::kernel::bimdoc::ScheduleDef const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  for (auto& f : d.fields) if (f.name == n) return &f;",
+   "mutated": "  for (auto& f : d.fields) if (!(f.name == n)) return &f;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: find field: by name, nothing for an unknown name",
+   "killed_by": "extra::Sq25R4CellAndTotalTextsFollowTheFieldSettings"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 474,
+   "function": "dino8::kernel::bimdoc::Prepare(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > >, int*)::{lambda(dino8::kernel::bimdoc::Field const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(dino8::kernel::bimdoc::Field const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const",
+   "original": "    if (evaluations) ++*evaluations;",
+   "mutated": "    if (!(evaluations)) ++*evaluations;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 513,
+   "function": "dino8::kernel::bimdoc::Prepare(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > >, int*)",
+   "original": "  return recs;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 553,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: list breaks: values with quantities on separate lines",
+   "killed_by": "extra::Sq8BimMergedListLineBreaks"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 574,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)",
+   "original": "    for (size_t i = 0; i < recs.size(); ++i) rowRecs.push_back({i});",
+   "mutated": "    for (size_t i = 0; i + 1 < recs.size(); ++i) rowRecs.push_back({i});",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 598,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::vector<unsigned long, std::allocator<unsigned long> > const&)#1}::operator()[abi:cxx11](std::vector<unsigned long, std::allocator<unsigned long> > const&) const",
+   "original": "      bool uniform = true;",
+   "mutated": "      bool uniform = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: merged rows: |||d1 (1), d2 (1)|2;B|1|2|d3|1;B|5|-|d4|1;",
+   "killed_by": "extra::Sq25R4MergedRowsShowUniformSumAndListValues"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 632,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::vector<unsigned long, std::allocator<unsigned long> > const&, bool)#1}::operator()[abi:cxx11](std::vector<unsigned long, std::allocator<unsigned long> > const&, bool) const",
+   "original": "        if (v.kind != Value::Num) continue;",
+   "mutated": "        if (v.kind == Value::Num) continue;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: embodied energy: footers concrete 16368, timber 3400, plaster not evaluated; grand total 19768 MJ",
+   "killed_by": "extra::Sq8BimTakeoffEmbodiedEnergy"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 665,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "original": "    if (def.sort[lvl].blankAfter) { Row b; b.kind = Row::Blank; b.level = (int)lvl; res.rows.push_back(b); }",
+   "mutated": "    if (!(def.sort[lvl].blankAfter)) { Row b; b.kind = Row::Blank; b.level = (int)lvl; res.rows.push_back(b); }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 676,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)",
+   "original": "    if (started && L) for (size_t l = L; l-- > change;) if (!openRecs[l].empty()) closeLevel(l);",
+   "mutated": "    if (!(started && L)) for (size_t l = L; l-- > change;) if (!openRecs[l].empty()) closeLevel(l);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: embodied energy: footers concrete 16368, timber 3400, plaster not evaluated; grand total 19768 MJ",
+   "killed_by": "extra::Sq8BimTakeoffEmbodiedEnergy"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 702,
+   "function": "dino8::kernel::bimdoc::Headings[abi:cxx11](dino8::kernel::bimdoc::ScheduleDef const&)",
+   "original": "  for (auto& f : d.fields) if (!f.hidden) h.push_back(f.name);",
+   "mutated": "  for (auto& f : d.fields) if (f.hidden) h.push_back(f.name);",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: field order: columns Mark, Width, Area; first row D2, 0.9, 1.89",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 771,
+   "function": "dino8::kernel::bimdoc::TakeoffRecords[abi:cxx11](std::vector<dino8::kernel::bimdoc::LayeredElement, std::allocator<dino8::kernel::bimdoc::LayeredElement> > const&, std::vector<dino8::kernel::bimdoc::MaterialDef, std::allocator<dino8::kernel::bimdoc::MaterialDef> > const&)",
+   "original": "      r[\"Material\"] = Value::Of(l.material);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: embodied energy: footers concrete 16368, timber 3400, plaster not evaluated; grand total 19768 MJ",
+   "killed_by": "extra::Sq8BimTakeoffEmbodiedEnergy"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 435,
+   "function": "dino8::kernel::bimdoc::detail::Plain[abi:cxx11](dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Field const&)",
+   "original": "  if (v.kind == Value::Str) return v.s;",
+   "mutated": "  if (v.kind != Value::Str) return v.s;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 662,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "original": "      r.cells = aggCells(openRecs[lvl], false);",
+   "mutated": "      r.cells = aggCells(openRecs[lvl], true);",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: totals: with rounded grand totals the footer stays 1 and the grand total is 0",
+   "killed_by": "extra::Sq25R4FootersAndGrandTotalsAggregateTheShownValues"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 477,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "    return {};",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bimdoc_calc.h:477:13: error: returning initializer list"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 490,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "          out += p.prefix + t - p.suffix;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bimdoc_calc.h:490:31: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 651,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "    return {};",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bimdoc_calc.h:651:13: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 3,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 2
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Value::Defined() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Get(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::RoundTo(double, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::FormatNumber[abi:cxx11](double, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Eval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, dino8::kernel::bimdoc::Value&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::SkipWs()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Eat(char)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Both(dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Value const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Cmp(dino8::kernel::bimdoc::Value&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Add(dino8::kernel::bimdoc::Value&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Mul(dino8::kernel::bimdoc::Value&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Unary(dino8::kernel::bimdoc::Value&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Pow(dino8::kernel::bimdoc::Value&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Primary(dino8::kernel::bimdoc::Value&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::bimdoc::Value, std::allocator<dino8::kernel::bimdoc::Value> > const&, dino8::kernel::bimdoc::Value&)::{lambda()#1}::operator()() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Formula::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::bimdoc::Value, std::allocator<dino8::kernel::bimdoc::Value> > const&, dino8::kernel::bimdoc::Value&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Test(dino8::kernel::bimdoc::Condition const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)::{lambda(dino8::kernel::bimdoc::Value const&)#1}::operator()[abi:cxx11](dino8::kernel::bimdoc::Value const&) const": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Test(dino8::kernel::bimdoc::Condition const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::detail::KeyText[abi:cxx11](dino8::kernel::bimdoc::Value const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::detail::CompareValues(dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Value const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::detail::Plain[abi:cxx11](dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Field const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::detail::TotalText[abi:cxx11](double, dino8::kernel::bimdoc::Field const&, bool)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::FindField(dino8::kernel::bimdoc::ScheduleDef const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Prepare(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > >, int*)::{lambda(dino8::kernel::bimdoc::Field const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(dino8::kernel::bimdoc::Field const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Prepare(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > >, int*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::vector<unsigned long, std::allocator<unsigned long> > const&)#1}::operator()[abi:cxx11](std::vector<unsigned long, std::allocator<unsigned long> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::vector<unsigned long, std::allocator<unsigned long> > const&, bool)#1}::operator()[abi:cxx11](std::vector<unsigned long, std::allocator<unsigned long> > const&, bool) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(unsigned long, unsigned long)#2}::operator()[abi:cxx11](unsigned long, unsigned long) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::Headings[abi:cxx11](dino8::kernel::bimdoc::ScheduleDef const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bimdoc_calc.h :: dino8::kernel::bimdoc::TakeoffRecords[abi:cxx11](std::vector<dino8::kernel::bimdoc::LayeredElement, std::allocator<dino8::kernel::bimdoc::LayeredElement> > const&, std::vector<dino8::kernel::bimdoc::MaterialDef, std::allocator<dino8::kernel::bimdoc::MaterialDef> > const&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 1373.1,
+  "per_mutant_wall": 31.9,
+  "per_mutant_worker_mean": 31.9,
+  "build_mean": 31.8,
+  "test_mean": 0.1,
+  "baseline_tests": 0.2,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 39,
+   "function": "dino8::kernel::bimdoc::Value::Defined() const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  bool Defined() const { return kind != Undef; }",
+   "mutated": "  bool Defined() const { return kind == Undef; }",
+   "build_seconds": 15.44,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "test_seconds": 0.01,
+   "seconds": 15.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 45,
+   "function": "dino8::kernel::bimdoc::Get(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return it == r.end() ? Value() : it->second;",
+   "mutated": "  return {};",
+   "build_seconds": 31.41,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "test_seconds": 0.01,
+   "seconds": 31.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 49,
+   "function": "dino8::kernel::bimdoc::RoundTo(double, int)",
+   "operator": "literal-float",
+   "desc": "10.0 -> 20.0",
+   "original": "  double k = std::pow(10.0, decimals);",
+   "mutated": "  double k = std::pow(20.0, decimals);",
+   "build_seconds": 16.14,
+   "killed_by": "extra::Sq25R4NumberFormatsKeysAndTheOrderOfValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: round: places 2, 0, 3 and -2",
+   "test_seconds": 0.07,
+   "seconds": 16.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 59,
+   "function": "dino8::kernel::bimdoc::FormatNumber[abi:cxx11](double, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (s == \"-0\" ) s = \"0\";",
+   "mutated": "  if (!(s == \"-0\") ) s = \"0\";",
+   "build_seconds": 36.15,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field order: columns Mark, Width, Area; first row D2, 0.9, 1.89",
+   "test_seconds": 0.02,
+   "seconds": 36.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 73,
+   "function": "dino8::kernel::bimdoc::Formula::Eval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, dino8::kernel::bimdoc::Value&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    f.SkipWs();",
+   "mutated": "    ;",
+   "build_seconds": 34.55,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.14,
+   "seconds": 34.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 83,
+   "function": "dino8::kernel::bimdoc::Formula::SkipWs()",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  void SkipWs() { while (p_ < t_.size() && (t_[p_] == ' ' || t_[p_] == '\\t')) ++p_; }",
+   "mutated": "  void SkipWs() { while (p_ < t_.size() && (t_[p_] == ' ' && t_[p_] == '\\t')) ++p_; }",
+   "build_seconds": 30.89,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "test_seconds": 0.01,
+   "seconds": 30.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 84,
+   "function": "dino8::kernel::bimdoc::Formula::Eat(char)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  bool Eat(char c) { SkipWs(); if (p_ < t_.size() && t_[p_] == c) { ++p_; return true; } return false; }",
+   "mutated": "  bool Eat(char c) { SkipWs(); if (p_ < t_.size() || t_[p_] == c) { ++p_; return true; } return false; }",
+   "build_seconds": 35.57,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "test_seconds": 0.01,
+   "seconds": 35.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 86,
+   "function": "dino8::kernel::bimdoc::Formula::Both(dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Value const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  static bool Both(const Value& a, const Value& b) { return a.kind == Value::Num && b.kind == Value::Num; }",
+   "mutated": "  static bool Both(const Value& a, const Value& b) { return a.kind == Value::Num || b.kind == Value::Num; }",
+   "build_seconds": 33.74,
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: zzz+1 is not evaluated",
+   "test_seconds": 0.05,
+   "seconds": 33.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 104,
+   "function": "dino8::kernel::bimdoc::Formula::Cmp(dino8::kernel::bimdoc::Value&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!Add(r)) return false;",
+   "mutated": "    if (Add(r)) return false;",
+   "build_seconds": 32.87,
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: a<b = 1.000000",
+   "test_seconds": 0.06,
+   "seconds": 32.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 112,
+   "function": "dino8::kernel::bimdoc::Formula::Add(dino8::kernel::bimdoc::Value&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!Mul(out)) return false;",
+   "mutated": "    if (Mul(out)) return false;",
+   "build_seconds": 35.33,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "test_seconds": 0.02,
+   "seconds": 35.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 114,
+   "function": "dino8::kernel::bimdoc::Formula::Add(dino8::kernel::bimdoc::Value&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      SkipWs();",
+   "mutated": "      ;",
+   "build_seconds": 34.84,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.1,
+   "seconds": 34.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 125,
+   "function": "dino8::kernel::bimdoc::Formula::Mul(dino8::kernel::bimdoc::Value&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      SkipWs();",
+   "mutated": "      ;",
+   "build_seconds": 31.47,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.19,
+   "seconds": 31.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 142,
+   "function": "dino8::kernel::bimdoc::Formula::Unary(dino8::kernel::bimdoc::Value&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Pow(out);",
+   "mutated": "    return {};",
+   "build_seconds": 31.41,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "test_seconds": 0.02,
+   "seconds": 31.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 149,
+   "function": "dino8::kernel::bimdoc::Formula::Pow(dino8::kernel::bimdoc::Value&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!Unary(r)) return false;",
+   "mutated": "      if (Unary(r)) return false;",
+   "build_seconds": 33.24,
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: 2^3^2 = 512.000000",
+   "test_seconds": 0.07,
+   "seconds": 33.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 158,
+   "function": "dino8::kernel::bimdoc::Formula::Primary(dino8::kernel::bimdoc::Value&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (c == '(') { ++p_; if (!Cmp(out)) return false; return Eat(')'); }",
+   "mutated": "    if (!(c == '(')) { ++p_; if (!Cmp(out)) return false; return Eat(')'); }",
+   "build_seconds": 33.26,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: a calculated field: 1.89, 2.0, 2.4",
+   "test_seconds": 0.0,
+   "seconds": 33.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 179,
+   "function": "dino8::kernel::bimdoc::Formula::Primary(dino8::kernel::bimdoc::Value&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "            args.push_back(a);",
+   "mutated": "            ;",
+   "build_seconds": 36.02,
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: sqrt(16) = 4.000000",
+   "test_seconds": 0.03,
+   "seconds": 36.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 193,
+   "function": "dino8::kernel::bimdoc::Formula::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::bimdoc::Value, std::allocator<dino8::kernel::bimdoc::Value> > const&, dino8::kernel::bimdoc::Value&)::{lambda()#1}::operator()() const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    auto allNum = [&] { for (auto& v : a) if (v.kind != Value::Num) return false; return true; };",
+   "mutated": "    auto allNum = [&] { for (auto& v : a) if (v.kind != Value::Num) return true; return true; };",
+   "build_seconds": 38.0,
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: max(1,zzz) is not evaluated",
+   "test_seconds": 0.03,
+   "seconds": 38.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 196,
+   "function": "dino8::kernel::bimdoc::Formula::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::bimdoc::Value, std::allocator<dino8::kernel::bimdoc::Value> > const&, dino8::kernel::bimdoc::Value&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (a[0].kind != Value::Num) { out = Und(); return true; }",
+   "mutated": "      if (a[1].kind != Value::Num) { out = Und(); return true; }",
+   "build_seconds": 36.85,
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: if(zzz,1,2) is not evaluated",
+   "test_seconds": 0.06,
+   "seconds": 36.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 210,
+   "function": "dino8::kernel::bimdoc::Formula::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::bimdoc::Value, std::allocator<dino8::kernel::bimdoc::Value> > const&, dino8::kernel::bimdoc::Value&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "      for (size_t i = 1; i < a.size(); ++i) {",
+   "mutated": "      for (size_t i = 1; i + 1 < a.size(); ++i) {",
+   "build_seconds": 41.77,
+   "killed_by": "extra::Sq25R4FormulaEvaluatesTheArithmeticOfItsText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: formula: max(a,b) = 4.000000",
+   "test_seconds": 0.07,
+   "seconds": 41.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 247,
+   "function": "dino8::kernel::bimdoc::Test(dino8::kernel::bimdoc::Condition const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)::{lambda(dino8::kernel::bimdoc::Value const&)#1}::operator()[abi:cxx11](dino8::kernel::bimdoc::Value const&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  auto text = [](const Value& x) { return x.kind == Value::Str ? x.s : FormatNumber(x.n, -1); };",
+   "mutated": "  auto text = [](const Value& x) { return x.kind == Value::Str ? x.s : FormatNumber(x.n, -2); };",
+   "build_seconds": 46.6,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.17,
+   "seconds": 46.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 257,
+   "function": "dino8::kernel::bimdoc::Test(dino8::kernel::bimdoc::Condition const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      return c.op == Op::Gt ? cmp > 0 : c.op == Op::Ge ? cmp >= 0 : c.op == Op::Lt ? cmp < 0 : cmp <= 0;",
+   "mutated": "      return c.op == Op::Gt ? cmp > 0 : c.op == Op::Ge ? cmp >= 0 : c.op != Op::Lt ? cmp < 0 : cmp <= 0;",
+   "build_seconds": 45.12,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.15,
+   "seconds": 45.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 421,
+   "function": "dino8::kernel::bimdoc::detail::KeyText[abi:cxx11](dino8::kernel::bimdoc::Value const&)",
+   "operator": "literal-int",
+   "desc": "17 -> 16",
+   "original": "  if (v.kind == Value::Num) return \"n\" + FormatNumber(v.n, 17);",
+   "mutated": "  if (v.kind == Value::Num) return \"n\" + FormatNumber(v.n, 16);",
+   "build_seconds": 40.87,
+   "killed_by": "extra::Sq25R4NumberFormatsKeysAndTheOrderOfValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: key text: n and 17 places, s and the text, u",
+   "test_seconds": 0.06,
+   "seconds": 40.95
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 430,
+   "function": "dino8::kernel::bimdoc::detail::CompareValues(dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Value const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return 0;",
+   "mutated": "  return {};",
+   "build_seconds": 41.26,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.17,
+   "seconds": 41.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 434,
+   "function": "dino8::kernel::bimdoc::detail::Plain[abi:cxx11](dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Field const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!v.Defined()) return f.notEvaluated;",
+   "mutated": "  if (!v.Defined()) return {};",
+   "build_seconds": 29.94,
+   "killed_by": "extra::Sq25R4CellAndTotalTextsFollowTheFieldSettings",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cell: not evaluated shows -, text as it is, a number in the shortest form",
+   "test_seconds": 0.11,
+   "seconds": 30.09
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 451,
+   "function": "dino8::kernel::bimdoc::detail::TotalText[abi:cxx11](double, dino8::kernel::bimdoc::Field const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s + f.totalSuffix;",
+   "mutated": "  return {};",
+   "build_seconds": 31.59,
+   "killed_by": "extra::Sq8BimTakeoffEmbodiedEnergy",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: embodied energy: footers concrete 16368, timber 3400, plaster not evaluated; grand total 19768 MJ",
+   "test_seconds": 0.04,
+   "seconds": 31.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 457,
+   "function": "dino8::kernel::bimdoc::FindField(dino8::kernel::bimdoc::ScheduleDef const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (auto& f : d.fields) if (f.name == n) return &f;",
+   "mutated": "  for (auto& f : d.fields) if (!(f.name == n)) return &f;",
+   "build_seconds": 26.27,
+   "killed_by": "extra::Sq25R4CellAndTotalTextsFollowTheFieldSettings",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: find field: by name, nothing for an unknown name",
+   "test_seconds": 0.12,
+   "seconds": 26.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 474,
+   "function": "dino8::kernel::bimdoc::Prepare(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > >, int*)::{lambda(dino8::kernel::bimdoc::Field const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(dino8::kernel::bimdoc::Field const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (evaluations) ++*evaluations;",
+   "mutated": "    if (!(evaluations)) ++*evaluations;",
+   "build_seconds": 46.78,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 46.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 477,
+   "function": "dino8::kernel::bimdoc::Prepare(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > >, int*)::{lambda(dino8::kernel::bimdoc::Field const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(dino8::kernel::bimdoc::Field const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return v;",
+   "mutated": "    return {};",
+   "build_seconds": 9.43,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bimdoc_calc.h:477:13: error: returning initializer list",
+   "seconds": 9.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 490,
+   "function": "dino8::kernel::bimdoc::Prepare(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > >, int*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "          out += p.prefix + t + p.suffix;",
+   "mutated": "          out += p.prefix + t - p.suffix;",
+   "build_seconds": 10.12,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bimdoc_calc.h:490:31: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 10.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 513,
+   "function": "dino8::kernel::bimdoc::Prepare(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > >, int*)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return recs;",
+   "mutated": "  return {};",
+   "build_seconds": 22.27,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "test_seconds": 0.01,
+   "seconds": 22.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 553,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    return false;",
+   "mutated": "    return true;",
+   "build_seconds": 24.85,
+   "killed_by": "extra::Sq8BimMergedListLineBreaks",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: list breaks: values with quantities on separate lines",
+   "test_seconds": 0.04,
+   "seconds": 24.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 574,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    for (size_t i = 0; i < recs.size(); ++i) rowRecs.push_back({i});",
+   "mutated": "    for (size_t i = 0; i + 1 < recs.size(); ++i) rowRecs.push_back({i});",
+   "build_seconds": 49.38,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "test_seconds": 0.01,
+   "seconds": 49.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 598,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::vector<unsigned long, std::allocator<unsigned long> > const&)#1}::operator()[abi:cxx11](std::vector<unsigned long, std::allocator<unsigned long> > const&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      bool uniform = true;",
+   "mutated": "      bool uniform = false;",
+   "build_seconds": 48.57,
+   "killed_by": "extra::Sq25R4MergedRowsShowUniformSumAndListValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: merged rows: |||d1 (1), d2 (1)|2;B|1|2|d3|1;B|5|-|d4|1;",
+   "test_seconds": 0.14,
+   "seconds": 48.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 632,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::vector<unsigned long, std::allocator<unsigned long> > const&, bool)#1}::operator()[abi:cxx11](std::vector<unsigned long, std::allocator<unsigned long> > const&, bool) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "        if (v.kind != Value::Num) continue;",
+   "mutated": "        if (v.kind == Value::Num) continue;",
+   "build_seconds": 46.52,
+   "killed_by": "extra::Sq8BimTakeoffEmbodiedEnergy",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: embodied energy: footers concrete 16368, timber 3400, plaster not evaluated; grand total 19768 MJ",
+   "test_seconds": 0.02,
+   "seconds": 46.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 651,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(unsigned long, unsigned long)#2}::operator()[abi:cxx11](unsigned long, unsigned long) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return detail::Plain(Get(recs[recIdx], def.sort[lvl].field), f ? *f : tmp);",
+   "mutated": "    return {};",
+   "build_seconds": 9.3,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bimdoc_calc.h:651:13: error: returning initializer list",
+   "seconds": 9.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 665,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (def.sort[lvl].blankAfter) { Row b; b.kind = Row::Blank; b.level = (int)lvl; res.rows.push_back(b); }",
+   "mutated": "    if (!(def.sort[lvl].blankAfter)) { Row b; b.kind = Row::Blank; b.level = (int)lvl; res.rows.push_back(b); }",
+   "build_seconds": 43.09,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 43.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 676,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (started && L) for (size_t l = L; l-- > change;) if (!openRecs[l].empty()) closeLevel(l);",
+   "mutated": "    if (!(started && L)) for (size_t l = L; l-- > change;) if (!openRecs[l].empty()) closeLevel(l);",
+   "build_seconds": 21.49,
+   "killed_by": "extra::Sq8BimTakeoffEmbodiedEnergy",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: embodied energy: footers concrete 16368, timber 3400, plaster not evaluated; grand total 19768 MJ",
+   "test_seconds": 0.02,
+   "seconds": 21.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 702,
+   "function": "dino8::kernel::bimdoc::Headings[abi:cxx11](dino8::kernel::bimdoc::ScheduleDef const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  for (auto& f : d.fields) if (!f.hidden) h.push_back(f.name);",
+   "mutated": "  for (auto& f : d.fields) if (f.hidden) h.push_back(f.name);",
+   "build_seconds": 26.04,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field order: columns Mark, Width, Area; first row D2, 0.9, 1.89",
+   "test_seconds": 0.02,
+   "seconds": 26.09
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 769,
+   "function": "dino8::kernel::bimdoc::TakeoffRecords[abi:cxx11](std::vector<dino8::kernel::bimdoc::LayeredElement, std::allocator<dino8::kernel::bimdoc::LayeredElement> > const&, std::vector<dino8::kernel::bimdoc::MaterialDef, std::allocator<dino8::kernel::bimdoc::MaterialDef> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      r[\"Element\"] = Value::Of(e.id);",
+   "mutated": "      ;",
+   "build_seconds": 23.05,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.1,
+   "seconds": 23.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 771,
+   "function": "dino8::kernel::bimdoc::TakeoffRecords[abi:cxx11](std::vector<dino8::kernel::bimdoc::LayeredElement, std::allocator<dino8::kernel::bimdoc::LayeredElement> > const&, std::vector<dino8::kernel::bimdoc::MaterialDef, std::allocator<dino8::kernel::bimdoc::MaterialDef> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      r[\"Material\"] = Value::Of(l.material);",
+   "mutated": "      ;",
+   "build_seconds": 22.81,
+   "killed_by": "extra::Sq8BimTakeoffEmbodiedEnergy",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: embodied energy: footers concrete 16368, timber 3400, plaster not evaluated; grand total 19768 MJ",
+   "test_seconds": 0.02,
+   "seconds": 22.86
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 435,
+   "function": "dino8::kernel::bimdoc::detail::Plain[abi:cxx11](dino8::kernel::bimdoc::Value const&, dino8::kernel::bimdoc::Field const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (v.kind == Value::Str) return v.s;",
+   "mutated": "  if (v.kind != Value::Str) return v.s;",
+   "build_seconds": 25.0,
+   "killed_by": "extra::Sq8BimScheduleFieldOrderAndSortKinds",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: field sort: ascending on a numeric parameter: 0.9, 1.0, 1.2; descending the reverse",
+   "test_seconds": 0.01,
+   "seconds": 25.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 551,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&)#1}::operator()(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > const&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      if (c) return k.descending ? c > 0 : c < 0;",
+   "mutated": "      if (c) return k.descending ? c > 0 : c <= 0;",
+   "build_seconds": 41.06,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.17,
+   "seconds": 41.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 662,
+   "function": "dino8::kernel::bimdoc::BuildSchedule(dino8::kernel::bimdoc::ScheduleDef const&, std::vector<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > >, std::allocator<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::kernel::bimdoc::Value, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, dino8::kernel::bimdoc::Value> > > > > const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      r.cells = aggCells(openRecs[lvl], false);",
+   "mutated": "      r.cells = aggCells(openRecs[lvl], true);",
+   "build_seconds": 18.78,
+   "killed_by": "extra::Sq25R4FootersAndGrandTotalsAggregateTheShownValues",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: totals: with rounded grand totals the footer stays 1 and the grand total is 0",
+   "test_seconds": 0.11,
+   "seconds": 18.92
+  }
+ ]
+}

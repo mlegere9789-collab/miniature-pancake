@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 57,
+"original": "ms::MkSwitch(\"inference.edge_in_component\", true),",
+"mutated": "ms::MkSwitch(\"inference.edge_in_component\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 57,
+"original": "ms::MkSwitch(\"inference.edge_in_component\", true),",
+"mutated": "ms::MkSwitch(\"inference.edge_in_componentx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

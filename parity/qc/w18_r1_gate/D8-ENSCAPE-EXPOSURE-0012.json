@@ -1,0 +1,126 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeAutoExposureLimits"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h"
+ ],
+ "commit": "23ea8fd4749073b96b0e24ba0467d37048ce32b0",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 2,
+ "baseline": {
+  "extra::Sq8OutscapeAutoExposureLimits": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeAutoExposureLimits"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ClampExposureValue(double, double, double)",
+   "original": "  return std::min(hi, std::max(lo, ev));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16",
+   "killed_by": "extra::Sq8OutscapeAutoExposureLimits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::AutoExposureEv(double, double, double)",
+   "original": "  return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMax);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16",
+   "killed_by": "extra::Sq8OutscapeAutoExposureLimits"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::ClampExposureValue(double, double, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::AutoExposureEv(double, double, double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 22.1,
+  "per_mutant_wall": 11.0,
+  "per_mutant_worker_mean": 11.0,
+  "build_mean": 11.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ClampExposureValue(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::min(hi, std::max(lo, ev));",
+   "mutated": "  return {};",
+   "build_seconds": 10.68,
+   "killed_by": "extra::Sq8OutscapeAutoExposureLimits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16",
+   "test_seconds": 0.01,
+   "seconds": 10.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 72,
+   "function": "dino8::kernel::outscape::AutoExposureEv(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return ClampExposureValue(Ev100ForAverageLuminance(averageLuminance), evMin, evMax);",
+   "mutated": "  return {};",
+   "build_seconds": 11.34,
+   "killed_by": "extra::Sq8OutscapeAutoExposureLimits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: EV limits: a pitch-dark and a blown-out average luminance are held at -4 and 16",
+   "test_seconds": 0.01,
+   "seconds": 11.36
+  }
+ ]
+}

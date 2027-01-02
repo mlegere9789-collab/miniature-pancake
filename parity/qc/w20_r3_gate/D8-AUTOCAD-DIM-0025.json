@@ -1,0 +1,927 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8BimDimStyleAlternateUnits",
+  "extra::Sq20R3DimStyleRangesAcceptBothEndsAndRefuseTheValuesBeside",
+  "extra::Sq20R3AlternateTextRoundsToSmallMultiplesAndKeepsTheSignWhenSuppressing",
+  "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h"
+ ],
+ "commit": "05ea721871ef9110c7f8ec89cbcb772a55694f34",
+ "seed": "2",
+ "executed_line_count": 73,
+ "candidate_mutants": 354,
+ "baseline": {
+  "extra::Sq8BimDimStyleAlternateUnits": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimDimStyleAlternateUnits"
+   ]
+  },
+  "extra::Sq20R3DimStyleRangesAcceptBothEndsAndRefuseTheValuesBeside": {
+   "seconds": 0.01,
+   "checks_ok": 110,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R3DimStyleRangesAcceptBothEndsAndRefuseTheValuesBeside"
+   ]
+  },
+  "extra::Sq20R3AlternateTextRoundsToSmallMultiplesAndKeepsTheSignWhenSuppressing": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R3AlternateTextRoundsToSmallMultiplesAndKeepsTheSignWhenSuppressing"
+   ]
+  },
+  "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions": {
+   "seconds": 0.01,
+   "checks_ok": 39,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+   ]
+  }
+ },
+ "mutants_tried": 27,
+ "killed": 25,
+ "survived": 1,
+ "compile_failed": 1,
+ "timeout_killed": 1,
+ "crash_killed": 0,
+ "kill_rate": 0.9615,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 136,
+   "function": "dino8::kernel::bim8::AlternateText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "original": "  if (!s.dimalt) return std::string();",
+   "mutated": "  if (!s.dimalt) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 50,
+   "function": "dino8::kernel::bim8::StyleValid(dino8::kernel::bim8::DimTextStyle const&)",
+   "original": "  return s.dimlunit >= 1 && s.dimlunit <= 5 && s.dimdec >= 0 && s.dimdec <= 8 && s.dimrnd >= 0.0 && std::isfinite(s.dimrnd) && s.dimlfac != 0.0 && std::isfinite(s.dimlfac) &&",
+   "mutated": "  return s.dimlunit >= 1 && s.dimlunit <= 5 && s.dimdec >= 0 && s.dimdec <= 8 && s.dimrnd >= 0.0 && std::isfinite(s.dimrnd) && s.dimlfac != 0.0 && std::isfinite(s.dimlfac) ||",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: a zero or negative multiplier, 9 decimals, unit code 6, negative rounding or DIMALTZ 16 is refused",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 51,
+   "function": "dino8::kernel::bim8::StyleValid(dino8::kernel::bim8::DimTextStyle const&)",
+   "original": "         s.dimzin >= 0 && s.dimzin <= 15 && s.dimfrac >= 0 && s.dimfrac <= 2 && s.dimaunit >= 0 && s.dimaunit <= 3 && s.dimadec >= 0 && s.dimadec <= 8 && s.dimaltu >= 1 && s.dimaltu <= 5 && s.dimaltd >= 0 &&",
+   "mutated": "         s.dimzin >= 0 && s.dimzin >= 15 && s.dimfrac >= 0 && s.dimfrac <= 2 && s.dimaunit >= 0 && s.dimaunit <= 3 && s.dimadec >= 0 && s.dimadec <= 8 && s.dimaltu >= 1 && s.dimaltu <= 5 && s.dimaltd >= 0 &&",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 8 decimals and a small positive multiplier are accepted",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 52,
+   "function": "dino8::kernel::bim8::StyleValid(dino8::kernel::bim8::DimTextStyle const&)",
+   "original": "         s.dimaltd <= 8 && s.dimaltf > 0.0 && std::isfinite(s.dimaltf) && s.dimaltrnd >= 0.0 && std::isfinite(s.dimaltrnd) && s.dimaltz >= 0 && s.dimaltz <= 15;",
+   "mutated": "         s.dimaltd <= 8 && s.dimaltf > 0.0 && std::isfinite(s.dimaltf) && s.dimaltrnd >= 0.0 && std::isfinite(s.dimaltrnd) && s.dimaltz >= 0 && s.dimaltz <= -15;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 15",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 8 decimals and a small positive multiplier are accepted",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 57,
+   "function": "dino8::kernel::bim8::SetDimStyle(dino8::kernel::bim8::DimTextStyle&, dino8::kernel::bim8::DimTextStyle const&)",
+   "original": "  if (!StyleValid(proposed)) return false;",
+   "mutated": "  if (StyleValid(proposed)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: a zero or negative multiplier, 9 decimals, unit code 6, negative rounding or DIMALTZ 16 is refused",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 58,
+   "function": "dino8::kernel::bim8::SetDimStyle(dino8::kernel::bim8::DimTextStyle&, dino8::kernel::bim8::DimTextStyle const&)",
+   "original": "  target = proposed;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 8 decimals and a small positive multiplier are accepted",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 59,
+   "function": "dino8::kernel::bim8::SetDimStyle(dino8::kernel::bim8::DimTextStyle&, dino8::kernel::bim8::DimTextStyle const&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 8 decimals and a small positive multiplier are accepted",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 64,
+   "function": "dino8::kernel::bim8::dimdetail::RoundToMultiple(double, double)",
+   "original": "  if (m <= 0.0) return v;",
+   "mutated": "  if (!(m <= 0.0)) return v;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: off gives only the primary text",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 65,
+   "function": "dino8::kernel::bim8::dimdetail::RoundToMultiple(double, double)",
+   "original": "  const double q = v / m;",
+   "mutated": "  const double q = v * m;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: rounding to 5 turns 254 into 255",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 66,
+   "function": "dino8::kernel::bim8::dimdetail::RoundToMultiple(double, double)",
+   "original": "  return (q < 0 ? -std::floor(-q + 0.5) : std::floor(q + 0.5)) * m;",
+   "mutated": "  return (q < 0 ? -std::floor(-q + 0.5) : std::floor(q + -0.5)) * m;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: rounding to 5 turns 254 into 255",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 73,
+   "function": "dino8::kernel::bim8::dimdetail::SuppressFeetInchesZeros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "original": "  const std::string sign = text[0] == '-' ? \"-\" : \"\";",
+   "mutated": "  const std::string sign = text[0] != '-' ? \"-\" : \"\";",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: feet and inches: unit 3 value 24.000000 DIMZIN 0 is '2'' (got '-'')",
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 82,
+   "function": "dino8::kernel::bim8::dimdetail::SuppressFeetInchesZeros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "original": "  const bool keep_inches = mode == 1 || mode == 3;",
+   "mutated": "  const bool keep_inches = mode == -1 || mode == 3;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: feet and inches: unit 3 value 24.000000 DIMZIN 1 is '2'-0.0\"' (got '2'')",
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 83,
+   "function": "dino8::kernel::bim8::dimdetail::SuppressFeetInchesZeros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "original": "  const bool drop_feet = zero_feet && !keep_feet;",
+   "mutated": "  const bool drop_feet = zero_feet || !keep_feet;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: feet and inches: unit 3 value 24.000000 DIMZIN 0 is '2'' (got '0')",
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 97,
+   "function": "dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "original": "  while (a > 0 && text[a - 1] >= '0' && text[a - 1] <= '9') --a;",
+   "mutated": "  while (a > 0 && text[a - 1] >= '0' || text[a - 1] <= '9') --a;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 98,
+   "function": "dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "original": "  while (b < text.size() && text[b] >= '0' && text[b] <= '9') ++b;",
+   "mutated": "  while (b + 1 < text.size() && text[b] >= '0' && text[b] <= '9') ++b;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: stacked fraction: unit 5 DIMFRAC 0 of 2.750000 is '2 \\S3/4;' (got '2 \\S3/;4')",
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 99,
+   "function": "dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "original": "  return text.substr(0, a) + \"\\\\S\" + text.substr(a, slash - a) + (dimfrac == 0 ? \"/\" : \"#\") + text.substr(slash + 1, b - slash - 1) + \";\" + text.substr(b);",
+   "mutated": "  return text.substr(0, a) + \"\\\\S\" + text.substr(a, slash - a) + (dimfrac == 0 ? \"/\" : \"#\") + text.substr(slash + 2, b - slash - 1) + \";\" + text.substr(b);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: stacked fraction: unit 4 DIMFRAC 0 of 30.500000 is '2'-6 \\S1/2;\"' (got '2'-6 \\S1/\";\"')",
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 107,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "    if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() && s[0] == '-') s.erase(0, 1);  // never \"-0.00\"",
+   "mutated": "    if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() && s[1] == '-') s.erase(0, 1);  // never \"-0.00\"",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: alternate: -0.0025 reads 0.00 (no minus sign for zero), 0.0025 reads 0.00, -25 keeps its sign",
+   "killed_by": "extra::Sq20R3AlternateTextRoundsToSmallMultiplesAndKeepsTheSignWhenSuppressing"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 109,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "      while (!s.empty() && s.back() == '0') s.pop_back();",
+   "mutated": "      while (s.empty() && s.back() == '0') s.pop_back();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: DIMALTZ 8 drops trailing zeros: 254 and 266.7",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 110,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "      if (!s.empty() && s.back() == '.') s.pop_back();",
+   "mutated": "      if (!s.empty() && s.back() != '.') s.pop_back();",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: DIMALTZ 8 drops trailing zeros: 254 and 266.7",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 122,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "original": "  if (unit_code == 3 || unit_code == 4) t = SuppressFeetInchesZeros(t, zin);",
+   "mutated": "  if (unit_code != 3 || unit_code == 4) t = SuppressFeetInchesZeros(t, zin);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: feet and inches: unit 3 value 24.000000 DIMZIN 0 is '2'' (got '2'-0.0\"')",
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 130,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "original": "  const double v = dimdetail::RoundToMultiple(measured * s.dimlfac, s.dimrnd);",
+   "mutated": "  const double v = dimdetail::RoundToMultiple(measured / s.dimlfac, s.dimrnd);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: the multiplier acts on the raw measurement, not the DIMLFAC-scaled one",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 131,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "original": "  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: off gives only the primary text",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 137,
+   "function": "dino8::kernel::bim8::AlternateText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "original": "  const double v = dimdetail::RoundToMultiple(measured * s.dimaltf, s.dimaltrnd);",
+   "mutated": "  const double v = dimdetail::RoundToMultiple(measured / s.dimaltf, s.dimaltrnd);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 10 with multiplier 25.4 reads 10.00 [254.00]",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 144,
+   "function": "dino8::kernel::bim8::DimensionText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "original": "  if (!s.dimalt) return p;",
+   "mutated": "  if (s.dimalt) return p;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: off gives only the primary text",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 145,
+   "function": "dino8::kernel::bim8::DimensionText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "original": "  return p + (s.alt_below ? \"\\n\" : \" \") + AlternateText(s, measured);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 10 with multiplier 25.4 reads 10.00 [254.00]",
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 96,
+   "function": "dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "original": "  size_t a = slash, b = slash + 1;",
+   "mutated": "  size_t a = slash, b = slash + -1;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: stacked fraction: unit 4 DIMFRAC 0 of 30.500000 is '2'-6 \\S1/2;\"' (got '2'-6 \\S1/2\";/2\"')",
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 138,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  return s.altprefix + dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, s.dimfrac) - s.altsuffix;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_dimtext.h:138:89: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "logical": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::StyleValid(dino8::kernel::bim8::DimTextStyle const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::SetDimStyle(dino8::kernel::bim8::DimTextStyle&, dino8::kernel::bim8::DimTextStyle const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::dimdetail::RoundToMultiple(double, double)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::dimdetail::SuppressFeetInchesZeros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::AlternateText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_dimtext.h :: dino8::kernel::bim8::DimensionText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 161.6,
+  "per_mutant_wall": 6.0,
+  "per_mutant_worker_mean": 6.0,
+  "build_mean": 5.2,
+  "test_mean": 0.8,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 26,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 50,
+   "function": "dino8::kernel::bim8::StyleValid(dino8::kernel::bim8::DimTextStyle const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  return s.dimlunit >= 1 && s.dimlunit <= 5 && s.dimdec >= 0 && s.dimdec <= 8 && s.dimrnd >= 0.0 && std::isfinite(s.dimrnd) && s.dimlfac != 0.0 && std::isfinite(s.dimlfac) &&",
+   "mutated": "  return s.dimlunit >= 1 && s.dimlunit <= 5 && s.dimdec >= 0 && s.dimdec <= 8 && s.dimrnd >= 0.0 && std::isfinite(s.dimrnd) && s.dimlfac != 0.0 && std::isfinite(s.dimlfac) ||",
+   "build_seconds": 5.51,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: a zero or negative multiplier, 9 decimals, unit code 6, negative rounding or DIMALTZ 16 is refused",
+   "test_seconds": 0.01,
+   "seconds": 5.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 51,
+   "function": "dino8::kernel::bim8::StyleValid(dino8::kernel::bim8::DimTextStyle const&)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "         s.dimzin >= 0 && s.dimzin <= 15 && s.dimfrac >= 0 && s.dimfrac <= 2 && s.dimaunit >= 0 && s.dimaunit <= 3 && s.dimadec >= 0 && s.dimadec <= 8 && s.dimaltu >= 1 && s.dimaltu <= 5 && s.dimaltd >= 0 &&",
+   "mutated": "         s.dimzin >= 0 && s.dimzin >= 15 && s.dimfrac >= 0 && s.dimfrac <= 2 && s.dimaunit >= 0 && s.dimaunit <= 3 && s.dimadec >= 0 && s.dimadec <= 8 && s.dimaltu >= 1 && s.dimaltu <= 5 && s.dimaltd >= 0 &&",
+   "build_seconds": 5.56,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 8 decimals and a small positive multiplier are accepted",
+   "test_seconds": 0.01,
+   "seconds": 5.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 52,
+   "function": "dino8::kernel::bim8::StyleValid(dino8::kernel::bim8::DimTextStyle const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 15",
+   "original": "         s.dimaltd <= 8 && s.dimaltf > 0.0 && std::isfinite(s.dimaltf) && s.dimaltrnd >= 0.0 && std::isfinite(s.dimaltrnd) && s.dimaltz >= 0 && s.dimaltz <= 15;",
+   "mutated": "         s.dimaltd <= 8 && s.dimaltf > 0.0 && std::isfinite(s.dimaltf) && s.dimaltrnd >= 0.0 && std::isfinite(s.dimaltrnd) && s.dimaltz >= 0 && s.dimaltz <= -15;",
+   "build_seconds": 5.18,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 8 decimals and a small positive multiplier are accepted",
+   "test_seconds": 0.01,
+   "seconds": 5.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 57,
+   "function": "dino8::kernel::bim8::SetDimStyle(dino8::kernel::bim8::DimTextStyle&, dino8::kernel::bim8::DimTextStyle const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!StyleValid(proposed)) return false;",
+   "mutated": "  if (StyleValid(proposed)) return false;",
+   "build_seconds": 5.5,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: a zero or negative multiplier, 9 decimals, unit code 6, negative rounding or DIMALTZ 16 is refused",
+   "test_seconds": 0.01,
+   "seconds": 5.51
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 58,
+   "function": "dino8::kernel::bim8::SetDimStyle(dino8::kernel::bim8::DimTextStyle&, dino8::kernel::bim8::DimTextStyle const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  target = proposed;",
+   "mutated": "  ;",
+   "build_seconds": 5.62,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 8 decimals and a small positive multiplier are accepted",
+   "test_seconds": 0.01,
+   "seconds": 5.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 59,
+   "function": "dino8::kernel::bim8::SetDimStyle(dino8::kernel::bim8::DimTextStyle&, dino8::kernel::bim8::DimTextStyle const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 5.58,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 8 decimals and a small positive multiplier are accepted",
+   "test_seconds": 0.01,
+   "seconds": 5.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 64,
+   "function": "dino8::kernel::bim8::dimdetail::RoundToMultiple(double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (m <= 0.0) return v;",
+   "mutated": "  if (!(m <= 0.0)) return v;",
+   "build_seconds": 6.32,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: off gives only the primary text",
+   "test_seconds": 0.02,
+   "seconds": 6.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 65,
+   "function": "dino8::kernel::bim8::dimdetail::RoundToMultiple(double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double q = v / m;",
+   "mutated": "  const double q = v * m;",
+   "build_seconds": 6.06,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: rounding to 5 turns 254 into 255",
+   "test_seconds": 0.01,
+   "seconds": 6.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 66,
+   "function": "dino8::kernel::bim8::dimdetail::RoundToMultiple(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "  return (q < 0 ? -std::floor(-q + 0.5) : std::floor(q + 0.5)) * m;",
+   "mutated": "  return (q < 0 ? -std::floor(-q + 0.5) : std::floor(q + -0.5)) * m;",
+   "build_seconds": 5.28,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: rounding to 5 turns 254 into 255",
+   "test_seconds": 0.01,
+   "seconds": 5.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 73,
+   "function": "dino8::kernel::bim8::dimdetail::SuppressFeetInchesZeros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  const std::string sign = text[0] == '-' ? \"-\" : \"\";",
+   "mutated": "  const std::string sign = text[0] != '-' ? \"-\" : \"\";",
+   "build_seconds": 4.73,
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: feet and inches: unit 3 value 24.000000 DIMZIN 0 is '2'' (got '-'')",
+   "test_seconds": 0.04,
+   "seconds": 4.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 82,
+   "function": "dino8::kernel::bim8::dimdetail::SuppressFeetInchesZeros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  const bool keep_inches = mode == 1 || mode == 3;",
+   "mutated": "  const bool keep_inches = mode == -1 || mode == 3;",
+   "build_seconds": 5.1,
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: feet and inches: unit 3 value 24.000000 DIMZIN 1 is '2'-0.0\"' (got '2'')",
+   "test_seconds": 0.03,
+   "seconds": 5.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 83,
+   "function": "dino8::kernel::bim8::dimdetail::SuppressFeetInchesZeros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  const bool drop_feet = zero_feet && !keep_feet;",
+   "mutated": "  const bool drop_feet = zero_feet || !keep_feet;",
+   "build_seconds": 4.79,
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: feet and inches: unit 3 value 24.000000 DIMZIN 0 is '2'' (got '0')",
+   "test_seconds": 0.03,
+   "seconds": 4.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 97,
+   "function": "dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  while (a > 0 && text[a - 1] >= '0' && text[a - 1] <= '9') --a;",
+   "mutated": "  while (a > 0 && text[a - 1] >= '0' || text[a - 1] <= '9') --a;",
+   "build_seconds": 5.37,
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.13,
+   "seconds": 25.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 98,
+   "function": "dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  while (b < text.size() && text[b] >= '0' && text[b] <= '9') ++b;",
+   "mutated": "  while (b + 1 < text.size() && text[b] >= '0' && text[b] <= '9') ++b;",
+   "build_seconds": 5.6,
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: stacked fraction: unit 5 DIMFRAC 0 of 2.750000 is '2 \\S3/4;' (got '2 \\S3/;4')",
+   "test_seconds": 0.02,
+   "seconds": 5.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 99,
+   "function": "dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  return text.substr(0, a) + \"\\\\S\" + text.substr(a, slash - a) + (dimfrac == 0 ? \"/\" : \"#\") + text.substr(slash + 1, b - slash - 1) + \";\" + text.substr(b);",
+   "mutated": "  return text.substr(0, a) + \"\\\\S\" + text.substr(a, slash - a) + (dimfrac == 0 ? \"/\" : \"#\") + text.substr(slash + 2, b - slash - 1) + \";\" + text.substr(b);",
+   "build_seconds": 4.97,
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: stacked fraction: unit 4 DIMFRAC 0 of 30.500000 is '2'-6 \\S1/2;\"' (got '2'-6 \\S1/\";\"')",
+   "test_seconds": 0.03,
+   "seconds": 5.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 107,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() && s[0] == '-') s.erase(0, 1);  // never \"-0.00\"",
+   "mutated": "    if (s.find_first_not_of(\"-0.\") == std::string::npos && !s.empty() && s[1] == '-') s.erase(0, 1);  // never \"-0.00\"",
+   "build_seconds": 5.21,
+   "killed_by": "extra::Sq20R3AlternateTextRoundsToSmallMultiplesAndKeepsTheSignWhenSuppressing",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: alternate: -0.0025 reads 0.00 (no minus sign for zero), 0.0025 reads 0.00, -25 keeps its sign",
+   "test_seconds": 0.02,
+   "seconds": 5.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 109,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      while (!s.empty() && s.back() == '0') s.pop_back();",
+   "mutated": "      while (s.empty() && s.back() == '0') s.pop_back();",
+   "build_seconds": 5.12,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: DIMALTZ 8 drops trailing zeros: 254 and 266.7",
+   "test_seconds": 0.01,
+   "seconds": 5.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 110,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (!s.empty() && s.back() == '.') s.pop_back();",
+   "mutated": "      if (!s.empty() && s.back() != '.') s.pop_back();",
+   "build_seconds": 6.1,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: DIMALTZ 8 drops trailing zeros: 254 and 266.7",
+   "test_seconds": 0.01,
+   "seconds": 6.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 122,
+   "function": "dino8::kernel::bim8::dimdetail::Number[abi:cxx11](double, int, int, int, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (unit_code == 3 || unit_code == 4) t = SuppressFeetInchesZeros(t, zin);",
+   "mutated": "  if (unit_code != 3 || unit_code == 4) t = SuppressFeetInchesZeros(t, zin);",
+   "build_seconds": 5.18,
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: feet and inches: unit 3 value 24.000000 DIMZIN 0 is '2'' (got '2'-0.0\"')",
+   "test_seconds": 0.03,
+   "seconds": 5.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 130,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double v = dimdetail::RoundToMultiple(measured * s.dimlfac, s.dimrnd);",
+   "mutated": "  const double v = dimdetail::RoundToMultiple(measured / s.dimlfac, s.dimrnd);",
+   "build_seconds": 4.55,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: the multiplier acts on the raw measurement, not the DIMLFAC-scaled one",
+   "test_seconds": 0.01,
+   "seconds": 4.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 131,
+   "function": "dino8::kernel::bim8::LinearText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.prefix + dimdetail::Number(v, s.dimlunit, s.dimdec, s.dimzin, s.dimfrac) + s.suffix;",
+   "mutated": "  return {};",
+   "build_seconds": 4.76,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: off gives only the primary text",
+   "test_seconds": 0.01,
+   "seconds": 4.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 136,
+   "function": "dino8::kernel::bim8::AlternateText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!s.dimalt) return std::string();",
+   "mutated": "  if (!s.dimalt) return {};",
+   "build_seconds": 4.93,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 5.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 137,
+   "function": "dino8::kernel::bim8::AlternateText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double v = dimdetail::RoundToMultiple(measured * s.dimaltf, s.dimaltrnd);",
+   "mutated": "  const double v = dimdetail::RoundToMultiple(measured / s.dimaltf, s.dimaltrnd);",
+   "build_seconds": 4.98,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 10 with multiplier 25.4 reads 10.00 [254.00]",
+   "test_seconds": 0.01,
+   "seconds": 5.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 138,
+   "function": "dino8::kernel::bim8::AlternateText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return s.altprefix + dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, s.dimfrac) + s.altsuffix;",
+   "mutated": "  return s.altprefix + dimdetail::Number(v, s.dimaltu, s.dimaltd, s.dimaltz, s.dimfrac) - s.altsuffix;",
+   "build_seconds": 3.31,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_dimtext.h:138:89: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 3.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 144,
+   "function": "dino8::kernel::bim8::DimensionText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!s.dimalt) return p;",
+   "mutated": "  if (s.dimalt) return p;",
+   "build_seconds": 4.96,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: off gives only the primary text",
+   "test_seconds": 0.01,
+   "seconds": 4.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 145,
+   "function": "dino8::kernel::bim8::DimensionText[abi:cxx11](dino8::kernel::bim8::DimTextStyle const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return p + (s.alt_below ? \"\\n\" : \" \") + AlternateText(s, measured);",
+   "mutated": "  return {};",
+   "build_seconds": 5.21,
+   "killed_by": "extra::Sq8BimDimStyleAlternateUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: dim alternate: 10 with multiplier 25.4 reads 10.00 [254.00]",
+   "test_seconds": 0.01,
+   "seconds": 5.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "line": 96,
+   "function": "dino8::kernel::bim8::dimdetail::StackFraction(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  size_t a = slash, b = slash + 1;",
+   "mutated": "  size_t a = slash, b = slash + -1;",
+   "build_seconds": 5.04,
+   "killed_by": "extra::Sq20R3FeetAndInchesZeroSuppressionAndStackedFractions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: stacked fraction: unit 4 DIMFRAC 0 of 30.500000 is '2'-6 \\S1/2;\"' (got '2'-6 \\S1/2\";/2\"')",
+   "test_seconds": 0.05,
+   "seconds": 5.1
+  }
+ ]
+}

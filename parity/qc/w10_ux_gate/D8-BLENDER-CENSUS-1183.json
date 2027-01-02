@@ -1,0 +1,18 @@
+{
+ "row": "D8-BLENDER-CENSUS-1183",
+ "group": "texture",
+ "group_file": "parity/qc/w10_ux_gate/texture_group.json",
+ "tests": [
+  "extra::Sq10UxTextureSizeLimit"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_limits.cpp"
+ ],
+ "mutants_tried": 41,
+ "killed": 37,
+ "survived": 2,
+ "compile_failed": 2,
+ "kill_rate": 0.9487,
+ "seed": "1",
+ "survivors_note": "equivalent: the height floor in the halving counter (the longer side decides the count); the length guard before a SetLimit that refuses the same text; own mutant X2 (width floor 0 in the halving counter) is the same longer-side case"
+}

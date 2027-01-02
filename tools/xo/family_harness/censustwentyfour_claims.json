@@ -1,0 +1,50 @@
+{
+ "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+ "note": "Claimed code: every function of gh_censustwentyfour.cpp including the anonymous helpers (lines 11-220), gated in two ranges with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate counts, so nothing is sampled out), at the branch tip 613da9c7a (code and tests unchanged since), seed 505; tuning runs used seeds 101, 202, 303 and 404 (earlier tips). Survivors are labelled in censustwentyfour_survivor_labels.json. The header declares the functions and result types and holds no logic.",
+ "tests_run": "all 25 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census24_gate/numbers.json",
+   "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+   "lines": "11-113",
+   "what": "Broadcast helpers, Subtract, Multiply, Divide, Power, Negative, Majority3, Sinc, ArcCosine, ArcTangent, Secant, CoTangent, Cube, Clamp, Extremes, WeightedAverage",
+   "excluded": "nothing inside the listed functions",
+   "rows": [
+    "D8-GH-MATHS-0110",
+    "D8-GH-MATHS-0111",
+    "D8-GH-MATHS-0112",
+    "D8-GH-MATHS-0113",
+    "D8-GH-MATHS-0114",
+    "D8-GH-MATHS-0129",
+    "D8-GH-MATHS-0132",
+    "D8-GH-MATHS-0133",
+    "D8-GH-MATHS-0134",
+    "D8-GH-MATHS-0135",
+    "D8-GH-MATHS-0136",
+    "D8-GH-MATHS-0144",
+    "D8-GH-MATHS-0156",
+    "D8-GH-MATHS-0157",
+    "D8-GH-MATHS-0159"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census24_gate/shapes.json",
+   "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+   "lines": "114-220",
+   "what": "ComplexArgument, TriangleAngles, DivideDomain2, FindDomain, SetDifference, Disjoint, FindSimilar, SortText, StreamFilter, RotateDirection",
+   "excluded": "nothing inside the listed functions",
+   "rows": [
+    "D8-GH-MATHS-0150",
+    "D8-GH-MATHS-0140",
+    "D8-GH-MATHS-0141",
+    "D8-GH-MATHS-0161",
+    "D8-GH-SETS-0098",
+    "D8-GH-SETS-0100",
+    "D8-GH-SETS-0104",
+    "D8-GH-SETS-0108",
+    "D8-GH-SETS-0110",
+    "D8-GH-XFORM-0033"
+   ]
+  }
+ ]
+}

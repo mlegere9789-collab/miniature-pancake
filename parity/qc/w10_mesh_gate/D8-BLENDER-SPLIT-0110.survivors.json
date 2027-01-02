@@ -1,0 +1,30 @@
+{
+ "row": "D8-BLENDER-SPLIT-0110",
+ "gate_json": "parity/qc/w10_mesh_gate/D8-BLENDER-SPLIT-0110.json",
+ "survivors": [
+  {
+   "survivor": "Remesh.cpp:831:< -> <=",
+   "original": "for (int r = 0; r < 3; ++r) for (int c = 0; c < 3; ++c) M[r][c] = c == col ? b[r] : A[r][c];",
+   "mutated": "for (int r = 0; r <= 3; ++r) for (int c = 0; c < 3; ++c) M[r][c] = c == col ? b[r] : A[r][c];",
+   "justification": "writes one row past the 3x3 scratch matrix (undefined behaviour); the stray row is never read by the determinant, so no assertion can observe it"
+  },
+  {
+   "survivor": "Remesh.cpp:863:0 -> 1",
+   "original": "A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[0])] - Point3d::Origin);",
+   "mutated": "A = n.x; B = n.y; C = n.z; D = -Dot(n, V[static_cast<size_t>(f[1])] - Point3d::Origin);",
+   "justification": "the plane constant is taken through corner 1 instead of corner 0; for a planar triangle the plane is the same, the difference is rounding only (below 1e-12)"
+  },
+  {
+   "survivor": "Remesh.cpp:894:&& -> ||",
+   "original": "if (preserve_boundary && (boundary[static_cast<size_t>(a)] || boundary[static_cast<size_t>(b)])) opt = boundary[static_cast<size_t>(a)] ? V[static_cast<size_t>(a)] : V[static_cast<size_t>(b)];",
+   "mutated": "if (preserve_boundary || (boundary[static_cast<size_t>(a)] || boundary[static_cast<size_t>(b)])) opt = boundary[static_cast<size_t>(a)] ? V[static_cast<size_t>(a)] : V[static_cast<size_t>(b)];",
+   "justification": "KILLED after the gate run by the added assertion (preserve_boundary on a closed mesh still lands on the reference optimum); rerun logged in parity/qc/w10_mesh_own/D8-BLENDER-SPLIT-0110.json as gate894"
+  },
+  {
+   "survivor": "Remesh.cpp:829:3 -> 4",
+   "original": "for (int col = 0; col < 3; ++col) {",
+   "mutated": "for (int col = 0; col < 4; ++col) {",
+   "justification": "a fourth solve column writes x[3] past the 3-element result (undefined behaviour) and the vertex is built from x[0..2] only, so no assertion can observe it"
+  }
+ ]
+}

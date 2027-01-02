@@ -1,0 +1,155 @@
+{
+ "row": "D8-SKETCHUP-UX-0136",
+ "tests": [
+  "extra::Sq19UxNumbersTypedInSixLocalesAreRead",
+  "extra::Sq19UxListsTypedWithCommonSeparatorsAreRead"
+ ],
+ "group_run": "gate_G11.json",
+ "files": [
+  "dino8-kernel/src/ux_sq19.cpp"
+ ],
+ "commit": "be2b56bcb57c6ab24829c62dd9a51eedee8a93c2",
+ "seed": "1",
+ "gate_mutants": 140,
+ "gate_killed": 125,
+ "gate_survived": 15,
+ "kill_rate": 0.8929,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 259,
+   "function": "dino8::kernel::ux::(anonymous namespace)::RegularGroups(std::vector<unsigned long, std::allocator<unsigned long> > const&)",
+   "original": "if (g.size() < 2) return true;",
+   "mutated": "if (g.size() < 1) return true;",
+   "operator": "literal-int",
+   "justification": "a group list always has at least two groups and a first group of 0 digits is refused earlier, so the guard it flips is never decisive"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 263,
+   "function": "dino8::kernel::ux::(anonymous namespace)::RegularGroups(std::vector<unsigned long, std::allocator<unsigned long> > const&)",
+   "original": "bool indian = g[0] >= 1 && g[0] <= 2 && g[last] == 3;",
+   "mutated": "bool indian = g[0] >= 0 && g[0] <= 2 && g[last] == 3;",
+   "operator": "literal-int",
+   "justification": "a group list always has at least two groups and a first group of 0 digits is refused earlier, so the guard it flips is never decisive"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 300,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "break;",
+   "mutated": "continue;",
+   "operator": "break-continue",
+   "justification": "break and continue both end this pass of the loop (last statement of the loop body or of the switch case)"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 304,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "size_t ndots = 0, ncommas = 0, last_dot = 0, last_comma = 0, ndigits = 0;",
+   "mutated": "size_t ndots = 0, ncommas = 0, last_dot = 0, last_comma = 1, ndigits = 0;",
+   "operator": "literal-int",
+   "justification": "the initial position is overwritten whenever its mark occurs and unused otherwise"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 307,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "case Cls::Digit: ++ndigits; break;",
+   "mutated": "case Cls::Digit: ++ndigits; continue;",
+   "operator": "break-continue",
+   "justification": "break and continue both end this pass of the loop (last statement of the loop body or of the switch case)"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 308,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "case Cls::Dot: ++ndots; last_dot = i; break;",
+   "mutated": "case Cls::Dot: ++ndots; last_dot = i; continue;",
+   "operator": "break-continue",
+   "justification": "break and continue both end this pass of the loop (last statement of the loop body or of the switch case)"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 309,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "case Cls::Comma: ++ncommas; last_comma = i; break;",
+   "mutated": "case Cls::Comma: ++ncommas; last_comma = i; continue;",
+   "operator": "break-continue",
+   "justification": "break and continue both end this pass of the loop (last statement of the loop body or of the switch case)"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 310,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "case Cls::Group: break;",
+   "mutated": "case Cls::Group: continue;",
+   "operator": "break-continue",
+   "justification": "break and continue both end this pass of the loop (last statement of the loop body or of the switch case)"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 319,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "const bool dot_last = last_dot > last_comma;",
+   "mutated": "const bool dot_last = last_dot >= last_comma;",
+   "operator": "relational",
+   "justification": "the last positions of the two marks are never equal when both occur"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 326,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "} else if (ndots + ncommas > 1) {",
+   "mutated": "} else if (ndots + ncommas >= 1) {",
+   "operator": "relational",
+   "justification": "a single mark is handled by the branch before this one"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 334,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "bool prev_group = false, start = true;",
+   "mutated": "bool prev_group = false, start = false;",
+   "operator": "bool-literal",
+   "justification": "a group mark at the start gives a first group of 0 digits, which the group check refuses with the same message"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 344,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "prev_group = true;",
+   "mutated": ";",
+   "operator": "delete-statement",
+   "justification": "two marks in a row give a group of 0 digits, which the group check refuses with the same message"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 389,
+   "function": "dino8::kernel::ux::ParseNumberList(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "from = at + 2;",
+   "mutated": "from = at + 1;",
+   "operator": "literal-int",
+   "justification": "the blank left at the start of the next item is trimmed when the item is read"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 261,
+   "function": "dino8::kernel::ux::(anonymous namespace)::RegularGroups(std::vector<unsigned long, std::allocator<unsigned long> > const&)",
+   "original": "bool western = g[0] >= 1 && g[0] <= 3;",
+   "mutated": "bool western = g[0] >= 0 && g[0] <= 3;",
+   "operator": "literal-int",
+   "justification": "a group list always has at least two groups and a first group of 0 digits is refused earlier, so the guard it flips is never decisive"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 344,
+   "function": "dino8::kernel::ux::ParseLocalizedNumber(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "prev_group = true;",
+   "mutated": "prev_group = false;",
+   "operator": "bool-literal",
+   "justification": "two marks in a row give a group of 0 digits, which the group check refuses with the same message"
+  }
+ ]
+}

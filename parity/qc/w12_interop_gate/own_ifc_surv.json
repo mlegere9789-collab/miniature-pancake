@@ -1,0 +1,47 @@
+[
+ {
+  "id": "gate-ifc-563",
+  "result": "SURVIVED",
+  "by": "",
+  "desc": "store-guids export keeps visible_only (gate survivor line 563)",
+  "tests": [
+   "Sq12InteropIfcStoredGuid"
+  ]
+ },
+ {
+  "id": "gate-ifc-580",
+  "result": "killed",
+  "by": "Sq12InteropIfcStoredGuid",
+  "desc": "generated id not recorded as taken (gate survivor line 580)",
+  "tests": [
+   "Sq12InteropIfcStoredGuid"
+  ]
+ },
+ {
+  "id": "gate-ifc-640",
+  "result": "killed",
+  "by": "Sq12InteropIfcGeorefMapConversion",
+  "desc": "easting and northing need both non-finite (gate survivor line 640)",
+  "tests": [
+   "Sq12InteropIfcGeorefMapConversion"
+  ]
+ },
+ {
+  "id": "gate-ifc-654",
+  "result": "killed",
+  "by": "Sq12InteropIfcStoredGuid",
+  "desc": "site-building aggregation not written (gate survivor line 654)",
+  "tests": [
+   "Sq12InteropIfcStoredGuid"
+  ]
+ },
+ {
+  "id": "gate-ifc-762",
+  "result": "killed",
+  "by": "Sq12InteropIfcStoredGuid",
+  "desc": "later IfcGUID parameter overrides (gate survivor line 762)",
+  "tests": [
+   "Sq12InteropIfcStoredGuid"
+  ]
+ }
+]

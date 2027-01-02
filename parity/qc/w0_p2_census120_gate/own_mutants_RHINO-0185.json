@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 58,
+"original": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360, true),",
+"mutated": "ms::MkReal(\"rev_surface.sweep_degrees\", 360.5, 0, 360, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 58,
+"original": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360, true),",
+"mutated": "ms::MkReal(\"rev_surface.sweep_degreesx\", 360, 0, 360, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 58,
+"original": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360, true),",
+"mutated": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0.001, 360, true),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 58,
+"original": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360, true),",
+"mutated": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, -0.001, 360, true),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 58,
+"original": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360, true),",
+"mutated": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360.36, true),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 58,
+"original": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360, true),",
+"mutated": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 359.64, true),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 58,
+"original": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360, true),",
+"mutated": "ms::MkReal(\"rev_surface.sweep_degrees\", 360, 0, 360, false),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

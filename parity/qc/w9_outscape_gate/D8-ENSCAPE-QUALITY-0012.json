@@ -1,0 +1,229 @@
+{
+ "tool": "mini_gate (mutgate operators and sampling, light executor)",
+ "tests": [
+  "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_refine.h"
+ ],
+ "executed_line_count": 11,
+ "mutants_tried": 16,
+ "killed": 14,
+ "survived": 2,
+ "compile_failed": 0,
+ "kill_rate": 0.875,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 34,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "slot": 0,
+   "original": "const int limit = std::max(1, img->limit);",
+   "mutated": "const int limit = std::max(-1, img->limit);"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 34,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "slot": 1,
+   "original": "const int limit = std::max(1, img->limit);",
+   "mutated": "const int limit = std::max(0, img->limit);"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 38,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "slot": 0,
+   "original": "return true;",
+   "mutated": "return false;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: the first frame starts the image even when the camera did not move"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "slot": 0,
+   "original": "for (size_t i = 0; i < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
+   "mutated": "for (size_t i = 0; i + 1 < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: n=2 channel 2: mean c + d/n (odd n) or c (even n)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "slot": 0,
+   "original": "return true;",
+   "mutated": "return false;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: frame 2 is averaged in"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "slot": 0,
+   "original": "++img->samples;",
+   "mutated": ";",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: frame 2 is averaged in"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "slot": 0,
+   "original": "img->samples = 1;",
+   "mutated": "img->samples = -1;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: the first frame starts the image even when the camera did not move"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "slot": 0,
+   "original": "if (cameraMoved || img->mean.size() != frame.size()) {",
+   "mutated": "if (cameraMoved || img->mean.size() == frame.size()) {",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "crash rc=-11"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 36,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "slot": 0,
+   "original": "img->mean = frame;",
+   "mutated": ";",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "crash rc=-11"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "slot": 0,
+   "original": "if (img->samples >= limit) return false;",
+   "mutated": "if (img->samples > limit) return false;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: the sixth frame is ignored at limit 5"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "slot": 0,
+   "original": "const double inv = 1.0 / img->samples;",
+   "mutated": "const double inv = 0.0 / img->samples;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: n=2 channel 0: mean c + d/n (odd n) or c (even n)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "slot": 1,
+   "original": "for (size_t i = 0; i < frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
+   "mutated": "for (size_t i = 0; i > frame.size(); ++i) img->mean[i] += (frame[i] - img->mean[i]) * inv;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: n=2 channel 0: mean c + d/n (odd n) or c (even n)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 37,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "slot": 1,
+   "original": "img->samples = 1;",
+   "mutated": "img->samples = 2;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: the first frame starts the image even when the camera did not move"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 35,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "slot": 1,
+   "original": "if (cameraMoved || img->mean.size() != frame.size()) {",
+   "mutated": "if (cameraMoved && img->mean.size() != frame.size()) {",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "crash rc=-11"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "slot": 1,
+   "original": "if (img->samples >= limit) return false;",
+   "mutated": "if (!(img->samples >= limit)) return false;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: frame 2 is averaged in"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_refine.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::RefineProgressively(dino8::kernel::outscape::ProgressiveImage*, bool, std::vector<double, std::allocator<double> > const&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "slot": 1,
+   "original": "const double inv = 1.0 / img->samples;",
+   "mutated": "const double inv = 1.0 * img->samples;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeProgressiveRefinementAveragesUntilTheSampleLimit",
+   "first_failing_check": "FAILED: n=2 channel 0: mean c + d/n (odd n) or c (even n)"
+  }
+ ],
+ "seed": "1",
+ "by_operator": {},
+ "row": "D8-ENSCAPE-QUALITY-0012",
+ "gate_group": "quality0012",
+ "executor": "mini_gate: the mutgate operators and sampler (kb/mutgate.py file_candidates and sample_mutants, seed 1, max-per-line 2) driving a small binary of the stub runner, the sq9 tests and ImageIO instead of the whole kernel test binary",
+ "survivor_justifications": {
+  "outscape_refine.h:34": "a limit of 1 or less behaves identically: the count is at least 1 whenever it is compared"
+ }
+}

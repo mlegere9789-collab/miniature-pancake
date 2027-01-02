@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 70,
+  "original": "ms::MkSwitch(\"performance.use_hair_bvh\", true),",
+  "mutated": "ms::MkSwitch(\"performance.use_hair_bvhx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 70,
+  "original": "ms::MkSwitch(\"performance.use_hair_bvh\", true),",
+  "mutated": "ms::MkSwitch(\"erformance.use_hair_bvh\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 70,
+  "original": "ms::MkSwitch(\"performance.use_hair_bvh\", true),",
+  "mutated": "ms::MkSwitch(\"performance.use_hair_bvh\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

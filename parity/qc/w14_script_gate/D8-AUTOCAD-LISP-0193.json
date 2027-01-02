@@ -1,0 +1,20 @@
+{
+ "row": "D8-AUTOCAD-LISP-0193",
+ "test": "extra::Sq16ScriptLisp0193Grclear",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2092,
+   "operator": "literal-int",
+   "original": "    t[\"grclear\"] = [](Interp&, List& a) { NeedArgs(\"grclear\", a, 0, 0); return Nil(); };",
+   "mutated": "    t[\"grclear\"] = [](Interp&, List& a) { NeedArgs(\"grclear\", a, 1, 0); return Nil(); };",
+   "gate": "sq16_g6.json"
+  }
+ ],
+ "survivors": []
+}

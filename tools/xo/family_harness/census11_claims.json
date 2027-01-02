@@ -1,0 +1,43 @@
+{
+ "file": "three files, see the groups",
+ "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates for the listed lines; lines left out are named under 'excluded'.",
+ "tests_run": "all tests of the group against its ranges",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census11_gate/wire.json",
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "lines": "664-683",
+   "what": "struct WireChoice and SizeWireByDrop (drop formula for one and three phases, the limit test with its 1e-12 slack, the first sufficient area, the refusal)",
+   "rows": [
+    "D8-REVIT-CENSUS-0273"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census11_gate/plumbing.json",
+   "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+   "lines": "9,78-122,124-163",
+   "what": "the constant kPi, MinimumDrainSlope, CheckDrainRun, DrainViolations, SlopeList (Add, Remove, IsSteep), FlowFromFixtureUnits and SelectPipeSizeForFlow",
+   "excluded": "lines 76 (DefaultDrainSlopeRules, its values are a model-code table that no row here pins) and 10-75 and 164 on (insulation, bends, other functions); no row of this batch claims them",
+   "rows": [
+    "D8-REVIT-CENSUS-0249",
+    "D8-REVIT-CENSUS-0235"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census11_gate/runs.json",
+   "file": "dino8-kernel/include/dino8/kernel/sq28_revit_runs.h",
+   "lines": "1-103",
+   "what": "the whole new header: ElevationsFromReference, SlopeRun, ZShift, YShift, PlaceSection",
+   "rows": [
+    "D8-REVIT-CENSUS-0232",
+    "D8-REVIT-CENSUS-0233",
+    "D8-REVIT-CENSUS-0234",
+    "D8-REVIT-CENSUS-0236",
+    "D8-REVIT-CENSUS-0237",
+    "D8-REVIT-CENSUS-0157",
+    "D8-REVIT-CENSUS-0158",
+    "D8-REVIT-CENSUS-0159"
+   ]
+  }
+ ]
+}

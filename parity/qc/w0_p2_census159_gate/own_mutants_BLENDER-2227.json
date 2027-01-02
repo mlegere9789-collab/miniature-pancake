@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 40,
+"original": "ms::MkChoice(\"gp.eraser.mode\", {\"point\", \"hard\", \"soft\", \"stroke\"}, \"soft\"),",
+"mutated": "ms::MkChoice(\"gp.eraser.mode\", {\"point\", \"hard\", \"soft\", \"stroke\"}, \"point\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 40,
+"original": "ms::MkChoice(\"gp.eraser.mode\", {\"point\", \"hard\", \"soft\", \"stroke\"}, \"soft\"),",
+"mutated": "ms::MkChoice(\"gp.eraser.modex\", {\"point\", \"hard\", \"soft\", \"stroke\"}, \"soft\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 40,
+"original": "ms::MkChoice(\"gp.eraser.mode\", {\"point\", \"hard\", \"soft\", \"stroke\"}, \"soft\"),",
+"mutated": "ms::MkChoice(\"gp.eraser.mode\", {\"pointz\", \"hard\", \"soft\", \"stroke\"}, \"soft\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 40,
+"original": "ms::MkChoice(\"gp.eraser.mode\", {\"point\", \"hard\", \"soft\", \"stroke\"}, \"soft\"),",
+"mutated": "ms::MkChoice(\"gp.eraser.mode\", {\"point\", \"hard\", \"soft\"}, \"soft\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 40,
+"original": "ms::MkChoice(\"gp.eraser.mode\", {\"point\", \"hard\", \"soft\", \"stroke\"}, \"soft\"),",
+"mutated": "ms::MkChoice(\"gp.eraser.mode\", {\"point\", \"hard\", \"soft\", \"stroke\", \"zz\"}, \"soft\"),",
+"status": "killed",
+"round": "word added"
+}
+]

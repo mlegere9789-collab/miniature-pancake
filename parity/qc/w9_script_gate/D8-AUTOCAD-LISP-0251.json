@@ -1,0 +1,210 @@
+{
+ "label": "r0251",
+ "tests": [
+  "Sq9ScriptLisp0251Prin1"
+ ],
+ "ranges": "cov:108-126,1936-1949,3226-3262,64-80",
+ "seed": 1,
+ "killed": 32,
+ "survived": 5,
+ "compile_failed": 12,
+ "survivors": [
+  {
+   "line": 3246,
+   "new_line": "      if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) + \" . \" + Format((*v.l)[2], quote_strings) + \")\";",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) + \" . \" + Format((*v.l)[1], quote_strings) + \")\";"
+  },
+  {
+   "line": 3233,
+   "new_line": "      if (!quote_strings) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "if (!quote_strings) return v.s;"
+  },
+  {
+   "line": 1941,
+   "new_line": "        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[2], true) + \" in prin1\");",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in prin1\");"
+  },
+  {
+   "line": 3245,
+   "new_line": "      if (v.pickset) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "if (v.pickset) return \"<Selection set: \" + std::to_string(v.l->size()) + \">\";"
+  },
+  {
+   "line": 120,
+   "new_line": "  if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, false) + \" in \" + fn);",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "if (v.t != Value::T::Str) Fail(std::string(\"bad argument type: stringp: \") + Interp::Format(v, true) + \" in \" + fn);"
+  }
+ ],
+ "kills": [
+  {
+   "line": 70,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3238,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1940,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1946,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 66,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3237,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 121,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1942,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3241,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1944,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 69,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1937,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 68,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1938,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3249,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1943,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1939,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 69,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3238,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1940,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1944,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 109,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 68,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3237,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1942,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3233,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1937,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3248,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3236,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1941,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 3245,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  },
+  {
+   "line": 1939,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0251Prin1"
+  }
+ ]
+}

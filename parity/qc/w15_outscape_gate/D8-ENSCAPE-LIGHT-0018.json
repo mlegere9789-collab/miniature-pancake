@@ -1,0 +1,248 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "9f878dd873fa852c4f7ba250eb824b0af5b540b2",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 26,
+ "baseline": {
+  "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 528,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "original": "  if (!p.ok || (p.unitsType != 1 && p.unitsType != 2)) return {nan, nan, nan};",
+   "mutated": "  if (!p.ok || (p.unitsType != 1 && p.unitsType != 2)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a profile that did not parse gives NaN",
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 528,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "original": "  if (!p.ok || (p.unitsType != 1 && p.unitsType != 2)) return {nan, nan, nan};",
+   "mutated": "  if (!p.ok || (p.unitsType != 1 && p.unitsType != 1)) return {nan, nan, nan};",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same numbers in metres stay as they are",
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 529,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "original": "  const double f = p.unitsType == 1 ? 0.3048 : 1.0;",
+   "mutated": "  const double f = p.unitsType == 0 ? 0.3048 : 1.0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m",
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 529,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "original": "  const double f = p.unitsType == 1 ? 0.3048 : 1.0;",
+   "mutated": "  const double f = p.unitsType == 1 ? 0.6096 : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.3048 -> 0.6096",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m",
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 530,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "original": "  return {p.width * f, p.length * f, p.height * f};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m",
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 530,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "original": "  return {p.width * f, p.length * f, p.height * f};",
+   "mutated": "  return {p.width * f, p.length * f, p.height / f};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m",
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 80.1,
+  "per_mutant_wall": 13.3,
+  "per_mutant_worker_mean": 26.6,
+  "build_mean": 26.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 528,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!p.ok || (p.unitsType != 1 && p.unitsType != 2)) return {nan, nan, nan};",
+   "mutated": "  if (!p.ok || (p.unitsType != 1 && p.unitsType != 2)) return {};",
+   "build_seconds": 27.51,
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a profile that did not parse gives NaN",
+   "test_seconds": 0.02,
+   "seconds": 27.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 528,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "  if (!p.ok || (p.unitsType != 1 && p.unitsType != 2)) return {nan, nan, nan};",
+   "mutated": "  if (!p.ok || (p.unitsType != 1 && p.unitsType != 1)) return {nan, nan, nan};",
+   "build_seconds": 27.79,
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same numbers in metres stay as they are",
+   "test_seconds": 0.01,
+   "seconds": 27.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 529,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  const double f = p.unitsType == 1 ? 0.3048 : 1.0;",
+   "mutated": "  const double f = p.unitsType == 0 ? 0.3048 : 1.0;",
+   "build_seconds": 25.72,
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m",
+   "test_seconds": 0.02,
+   "seconds": 25.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 529,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "operator": "literal-float",
+   "desc": "0.3048 -> 0.6096",
+   "original": "  const double f = p.unitsType == 1 ? 0.3048 : 1.0;",
+   "mutated": "  const double f = p.unitsType == 1 ? 0.6096 : 1.0;",
+   "build_seconds": 26.62,
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m",
+   "test_seconds": 0.02,
+   "seconds": 26.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 530,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {p.width * f, p.length * f, p.height * f};",
+   "mutated": "  return {};",
+   "build_seconds": 25.97,
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m",
+   "test_seconds": 0.01,
+   "seconds": 26.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 530,
+   "function": "dino8::kernel::outscape::IesOpeningMetres(dino8::kernel::outscape::IesProfile const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {p.width * f, p.length * f, p.height * f};",
+   "mutated": "  return {p.width * f, p.length * f, p.height / f};",
+   "build_seconds": 25.54,
+   "killed_by": "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m",
+   "test_seconds": 0.01,
+   "seconds": 25.57
+  }
+ ]
+}

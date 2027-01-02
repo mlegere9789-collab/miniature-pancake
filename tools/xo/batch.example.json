@@ -1,0 +1,20 @@
+{
+  "batch_id": "sq27-bim",
+  "branch": "w0-sq27-bim",
+  "base": "bfb1ebd6",
+  "split_rows": ["D8-GH-SPLITB-2801"],
+  "rows": [
+    {
+      "id": "D8-GH-EXAMPLE-0001",
+      "tests": ["extra::Sq27BimExampleDoesTheThing"],
+      "clauses": [
+        {"id": "1", "text": "the clause as the row statement says it, in the author's words"},
+        {"id": "2", "text": "refuses an unknown unit and leaves the output untouched"}
+      ],
+      "gate_files": ["parity/qc/w27_bim_gate/D8-GH-EXAMPLE-0001.json"],
+      "own_mutants": 9,
+      "own_killed": 9,
+      "split_rows": ["D8-GH-SPLITB-2801"]
+    }
+  ]
+}

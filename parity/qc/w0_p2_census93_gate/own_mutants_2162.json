@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 45,
+"original": "ms::MkChoice(\"structural.role\", {\"beam\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"structural.role\", {\"beam\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"beam\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 45,
+"original": "ms::MkChoice(\"structural.role\", {\"beam\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"structural.rolex\", {\"beam\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"other\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 45,
+"original": "ms::MkChoice(\"structural.role\", {\"beam\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"structural.role\", {\"beamz\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"other\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 45,
+"original": "ms::MkChoice(\"structural.role\", {\"beam\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"structural.role\", {\"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"other\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 45,
+"original": "ms::MkChoice(\"structural.role\", {\"beam\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"structural.role\", {\"beam\", \"column\", \"brace\", \"footing\", \"slab\", \"wall\", \"other\", \"zz\"}, \"other\"),",
+"status": "killed",
+"round": "word added"
+}
+]

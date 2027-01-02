@@ -1,0 +1,222 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/mesh_sq15.cpp:172-177"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_sq15.cpp"
+ ],
+ "commit": "6a3030649cdb095c86ec1fda9daa0f31227bf889",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 9,
+ "baseline": {
+  "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis"
+   ]
+  }
+ },
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 173,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "original": "  if (!std::isfinite(thickness) || thickness == 0.0) Bad(\"ExtrudeWithThickness\", \"thickness must be finite and not zero\");",
+   "mutated": "  if (!std::isfinite(thickness) || thickness != 0.0) Bad(\"ExtrudeWithThickness\", \"thickness must be finite and not zero\");",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis threw an uncaught exception instead of completing (dino8::kernel::ExtrudeWithThickness: thickness must be finite and not zero)",
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 173,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "original": "  if (!std::isfinite(thickness) || thickness == 0.0) Bad(\"ExtrudeWithThickness\", \"thickness must be finite and not zero\");",
+   "mutated": "  if (std::isfinite(thickness) || thickness == 0.0) Bad(\"ExtrudeWithThickness\", \"thickness must be finite and not zero\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis threw an uncaught exception instead of completing (dino8::kernel::ExtrudeWithThickness: thickness must be finite and not zero)",
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 175,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "original": "  if (!z.Unitize()) Bad(\"ExtrudeWithThickness\", \"the coordinate frame has no Z axis\");",
+   "mutated": "  if (z.Unitize()) Bad(\"ExtrudeWithThickness\", \"the coordinate frame has no Z axis\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis threw an uncaught exception instead of completing (dino8::kernel::ExtrudeWithThickness: the coordinate frame has no Z axis)",
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 176,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "original": "  return Brep::Extrude(curve, z * thickness, false);",
+   "mutated": "  return Brep::Extrude(curve, z * thickness, true);",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: circle r 2, thickness 5: wall area 20 pi = 62.83185 (got 87.96459)",
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 176,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "original": "  return Brep::Extrude(curve, z * thickness, false);",
+   "mutated": "  return Brep::Extrude(curve, z / thickness, false);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: circle r 2, thickness 5: wall area 20 pi = 62.83185 (got 2.51327)",
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_sq15.cpp :: dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 18.9,
+  "per_mutant_wall": 3.8,
+  "per_mutant_worker_mean": 3.8,
+  "build_mean": 3.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 173,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (!std::isfinite(thickness) || thickness == 0.0) Bad(\"ExtrudeWithThickness\", \"thickness must be finite and not zero\");",
+   "mutated": "  if (!std::isfinite(thickness) || thickness != 0.0) Bad(\"ExtrudeWithThickness\", \"thickness must be finite and not zero\");",
+   "build_seconds": 3.53,
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis threw an uncaught exception instead of completing (dino8::kernel::ExtrudeWithThickness: thickness must be finite and not zero)",
+   "test_seconds": 0.01,
+   "seconds": 3.55
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 173,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(thickness) || thickness == 0.0) Bad(\"ExtrudeWithThickness\", \"thickness must be finite and not zero\");",
+   "mutated": "  if (std::isfinite(thickness) || thickness == 0.0) Bad(\"ExtrudeWithThickness\", \"thickness must be finite and not zero\");",
+   "build_seconds": 3.5,
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis threw an uncaught exception instead of completing (dino8::kernel::ExtrudeWithThickness: thickness must be finite and not zero)",
+   "test_seconds": 0.01,
+   "seconds": 3.51
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 175,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!z.Unitize()) Bad(\"ExtrudeWithThickness\", \"the coordinate frame has no Z axis\");",
+   "mutated": "  if (z.Unitize()) Bad(\"ExtrudeWithThickness\", \"the coordinate frame has no Z axis\");",
+   "build_seconds": 3.43,
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis threw an uncaught exception instead of completing (dino8::kernel::ExtrudeWithThickness: the coordinate frame has no Z axis)",
+   "test_seconds": 0.01,
+   "seconds": 3.46
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 176,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return Brep::Extrude(curve, z * thickness, false);",
+   "mutated": "  return Brep::Extrude(curve, z * thickness, true);",
+   "build_seconds": 3.94,
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: circle r 2, thickness 5: wall area 20 pi = 62.83185 (got 87.96459)",
+   "test_seconds": 0.03,
+   "seconds": 3.97
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 176,
+   "function": "dino8::kernel::ExtrudeWithThickness(dino8::kernel::NurbsCurve const&, ON_Plane const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return Brep::Extrude(curve, z * thickness, false);",
+   "mutated": "  return Brep::Extrude(curve, z / thickness, false);",
+   "build_seconds": 4.36,
+   "killed_by": "extra::Sq15ThicknessSweepsA2dObjectAlongTheFrameZAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: circle r 2, thickness 5: wall area 20 pi = 62.83185 (got 2.51327)",
+   "test_seconds": 0.02,
+   "seconds": 4.41
+  }
+ ]
+}

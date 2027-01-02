@@ -1,0 +1,527 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_waves.h"
+ ],
+ "commit": "262bf9eccda56eb99d64dd7570beaecf707881d5",
+ "seed": "1",
+ "executed_line_count": 11,
+ "candidate_mutants": 47,
+ "baseline": {
+  "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime": {
+   "seconds": 0.02,
+   "checks_ok": 75,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 14,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::WaveAngularFrequency(double)",
+   "original": "  if (!std::isfinite(wavelengthMetres) || !(wavelengthMetres > 0.0)) return 0.0;",
+   "mutated": "  if (!std::isfinite(wavelengthMetres) || !(wavelengthMetres > 0.0)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::WaveIsValid(dino8::kernel::outscape::WaveSettings const&)",
+   "original": "  return std::isfinite(w.heightMetres) && w.heightMetres > 0.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;",
+   "mutated": "  return std::isfinite(w.heightMetres) || w.heightMetres > 0.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: no wavelength: flat at any time",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::WaveIsValid(dino8::kernel::outscape::WaveSettings const&)",
+   "original": "  return std::isfinite(w.heightMetres) && w.heightMetres > 0.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;",
+   "mutated": "  return std::isfinite(w.heightMetres) && w.heightMetres > 1.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::WaveAngularFrequency(double)",
+   "original": "  if (!std::isfinite(wavelengthMetres) || !(wavelengthMetres > 0.0)) return 0.0;",
+   "mutated": "  if (!std::isfinite(wavelengthMetres) && !(wavelengthMetres > 0.0)) return 0.0;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: no wave without a positive finite wavelength",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::WaveAngularFrequency(double)",
+   "original": "  return std::sqrt(kWaveGravity * kWaveTwoPi / wavelengthMetres);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 12 equals the closed form at (0, 0)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::WaveAngularFrequency(double)",
+   "original": "  return std::sqrt(kWaveGravity * kWaveTwoPi / wavelengthMetres);",
+   "mutated": "  return std::sqrt(kWaveGravity / kWaveTwoPi / wavelengthMetres);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 12 equals the closed form at (0, 0)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "original": "  if (!WaveIsValid(w)) return 0.0;",
+   "mutated": "  if (WaveIsValid(w)) return 0.0;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "original": "  if (!WaveIsValid(w)) return 0.0;",
+   "mutated": "  if (!WaveIsValid(w)) return 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: no wavelength: flat at any time",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "original": "  const double d = w.directionDeg * (kWaveTwoPi / 360.0);",
+   "mutated": "  const double d = w.directionDeg / (kWaveTwoPi / 360.0);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "original": "  const double d = w.directionDeg * (kWaveTwoPi / 360.0);",
+   "mutated": "  const double d = w.directionDeg * (kWaveTwoPi / -360.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "original": "  const double k = kWaveTwoPi / w.wavelengthMetres;",
+   "mutated": "  const double k = kWaveTwoPi * w.wavelengthMetres;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "original": "  return 0.5 * w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);",
+   "mutated": "  return 0.5 / w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "original": "  return 0.5 * w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);",
+   "mutated": "  return 1.0 * w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ClipFrameTimeSeconds(int, double)",
+   "original": "inline double ClipFrameTimeSeconds(int frame, double fps) { return fps > 0.0 && std::isfinite(fps) ? frame / fps : 0.0; }",
+   "mutated": "inline double ClipFrameTimeSeconds(int frame, double fps) { return fps > 0.0 && std::isfinite(fps) ? frame / fps : 1.0; }",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a clip rate that is not positive gives time 0",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ClipFrameTimeSeconds(int, double)",
+   "original": "inline double ClipFrameTimeSeconds(int frame, double fps) { return fps > 0.0 && std::isfinite(fps) ? frame / fps : 0.0; }",
+   "mutated": "inline double ClipFrameTimeSeconds(int frame, double fps) { return fps >= 0.0 && std::isfinite(fps) ? frame / fps : 0.0; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a clip rate that is not positive gives time 0",
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "logical": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_waves.h :: dino8::kernel::outscape::WaveIsValid(dino8::kernel::outscape::WaveSettings const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_waves.h :: dino8::kernel::outscape::WaveAngularFrequency(double)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_waves.h :: dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_waves.h :: dino8::kernel::outscape::ClipFrameTimeSeconds(int, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 17.2,
+  "per_mutant_wall": 1.1,
+  "per_mutant_worker_mean": 2.2,
+  "build_mean": 2.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::WaveIsValid(dino8::kernel::outscape::WaveSettings const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  return std::isfinite(w.heightMetres) && w.heightMetres > 0.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;",
+   "mutated": "  return std::isfinite(w.heightMetres) || w.heightMetres > 0.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;",
+   "build_seconds": 2.2,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no wavelength: flat at any time",
+   "test_seconds": 0.01,
+   "seconds": 2.23
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::WaveIsValid(dino8::kernel::outscape::WaveSettings const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return std::isfinite(w.heightMetres) && w.heightMetres > 0.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;",
+   "mutated": "  return std::isfinite(w.heightMetres) && w.heightMetres > 1.0 && std::isfinite(w.wavelengthMetres) && w.wavelengthMetres > 0.0;",
+   "build_seconds": 2.34,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "test_seconds": 0.01,
+   "seconds": 2.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::WaveAngularFrequency(double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!std::isfinite(wavelengthMetres) || !(wavelengthMetres > 0.0)) return 0.0;",
+   "mutated": "  if (!std::isfinite(wavelengthMetres) && !(wavelengthMetres > 0.0)) return 0.0;",
+   "build_seconds": 2.11,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no wave without a positive finite wavelength",
+   "test_seconds": 0.01,
+   "seconds": 2.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 32,
+   "function": "dino8::kernel::outscape::WaveAngularFrequency(double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!std::isfinite(wavelengthMetres) || !(wavelengthMetres > 0.0)) return 0.0;",
+   "mutated": "  if (!std::isfinite(wavelengthMetres) || !(wavelengthMetres > 0.0)) return {};",
+   "build_seconds": 2.21,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 2.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::WaveAngularFrequency(double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::sqrt(kWaveGravity * kWaveTwoPi / wavelengthMetres);",
+   "mutated": "  return {};",
+   "build_seconds": 2.17,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 12 equals the closed form at (0, 0)",
+   "test_seconds": 0.01,
+   "seconds": 2.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::WaveAngularFrequency(double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return std::sqrt(kWaveGravity * kWaveTwoPi / wavelengthMetres);",
+   "mutated": "  return std::sqrt(kWaveGravity / kWaveTwoPi / wavelengthMetres);",
+   "build_seconds": 2.32,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 12 equals the closed form at (0, 0)",
+   "test_seconds": 0.01,
+   "seconds": 2.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!WaveIsValid(w)) return 0.0;",
+   "mutated": "  if (WaveIsValid(w)) return 0.0;",
+   "build_seconds": 2.03,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "test_seconds": 0.01,
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!WaveIsValid(w)) return 0.0;",
+   "mutated": "  if (!WaveIsValid(w)) return 1.0;",
+   "build_seconds": 2.11,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no wavelength: flat at any time",
+   "test_seconds": 0.01,
+   "seconds": 2.15
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double d = w.directionDeg * (kWaveTwoPi / 360.0);",
+   "mutated": "  const double d = w.directionDeg / (kWaveTwoPi / 360.0);",
+   "build_seconds": 2.1,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "test_seconds": 0.01,
+   "seconds": 2.13
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 360.0",
+   "original": "  const double d = w.directionDeg * (kWaveTwoPi / 360.0);",
+   "mutated": "  const double d = w.directionDeg * (kWaveTwoPi / -360.0);",
+   "build_seconds": 2.16,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "test_seconds": 0.01,
+   "seconds": 2.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 41,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double k = kWaveTwoPi / w.wavelengthMetres;",
+   "mutated": "  const double k = kWaveTwoPi * w.wavelengthMetres;",
+   "build_seconds": 2.19,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "test_seconds": 0.01,
+   "seconds": 2.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return 0.5 * w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);",
+   "mutated": "  return 0.5 / w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);",
+   "build_seconds": 2.22,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "test_seconds": 0.01,
+   "seconds": 2.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 42,
+   "function": "dino8::kernel::outscape::WaveHeightAt(dino8::kernel::outscape::WaveSettings const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "original": "  return 0.5 * w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);",
+   "mutated": "  return 1.0 * w.heightMetres * std::sin(k * (x * std::cos(d) + y * std::sin(d)) - WaveAngularFrequency(w.wavelengthMetres) * timeSeconds);",
+   "build_seconds": 2.1,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: frame 0 equals the closed form at (0, 1.3)",
+   "test_seconds": 0.01,
+   "seconds": 2.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ClipFrameTimeSeconds(int, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "inline double ClipFrameTimeSeconds(int frame, double fps) { return fps > 0.0 && std::isfinite(fps) ? frame / fps : 0.0; }",
+   "mutated": "inline double ClipFrameTimeSeconds(int frame, double fps) { return fps > 0.0 && std::isfinite(fps) ? frame / fps : 1.0; }",
+   "build_seconds": 1.91,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a clip rate that is not positive gives time 0",
+   "test_seconds": 0.01,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_waves.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::ClipFrameTimeSeconds(int, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "inline double ClipFrameTimeSeconds(int frame, double fps) { return fps > 0.0 && std::isfinite(fps) ? frame / fps : 0.0; }",
+   "mutated": "inline double ClipFrameTimeSeconds(int frame, double fps) { return fps >= 0.0 && std::isfinite(fps) ? frame / fps : 0.0; }",
+   "build_seconds": 2.1,
+   "killed_by": "extra::Sq15OutscapeWavePhaseIsAPureFunctionOfTime",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a clip rate that is not positive gives time 0",
+   "test_seconds": 0.01,
+   "seconds": 2.14
+  }
+ ]
+}

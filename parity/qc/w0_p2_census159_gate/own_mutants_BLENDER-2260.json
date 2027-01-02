@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 57,
+"original": "ms::MkSwitch(\"sequencer.preview.show_safe_areas\", false),",
+"mutated": "ms::MkSwitch(\"sequencer.preview.show_safe_areas\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 57,
+"original": "ms::MkSwitch(\"sequencer.preview.show_safe_areas\", false),",
+"mutated": "ms::MkSwitch(\"sequencer.preview.show_safe_areasx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

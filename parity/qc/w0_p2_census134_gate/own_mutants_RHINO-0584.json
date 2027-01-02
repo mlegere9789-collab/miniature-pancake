@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 74,
+"original": "ms::MkText(\"layer_name.default_text\", \"Layer\", 64, false),",
+"mutated": "ms::MkText(\"layer_name.default_text\", \"LayerX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 74,
+"original": "ms::MkText(\"layer_name.default_text\", \"Layer\", 64, false),",
+"mutated": "ms::MkText(\"layer_name.default_textx\", \"Layer\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 74,
+"original": "ms::MkText(\"layer_name.default_text\", \"Layer\", 64, false),",
+"mutated": "ms::MkText(\"layer_name.default_text\", \"Layer\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 74,
+"original": "ms::MkText(\"layer_name.default_text\", \"Layer\", 64, false),",
+"mutated": "ms::MkText(\"layer_name.default_text\", \"Layer\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 74,
+"original": "ms::MkText(\"layer_name.default_text\", \"Layer\", 64, false),",
+"mutated": "ms::MkText(\"layer_name.default_text\", \"Layer\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 155,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 155,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

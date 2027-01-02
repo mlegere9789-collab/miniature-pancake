@@ -1,0 +1,118 @@
+{
+ "label": "r0291",
+ "tests": [
+  "Sq9ScriptLisp0291Subst"
+ ],
+ "ranges": "cov:108-126,2170-2175,128-148",
+ "seed": 1,
+ "killed": 15,
+ "survived": 4,
+ "compile_failed": 2,
+ "survivors": [
+  {
+   "line": 128,
+   "new_line": "bool Equal(const Value& a, const Value& b, double fuzz = 1) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "bool Equal(const Value& a, const Value& b, double fuzz = 0) {"
+  },
+  {
+   "line": 136,
+   "new_line": "      for (size_t k = 0; k + 1 < a.l->size(); ++k) if (!Equal((*a.l)[k], (*b.l)[k], fuzz)) return false;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "for (size_t k = 0; k < a.l->size(); ++k) if (!Equal((*a.l)[k], (*b.l)[k], fuzz)) return false;"
+  },
+  {
+   "line": 129,
+   "new_line": "  if (IsNum(a) && IsNum(b)) return std::fabs(D(a) - D(b)) >= fuzz;",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "if (IsNum(a) && IsNum(b)) return std::fabs(D(a) - D(b)) <= fuzz;"
+  },
+  {
+   "line": 136,
+   "new_line": "      for (size_t k = 0; k < a.l->size(); ++k) if (!Equal((*a.l)[k], (*b.l)[k], fuzz)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "for (size_t k = 0; k < a.l->size(); ++k) if (!Equal((*a.l)[k], (*b.l)[k], fuzz)) return false;"
+  }
+ ],
+ "kills": [
+  {
+   "line": 2171,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 130,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 137,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 2172,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 124,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 133,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 2173,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 135,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 125,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 2171,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 130,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 2172,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 135,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 2173,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  },
+  {
+   "line": 129,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0291Subst"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\"}, \"ansi32\"),",
+"mutated": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\"}, \"ansi33\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\"}, \"ansi32\"),",
+"mutated": "ms::MkChoice(\"hatch.pattern_namex\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\"}, \"ansi32\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\"}, \"ansi32\"),",
+"mutated": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32z\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\"}, \"ansi32\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\"}, \"ansi32\"),",
+"mutated": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\"}, \"ansi32\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\"}, \"ansi32\"),",
+"mutated": "ms::MkChoice(\"hatch.pattern_name\", {\"ansi32\", \"ansi33\", \"ansi34\", \"ansi35\", \"ansi36\", \"ansi37\", \"ansi38\", \"ar_b816c\", \"ar_b88\", \"ar_brelm\", \"ar_brstd\", \"zz\"}, \"ansi32\"),",
+"status": "killed",
+"round": "word added"
+}
+]

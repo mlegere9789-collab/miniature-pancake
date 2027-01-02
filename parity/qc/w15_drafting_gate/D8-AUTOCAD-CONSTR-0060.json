@@ -1,0 +1,75 @@
+{
+ "row": "D8-AUTOCAD-CONSTR-0060",
+ "group_run": "params.json",
+ "tests": [
+  "extra::Sq23FormulaOperatorsFunctionsAndPrecedence",
+  "extra::Sq23ParametersReferToEachOtherAndUpdate"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h"
+ ],
+ "commit": "3d8e0380cad33432cf4745695eca65d5c4453ccb",
+ "mutants_valid": 40,
+ "killed": 36,
+ "equivalent": 4,
+ "raw_killed": 34,
+ "raw_survived": 6,
+ "kill_rate_raw": 0.85,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Product(double&)",
+   "original": "        if (!Unary(r)) return false;",
+   "mutated": "        if (!Unary(r)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)",
+   "original": "    Ws();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)",
+   "original": "          if (a == 0 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return true; }",
+   "mutated": "          if (a == 0 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return false; }",
+   "operator": "bool-literal",
+   "desc": "true -> false"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 169,
+   "function": "dino8::kernel::cad2d::sq23::EvaluateFormula(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, double> > > const&, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*, bool)",
+   "original": "  e.Ws();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 212,
+   "function": "dino8::kernel::cad2d::sq23::ParamTable::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "original": "    if (!e) return false;",
+   "mutated": "    if (!e) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 246,
+   "function": "dino8::kernel::cad2d::sq23::ParamTable::Find(std::vector<dino8::kernel::cad2d::sq23::ParamTable::Entry, std::allocator<dino8::kernel::cad2d::sq23::ParamTable::Entry> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return nullptr;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "equivalent_notes": "first run 40 mutants (1 did not compile), 34 killed, 6 survived: line 68 (return true for return false after a missing divisor) and line 212 (Value returns true for an unknown name) are killed by new assertions in sq23_drafting_params_tests.cpp (re-run of the gate on those lines); line 98 and line 169 (Ws() at the start of an atom and before the end check) are redundant because Eat() skips the blanks first; line 139 (return false for return true in the dry run of pow(0,-1)) is refused either way, in the dry run or at the evaluation; line 246 (return {} for return nullptr) is the same pointer"
+}

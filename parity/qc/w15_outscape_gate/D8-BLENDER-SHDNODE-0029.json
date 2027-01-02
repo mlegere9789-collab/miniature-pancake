@@ -1,0 +1,517 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17OutscapeNodeEmissionScalesTheColour",
+  "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind",
+  "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders",
+  "extra::Sq17OutscapeNodeCombineXyzBuildsAVector",
+  "extra::Sq17OutscapeNodeSeparateXyzSplitsAVector"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h"
+ ],
+ "commit": "61ed63bb4980d9094eccddd112f76ea3e0c79702",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 15,
+ "baseline": {
+  "extra::Sq17OutscapeNodeEmissionScalesTheColour": {
+   "seconds": 0.02,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeNodeEmissionScalesTheColour"
+   ]
+  },
+  "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind"
+   ]
+  },
+  "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders": {
+   "seconds": 0.01,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders"
+   ]
+  },
+  "extra::Sq17OutscapeNodeCombineXyzBuildsAVector": {
+   "seconds": 0.02,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeNodeCombineXyzBuildsAVector"
+   ]
+  },
+  "extra::Sq17OutscapeNodeSeparateXyzSplitsAVector": {
+   "seconds": 0.02,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeNodeSeparateXyzSplitsAVector"
+   ]
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 14,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 127,
+   "function": "dino8::kernel::rendermath::AddShader(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g + b.g, a.b + b.b}; }",
+   "mutated": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g - b.g, a.b + b.b}; }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: (1,2,3) + (0.5,0.5,0.5) = (1.5, 2.5, 3.5)",
+   "killed_by": "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 127,
+   "function": "dino8::kernel::rendermath::AddShader(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g + b.g, a.b + b.b}; }",
+   "mutated": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r - b.r, a.g + b.g, a.b + b.b}; }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: (1,2,3) + (0.5,0.5,0.5) = (1.5, 2.5, 3.5)",
+   "killed_by": "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 127,
+   "function": "dino8::kernel::rendermath::AddShader(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g + b.g, a.b + b.b}; }",
+   "mutated": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g + b.g, a.b - b.b}; }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: (1,2,3) + (0.5,0.5,0.5) = (1.5, 2.5, 3.5)",
+   "killed_by": "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 138,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  const double s = std::max(strength, 0.0);",
+   "mutated": "  const double s = std::max(strength, 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: strength 0 gives black",
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 139,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {colour.r * s, colour.g * s, colour.b * s};",
+   "mutated": "  return {colour.r / s, colour.g * s, colour.b * s};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (1, 0.5, 0.25) at strength 4 emits (4, 2, 1)",
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 139,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {colour.r * s, colour.g * s, colour.b * s};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (1, 0.5, 0.25) at strength 4 emits (4, 2, 1)",
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 139,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {colour.r * s, colour.g * s, colour.b * s};",
+   "mutated": "  return {colour.r * s, colour.g / s, colour.b * s};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (1, 0.5, 0.25) at strength 4 emits (4, 2, 1)",
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 139,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "original": "  return {colour.r * s, colour.g * s, colour.b * s};",
+   "mutated": "  return {colour.r * s, colour.g * s, colour.b / s};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (1, 0.5, 0.25) at strength 4 emits (4, 2, 1)",
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) / behind.b};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white transparent surface passes the background unchanged",
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 1.0) * behind.b};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: black blocks the background",
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white transparent surface passes the background unchanged",
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) / behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white transparent surface passes the background unchanged",
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 1.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (0.5, 0.25, 1) filters (0.8, 0.8, 0.4) to (0.4, 0.2, 0.4)",
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 1.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (0.5, 0.25, 1) filters (0.8, 0.8, 0.4) to (0.4, 0.2, 0.4)",
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::AddShader(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 26.8,
+  "per_mutant_wall": 1.9,
+  "per_mutant_worker_mean": 1.9,
+  "build_mean": 1.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 127,
+   "function": "dino8::kernel::rendermath::AddShader(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g + b.g, a.b + b.b}; }",
+   "mutated": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g - b.g, a.b + b.b}; }",
+   "build_seconds": 2.07,
+   "killed_by": "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (1,2,3) + (0.5,0.5,0.5) = (1.5, 2.5, 3.5)",
+   "test_seconds": 0.03,
+   "seconds": 2.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 127,
+   "function": "dino8::kernel::rendermath::AddShader(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g + b.g, a.b + b.b}; }",
+   "mutated": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r - b.r, a.g + b.g, a.b + b.b}; }",
+   "build_seconds": 1.88,
+   "killed_by": "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (1,2,3) + (0.5,0.5,0.5) = (1.5, 2.5, 3.5)",
+   "test_seconds": 0.04,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 127,
+   "function": "dino8::kernel::rendermath::AddShader(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g + b.g, a.b + b.b}; }",
+   "mutated": "inline Rgb AddShader(const Rgb& a, const Rgb& b) { return {a.r + b.r, a.g + b.g, a.b - b.b}; }",
+   "build_seconds": 2.02,
+   "killed_by": "extra::Sq17OutscapeNodeAddShaderSumsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (1,2,3) + (0.5,0.5,0.5) = (1.5, 2.5, 3.5)",
+   "test_seconds": 0.02,
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 138,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  const double s = std::max(strength, 0.0);",
+   "mutated": "  const double s = std::max(strength, 1.0);",
+   "build_seconds": 1.88,
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: strength 0 gives black",
+   "test_seconds": 0.01,
+   "seconds": 1.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 139,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {colour.r * s, colour.g * s, colour.b * s};",
+   "mutated": "  return {colour.r / s, colour.g * s, colour.b * s};",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (1, 0.5, 0.25) at strength 4 emits (4, 2, 1)",
+   "test_seconds": 0.01,
+   "seconds": 1.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 139,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {colour.r * s, colour.g * s, colour.b * s};",
+   "mutated": "  return {};",
+   "build_seconds": 1.79,
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (1, 0.5, 0.25) at strength 4 emits (4, 2, 1)",
+   "test_seconds": 0.01,
+   "seconds": 1.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 139,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {colour.r * s, colour.g * s, colour.b * s};",
+   "mutated": "  return {colour.r * s, colour.g / s, colour.b * s};",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (1, 0.5, 0.25) at strength 4 emits (4, 2, 1)",
+   "test_seconds": 0.02,
+   "seconds": 1.67
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 139,
+   "function": "dino8::kernel::rendermath::EmissionNode(dino8::kernel::rendermath::Rgb const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {colour.r * s, colour.g * s, colour.b * s};",
+   "mutated": "  return {colour.r * s, colour.g * s, colour.b / s};",
+   "build_seconds": 1.6,
+   "killed_by": "extra::Sq17OutscapeNodeEmissionScalesTheColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (1, 0.5, 0.25) at strength 4 emits (4, 2, 1)",
+   "test_seconds": 0.01,
+   "seconds": 1.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) / behind.b};",
+   "build_seconds": 1.95,
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white transparent surface passes the background unchanged",
+   "test_seconds": 0.01,
+   "seconds": 1.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 1.0) * behind.b};",
+   "build_seconds": 2.0,
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: black blocks the background",
+   "test_seconds": 0.03,
+   "seconds": 2.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {};",
+   "build_seconds": 2.04,
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white transparent surface passes the background unchanged",
+   "test_seconds": 0.01,
+   "seconds": 2.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) / behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a white transparent surface passes the background unchanged",
+   "test_seconds": 0.03,
+   "seconds": 1.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 1.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "build_seconds": 2.14,
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (0.5, 0.25, 1) filters (0.8, 0.8, 0.4) to (0.4, 0.2, 0.4)",
+   "test_seconds": 0.01,
+   "seconds": 2.17
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 143,
+   "function": "dino8::kernel::rendermath::TransparentBsdf(dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return {std::max(colour.r, 0.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "mutated": "  return {std::max(colour.r, 1.0) * behind.r, std::max(colour.g, 0.0) * behind.g, std::max(colour.b, 0.0) * behind.b};",
+   "build_seconds": 1.91,
+   "killed_by": "extra::Sq17OutscapeNodeTransparentBsdfFiltersWhatIsBehind",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: colour (0.5, 0.25, 1) filters (0.8, 0.8, 0.4) to (0.4, 0.2, 0.4)",
+   "test_seconds": 0.01,
+   "seconds": 1.93
+  }
+ ]
+}

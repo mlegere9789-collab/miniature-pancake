@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 85,
+  "old": "!(intensity > 0.0)",
+  "new": "!(intensity > 1.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 85,
+  "old": "return;",
+  "new": "(void)0;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 86,
+  "old": "!(radiusPixels > 0.0)",
+  "new": "!(radiusPixels > 1.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 87,
+  "old": "v += intensity",
+  "new": "v -= intensity",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 87,
+  "old": "std::max(v - threshold, 0.0)",
+  "new": "std::max(v, 0.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 87,
+  "old": "v += intensity * std::max",
+  "new": "v += std::max",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 90,
+  "old": "radiusPixels / 3.0",
+  "new": "radiusPixels / 2.0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 90,
+  "old": "std::ceil(radiusPixels)",
+  "new": "std::floor(radiusPixels) - 2",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+  "line": 90,
+  "old": "threshold, radiusPixels",
+  "new": "threshold + 1.0, radiusPixels",
+  "result": "killed"
+ }
+]

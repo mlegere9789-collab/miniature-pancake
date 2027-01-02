@@ -1,0 +1,5 @@
+{"row": "D8-GH-SETS-0002", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "clamped instead of refused", "result": "killed", "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"}
+{"row": "D8-GH-SETS-0002", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "negative wrap not corrected", "result": "killed", "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"}
+{"row": "D8-GH-SETS-0002", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "index equal to the length accepted", "result": "killed", "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"}
+{"row": "D8-GH-SETS-0002", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "index 0 refused", "result": "killed", "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"}
+{"row": "D8-GH-SETS-0002", "file": "dino8-app/src/flow/FlowNodesCore.cpp", "note": "wrap off by default", "result": "killed", "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"}

@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 85,
+"original": "ms::MkWhole(\"start.clicks_to_image\", 1, 1, 10),",
+"mutated": "ms::MkWhole(\"start.clicks_to_image\", 2, 1, 10),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 85,
+"original": "ms::MkWhole(\"start.clicks_to_image\", 1, 1, 10),",
+"mutated": "ms::MkWhole(\"start.clicks_to_imagex\", 1, 1, 10),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 85,
+"original": "ms::MkWhole(\"start.clicks_to_image\", 1, 1, 10),",
+"mutated": "ms::MkWhole(\"start.clicks_to_image\", 1, 2, 10),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 85,
+"original": "ms::MkWhole(\"start.clicks_to_image\", 1, 1, 10),",
+"mutated": "ms::MkWhole(\"start.clicks_to_image\", 1, 0, 10),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 85,
+"original": "ms::MkWhole(\"start.clicks_to_image\", 1, 1, 10),",
+"mutated": "ms::MkWhole(\"start.clicks_to_image\", 1, 1, 11),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 85,
+"original": "ms::MkWhole(\"start.clicks_to_image\", 1, 1, 10),",
+"mutated": "ms::MkWhole(\"start.clicks_to_image\", 1, 1, 9),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 58,
+"original": "ms::MkChoice(\"licence.discovery_method\", {\"dns\", \"url\", \"broadcast\"}, \"dns\"),",
+"mutated": "ms::MkChoice(\"licence.discovery_method\", {\"dns\", \"url\", \"broadcast\"}, \"url\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 58,
+"original": "ms::MkChoice(\"licence.discovery_method\", {\"dns\", \"url\", \"broadcast\"}, \"dns\"),",
+"mutated": "ms::MkChoice(\"licence.discovery_methodx\", {\"dns\", \"url\", \"broadcast\"}, \"dns\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 58,
+"original": "ms::MkChoice(\"licence.discovery_method\", {\"dns\", \"url\", \"broadcast\"}, \"dns\"),",
+"mutated": "ms::MkChoice(\"licence.discovery_method\", {\"dnsz\", \"url\", \"broadcast\"}, \"dns\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 58,
+"original": "ms::MkChoice(\"licence.discovery_method\", {\"dns\", \"url\", \"broadcast\"}, \"dns\"),",
+"mutated": "ms::MkChoice(\"licence.discovery_method\", {\"dns\", \"url\"}, \"dns\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 58,
+"original": "ms::MkChoice(\"licence.discovery_method\", {\"dns\", \"url\", \"broadcast\"}, \"dns\"),",
+"mutated": "ms::MkChoice(\"licence.discovery_method\", {\"dns\", \"url\", \"broadcast\", \"zz\"}, \"dns\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,409 @@
+{
+ "row": "D8-AUTOCAD-LAYER-0054",
+ "tests": [
+  "extra::Sq9DraftingLinFileDefinitions"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h"
+ ],
+ "summary": {
+  "tried": 43,
+  "killed_first_pass": 33,
+  "fixed_by_new_assertions": 2,
+  "equivalent": 8,
+  "unresolved": 0,
+  "first_pass_rate": 0.7674418604651163,
+  "final_rate": 1.0,
+  "official": [
+   23,
+   18
+  ],
+  "mini": [
+   20,
+   15
+  ],
+  "own": [
+   6,
+   6
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_draft_extra.h",
+   202,
+   "< -> <=",
+   "at a == b the loop reads the terminating NUL of the string, which is not a blank, so it stops either way"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   203,
+   "> -> >=",
+   "with b == a only an all-blank text reaches the extra step and the trimmed result is the empty string either way"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   217,
+   "delete statement",
+   "name and description are assigned on the next lines and the pattern is assigned before every push_back, so the reset is never observed"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   255,
+   "return <expr> -> return {}",
+   "returning {} for a pointer is nullptr, the same value as the original"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   255,
+   "return <expr> -> return {}",
+   "returning {} for a pointer is nullptr, the same value as the original"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   202,
+   "< -> <=",
+   "at a == b the loop reads the terminating NUL of the string, which is not a blank, so it stops either way"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   225,
+   "< -> <=",
+   "a two-character line \"A,\" passes the original check but its empty value list fails the number check, so it is skipped either way"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   234,
+   "|| -> &&",
+   "the empty-value test and the no-digits test overlap: an empty value is refused by either, and a non-number is refused by the trailing-text test"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [
+  [
+   "cad2d_draft_extra.h",
+   204,
+   "- -> +"
+  ],
+  [
+   "cad2d_draft_extra.h",
+   223,
+   "continue -> break"
+  ]
+ ],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 203,
+   "function": "dino8::kernel::cad2d::dx::TrimLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 2]))) --b;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 255,
+   "function": "dino8::kernel::cad2d::dx::FindLinetype(std::vector<dino8::kernel::cad2d::dx::Linetype, std::allocator<dino8::kernel::cad2d::dx::Linetype> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 223,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "    if (!open) continue;",
+   "mutated": "    if (!open) break;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 249,
+   "function": "dino8::kernel::cad2d::dx::LinPatternLength(std::vector<double, std::allocator<double> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 201,
+   "function": "dino8::kernel::cad2d::dx::TrimLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t a = 0, b = s.size();",
+   "mutated": "  size_t a = 1, b = s.size();",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 254,
+   "function": "dino8::kernel::cad2d::dx::FindLinetype(std::vector<dino8::kernel::cad2d::dx::Linetype, std::allocator<dino8::kernel::cad2d::dx::Linetype> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (up(l.name) == up(name)) return &l;",
+   "mutated": "    if (!(up(l.name) == up(name))) return &l;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 243,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 248,
+   "function": "dino8::kernel::cad2d::dx::LinPatternLength(std::vector<double, std::allocator<double> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "  for (double e : pattern) s += std::fabs(e);",
+   "mutated": "  for (double e : pattern) s -= std::fabs(e);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 204,
+   "function": "dino8::kernel::cad2d::dx::TrimLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 239,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!ok || pat.empty()) continue;",
+   "mutated": "    if (!ok && pat.empty()) continue;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 247,
+   "function": "dino8::kernel::cad2d::dx::LinPatternLength(std::vector<double, std::allocator<double> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double s = 0;",
+   "mutated": "  double s = 1;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 202,
+   "function": "dino8::kernel::cad2d::dx::TrimLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "mutated": "  while (a <= b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 220,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      open = !cur.name.empty();",
+   "mutated": "      open = cur.name.empty();",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 225,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    if (line.size() < 2 || (line[0] != 'A' && line[0] != 'a') || line[1] != ',') continue;",
+   "mutated": "    if (line.size() <= 2 || (line[0] != 'A' && line[0] != 'a') || line[1] != ',') continue;",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 211,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool open = false;",
+   "mutated": "  bool open = true;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 234,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (part.empty() || end == part.c_str() || *end != '\\0' || !std::isfinite(v)) { ok = false; break; }",
+   "mutated": "      if (part.empty() || end == part.c_str() && *end != '\\0' || !std::isfinite(v)) { ok = false; break; }",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 218,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      cur.name = TrimLin(line.substr(1, comma == std::string::npos ? std::string::npos : comma - 1));",
+   "mutated": "      cur.name = TrimLin(line.substr(1, comma == std::string::npos ? std::string::npos : comma + 1));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 235,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      pat.push_back(v);",
+   "mutated": "      ;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 231,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      const std::string part = TrimLin(line.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos));",
+   "mutated": "      const std::string part = TrimLin(line.substr(pos, comma != std::string::npos ? std::string::npos : comma - pos));",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+   "line": 240,
+   "function": "dino8::kernel::cad2d::dx::ParseLin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    cur.pattern = pat;",
+   "mutated": "    ;",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingLinFileDefinitions",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (line.size() < 2 || (line[0] != 'A' && line[0] != 'a') || line[1] != ',') continue;",
+   "new": "if (line.size() < 2 || line[1] != ',') continue;",
+   "desc": "any alignment letter accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: four of the nine definitions load"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingLinFileDefinitions",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (line.empty() || line[0] == ';') continue;",
+   "new": "if (line.empty()) continue;",
+   "desc": "comments not skipped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: four of the nine definitions load"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingLinFileDefinitions",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "for (double e : pattern) s += std::fabs(e);",
+   "new": "for (double e : pattern) s += e;",
+   "desc": "spaces counted negative",
+   "status": "KILLED",
+   "first": [
+    "FAILED: one repeat is 1.75, 1.75 and 3 long"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingLinFileDefinitions",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (!ok || pat.empty()) continue;",
+   "new": "if (pat.empty()) continue;",
+   "desc": "bad numbers accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: four of the nine definitions load"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingLinFileDefinitions",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "if (up(l.name) == up(name)) return &l;",
+   "new": "if (l.name == name) return &l;",
+   "desc": "case-sensitive lookup",
+   "status": "KILLED",
+   "first": [
+    "FAILED: names are found without regard to case"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0054",
+   "tests_files": [
+    "sq9_drafting_misc.cpp"
+   ],
+   "filter": "Sq9DraftingLinFileDefinitions",
+   "file": "include/dino8/kernel/cad2d_draft_extra.h",
+   "old": "cur.description = comma == std::string::npos ? \"\" : TrimLin(line.substr(comma + 1));",
+   "new": "cur.description = comma == std::string::npos ? \"\" : TrimLin(line.substr(comma + 1, 5));",
+   "desc": "description cut to 5 characters",
+   "status": "KILLED",
+   "first": [
+    "FAILED: BORDER: name, description and the six pattern lengths"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

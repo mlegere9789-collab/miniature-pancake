@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 60,
+"original": "MkSwitch(\"spelling.check_text_notes\", true),",
+"mutated": "MkSwitch(\"spelling.check_text_notes\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 60,
+"original": "MkSwitch(\"spelling.check_text_notes\", true),",
+"mutated": "MkSwitch(\"spelling.check_text_notesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

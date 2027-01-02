@@ -1,0 +1,314 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "13315193048d881d32096eb17ab4dd7f4a872fad",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 56,
+ "baseline": {
+  "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle": {
+   "seconds": 0.02,
+   "checks_ok": 35,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 337,
+   "function": "dino8::kernel::outscape::HenyeyGreenstein(double, double)",
+   "original": "  const double d = 1.0 + g * g - 2.0 * g * cosTheta;",
+   "mutated": "  const double d = 0.0 + g * g - 2.0 * g * cosTheta;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got -nan)",
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 337,
+   "function": "dino8::kernel::outscape::HenyeyGreenstein(double, double)",
+   "original": "  const double d = 1.0 + g * g - 2.0 * g * cosTheta;",
+   "mutated": "  const double d = -1.0 + g * g - 2.0 * g * cosTheta;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got -nan)",
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 338,
+   "function": "dino8::kernel::outscape::HenyeyGreenstein(double, double)",
+   "original": "  return (1.0 - g * g) / (4.0 * kPi * std::pow(d, 1.5));",
+   "mutated": "  return (0.0 - g * g) / (4.0 * kPi * std::pow(d, 1.5));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got -177.843)",
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 338,
+   "function": "dino8::kernel::outscape::HenyeyGreenstein(double, double)",
+   "original": "  return (1.0 - g * g) / (4.0 * kPi * std::pow(d, 1.5));",
+   "mutated": "  return (1.0 - g * g) * (4.0 * kPi * std::pow(d, 1.5));",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got 204.5)",
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 549,
+   "function": "dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)",
+   "original": "  if (!(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength > 0.0)) return 0.0;",
+   "mutated": "  if ((fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength > 0.0)) return 0.0;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got 0)",
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 549,
+   "function": "dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)",
+   "original": "  if (!(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength > 0.0)) return 0.0;",
+   "mutated": "  if (!(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength < 0.0)) return 0.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got 0)",
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 550,
+   "function": "dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)",
+   "original": "  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) * sunIlluminance * (1.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;",
+   "mutated": "  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) * sunIlluminance * (0.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got -2.14476)",
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 550,
+   "function": "dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)",
+   "original": "  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) * sunIlluminance * (1.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;",
+   "mutated": "  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) / sunIlluminance * (1.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got 0.000316165)",
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::HenyeyGreenstein(double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 113.1,
+  "per_mutant_wall": 14.1,
+  "per_mutant_worker_mean": 28.1,
+  "build_mean": 28.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 337,
+   "function": "dino8::kernel::outscape::HenyeyGreenstein(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const double d = 1.0 + g * g - 2.0 * g * cosTheta;",
+   "mutated": "  const double d = 0.0 + g * g - 2.0 * g * cosTheta;",
+   "build_seconds": 27.58,
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got -nan)",
+   "test_seconds": 0.02,
+   "seconds": 27.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 337,
+   "function": "dino8::kernel::outscape::HenyeyGreenstein(double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double d = 1.0 + g * g - 2.0 * g * cosTheta;",
+   "mutated": "  const double d = -1.0 + g * g - 2.0 * g * cosTheta;",
+   "build_seconds": 29.24,
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got -nan)",
+   "test_seconds": 0.02,
+   "seconds": 29.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 338,
+   "function": "dino8::kernel::outscape::HenyeyGreenstein(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return (1.0 - g * g) / (4.0 * kPi * std::pow(d, 1.5));",
+   "mutated": "  return (0.0 - g * g) / (4.0 * kPi * std::pow(d, 1.5));",
+   "build_seconds": 27.2,
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got -177.843)",
+   "test_seconds": 0.02,
+   "seconds": 27.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 338,
+   "function": "dino8::kernel::outscape::HenyeyGreenstein(double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return (1.0 - g * g) / (4.0 * kPi * std::pow(d, 1.5));",
+   "mutated": "  return (1.0 - g * g) * (4.0 * kPi * std::pow(d, 1.5));",
+   "build_seconds": 25.97,
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got 204.5)",
+   "test_seconds": 0.03,
+   "seconds": 26.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 549,
+   "function": "dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength > 0.0)) return 0.0;",
+   "mutated": "  if ((fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength > 0.0)) return 0.0;",
+   "build_seconds": 28.51,
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got 0)",
+   "test_seconds": 0.02,
+   "seconds": 28.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 549,
+   "function": "dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength > 0.0)) return 0.0;",
+   "mutated": "  if (!(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(pathLength < 0.0)) return 0.0;",
+   "build_seconds": 29.77,
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got 0)",
+   "test_seconds": 0.02,
+   "seconds": 29.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 550,
+   "function": "dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) * sunIlluminance * (1.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;",
+   "mutated": "  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) * sunIlluminance * (0.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;",
+   "build_seconds": 28.54,
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got -2.14476)",
+   "test_seconds": 0.01,
+   "seconds": 28.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 550,
+   "function": "dino8::kernel::outscape::FogHaloRadiance(dino8::kernel::outscape::FogMedium const&, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) * sunIlluminance * (1.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;",
+   "mutated": "  return fog.sigmaS * HenyeyGreenstein(fog.g, std::cos(angleFromSunDeg * kDegToRad)) / sunIlluminance * (1.0 - std::exp(-fog.sigmaT * pathLength)) / fog.sigmaT;",
+   "build_seconds": 27.97,
+   "killed_by": "extra::Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the halo at 0 degrees is 316.165 (got 0.000316165)",
+   "test_seconds": 0.02,
+   "seconds": 28.01
+  }
+ ]
+}

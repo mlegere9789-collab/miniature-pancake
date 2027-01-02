@@ -1,0 +1,27 @@
+{
+ "row": "D8-AUTOCAD-LISP-0368",
+ "test": "extra::Sq16ScriptLisp0368Vlsymbolp",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 1494,
+   "operator": "delete-statement",
+   "original": "    NeedArgs(\"vl-symbolp\", a, 1, 1);",
+   "mutated": "    ;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 1495,
+   "operator": "literal-int",
+   "original": "    return Bool(a[0].t == Value::T::Sym || a[0].t == Value::T::True);",
+   "mutated": "    return Bool(a[1].t == Value::T::Sym || a[0].t == Value::T::True);",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

@@ -1,0 +1,522 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6CadCuixLispAutoload",
+  "extra::Sq18R4CuixLispIsLoadedOnceWhateverTheCaseOfTheName"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_text.h"
+ ],
+ "commit": "7464f21ffbbcdbd4a157f6c87732d7636b3c09db",
+ "seed": "2",
+ "executed_line_count": 25,
+ "candidate_mutants": 43,
+ "baseline": {
+  "extra::Sq6CadCuixLispAutoload": {
+   "seconds": 0.01,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6CadCuixLispAutoload"
+   ]
+  },
+  "extra::Sq18R4CuixLispIsLoadedOnceWhateverTheCaseOfTheName": {
+   "seconds": 0.0,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R4CuixLispIsLoadedOnceWhateverTheCaseOfTheName"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 515,
+   "function": "dino8::kernel::cad2d::DirOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return k == std::string::npos ? \"\" : path.substr(0, k + 1);",
+   "mutated": "  return k == std::string::npos ? \"\" : path.substr(0, k + 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 515,
+   "function": "dino8::kernel::cad2d::DirOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return k == std::string::npos ? \"\" : path.substr(0, k + 1);",
+   "mutated": "  return k != std::string::npos ? \"\" : path.substr(0, k + 1);",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 523,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) const",
+   "original": "    if (seen.count(lower(p))) return;",
+   "mutated": "    if (!(seen.count(lower(p)))) return;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 524,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) const",
+   "original": "    if (exists(p)) { plan.files.push_back(p); seen.insert(lower(p)); }",
+   "mutated": "    if (!(exists(p))) { plan.files.push_back(p); seen.insert(lower(p)); }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 525,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) const",
+   "original": "    else if (report_missing) plan.missing.push_back(p);",
+   "mutated": "    else if (!(report_missing)) plan.missing.push_back(p);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 527,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  if (!is_lt) {",
+   "mutated": "  if (is_lt) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 531,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "    if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) base = base.substr(0, dot);",
+   "mutated": "    if (dot != std::string::npos && (slash == std::string::npos || dot < slash)) base = base.substr(0, dot);",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 531,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "    if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) base = base.substr(0, dot);",
+   "mutated": "    if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) base = base.substr(1, dot);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 532,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "    add(base + \".mnl\", false);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 536,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "    const bool absolute = !f.empty() && (f[0] == '/' || f[0] == '\\\\' || (f.size() > 1 && f[1] == ':'));",
+   "mutated": "    const bool absolute = !f.empty() && (f[0] == '/' || f[1] == '\\\\' || (f.size() > 1 && f[1] == ':'));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: absolute names (a leading slash, backslash or drive letter) are kept, relative names come from the customization file's folder",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 536,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "    const bool absolute = !f.empty() && (f[0] == '/' || f[0] == '\\\\' || (f.size() > 1 && f[1] == ':'));",
+   "mutated": "    const bool absolute = !f.empty() && (f[0] == '/' || f[0] == '\\\\' && (f.size() > 1 && f[1] == ':'));",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: absolute names (a leading slash, backslash or drive letter) are kept, relative names come from the customization file's folder",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 537,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "    add(absolute ? f : dir + f, true);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 539,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "original": "  return plan;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "killed_by": "extra::Sq6CadCuixLispAutoload"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 532,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    add(base - \".mnl\", false);",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_text.h:532:14: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [5]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 537,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    add(absolute ? f : dir - f, true);",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_text.h:537:28: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_text.h :: dino8::kernel::cad2d::DirOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_text.h :: dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) const": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_text.h :: dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 2
+  }
+ },
+ "seconds": {
+  "wall_total": 57.9,
+  "per_mutant_wall": 3.9,
+  "per_mutant_worker_mean": 3.9,
+  "build_mean": 3.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 515,
+   "function": "dino8::kernel::cad2d::DirOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  return k == std::string::npos ? \"\" : path.substr(0, k + 1);",
+   "mutated": "  return k == std::string::npos ? \"\" : path.substr(0, k + 0);",
+   "build_seconds": 2.66,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.01,
+   "seconds": 2.67
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 515,
+   "function": "dino8::kernel::cad2d::DirOf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  return k == std::string::npos ? \"\" : path.substr(0, k + 1);",
+   "mutated": "  return k != std::string::npos ? \"\" : path.substr(0, k + 1);",
+   "build_seconds": 3.22,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.01,
+   "seconds": 3.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 523,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (seen.count(lower(p))) return;",
+   "mutated": "    if (!(seen.count(lower(p)))) return;",
+   "build_seconds": 3.39,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.01,
+   "seconds": 3.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 524,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (exists(p)) { plan.files.push_back(p); seen.insert(lower(p)); }",
+   "mutated": "    if (!(exists(p))) { plan.files.push_back(p); seen.insert(lower(p)); }",
+   "build_seconds": 3.8,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.01,
+   "seconds": 3.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 525,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    else if (report_missing) plan.missing.push_back(p);",
+   "mutated": "    else if (!(report_missing)) plan.missing.push_back(p);",
+   "build_seconds": 3.72,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.02,
+   "seconds": 3.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 527,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!is_lt) {",
+   "mutated": "  if (is_lt) {",
+   "build_seconds": 3.63,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.01,
+   "seconds": 3.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 531,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "    if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) base = base.substr(0, dot);",
+   "mutated": "    if (dot != std::string::npos && (slash == std::string::npos || dot < slash)) base = base.substr(0, dot);",
+   "build_seconds": 3.74,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.02,
+   "seconds": 3.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 531,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) base = base.substr(0, dot);",
+   "mutated": "    if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) base = base.substr(1, dot);",
+   "build_seconds": 3.78,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.01,
+   "seconds": 3.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 532,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    add(base + \".mnl\", false);",
+   "mutated": "    add(base - \".mnl\", false);",
+   "build_seconds": 5.24,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_text.h:532:14: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [5]\u2019)",
+   "seconds": 5.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 532,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    add(base + \".mnl\", false);",
+   "mutated": "    ;",
+   "build_seconds": 4.17,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.02,
+   "seconds": 4.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 536,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    const bool absolute = !f.empty() && (f[0] == '/' || f[0] == '\\\\' || (f.size() > 1 && f[1] == ':'));",
+   "mutated": "    const bool absolute = !f.empty() && (f[0] == '/' || f[1] == '\\\\' || (f.size() > 1 && f[1] == ':'));",
+   "build_seconds": 4.08,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: absolute names (a leading slash, backslash or drive letter) are kept, relative names come from the customization file's folder",
+   "test_seconds": 0.01,
+   "seconds": 4.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 536,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    const bool absolute = !f.empty() && (f[0] == '/' || f[0] == '\\\\' || (f.size() > 1 && f[1] == ':'));",
+   "mutated": "    const bool absolute = !f.empty() && (f[0] == '/' || f[0] == '\\\\' && (f.size() > 1 && f[1] == ':'));",
+   "build_seconds": 3.64,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: absolute names (a leading slash, backslash or drive letter) are kept, relative names come from the customization file's folder",
+   "test_seconds": 0.01,
+   "seconds": 3.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 537,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    add(absolute ? f : dir + f, true);",
+   "mutated": "    add(absolute ? f : dir - f, true);",
+   "build_seconds": 4.92,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_text.h:537:28: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 4.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 537,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    add(absolute ? f : dir + f, true);",
+   "mutated": "    ;",
+   "build_seconds": 4.17,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.02,
+   "seconds": 4.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_text.h",
+   "line": 539,
+   "function": "dino8::kernel::cad2d::PlanCustomizationLisp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return plan;",
+   "mutated": "  return {};",
+   "build_seconds": 3.38,
+   "killed_by": "extra::Sq6CadCuixLispAutoload",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CUIx loading: the MNL file first, then the listed LSP files once each; a missing file is reported",
+   "test_seconds": 0.01,
+   "seconds": 3.4
+  }
+ ]
+}

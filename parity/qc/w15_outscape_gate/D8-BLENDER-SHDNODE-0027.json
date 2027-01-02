@@ -1,0 +1,143 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17OutscapeNodeDisplacementMovesAlongTheNormal"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h"
+ ],
+ "commit": "9b604a3e70a79edd5a574c2280fb6f6e88805142",
+ "seed": "1",
+ "executed_line_count": 1,
+ "candidate_mutants": 3,
+ "baseline": {
+  "extra::Sq17OutscapeNodeDisplacementMovesAlongTheNormal": {
+   "seconds": 0.0,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeNodeDisplacementMovesAlongTheNormal"
+   ]
+  }
+ },
+ "mutants_tried": 3,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 106,
+   "function": "dino8::kernel::rendermath::DisplacementNode(double, double, double, dino8::kernel::rendermath::Vec3 const&)",
+   "original": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height - midlevel) * scale); }",
+   "mutated": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height - midlevel) / scale); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: height 0.75, midlevel 0.5, scale 2 along (0,0,3): 0.5 up",
+   "killed_by": "extra::Sq17OutscapeNodeDisplacementMovesAlongTheNormal"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 106,
+   "function": "dino8::kernel::rendermath::DisplacementNode(double, double, double, dino8::kernel::rendermath::Vec3 const&)",
+   "original": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height - midlevel) * scale); }",
+   "mutated": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height + midlevel) * scale); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: height 0.75, midlevel 0.5, scale 2 along (0,0,3): 0.5 up",
+   "killed_by": "extra::Sq17OutscapeNodeDisplacementMovesAlongTheNormal"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 106,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) / ((height - midlevel) * scale); }",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:106:123: error: no match for \u2018operator/\u2019 (operand types are \u2018dino8::kernel::rendermath::Vec3\u2019 and \u2018double\u2019)"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::DisplacementNode(double, double, double, dino8::kernel::rendermath::Vec3 const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 3.7,
+  "per_mutant_wall": 1.2,
+  "per_mutant_worker_mean": 1.2,
+  "build_mean": 1.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 106,
+   "function": "dino8::kernel::rendermath::DisplacementNode(double, double, double, dino8::kernel::rendermath::Vec3 const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height - midlevel) * scale); }",
+   "mutated": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) / ((height - midlevel) * scale); }",
+   "build_seconds": 0.36,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/render_nodes_sq17.h:106:123: error: no match for \u2018operator/\u2019 (operand types are \u2018dino8::kernel::rendermath::Vec3\u2019 and \u2018double\u2019)",
+   "seconds": 0.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 106,
+   "function": "dino8::kernel::rendermath::DisplacementNode(double, double, double, dino8::kernel::rendermath::Vec3 const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height - midlevel) * scale); }",
+   "mutated": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height - midlevel) / scale); }",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq17OutscapeNodeDisplacementMovesAlongTheNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: height 0.75, midlevel 0.5, scale 2 along (0,0,3): 0.5 up",
+   "test_seconds": 0.01,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 106,
+   "function": "dino8::kernel::rendermath::DisplacementNode(double, double, double, dino8::kernel::rendermath::Vec3 const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height - midlevel) * scale); }",
+   "mutated": "inline Vec3 DisplacementNode(double height, double midlevel, double scale, const Vec3& normal) { return Normalize(normal) * ((height + midlevel) * scale); }",
+   "build_seconds": 1.62,
+   "killed_by": "extra::Sq17OutscapeNodeDisplacementMovesAlongTheNormal",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: height 0.75, midlevel 0.5, scale 2 along (0,0,3): 0.5 up",
+   "test_seconds": 0.0,
+   "seconds": 1.63
+  }
+ ]
+}

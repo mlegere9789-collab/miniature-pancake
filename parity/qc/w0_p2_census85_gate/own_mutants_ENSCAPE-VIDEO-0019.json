@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 47,
+  "original": "ms::MkReal(\"video.shutter_angle\", 180, 0, 360, false),",
+  "mutated": "ms::MkReal(\"video.shutter_anglex\", 180, 0, 360, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 47,
+  "original": "ms::MkReal(\"video.shutter_angle\", 180, 0, 360, false),",
+  "mutated": "ms::MkReal(\"ideo.shutter_angle\", 180, 0, 360, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 47,
+  "original": "ms::MkReal(\"video.shutter_angle\", 180, 0, 360, false),",
+  "mutated": "ms::MkReal(\"video.shutter_angle\", 181, 0, 360, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 47,
+  "original": "ms::MkReal(\"video.shutter_angle\", 180, 0, 360, false),",
+  "mutated": "ms::MkReal(\"video.shutter_angle\", 180, 1, 360, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 47,
+  "original": "ms::MkReal(\"video.shutter_angle\", 180, 0, 360, false),",
+  "mutated": "ms::MkReal(\"video.shutter_angle\", 180, 0, 361, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 47,
+  "original": "ms::MkReal(\"video.shutter_angle\", 180, 0, 360, false),",
+  "mutated": "ms::MkReal(\"video.shutter_angle\", 180, 0, 360, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

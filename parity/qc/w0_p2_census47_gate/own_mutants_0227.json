@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 36,
+"original": "ms::MkSwitch(\"mouse.wheel_zooms\", true),",
+"mutated": "ms::MkSwitch(\"mouse.wheel_zooms\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 36,
+"original": "ms::MkSwitch(\"mouse.wheel_zooms\", true),",
+"mutated": "ms::MkSwitch(\"mouse.wheel_zoomsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

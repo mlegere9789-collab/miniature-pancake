@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "NeedArgs(\"vl-string->list\", a, 1, 1);",
+  "new": "NeedArgs(\"vl-string->list\", a, 0, 1);",
+  "why": "no argument accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "NeedArgs(\"vl-string->list\", a, 1, 1);",
+  "new": "NeedArgs(\"vl-string->list\", a, 1, 2);",
+  "why": "second argument accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0356 vl-string->list: (vl-string->list \"a\" \"b\") -> an error   [got (97) (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "l.push_back(Int(c));\n      return MakeList(l);",
+  "new": "l.push_back(Int(c & 0xFF));\n      return MakeList(l);",
+  "why": "codes above 255 truncated to a byte",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0356 vl-string->list: (vl-string->list \"1\u20ac\") -> (49 8364)   [got (49 172) (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "for (uint32_t c : Utf8Decode(NeedStr(\"vl-string->list\", a[0]))) l.push_back(Int(c));",
+  "new": "for (unsigned char c : NeedStr(\"vl-string->list\", a[0])) l.push_back(Int(c));",
+  "why": "bytes instead of characters",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0356 vl-string->list: (vl-string->list \"1\u20ac\") -> (49 8364)   [got (49 226 130 172) (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "l.push_back(Int(c));\n      return MakeList(l);",
+  "new": "l.insert(l.begin(), Int(c));\n      return MakeList(l);",
+  "why": "reversed list",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0356 vl-string->list: (vl-string->list \"abc\") -> (97 98 99)   [got (99 98 97) (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "l.push_back(Int(c));\n      return MakeList(l);",
+  "new": "l.push_back(Int(c));\n      if (!l.empty()) l.pop_back();\n      return MakeList(l);",
+  "why": "last character lost",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0356 vl-string->list: (vl-string->list \"abc\") -> (97 98 99)   [got (97 98) (type 6)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "for (uint32_t c : Utf8Decode(NeedStr(\"vl-string->list\", a[0]))) l.push_back(Int(c));",
+  "new": "for (uint32_t c : Utf8Decode(a[0].s)) l.push_back(Int(c));",
+  "why": "argument type not checked",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0356 vl-string->list: (vl-string->list 5) -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "l.push_back(Int(c));\n      return MakeList(l);",
+  "new": "l.push_back(Int(c + 1));\n      return MakeList(l);",
+  "why": "codes shifted by one",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0356 vl-string->list: (vl-string->list \"abc\") -> (97 98 99)   [got (98 99 100) (type 6)]"
+ }
+]

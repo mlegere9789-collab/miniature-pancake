@@ -1,0 +1,353 @@
+[
+ {
+  "gate": "sq17",
+  "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+  "line": 55,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "SlopeFromArrow: with len >= 0 a zero-length arrow reaches SlopeFromArrowSlope, whose own guard (same test, same refusal) rejects it, so the result is the same"
+ },
+ {
+  "gate": "sq17",
+  "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+  "line": 65,
+  "operator": "literal-int",
+  "mutation": "3 -> 2",
+  "label": "equivalent",
+  "reason": "SlopeFromVertexHeights: with two vertices the guard `size < 2` lets them through, the loop does not run and k == size gives the same refusal"
+ },
+ {
+  "gate": "sq17",
+  "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+  "line": 67,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "SlopeFromVertexHeights: k starting at 1 gives determinant 0 for k = 1 (the same vertex twice), which the loop skips, so k = 2 is the first tried either way"
+ },
+ {
+  "gate": "sq17",
+  "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+  "line": 68,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "SlopeFromVertexHeights: the initial determinant is overwritten at the first loop pass, and when the loop does not run the plane is refused"
+ },
+ {
+  "gate": "sq17",
+  "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+  "line": 79,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "SlopeFromVertexHeights: the plane is built through vertex 0 (p.c = h0 - a x0 - b y0), so the check at vertex 0 cannot fail by more than rounding"
+ },
+ {
+  "gate": "sq17",
+  "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+  "line": 81,
+  "operator": "delete-statement",
+  "mutation": "delete statement",
+  "label": "equivalent",
+  "reason": "SlopeFromVertexHeights: p.ok is already false at that point (it is set true only at the end), so the assignment changes nothing"
+ },
+ {
+  "gate": "sq17",
+  "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+  "line": 110,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "SlopeFromEdgeAngle: side == 0 is refused two lines earlier, so side > 0 and side >= 0 agree on every value that reaches this line"
+ },
+ {
+  "gate": "sq17",
+  "file": "dino8-kernel/src/sq17_bim_arch.cpp",
+  "line": 118,
+  "operator": "arith",
+  "mutation": "+= -> -=",
+  "label": "equivalent",
+  "reason": "PolygonPlanArea: the sign of the sum only flips the sign of s; the area is |s| / 2"
+ },
+ {
+  "gate": "bim4",
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 277,
+  "operator": "literal-int",
+  "mutation": "3 -> 2",
+  "label": "equivalent",
+  "reason": "OffsetPolygonInward: for two vertices the two edge normals are opposite, so the determinant test two lines below refuses them as well"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 229,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "PostStations: s is empty at that return, so `return {}` is the same value"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 237,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "BalustersPerBay: `return {}` of an int is 0; and for bay equal to the clear limit the formula gives ceil(0 / w - 1e-12) = 0, the same as the early return"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 237,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "BalustersPerBay: `return {}` of an int is 0; and for bay equal to the clear limit the formula gives ceil(0 / w - 1e-12) = 0, the same as the early return"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 298,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "TopRailElevation: at s equal to the first station the first segment gives t = 0 and the same elevation as the early return"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 299,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "killed (AddressSanitizer abort)",
+  "reason": "undefined behaviour: the mutant reads one element past the end of the profile vector when the station lies beyond the end; tools/xo/family_harness/censustwentythree_asan_toprail.cpp aborts under AddressSanitizer with heap-buffer-overflow for both loop-bound mutants and prints done for the unmutated header"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 299,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "killed (AddressSanitizer abort)",
+  "reason": "undefined behaviour: the mutant reads one element past the end of the profile vector when the station lies beyond the end; tools/xo/family_harness/censustwentythree_asan_toprail.cpp aborts under AddressSanitizer with heap-buffer-overflow for both loop-bound mutants and prints done for the unmutated header"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-int",
+  "mutation": "5 -> 6",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: a scratch buffer of 18 doubles instead of 15 (a valid program) is only larger; Evaluate writes at most (continuity + 1) * 3 <= 15 of them and the 15 initialisers fit"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "arith",
+  "mutation": "* -> /",
+  "label": "outside the claim",
+  "reason": "tool artefact, not a valid mutant: the bound 5 / 3 gives one element for fifteen initialisers, which the compiler rejects; mutgate2 did not fall back to a rebuild for it (its guarded form makes the bound a variable-length array, a compiler extension that accepts the surplus initialisers) and so reports it as a survivor instead of as a compile failure; a plain rebuild of that line does not compile"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1607,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: the buffer is scratch space that Evaluate overwrites for the orders 0 to continuity (the slots above are never read), so its initial values are irrelevant"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1608,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "outside the claim",
+  "reason": "Evaluate fails only for an invalid curve; the claim is about valid Bezier hosts"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1611,
+  "operator": "arith",
+  "mutation": "+ -> -",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: `k * 3 - 0` is the same index as `k * 3 + 0`"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1612,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 2",
+  "label": "equivalent",
+  "reason": "EvaluateBlendEnd: in C++ k % -2 equals k % 2"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1666,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "equivalent",
+  "reason": "BlendCurves: continuity is at least 1 here (other values throw above), so the guards `>= 1`, `>= 0` and `>= -1` agree"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1666,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "BlendCurves: continuity is at least 1 here (other values throw above), so the guards `>= 1`, `>= 0` and `>= -1` agree"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1667,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "BlendCurves: the extra control point computed at continuity 1 is overwritten by the backward pass (index d - 1), so it cannot show"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1667,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 2",
+  "label": "equivalent",
+  "reason": "BlendCurves: the extra control point computed at continuity 1 is overwritten by the backward pass (index d - 1), so it cannot show"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1670,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 3",
+  "label": "equivalent",
+  "reason": "BlendCurves: the extra control point computed at continuity 2 is overwritten by the backward pass (index d - 2)"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1670,
+  "operator": "literal-int",
+  "mutation": "3 -> 2",
+  "label": "equivalent",
+  "reason": "BlendCurves: the extra control point computed at continuity 2 is overwritten by the backward pass (index d - 2)"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1679,
+  "operator": "literal-int",
+  "mutation": "4 -> 3",
+  "label": "equivalent",
+  "reason": "BlendCurves: the extra control point computed at continuity 3 is overwritten by the backward pass (index d - 3)"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1684,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "BlendCurves: continuity is at least 1 here, so the guards `>= 1`, `>= 0` and `>= -1` agree"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1684,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "equivalent",
+  "reason": "BlendCurves: continuity is at least 1 here, so the guards `>= 1`, `>= 0` and `>= -1` agree"
+ },
+ {
+  "gate": "blend",
+  "file": "dino8-kernel/src/curve.cpp",
+  "line": 1713,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "`return {}` of a Result is Result::Ok (the first enumerator), the same value"
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "row": "D8-BLENDER-CENSUS-1176",
+ "group": "cache",
+ "group_file": "parity/qc/w10_ux_gate/cache_group.json",
+ "tests": [
+  "extra::Sq10UxFrameCacheLimit"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_limits.cpp"
+ ],
+ "mutants_tried": 39,
+ "killed": 38,
+ "survived": 1,
+ "compile_failed": 0,
+ "kill_rate": 0.9744,
+ "seed": "1",
+ "survivors_note": "equivalent: a width of 0 gives 0 bytes through the product as well"
+}

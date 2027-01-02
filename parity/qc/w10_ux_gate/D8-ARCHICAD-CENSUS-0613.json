@@ -1,0 +1,19 @@
+{
+ "row": "D8-ARCHICAD-CENSUS-0613",
+ "group": "tan",
+ "group_file": "parity/qc/w10_ux_gate/tan_group.json",
+ "tests": [
+  "extra::Sq10UxSnapTangent",
+  "extra::Sq10UxSnapTangentPoint"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "mutants_tried": 59,
+ "killed": 49,
+ "survived": 5,
+ "compile_failed": 5,
+ "kill_rate": 0.9074,
+ "seed": "1",
+ "survivors_note": "equivalent: return {} equals std::nullopt; start angle always 0 (see quad); comparison at exactly 2 pi - 1e-9; the on-circle case run twice lists the same point twice"
+}

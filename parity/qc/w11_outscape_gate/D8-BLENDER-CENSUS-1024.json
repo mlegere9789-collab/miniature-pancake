@@ -1,0 +1,434 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_lens.h"
+ ],
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 40,
+ "baseline": {
+  "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners": {
+   "seconds": 0.02,
+   "checks_ok": 33,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 9,
+ "survived": 4,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.6923,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  for (int k = 0; k < blades; ++k) {",
+   "mutated": "  for (int k = 0; k <= blades; ++k) {",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "    const double a = rotationRad + (k + 0.5) * 2.0 * kPi / blades;",
+   "mutated": "    const double a = rotationRad + (k + 0.5) * -2.0 * kPi / blades;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "    const double a = rotationRad + (k + 0.5) * 2.0 * kPi / blades;",
+   "mutated": "    const double a = rotationRad - (k + 0.5) * 2.0 * kPi / blades;",
+   "operator": "arith",
+   "desc": "+ -> -"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "    if (x * std::cos(a) + y * std::sin(a) > apothem) return false;",
+   "mutated": "    if (x * std::cos(a) + y * std::sin(a) >= apothem) return false;",
+   "operator": "relational",
+   "desc": "> -> >="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  if (!(radius > 0.0)) return false;",
+   "mutated": "  if (!(radius < 0.0)) return false;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  if (!(radius > 0.0)) return false;",
+   "mutated": "  if (!(radius > 0.0)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: a radius that is not positive has no iris",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  if (blades < 3) return x * x + y * y <= radius * radius;",
+   "mutated": "  if (blades < 3) return x / x + y * y <= radius * radius;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: a disc (fewer than 3 blades) holds the circle of 0.7 R and nothing at 1.01 R",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  if (blades < 3) return x * x + y * y <= radius * radius;",
+   "mutated": "  if (blades > 3) return x * x + y * y <= radius * radius;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 blades give 4 corners on the circle at 0.97 R",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  const double apothem = radius * std::cos(kPi / blades);",
+   "mutated": "  const double apothem = radius / std::cos(kPi / blades);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  const double apothem = radius * std::cos(kPi / blades);",
+   "mutated": "  const double apothem = radius * std::cos(kPi * blades);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  for (int k = 0; k < blades; ++k) {",
+   "mutated": "  for (int k = 0; k + 1 < blades; ++k) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "    if (x * std::cos(a) + y * std::sin(a) > apothem) return false;",
+   "mutated": "    if (x * std::cos(a) + y / std::sin(a) > apothem) return false;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 29,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_lens.h :: dino8::kernel::outscape::InsideAperture(double, double, double, int, double)": {
+   "killed": 9,
+   "survived": 4,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 14.1,
+  "per_mutant_wall": 1.1,
+  "per_mutant_worker_mean": 1.1,
+  "build_mean": 1.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(radius > 0.0)) return false;",
+   "mutated": "  if (!(radius < 0.0)) return false;",
+   "build_seconds": 1.37,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "test_seconds": 0.01,
+   "seconds": 1.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 22,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!(radius > 0.0)) return false;",
+   "mutated": "  if (!(radius > 0.0)) return true;",
+   "build_seconds": 1.12,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a radius that is not positive has no iris",
+   "test_seconds": 0.02,
+   "seconds": 1.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  if (blades < 3) return x * x + y * y <= radius * radius;",
+   "mutated": "  if (blades < 3) return x / x + y * y <= radius * radius;",
+   "build_seconds": 0.95,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a disc (fewer than 3 blades) holds the circle of 0.7 R and nothing at 1.01 R",
+   "test_seconds": 0.03,
+   "seconds": 0.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 23,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  if (blades < 3) return x * x + y * y <= radius * radius;",
+   "mutated": "  if (blades > 3) return x * x + y * y <= radius * radius;",
+   "build_seconds": 0.98,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 4 blades give 4 corners on the circle at 0.97 R",
+   "test_seconds": 0.01,
+   "seconds": 1.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double apothem = radius * std::cos(kPi / blades);",
+   "mutated": "  const double apothem = radius / std::cos(kPi / blades);",
+   "build_seconds": 0.9,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "test_seconds": 0.03,
+   "seconds": 0.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 24,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double apothem = radius * std::cos(kPi / blades);",
+   "mutated": "  const double apothem = radius * std::cos(kPi * blades);",
+   "build_seconds": 1.33,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "test_seconds": 0.02,
+   "seconds": 1.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (int k = 0; k < blades; ++k) {",
+   "mutated": "  for (int k = 0; k + 1 < blades; ++k) {",
+   "build_seconds": 0.98,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "test_seconds": 0.02,
+   "seconds": 1.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (int k = 0; k < blades; ++k) {",
+   "mutated": "  for (int k = 0; k <= blades; ++k) {",
+   "build_seconds": 0.9,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 0.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "    const double a = rotationRad + (k + 0.5) * 2.0 * kPi / blades;",
+   "mutated": "    const double a = rotationRad + (k + 0.5) * -2.0 * kPi / blades;",
+   "build_seconds": 1.0,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 1.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    const double a = rotationRad + (k + 0.5) * 2.0 * kPi / blades;",
+   "mutated": "    const double a = rotationRad - (k + 0.5) * 2.0 * kPi / blades;",
+   "build_seconds": 1.04,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 1.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "    if (x * std::cos(a) + y * std::sin(a) > apothem) return false;",
+   "mutated": "    if (x * std::cos(a) + y * std::sin(a) >= apothem) return false;",
+   "build_seconds": 1.02,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 1.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    if (x * std::cos(a) + y * std::sin(a) > apothem) return false;",
+   "mutated": "    if (x * std::cos(a) + y / std::sin(a) > apothem) return false;",
+   "build_seconds": 1.06,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "test_seconds": 0.02,
+   "seconds": 1.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_lens.h",
+   "line": 29,
+   "function": "dino8::kernel::outscape::InsideAperture(double, double, double, int, double)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 1.06,
+   "killed_by": "extra::Sq11OutscapeIrisBladeCountIsTheNumberOfCorners",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 3 blades give 3 corners on the circle at 0.97 R",
+   "test_seconds": 0.01,
+   "seconds": 1.07
+  }
+ ]
+}

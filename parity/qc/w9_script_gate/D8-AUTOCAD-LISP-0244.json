@@ -1,0 +1,59 @@
+{
+ "label": "r0244",
+ "tests": [
+  "Sq9ScriptLisp0244Nth"
+ ],
+ "ranges": "cov:108-126,1861-1866",
+ "seed": 1,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 2,
+ "survivors": [],
+ "kills": [
+  {
+   "line": 124,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  },
+  {
+   "line": 1864,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  },
+  {
+   "line": 125,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  },
+  {
+   "line": 1862,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  },
+  {
+   "line": 1863,
+   "operator": "logical",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  },
+  {
+   "line": 1864,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  },
+  {
+   "line": 1865,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  },
+  {
+   "line": 1862,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  },
+  {
+   "line": 1863,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0244Nth"
+  }
+ ]
+}

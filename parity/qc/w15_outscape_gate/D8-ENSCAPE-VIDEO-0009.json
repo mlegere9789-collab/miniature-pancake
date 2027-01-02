@@ -1,0 +1,465 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_export.h"
+ ],
+ "commit": "2024f70da40b58a6eaaaccefe9dfd96cbc703bb3",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets": {
+   "seconds": 0.02,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1280, 719}, {1920, 1080}, {3840, 2160}};",
+   "operator": "literal-int",
+   "desc": "720 -> 719",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{-1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1280",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1281, 720}, {1920, 1080}, {3840, 2160}};",
+   "operator": "literal-int",
+   "desc": "1280 -> 1281",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1279, 720}, {1920, 1080}, {3840, 2160}};",
+   "operator": "literal-int",
+   "desc": "1280 -> 1279",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2159}};",
+   "operator": "literal-int",
+   "desc": "2160 -> 2159",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, -2160}};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2160",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 167,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (s.width != width && s.height == height) return true;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: each preset is offered",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (!(s.width == width && s.height == height)) return true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: other sizes are not offered",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (s.width == width && s.height == height) return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: each preset is offered",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (s.width == width || s.height == height) return true;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: other sizes are not offered",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (s.width == width && s.height != height) return true;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: each preset is offered",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 172,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: other sizes are not offered",
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_export.h :: dino8::kernel::outscape::OfferedVideoSizes()": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_export.h :: dino8::kernel::outscape::IsOfferedVideoSize(int, int)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 75.3,
+  "per_mutant_wall": 5.8,
+  "per_mutant_worker_mean": 5.8,
+  "build_mean": 5.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "operator": "literal-int",
+   "desc": "720 -> 719",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1280, 719}, {1920, 1080}, {3840, 2160}};",
+   "build_seconds": 5.31,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "test_seconds": 0.01,
+   "seconds": 5.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1280",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{-1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "build_seconds": 6.03,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "test_seconds": 0.01,
+   "seconds": 6.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "operator": "literal-int",
+   "desc": "1280 -> 1281",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1281, 720}, {1920, 1080}, {3840, 2160}};",
+   "build_seconds": 5.79,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "test_seconds": 0.02,
+   "seconds": 5.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "operator": "literal-int",
+   "desc": "1280 -> 1279",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1279, 720}, {1920, 1080}, {3840, 2160}};",
+   "build_seconds": 6.02,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "test_seconds": 0.01,
+   "seconds": 6.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "operator": "literal-int",
+   "desc": "2160 -> 2159",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2159}};",
+   "build_seconds": 5.04,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "test_seconds": 0.01,
+   "seconds": 5.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 166,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2160",
+   "original": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, 2160}};",
+   "mutated": "  static const std::vector<VideoSize> s = {{1280, 720}, {1920, 1080}, {3840, -2160}};",
+   "build_seconds": 6.17,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the offered sizes are 1280x720, 1920x1080 and 3840x2160",
+   "test_seconds": 0.01,
+   "seconds": 6.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 167,
+   "function": "dino8::kernel::outscape::OfferedVideoSizes()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 5.78,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 5.82
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (s.width != width && s.height == height) return true;",
+   "build_seconds": 6.28,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each preset is offered",
+   "test_seconds": 0.01,
+   "seconds": 6.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (!(s.width == width && s.height == height)) return true;",
+   "build_seconds": 6.43,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: other sizes are not offered",
+   "test_seconds": 0.01,
+   "seconds": 6.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (s.width == width && s.height == height) return false;",
+   "build_seconds": 5.46,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each preset is offered",
+   "test_seconds": 0.02,
+   "seconds": 5.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (s.width == width || s.height == height) return true;",
+   "build_seconds": 5.03,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: other sizes are not offered",
+   "test_seconds": 0.01,
+   "seconds": 5.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 171,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (s.width == width && s.height == height) return true;",
+   "mutated": "    if (s.width == width && s.height != height) return true;",
+   "build_seconds": 6.34,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each preset is offered",
+   "test_seconds": 0.01,
+   "seconds": 6.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_export.h",
+   "line": 172,
+   "function": "dino8::kernel::outscape::IsOfferedVideoSize(int, int)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 5.2,
+   "killed_by": "extra::Sq15OutscapeVideoSizesAreTheOfferedPresets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: other sizes are not offered",
+   "test_seconds": 0.01,
+   "seconds": 5.23
+  }
+ ],
+ "survivor_justifications": []
+}

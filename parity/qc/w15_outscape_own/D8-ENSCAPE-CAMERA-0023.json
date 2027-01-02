@@ -1,0 +1,49 @@
+{
+ "row": "D8-ENSCAPE-CAMERA-0023",
+ "tests": [
+  "extra::Sq21OutscapeFocusAtInfinityGivesTheHyperfocalLimit"
+ ],
+ "mutants": [
+  {
+   "name": "c23_near_no_N",
+   "status": "killed",
+   "detail": "FAILED: focused at infinity the near limit is f^2 / (N c) = 10416.667 mm"
+  },
+  {
+   "name": "c23_near_plus_f",
+   "status": "killed",
+   "detail": "FAILED: focused at infinity the near limit is f^2 / (N c) = 10416.667 mm"
+  },
+  {
+   "name": "c23_far_finite",
+   "status": "killed",
+   "detail": "FAILED: and the far limit is infinite"
+  },
+  {
+   "name": "c23_near_ignores_flag",
+   "status": "killed",
+   "detail": "FAILED: focused at infinity the near limit is f^2 / (N c) = 10416.667 mm"
+  },
+  {
+   "name": "c23_far_uses_near",
+   "status": "killed",
+   "detail": "FAILED: focus 5000 mm: limits 3389.371 and 9527.439 mm (got 3389.37 and 3389.37)"
+  },
+  {
+   "name": "c23_blur_inf_off",
+   "status": "killed",
+   "detail": "FAILED: the blur at the near limit is the acceptable circle"
+  },
+  {
+   "name": "c23_inf_formula_N",
+   "status": "killed",
+   "detail": "FAILED: the blur at the near limit is the acceptable circle"
+  },
+  {
+   "name": "c23_inf_formula_sq",
+   "status": "killed",
+   "detail": "FAILED: the blur at the near limit is the acceptable circle"
+  }
+ ],
+ "justified_equivalent": {}
+}

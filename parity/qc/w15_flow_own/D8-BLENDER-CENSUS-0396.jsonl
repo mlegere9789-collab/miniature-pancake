@@ -1,0 +1,12 @@
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "stepped uses Steps bands instead of Steps + 1", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "smooth step polynomial wrong", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "smoother step polynomial wrong", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "clamp ignores a reversed To range", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default Steps 3", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "default Clamp off", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "equal bounds give To Max", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "mode 4 accepted", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "fractional Steps accepted", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "smoother step does not hold t to 0..1", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Steps 0 divides by zero instead of giving 0", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}
+{"row": "D8-BLENDER-CENSUS-0396", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "stepped is not clamped", "result": "killed", "killed_by": "extra::Sq26FlowMapRangeModes"}

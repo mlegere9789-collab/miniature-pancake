@@ -1,0 +1,25 @@
+{
+ "row": "D8-BLENDER-CENSUS-2046",
+ "groups": [
+  "g5_imageview"
+ ],
+ "attributed_killed": 34,
+ "attributed_survived": 3,
+ "survivors": [
+  [
+   "outscape_imageview.h:30:< -> <=",
+   "the cubic weight is 0 at |x| = 2 from both branches (continuity)"
+  ],
+  [
+   "outscape_imageview.h:31:return <expr> -> return {}",
+   "{} is 0.0 for a double: the same value"
+  ],
+  [
+   "outscape_imageview.h:53:2 -> 3",
+   "the cubic weight is 0 for |x| >= 2, so the extra texel row has weight 0"
+  ]
+ ],
+ "group_json": [
+  "g5_imageview"
+ ]
+}

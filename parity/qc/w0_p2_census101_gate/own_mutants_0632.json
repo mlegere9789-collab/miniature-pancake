@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 55,
+"original": "MkSwitch(\"sysvar.world_ucs_active\", true),",
+"mutated": "MkSwitch(\"sysvar.world_ucs_active\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 55,
+"original": "MkSwitch(\"sysvar.world_ucs_active\", true),",
+"mutated": "MkSwitch(\"sysvar.world_ucs_activex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

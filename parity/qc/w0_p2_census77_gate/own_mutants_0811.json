@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 70,
+"original": "MkChoice(\"workbench.lighting\", {\"flat\", \"studio\", \"matcap\"}, \"studio\"),",
+"mutated": "MkChoice(\"workbench.lighting\", {\"flat\", \"studio\", \"matcap\"}, \"flat\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 70,
+"original": "MkChoice(\"workbench.lighting\", {\"flat\", \"studio\", \"matcap\"}, \"studio\"),",
+"mutated": "MkChoice(\"workbench.lightingx\", {\"flat\", \"studio\", \"matcap\"}, \"studio\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 70,
+"original": "MkChoice(\"workbench.lighting\", {\"flat\", \"studio\", \"matcap\"}, \"studio\"),",
+"mutated": "MkChoice(\"workbench.lighting\", {\"flatz\", \"studio\", \"matcap\"}, \"studio\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 70,
+"original": "MkChoice(\"workbench.lighting\", {\"flat\", \"studio\", \"matcap\"}, \"studio\"),",
+"mutated": "MkChoice(\"workbench.lighting\", {\"flat\", \"studio\"}, \"studio\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

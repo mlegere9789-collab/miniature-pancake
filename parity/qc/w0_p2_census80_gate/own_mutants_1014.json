@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 49,
+"original": "MkSwitch(\"param.shared\", false),",
+"mutated": "MkSwitch(\"param.shared\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 49,
+"original": "MkSwitch(\"param.shared\", false),",
+"mutated": "MkSwitch(\"param.sharedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

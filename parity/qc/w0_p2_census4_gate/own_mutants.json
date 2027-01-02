@@ -1,0 +1,223 @@
+{
+ "tool": "census4_own_mutants.py",
+ "mutants": 24,
+ "killed": 24,
+ "details": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr int kMaxAxisPixels = 65536;",
+   "new": "constexpr int kMaxAxisPixels = 65537;",
+   "rows": "0828 0829 0830",
+   "why": "largest accepted base one pixel too high",
+   "result": "killed",
+   "by": "extra::BlenderCensus4ResolutionScale: FAILED: height at percentage: one over the widest base - got 65537 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr int kMaxAxisPixels = 65536;",
+   "new": "constexpr int kMaxAxisPixels = 65535;",
+   "rows": "0828 0829 0830",
+   "why": "largest accepted base one pixel too low",
+   "result": "killed",
+   "by": "extra::BlenderCensus4ResolutionScale: FAILED: height at percentage: tiny percent on 65536 - got 0 wanted 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr double kMaxPercent = 10000.0;",
+   "new": "constexpr double kMaxPercent = 10005.0;",
+   "rows": "0828 0829 0830",
+   "why": "top percentage raised",
+   "result": "killed",
+   "by": "extra::BlenderCensus4ResolutionScale: FAILED: height at percentage: one step over the top percent - got 192000 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr double kMaxPercent = 10000.0;",
+   "new": "constexpr double kMaxPercent = 9999.0;",
+   "rows": "0828 0829 0830",
+   "why": "top percentage lowered",
+   "result": "killed",
+   "by": "extra::BlenderCensus4ResolutionScale: FAILED: height at percentage: one step under the top percent - got 0 wanted 192000"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr int kMaxFrame = 1000000;",
+   "new": "constexpr int kMaxFrame = 1000001;",
+   "rows": "0835 0836 0838",
+   "why": "frame limit raised by one",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRangeStepping: FAILED: frame range: start under the lowest - count 7 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr int kMaxFrame = 1000000;",
+   "new": "constexpr int kMaxFrame = 999999;",
+   "rows": "0835 0836 0838",
+   "why": "frame limit lowered by one",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRangeStepping: FAILED: frame range: start at the lowest - count 0 wanted 6"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr double kFrameSnap = 1e-9;",
+   "new": "constexpr double kFrameSnap = 1.5e-9;",
+   "rows": "0838",
+   "why": "snap distance raised to 1.5 nanoframes",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRateTime: FAILED: seconds to frame: under frame 24 by 1.1 nanoframes - got 24 wanted 23"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr double kFrameSnap = 1e-9;",
+   "new": "constexpr double kFrameSnap = 0.6e-9;",
+   "rows": "0838",
+   "why": "snap distance lowered to 0.6 nanoframe",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRateTime: FAILED: seconds to frame: under frame 24 by 0.9 nanoframe - got 23 wanted 24"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr double kFrameSnap = 1e-9;",
+   "new": "constexpr double kFrameSnap = 1.1e-9;",
+   "rows": "0838",
+   "why": "snap distance raised by a tenth",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRateTime: FAILED: seconds to frame: under frame 24 by 1.1 nanoframes - got 24 wanted 23"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "constexpr double kFrameSnap = 1e-9;",
+   "new": "constexpr double kFrameSnap = 0.9e-9;",
+   "rows": "0838",
+   "why": "snap distance lowered by a tenth",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRateTime: FAILED: seconds to frame: under frame 24 by 0.9 nanoframe - got 23 wanted 24"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "a >= 1.0 && a <= 200.0",
+   "new": "a >= 1.0 && a <= 200.03",
+   "rows": "0831 0832",
+   "why": "upper aspect limit raised slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4PixelAspect: FAILED: pixel aspect from x: x one step over the upper limit - got 28.571428571428577 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "a >= 1.0 && a <= 200.0",
+   "new": "a >= 0.97 && a <= 200.0",
+   "rows": "0831 0832",
+   "why": "lower aspect limit lowered slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4PixelAspect: FAILED: pixel aspect from x: x just under the lower limit - got 0.19980468749999999 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "fps >= 1.0 && fps <= 1000.0",
+   "new": "fps >= 1.0 && fps <= 1000.03",
+   "rows": "0838",
+   "why": "upper rate limit raised slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRateTime: FAILED: frame to seconds: fps one step over the upper limit - got 0.49999999999999994 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "fps >= 1.0 && fps <= 1000.0",
+   "new": "fps >= 0.97 && fps <= 1000.0",
+   "rows": "0838",
+   "why": "lower rate limit lowered slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRateTime: FAILED: frame to seconds: fps just under the lower limit - got 3.0029325513196481 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "base >= 0.01 && base <= 120.0",
+   "new": "base >= 0.01 && base <= 120.01",
+   "rows": "0838",
+   "why": "upper base limit raised slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRateTime: FAILED: frame to seconds: base one step over the upper limit - got 480.00000000000006 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "base >= 0.01 && base <= 120.0",
+   "new": "base >= 0.00999 && base <= 120.0",
+   "rows": "0838",
+   "why": "lower base limit lowered slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4FrameRateTime: FAILED: frame to seconds: base one step under the lower limit - got 0.039999999999999994 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "shutter < 0.0 || shutter > 10.0",
+   "new": "shutter < -0.0001 || shutter > 10.0",
+   "rows": "0720 0721 0725",
+   "why": "lower shutter limit moved slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4ShutterLength: FAILED: shutter length: Start tiny negative shutter - span 7 to 6.9999900000000004"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "shutter < 0.0 || shutter > 10.0",
+   "new": "shutter < 0.0 || shutter > 10.03",
+   "rows": "0720 0721 0725",
+   "why": "upper shutter limit raised slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4ShutterLength: FAILED: shutter length: Start shutter one step over the limit - span 7 to 17"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_census4.h",
+   "old": "start >= 0.0 && depth > 0.0",
+   "new": "start >= -0.0001 && depth > 0.0",
+   "rows": "0891 0948",
+   "why": "mist start limit moved slightly",
+   "result": "killed",
+   "by": "extra::BlenderCensus4MistPassLinear: FAILED: mist pass linear: Linear start refused just under zero - got 0.79999999980000003 wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "old": "case MathOp::Divide: return b != 0.0 ? a / b : 0.0;",
+   "new": "case MathOp::Divide: return b > 0.0 ? a / b : 0.0;",
+   "rows": "0469",
+   "why": "math divide refuses negative divisors",
+   "result": "killed",
+   "by": "extra::BlenderCensus4MathArithmetic: FAILED: math arithmetic: Divide(1.0, -8.0, 0.0) - got 0 wanted -0.125"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "old": "case MixBlend::Divide: return b != 0.0 ?",
+   "new": "case MixBlend::Divide: return b > 0.0 ?",
+   "rows": "0481",
+   "why": "mix divide treats negative second colours like zero",
+   "result": "killed",
+   "by": "extra::BlenderCensus4MixColours: FAILED: mix colours: Divide fac 0.35 a (0.4, -0.3, 0.7) - got 0.40000000000000002,-0.29999999999999999,0.69999999999999996"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "old": "return range != 0.0 ? a - range * std::floor((a - c) / range) : c;",
+   "new": "return range != 0.0 ? a - range * std::floor((a - c) / range) : a;",
+   "rows": "0498",
+   "why": "wrap of an empty range returns the value",
+   "result": "killed",
+   "by": "extra::BlenderCensus4MathRounding: FAILED: math rounding: Wrap(5.0, 2.0, 2.0) - got 5 wanted 2"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "old": "case MathOp::Logarithm: return (a > 0.0 && b > 0.0) ?",
+   "new": "case MathOp::Logarithm: return (a > 0.0 && b >= 0.0) ?",
+   "rows": "0469",
+   "why": "logarithm accepts a base of 0",
+   "result": "killed",
+   "by": "extra::BlenderCensus4MathArithmetic: FAILED: math arithmetic: Logarithm(inf, 0.0, 0.0) - got -nan wanted 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+   "old": "case MathOp::Logarithm: return (a > 0.0 && b > 0.0) ?",
+   "new": "case MathOp::Logarithm: return (a >= 0.0 && b > 0.0) ?",
+   "rows": "0469",
+   "why": "logarithm accepts a value of 0",
+   "result": "killed",
+   "by": "extra::BlenderCensus4MathArithmetic: FAILED: math arithmetic: Logarithm(0.0, 2.0, 0.0) - got -inf wanted 0"
+  }
+ ]
+}

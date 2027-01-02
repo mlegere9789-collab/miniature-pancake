@@ -1,0 +1,79 @@
+[
+ {
+  "id": "p1",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "closed test negated",
+  "first": "FAILED: Is Periodic circle [solved]: periodic"
+ },
+ {
+  "id": "p2",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "start tangent guard inverted",
+  "first": "FAILED: Is Periodic circle [solved]: periodic"
+ },
+ {
+  "id": "p3",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "end tangent guard inverted",
+  "first": "FAILED: Is Periodic circle [solved]: periodic"
+ },
+ {
+  "id": "p4",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "angle tolerance 1e-3",
+  "first": "FAILED: Is Periodic seam turned by 2e-5 radians [solved]: not periodic"
+ },
+ {
+  "id": "p5",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "angle tolerance 1e-10",
+  "first": "FAILED: Is Periodic seam turned by 2e-9 radians [solved]: periodic"
+ },
+ {
+  "id": "p6",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "cross of the start tangent with itself",
+  "first": "FAILED: Is Periodic 20-gon [solved]: not periodic"
+ },
+ {
+  "id": "p7",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "end tangent read at the start",
+  "first": "FAILED: Is Periodic rectangle [solved]: not periodic"
+ },
+ {
+  "id": "p8",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "start tangent read at the end",
+  "first": "FAILED: Is Periodic rectangle [solved]: not periodic"
+ },
+ {
+  "id": "p9",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "result negated",
+  "first": "FAILED: Is Periodic circle [solved]: periodic"
+ },
+ {
+  "id": "p10",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "missing-curve test negated",
+  "first": "FAILED: Is Periodic circle [solved]: periodic"
+ },
+ {
+  "id": "p11",
+  "row": "D8-GH-CURVE-0019",
+  "result": "killed",
+  "desc": "angle tolerance 1e-4",
+  "first": "FAILED: Is Periodic seam turned by 2e-5 radians [solved]: not periodic"
+ }
+]

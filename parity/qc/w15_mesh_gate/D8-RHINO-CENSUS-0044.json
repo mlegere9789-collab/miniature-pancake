@@ -1,0 +1,519 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+ ],
+ "control": null,
+ "lines": [
+  "tessellation_refine.cpp:153-155,423-431,433-433,725-725"
+ ],
+ "files": [
+  "dino8-kernel/src/tessellation_refine.cpp"
+ ],
+ "commit": "799a0d5500b51fa050987d23c206869d402eb618",
+ "seed": "1",
+ "executed_line_count": 11,
+ "candidate_mutants": 37,
+ "baseline": {
+  "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours": {
+   "seconds": 0.19,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 12,
+ "survived": 2,
+ "compile_failed": 1,
+ "timeout_killed": 3,
+ "crash_killed": 0,
+ "kill_rate": 0.8571,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 426,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "          if (!nn.normal_valid) continue;",
+   "mutated": "          if (!nn.normal_valid) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 427,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "          const double d = std::min(1.0, std::max(-1.0, Dot(n, V3{nn.n.x, nn.n.y, nn.n.z})));",
+   "mutated": "          const double d = std::min(1.0, std::max(-2.0, Dot(n, V3{nn.n.x, nn.n.y, nn.n.z})));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 153,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "original": "  if (!(o.angle_tolerance >= 0.0) || o.angle_tolerance > ON_PI) {",
+   "mutated": "  if (!(o.angle_tolerance >= 0.0) && o.angle_tolerance > ON_PI) {",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a setting of -0.1, 3.2 or NaN is refused; 0 and pi are accepted",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 153,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "original": "  if (!(o.angle_tolerance >= 0.0) || o.angle_tolerance > ON_PI) {",
+   "mutated": "  if ((o.angle_tolerance >= 0.0) || o.angle_tolerance > ON_PI) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: angle_tolerance must be in [0, pi])",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 423,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "      if (o_.angle_tolerance > 0.0) {",
+   "mutated": "      if (o_.angle_tolerance < 0.0) {",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 423,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "      if (o_.angle_tolerance > 0.0) {",
+   "mutated": "      if (!(o_.angle_tolerance > 0.0)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 426,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "          if (!nn.normal_valid) continue;",
+   "mutated": "          if (nn.normal_valid) continue;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 427,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "          const double d = std::min(1.0, std::max(-1.0, Dot(n, V3{nn.n.x, nn.n.y, nn.n.z})));",
+   "mutated": "          const double d = std::min(1.0, std::max(1.0, Dot(n, V3{nn.n.x, nn.n.y, nn.n.z})));",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 428,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "          t.ang = std::max(t.ang, std::acos(d));",
+   "mutated": "          ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 430,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "        sev = std::max(sev, t.ang / (0.5 * o_.angle_tolerance));",
+   "mutated": "        sev = std::max(sev, t.ang * (0.5 * o_.angle_tolerance));",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 430,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "        sev = std::max(sev, t.ang / (0.5 * o_.angle_tolerance));",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 433,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "original": "    t.severity = sev;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 725,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const",
+   "original": "      if (t.severity > 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "mutated": "      if (t.severity < 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 725,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const",
+   "original": "      if (t.severity > 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "mutated": "      if (!(t.severity > 1.0 && t.level < o_.max_levels)) queue.push({t.severity, id});",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 154,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    throw std::invalid_argument(std::string(who) - \"angle_tolerance must be in [0, pi]\");",
+   "message": "../src/dino8-kernel/src/tessellation_refine.cpp:154:50: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [35]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)": {
+   "killed": 8,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/tessellation_refine.cpp :: dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 82.5,
+  "per_mutant_wall": 5.5,
+  "per_mutant_worker_mean": 5.5,
+  "build_mean": 1.4,
+  "test_mean": 4.3,
+  "baseline_tests": 0.2,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 153,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!(o.angle_tolerance >= 0.0) || o.angle_tolerance > ON_PI) {",
+   "mutated": "  if (!(o.angle_tolerance >= 0.0) && o.angle_tolerance > ON_PI) {",
+   "build_seconds": 1.37,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a setting of -0.1, 3.2 or NaN is refused; 0 and pi are accepted",
+   "test_seconds": 0.2,
+   "seconds": 1.6
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 153,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(o.angle_tolerance >= 0.0) || o.angle_tolerance > ON_PI) {",
+   "mutated": "  if ((o.angle_tolerance >= 0.0) || o.angle_tolerance > ON_PI) {",
+   "build_seconds": 1.53,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours threw an uncaught exception instead of completing (dino8::kernel::TessellateSurfaceRegionAdaptive: angle_tolerance must be in [0, pi])",
+   "test_seconds": 0.01,
+   "seconds": 1.55
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 154,
+   "function": "dino8::kernel::(anonymous namespace)::ValidateOptions(dino8::kernel::RegionRefineOptions const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    throw std::invalid_argument(std::string(who) + \"angle_tolerance must be in [0, pi]\");",
+   "mutated": "    throw std::invalid_argument(std::string(who) - \"angle_tolerance must be in [0, pi]\");",
+   "build_seconds": 1.95,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/tessellation_refine.cpp:154:50: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [35]\u2019)",
+   "seconds": 1.97
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 423,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      if (o_.angle_tolerance > 0.0) {",
+   "mutated": "      if (o_.angle_tolerance < 0.0) {",
+   "build_seconds": 1.75,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "test_seconds": 0.02,
+   "seconds": 1.8
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 423,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (o_.angle_tolerance > 0.0) {",
+   "mutated": "      if (!(o_.angle_tolerance > 0.0)) {",
+   "build_seconds": 1.72,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.06,
+   "seconds": 21.8
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 426,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "          if (!nn.normal_valid) continue;",
+   "mutated": "          if (nn.normal_valid) continue;",
+   "build_seconds": 1.18,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "test_seconds": 0.01,
+   "seconds": 1.21
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 426,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "          if (!nn.normal_valid) continue;",
+   "mutated": "          if (!nn.normal_valid) break;",
+   "build_seconds": 1.18,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.14,
+   "seconds": 1.33
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 427,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "          const double d = std::min(1.0, std::max(-1.0, Dot(n, V3{nn.n.x, nn.n.y, nn.n.z})));",
+   "mutated": "          const double d = std::min(1.0, std::max(1.0, Dot(n, V3{nn.n.x, nn.n.y, nn.n.z})));",
+   "build_seconds": 1.24,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "test_seconds": 0.02,
+   "seconds": 1.28
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 427,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "          const double d = std::min(1.0, std::max(-1.0, Dot(n, V3{nn.n.x, nn.n.y, nn.n.z})));",
+   "mutated": "          const double d = std::min(1.0, std::max(-2.0, Dot(n, V3{nn.n.x, nn.n.y, nn.n.z})));",
+   "build_seconds": 1.37,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.14,
+   "seconds": 1.54
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 428,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "          t.ang = std::max(t.ang, std::acos(d));",
+   "mutated": "          ;",
+   "build_seconds": 1.39,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "test_seconds": 0.01,
+   "seconds": 1.42
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 430,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "        sev = std::max(sev, t.ang / (0.5 * o_.angle_tolerance));",
+   "mutated": "        sev = std::max(sev, t.ang * (0.5 * o_.angle_tolerance));",
+   "build_seconds": 1.46,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "test_seconds": 0.01,
+   "seconds": 1.47
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 430,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        sev = std::max(sev, t.ang / (0.5 * o_.angle_tolerance));",
+   "mutated": "        ;",
+   "build_seconds": 1.25,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "test_seconds": 0.01,
+   "seconds": 1.28
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 433,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Evaluate(dino8::kernel::(anonymous namespace)::Tri&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    t.severity = sev;",
+   "mutated": "    ;",
+   "build_seconds": 1.33,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sphere, limit 0.60 rad: the largest turn between neighbours is 0.9921 rad",
+   "test_seconds": 0.01,
+   "seconds": 1.36
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 725,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      if (t.severity > 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "mutated": "      if (t.severity < 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "build_seconds": 1.55,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.07,
+   "seconds": 21.63
+  },
+  {
+   "file": "dino8-kernel/src/tessellation_refine.cpp",
+   "line": 725,
+   "function": "dino8::kernel::(anonymous namespace)::Refiner::Run(dino8::kernel::RegionRefineReport*)::{lambda()#1}::operator()() const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (t.severity > 1.0 && t.level < o_.max_levels) queue.push({t.severity, id});",
+   "mutated": "      if (!(t.severity > 1.0 && t.level < o_.max_levels)) queue.push({t.severity, id});",
+   "build_seconds": 1.17,
+   "killed_by": "extra::Sq17MeshMaxAngleBoundsTheTurnBetweenNeighbours",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.05,
+   "seconds": 21.24
+  }
+ ]
+}

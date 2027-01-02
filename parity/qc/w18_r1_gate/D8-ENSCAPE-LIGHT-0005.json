@@ -1,0 +1,314 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+  "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 23,
+ "baseline": {
+  "extra::Sq8OutscapeSpotConeInnerFullOuterDark": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeSpotConeInnerFullOuterDark"
+   ]
+  },
+  "extra::Sq18R1SpotConeHasNoStepAtEitherEdge": {
+   "seconds": 0.0,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  if (theta > outerAngle) return 0.0;",
+   "mutated": "  if (!(theta > outerAngle)) return 0.0;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: full strength at the axis, inside the inner angle and exactly at it",
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  if (theta > outerAngle) return 0.0;",
+   "mutated": "  if (theta >= outerAngle) return 0.0;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: equal inner and outer angles make a hard cone that includes its edge",
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  if (theta <= innerAngle) return 1.0;",
+   "mutated": "  if (theta < innerAngle) return 1.0;",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: equal inner and outer angles make a hard cone that includes its edge",
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  if (theta <= innerAngle) return 1.0;",
+   "mutated": "  if (theta <= innerAngle) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: full strength at the axis, inside the inner angle and exactly at it",
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+   "mutated": "  const double t = (outerAngle - theta) / (outerAngle + innerAngle);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)",
+   "killed_by": "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+   "mutated": "  const double t = (outerAngle - theta) * (outerAngle - innerAngle);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)",
+   "killed_by": "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  return t * t * (3.0 - 2.0 * t);",
+   "mutated": "  return t * t / (3.0 - 2.0 * t);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)",
+   "killed_by": "extra::Sq18R1SpotConeHasNoStepAtEitherEdge"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  return t * t * (3.0 - 2.0 * t);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: between the angles the strength is partial",
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::SpotConeFalloff(double, double, double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 152.6,
+  "per_mutant_wall": 19.1,
+  "per_mutant_worker_mean": 19.1,
+  "build_mean": 19.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (theta > outerAngle) return 0.0;",
+   "mutated": "  if (!(theta > outerAngle)) return 0.0;",
+   "build_seconds": 10.54,
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: full strength at the axis, inside the inner angle and exactly at it",
+   "test_seconds": 0.01,
+   "seconds": 10.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (theta > outerAngle) return 0.0;",
+   "mutated": "  if (theta >= outerAngle) return 0.0;",
+   "build_seconds": 10.12,
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: equal inner and outer angles make a hard cone that includes its edge",
+   "test_seconds": 0.01,
+   "seconds": 10.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "  if (theta <= innerAngle) return 1.0;",
+   "mutated": "  if (theta < innerAngle) return 1.0;",
+   "build_seconds": 44.71,
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: equal inner and outer angles make a hard cone that includes its edge",
+   "test_seconds": 0.01,
+   "seconds": 44.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (theta <= innerAngle) return 1.0;",
+   "mutated": "  if (theta <= innerAngle) return {};",
+   "build_seconds": 10.37,
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: full strength at the axis, inside the inner angle and exactly at it",
+   "test_seconds": 0.01,
+   "seconds": 10.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+   "mutated": "  const double t = (outerAngle - theta) / (outerAngle + innerAngle);",
+   "build_seconds": 10.29,
+   "killed_by": "extra::Sq18R1SpotConeHasNoStepAtEitherEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)",
+   "test_seconds": 0.01,
+   "seconds": 10.32
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+   "mutated": "  const double t = (outerAngle - theta) * (outerAngle - innerAngle);",
+   "build_seconds": 10.47,
+   "killed_by": "extra::Sq18R1SpotConeHasNoStepAtEitherEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)",
+   "test_seconds": 0.03,
+   "seconds": 10.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return t * t * (3.0 - 2.0 * t);",
+   "mutated": "  return t * t / (3.0 - 2.0 * t);",
+   "build_seconds": 45.25,
+   "killed_by": "extra::Sq18R1SpotConeHasNoStepAtEitherEdge",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: no step just past the inner edge (value within 1e-12 of full strength)",
+   "test_seconds": 0.03,
+   "seconds": 45.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return t * t * (3.0 - 2.0 * t);",
+   "mutated": "  return {};",
+   "build_seconds": 10.55,
+   "killed_by": "extra::Sq8OutscapeSpotConeInnerFullOuterDark",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot cone: between the angles the strength is partial",
+   "test_seconds": 0.01,
+   "seconds": 10.57
+  }
+ ]
+}

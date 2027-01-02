@@ -1,0 +1,15 @@
+KILLED usd-header-anywhere | FAILED: refusals: header glued to text is refused (r5)
+KILLED usd-header-no-space-check | FAILED: refusals: header glued to text is refused (r5)
+KILLED usd-bom-not-skipped | FAILED: usda: a UTF-8 byte order mark before '#usda 1.0' is accepted (r1)
+KILLED usd-comments-kept | FAILED: usda: the cube file (metadata block, nesting, CRLF, tabs, comments, multi-line arrays, trailing commas
+KILLED usd-strings-kept | FAILED: usda: the cube file (metadata block, nesting, CRLF, tabs, comments, multi-line arrays, trailing commas
+KILLED usd-namespace-colon | FAILED: usda: the cube file (metadata block, nesting, CRLF, tabs, comments, multi-line arrays, trailing commas
+SURVIVED usd-no-trailing-boundary | 
+KILLED usd-no-leading-boundary | FAILED: usda: the cube file (metadata block, nesting, CRLF, tabs, comments, multi-line arrays, trailing commas
+KILLED usd-write-precision-6 | FAILED: usda: every written coordinate reads back as exactly the float of the input, including 1234.5678 and 9
+SKIP usd-quad-as-3 old text occurs 2 times
+SURVIVED usd-require-equals | 
+SKIP usd-allow-index-eq-count old text occurs 2 times
+SKIP usd-allow-negative-index old text occurs 2 times
+KILLED usd-allow-count-2 | FAILED: refusals: a count of 2 is refused (r5)
+summary 9 killed of 14

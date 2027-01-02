@@ -1,0 +1,93 @@
+{
+ "note": "Survivors of the three mutgate2 runs at the branch tip (seed 23). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "filter": {
+   "tried": 95,
+   "killed": 88,
+   "survived": 7,
+   "compile_failed": 0,
+   "kill_rate": 0.9263,
+   "seed": "23"
+  },
+  "phase": {
+   "tried": 67,
+   "killed": 65,
+   "survived": 2,
+   "compile_failed": 0,
+   "kill_rate": 0.9701,
+   "seed": "23"
+  },
+  "dim": {
+   "tried": 200,
+   "killed": 191,
+   "survived": 3,
+   "compile_failed": 6,
+   "kill_rate": 0.9845,
+   "seed": "23"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+   "line": 1157,
+   "original": "  auto idx = [&](const std::string& n) { for (size_t i = 0; i < order.size(); ++i) if (order[i] == n) return (int)i; return -1; };",
+   "mutated": "  auto idx = [&](const std::string& n) { for (size_t i = 0; i <= order.size(); ++i) if (order[i] == n) return (int)i; return -1; };",
+   "status": "killed (asan)",
+   "asan": "==2812==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50c0000000c8 at pc 0x55992fae91a6 bp 0x7fff02716e10 sp 0x7fff02716e00",
+   "group": "phase",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "bim8_dimtext.h",
+   "line": 66,
+   "mutants": 1,
+   "reason": "q < 0 to q <= 0: q is 0 only for a value of 0 (or one so small that v / m underflows to 0); the mutant then takes -floor(0.5) * m = -0.0 instead of +0.0, and the decimal text of -0.0 is written without a sign by Number (the never -0.00 rule), so the text is identical"
+  },
+  {
+   "file": "bim8_dimtext.h",
+   "line": 136,
+   "mutants": 1,
+   "reason": "return std::string() to return {}: both are the empty std::string"
+  },
+  {
+   "file": "bimdoc_calc.h",
+   "line": 248,
+   "mutants": 1,
+   "reason": "FormatNumber(x, -1) to FormatNumber(x, -2): the argument is read only by the test decimals < 0, which holds for both"
+  },
+  {
+   "file": "bimdoc_calc.h",
+   "line": 256,
+   "mutants": 2,
+   "reason": "cmp = -1/1 to -2/2 (two mutants): cmp is read only through cmp > 0, cmp >= 0, cmp < 0 and cmp <= 0, which depend on its sign alone"
+  },
+  {
+   "file": "bimdoc_calc.h",
+   "line": 257,
+   "mutants": 2,
+   "reason": "cmp = -1/1 to -2/2 (two mutants): cmp is read only through cmp > 0, cmp >= 0, cmp < 0 and cmp <= 0, which depend on its sign alone"
+  },
+  {
+   "file": "bimdoc_calc.h",
+   "line": 1158,
+   "mutants": 1,
+   "reason": "-2 to -3 as the demolition index of an element that is never demolished: d is compared only with -1 (unknown phase), with d >= 0 and with v >= 0, so any negative value other than -1 behaves the same"
+  }
+ ],
+ "outside_claim": [
+  {
+   "file": "bim8_dimtext.h",
+   "line": 108,
+   "mutants": 1,
+   "reason": "zin & 8 to zin & -8: the two agree for every zero-suppression value 0 to 15, which StyleValid enforces (the rows claim valid styles); they differ only for an unvalidated value of 16 or more, whose meaning no row claims"
+  },
+  {
+   "file": "bimdoc_calc.h",
+   "line": 56,
+   "mutants": 2,
+   "reason": "FormatNumber is claimed only for a negative decimals argument (the shortest ten-digit form that the filter operators use, always called with -1); the two mutants move the sign boundary of decimals (< 0 to <= 0 and 0 to 1), which differ only for decimals = 0, the fixed-decimals path that no row claims"
+  }
+ ]
+}

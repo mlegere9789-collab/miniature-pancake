@@ -1,0 +1,154 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19GripcolorUnselectedGripColour"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h"
+ ],
+ "commit": "a3efe3079db7884ed35a0478047ba9ee6bef82fc",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 3,
+ "baseline": {
+  "extra::Sq19GripcolorUnselectedGripColour": {
+   "seconds": 0.02,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19GripcolorUnselectedGripColour"
+   ]
+  }
+ },
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq19::GripColorIndex(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "  if (selected) return static_cast<int>(s.Num(\"GRIPHOT\"));",
+   "mutated": "  if (selected) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: unselected 150, selected 12 at the start",
+   "killed_by": "extra::Sq19GripcolorUnselectedGripColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq19::GripColorIndex(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "  if (selected) return static_cast<int>(s.Num(\"GRIPHOT\"));",
+   "mutated": "  if (!(selected)) return static_cast<int>(s.Num(\"GRIPHOT\"));",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: unselected 150, selected 12 at the start",
+   "killed_by": "extra::Sq19GripcolorUnselectedGripColour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq19::GripColorIndex(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "original": "  return static_cast<int>(s.Num(\"GRIPCOLOR\"));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: unselected 150, selected 12 at the start",
+   "killed_by": "extra::Sq19GripcolorUnselectedGripColour"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h :: dino8::kernel::cad2d::sq19::GripColorIndex(dino8::kernel::cad2d::sv::Store const&, bool)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 19.5,
+  "per_mutant_wall": 6.5,
+  "per_mutant_worker_mean": 6.5,
+  "build_mean": 6.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq19::GripColorIndex(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (selected) return static_cast<int>(s.Num(\"GRIPHOT\"));",
+   "mutated": "  if (selected) return {};",
+   "build_seconds": 6.49,
+   "killed_by": "extra::Sq19GripcolorUnselectedGripColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: unselected 150, selected 12 at the start",
+   "test_seconds": 0.01,
+   "seconds": 6.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 39,
+   "function": "dino8::kernel::cad2d::sq19::GripColorIndex(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (selected) return static_cast<int>(s.Num(\"GRIPHOT\"));",
+   "mutated": "  if (!(selected)) return static_cast<int>(s.Num(\"GRIPHOT\"));",
+   "build_seconds": 6.71,
+   "killed_by": "extra::Sq19GripcolorUnselectedGripColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: unselected 150, selected 12 at the start",
+   "test_seconds": 0.02,
+   "seconds": 6.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::sq19::GripColorIndex(dino8::kernel::cad2d::sv::Store const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return static_cast<int>(s.Num(\"GRIPCOLOR\"));",
+   "mutated": "  return {};",
+   "build_seconds": 6.23,
+   "killed_by": "extra::Sq19GripcolorUnselectedGripColour",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: unselected 150, selected 12 at the start",
+   "test_seconds": 0.01,
+   "seconds": 6.27
+  }
+ ]
+}

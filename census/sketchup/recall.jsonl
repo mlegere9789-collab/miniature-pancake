@@ -1,0 +1,1227 @@
+{"name": "New", "category": "SketchUp > File menu", "kind": "command", "note": "start an empty model from the default template"}
+{"name": "Open...", "category": "SketchUp > File menu", "kind": "command", "note": "load a model file from disk"}
+{"name": "Open Recent", "category": "SketchUp > File menu", "kind": "command", "note": "reopen a recently used model from a list"}
+{"name": "Close", "category": "SketchUp > File menu", "kind": "command", "note": "close the current document window"}
+{"name": "Save", "category": "SketchUp > File menu", "kind": "command", "note": "write the model to its current file"}
+{"name": "Save As...", "category": "SketchUp > File menu", "kind": "command", "note": "write the model under a new name or version"}
+{"name": "Save A Copy As...", "category": "SketchUp > File menu", "kind": "command", "note": "write a copy without switching to it"}
+{"name": "Save As Template...", "category": "SketchUp > File menu", "kind": "command", "note": "store the model as a starting template"}
+{"name": "Revert", "category": "SketchUp > File menu", "kind": "command", "note": "discard changes and reload the last saved file"}
+{"name": "Send to LayOut...", "category": "SketchUp > File menu", "kind": "command", "note": "open the model in a new or existing LayOut sheet"}
+{"name": "Import...", "category": "SketchUp > File menu", "kind": "command", "note": "bring external geometry, images or CAD into the model"}
+{"name": "Export 3D Model...", "category": "SketchUp > File menu", "kind": "command", "note": "write the model to a neutral 3D file format"}
+{"name": "Export 2D Graphic...", "category": "SketchUp > File menu", "kind": "command", "note": "render the current view to an image or vector file"}
+{"name": "Export Section Slice...", "category": "SketchUp > File menu", "kind": "command", "note": "write the section cut outline as 2D CAD data"}
+{"name": "Export Animation...", "category": "SketchUp > File menu", "kind": "command", "note": "render scenes to video or image sequence"}
+{"name": "Print Setup...", "category": "SketchUp > File menu", "kind": "command", "note": "choose printer, paper and orientation"}
+{"name": "Print Preview...", "category": "SketchUp > File menu", "kind": "command", "note": "show the page layout before printing"}
+{"name": "Print...", "category": "SketchUp > File menu", "kind": "command", "note": "send the current view to a printer"}
+{"name": "Generate Report...", "category": "SketchUp > File menu", "kind": "command", "note": "build a data report of components and attributes"}
+{"name": "Exit", "category": "SketchUp > File menu", "kind": "command", "note": "quit the application"}
+{"name": "Get Models...", "category": "SketchUp > File menu", "kind": "command", "note": "search and download from the model library"}
+{"name": "Share Model...", "category": "SketchUp > File menu", "kind": "command", "note": "upload the model to the online library or share link"}
+{"name": "Share Component...", "category": "SketchUp > File menu", "kind": "command", "note": "upload a selected component to the online library"}
+{"name": "Add Location...", "category": "SketchUp > File menu", "kind": "command", "note": "pick a map area and import imagery and terrain"}
+{"name": "Clear Location", "category": "SketchUp > File menu", "kind": "command", "note": "remove the geographic placement of the model"}
+{"name": "Toggle Terrain", "category": "SketchUp > File menu", "kind": "command", "note": "show or hide the imported terrain surface"}
+{"name": "Open from Trimble Connect", "category": "SketchUp > File menu", "kind": "command", "note": "open a cloud-stored model (menu label uncertain)"}
+{"name": "Save to Trimble Connect", "category": "SketchUp > File menu", "kind": "command", "note": "store the model in cloud project storage (menu label uncertain)"}
+{"name": "Undo", "category": "SketchUp > Edit menu", "kind": "command", "note": "reverse the last operation"}
+{"name": "Redo", "category": "SketchUp > Edit menu", "kind": "command", "note": "reapply an undone operation"}
+{"name": "Cut", "category": "SketchUp > Edit menu", "kind": "command", "note": "move the selection to the clipboard"}
+{"name": "Copy", "category": "SketchUp > Edit menu", "kind": "command", "note": "copy the selection to the clipboard"}
+{"name": "Paste", "category": "SketchUp > Edit menu", "kind": "command", "note": "place the clipboard contents at the cursor"}
+{"name": "Paste In Place", "category": "SketchUp > Edit menu", "kind": "command", "note": "paste at the same coordinates as the original"}
+{"name": "Delete", "category": "SketchUp > Edit menu", "kind": "command", "note": "remove the selected entities"}
+{"name": "Delete Guides", "category": "SketchUp > Edit menu", "kind": "command", "note": "remove all guide lines and points"}
+{"name": "Select All", "category": "SketchUp > Edit menu", "kind": "command", "note": "select every visible entity in context"}
+{"name": "Select None", "category": "SketchUp > Edit menu", "kind": "command", "note": "clear the selection"}
+{"name": "Invert Selection", "category": "SketchUp > Edit menu", "kind": "command", "note": "select what is not selected and vice versa"}
+{"name": "Hide", "category": "SketchUp > Edit menu", "kind": "command", "note": "make the selection invisible"}
+{"name": "Unhide Selected", "category": "SketchUp > Edit menu", "kind": "command", "note": "reveal hidden items that are selected"}
+{"name": "Unhide Last", "category": "SketchUp > Edit menu", "kind": "command", "note": "reveal the most recently hidden items"}
+{"name": "Unhide All", "category": "SketchUp > Edit menu", "kind": "command", "note": "reveal every hidden item in context"}
+{"name": "Lock", "category": "SketchUp > Edit menu", "kind": "command", "note": "protect the selected group or component from editing"}
+{"name": "Unlock Selected", "category": "SketchUp > Edit menu", "kind": "command", "note": "release the lock on selected items"}
+{"name": "Unlock All", "category": "SketchUp > Edit menu", "kind": "command", "note": "release every lock in context"}
+{"name": "Make Component...", "category": "SketchUp > Edit menu", "kind": "command", "note": "wrap the selection as a reusable definition"}
+{"name": "Make Group", "category": "SketchUp > Edit menu", "kind": "command", "note": "wrap the selection as a single group"}
+{"name": "Close Group/Component", "category": "SketchUp > Edit menu", "kind": "command", "note": "leave the group or component edit context"}
+{"name": "Intersect Faces With Model", "category": "SketchUp > Edit menu", "kind": "command", "note": "cut geometry where the selection crosses the model"}
+{"name": "Intersect Faces With Selection", "category": "SketchUp > Edit menu", "kind": "command", "note": "cut intersections only within the selection"}
+{"name": "Intersect Faces With Context", "category": "SketchUp > Edit menu", "kind": "command", "note": "cut intersections only inside the current context"}
+{"name": "Item submenu", "category": "SketchUp > Edit menu", "kind": "command", "note": "group of per-item actions for a selected group or component"}
+{"name": "Toolbars...", "category": "SketchUp > View menu", "kind": "command", "note": "choose which toolbars are visible"}
+{"name": "Scene Tabs", "category": "SketchUp > View menu", "kind": "command", "note": "show or hide the scene tab strip"}
+{"name": "Hidden Geometry", "category": "SketchUp > View menu", "kind": "command", "note": "display hidden and soft edges as dotted lines"}
+{"name": "Hidden Objects", "category": "SketchUp > View menu", "kind": "command", "note": "display hidden groups and components in mesh"}
+{"name": "Section Planes", "category": "SketchUp > View menu", "kind": "command", "note": "toggle display of section plane objects"}
+{"name": "Section Cuts", "category": "SketchUp > View menu", "kind": "command", "note": "toggle whether section planes cut the model"}
+{"name": "Section Fill", "category": "SketchUp > View menu", "kind": "command", "note": "toggle solid colouring of section cut faces"}
+{"name": "Axes", "category": "SketchUp > View menu", "kind": "command", "note": "toggle display of the drawing axes"}
+{"name": "Guides", "category": "SketchUp > View menu", "kind": "command", "note": "toggle display of guide lines and points"}
+{"name": "Shadows", "category": "SketchUp > View menu", "kind": "command", "note": "toggle shadow display"}
+{"name": "Fog", "category": "SketchUp > View menu", "kind": "command", "note": "toggle fog display"}
+{"name": "Edge Style", "category": "SketchUp > View menu", "kind": "command", "note": "submenu for edge display options"}
+{"name": "Face Style", "category": "SketchUp > View menu", "kind": "command", "note": "submenu for face display modes"}
+{"name": "Component Edit", "category": "SketchUp > View menu", "kind": "command", "note": "submenu controlling visibility while editing contexts"}
+{"name": "Animation", "category": "SketchUp > View menu", "kind": "command", "note": "submenu for scene management and playback"}
+{"name": "Display Edges", "category": "SketchUp > View menu", "kind": "command", "note": "toggle drawing of edge lines"}
+{"name": "Display Back Edges", "category": "SketchUp > View menu", "kind": "command", "note": "show edges hidden behind faces as dashed lines"}
+{"name": "Profiles", "category": "SketchUp > View menu", "kind": "command", "note": "toggle thick silhouette lines"}
+{"name": "Depth Cue", "category": "SketchUp > View menu", "kind": "command", "note": "toggle line weight by distance"}
+{"name": "Extension", "category": "SketchUp > View menu", "kind": "command", "note": "toggle overshooting line ends"}
+{"name": "X-Ray", "category": "SketchUp > View menu", "kind": "command", "note": "show faces transparent"}
+{"name": "Back Edges", "category": "SketchUp > View menu", "kind": "command", "note": "show hidden edges through faces"}
+{"name": "Wireframe", "category": "SketchUp > View menu", "kind": "command", "note": "show only edges"}
+{"name": "Hidden Line", "category": "SketchUp > View menu", "kind": "command", "note": "show faces in background colour with edges"}
+{"name": "Shaded", "category": "SketchUp > View menu", "kind": "command", "note": "show faces in flat material colour"}
+{"name": "Shaded With Textures", "category": "SketchUp > View menu", "kind": "command", "note": "show faces with their texture images"}
+{"name": "Monochrome", "category": "SketchUp > View menu", "kind": "command", "note": "show faces in front and back colours only"}
+{"name": "Hide Rest Of Model", "category": "SketchUp > View menu", "kind": "command", "note": "dim or hide everything outside the edit context"}
+{"name": "Hide Similar Components", "category": "SketchUp > View menu", "kind": "command", "note": "dim or hide other instances of the edited definition"}
+{"name": "Add Scene", "category": "SketchUp > View menu", "kind": "command", "note": "save the current view as a scene"}
+{"name": "Update Scene", "category": "SketchUp > View menu", "kind": "command", "note": "overwrite a scene with the current view"}
+{"name": "Delete Scene", "category": "SketchUp > View menu", "kind": "command", "note": "remove the current scene"}
+{"name": "Previous Scene", "category": "SketchUp > View menu", "kind": "command", "note": "step to the preceding scene"}
+{"name": "Next Scene", "category": "SketchUp > View menu", "kind": "command", "note": "step to the following scene"}
+{"name": "Play", "category": "SketchUp > View menu", "kind": "command", "note": "run the scene animation"}
+{"name": "Settings...", "category": "SketchUp > View menu", "kind": "command", "note": "open animation transition and delay settings"}
+{"name": "Previous", "category": "SketchUp > Camera menu", "kind": "command", "note": "return to the prior camera view"}
+{"name": "Next", "category": "SketchUp > Camera menu", "kind": "command", "note": "go forward to the later camera view"}
+{"name": "Standard Views", "category": "SketchUp > Camera menu", "kind": "command", "note": "submenu of preset orthographic camera angles"}
+{"name": "Top", "category": "SketchUp > Camera menu", "kind": "command", "note": "look straight down"}
+{"name": "Bottom", "category": "SketchUp > Camera menu", "kind": "command", "note": "look straight up"}
+{"name": "Front", "category": "SketchUp > Camera menu", "kind": "command", "note": "look along the green axis from the front"}
+{"name": "Back", "category": "SketchUp > Camera menu", "kind": "command", "note": "look from the rear"}
+{"name": "Left", "category": "SketchUp > Camera menu", "kind": "command", "note": "look from the left side"}
+{"name": "Right", "category": "SketchUp > Camera menu", "kind": "command", "note": "look from the right side"}
+{"name": "Iso", "category": "SketchUp > Camera menu", "kind": "command", "note": "isometric parallel view"}
+{"name": "Parallel Projection", "category": "SketchUp > Camera menu", "kind": "command", "note": "switch to an orthographic camera"}
+{"name": "Perspective", "category": "SketchUp > Camera menu", "kind": "command", "note": "switch to a perspective camera"}
+{"name": "Two-Point Perspective", "category": "SketchUp > Camera menu", "kind": "command", "note": "perspective with vertical lines kept vertical"}
+{"name": "Match New Photo", "category": "SketchUp > Camera menu", "kind": "command", "note": "begin a photo-matching session"}
+{"name": "Edit Matched Photo", "category": "SketchUp > Camera menu", "kind": "command", "note": "edit the camera of a photo scene"}
+{"name": "Field of View", "category": "SketchUp > Camera menu", "kind": "command", "note": "set the lens angle by typed value"}
+{"name": "Image Overlay", "category": "SketchUp > Camera menu", "kind": "command", "note": "toggle display of a matched photo overlay"}
+{"name": "Arcs", "category": "SketchUp > Draw menu", "kind": "command", "note": "submenu of arc and pie tools"}
+{"name": "Shapes", "category": "SketchUp > Draw menu", "kind": "command", "note": "submenu of rectangle, circle and polygon tools"}
+{"name": "Sandbox", "category": "SketchUp > Draw menu", "kind": "command", "note": "submenu of terrain creation tools"}
+{"name": "Solid Tools", "category": "SketchUp > Tools menu", "kind": "command", "note": "submenu of boolean tools"}
+{"name": "Sandbox Tools", "category": "SketchUp > Tools menu", "kind": "command", "note": "submenu of terrain editing tools"}
+{"name": "Advanced Camera Tools", "category": "SketchUp > Tools menu", "kind": "command", "note": "submenu of extra camera tools (uncertain)"}
+{"name": "Model Info", "category": "SketchUp > Window menu", "kind": "command", "note": "open the model settings dialog"}
+{"name": "Preferences", "category": "SketchUp > Window menu", "kind": "command", "note": "open application preferences"}
+{"name": "Ruby Console", "category": "SketchUp > Window menu", "kind": "command", "note": "open the scripting console"}
+{"name": "Component Options", "category": "SketchUp > Window menu", "kind": "command", "note": "open options of a selected dynamic component"}
+{"name": "Component Attributes", "category": "SketchUp > Window menu", "kind": "command", "note": "open the attribute editor of a dynamic component"}
+{"name": "Photo Textures", "category": "SketchUp > Window menu", "kind": "command", "note": "legacy dialog for importing a street-level photo texture"}
+{"name": "Hide Dialogs", "category": "SketchUp > Window menu", "kind": "command", "note": "hide or show all floating dialogs"}
+{"name": "Manage Trays", "category": "SketchUp > Window menu", "kind": "command", "note": "create, rename and delete tray groups"}
+{"name": "New Tray", "category": "SketchUp > Window menu", "kind": "command", "note": "create a tray group"}
+{"name": "Default Tray", "category": "SketchUp > Window menu", "kind": "command", "note": "submenu listing the tray panels"}
+{"name": "Extension Warehouse", "category": "SketchUp > Window menu", "kind": "command", "note": "open the extension store dialog"}
+{"name": "3D Warehouse", "category": "SketchUp > Window menu", "kind": "command", "note": "open the model library dialog"}
+{"name": "Analysis Hub", "category": "SketchUp > Window menu", "kind": "command", "note": "open the analysis workspace (menu placement uncertain)"}
+{"name": "Extension Manager", "category": "SketchUp > Extensions menu", "kind": "command", "note": "enable, disable and install extensions"}
+{"name": "Developer", "category": "SketchUp > Extensions menu", "kind": "command", "note": "submenu of extension-development helpers (uncertain)"}
+{"name": "Dynamic Components", "category": "SketchUp > Extensions menu", "kind": "command", "note": "submenu of dynamic component commands"}
+{"name": "Welcome to SketchUp", "category": "SketchUp > Help menu", "kind": "command", "note": "reopen the start window"}
+{"name": "Help Center", "category": "SketchUp > Help menu", "kind": "command", "note": "open online documentation"}
+{"name": "Contact Us", "category": "SketchUp > Help menu", "kind": "command", "note": "open the support contact page"}
+{"name": "Check for Update", "category": "SketchUp > Help menu", "kind": "command", "note": "look for a newer release"}
+{"name": "License", "category": "SketchUp > Help menu", "kind": "command", "note": "view or change the licence and sign-in"}
+{"name": "About SketchUp", "category": "SketchUp > Help menu", "kind": "command", "note": "show version and build info"}
+{"name": "Instructor", "category": "SketchUp > Help menu", "kind": "command", "note": "toggle the on-screen tool guidance panel"}
+{"name": "Services", "category": "SketchUp > Mac application menu", "kind": "command", "note": "macOS system services submenu"}
+{"name": "Hide SketchUp", "category": "SketchUp > Mac application menu", "kind": "command", "note": "macOS hide application command"}
+{"name": "Quit SketchUp", "category": "SketchUp > Mac application menu", "kind": "command", "note": "macOS quit command"}
+{"name": "About SketchUp (Mac)", "category": "SketchUp > Mac application menu", "kind": "command", "note": "macOS version dialog"}
+{"name": "Preferences (Mac)", "category": "SketchUp > Mac application menu", "kind": "command", "note": "macOS location of the preferences dialog"}
+{"name": "Welcome to SketchUp window", "category": "SketchUp > Welcome window", "kind": "editor", "note": "startup screen with templates, recent files and licence"}
+{"name": "Always show on startup", "category": "SketchUp > Welcome window", "kind": "setting", "note": "toggle the start window at launch"}
+{"name": "Learn tab", "category": "SketchUp > Welcome window", "kind": "feature", "note": "links to training content in the start window"}
+{"name": "Getting Started toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "default basic tools bar"}
+{"name": "Large Tool Set toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "all main tools in one large-icon bar"}
+{"name": "Standard toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "file, edit and print shortcuts"}
+{"name": "Principal toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "select, make component, paint, erase"}
+{"name": "Drawing toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "line, shape, arc and freehand tools"}
+{"name": "Edit toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "move, push/pull, rotate, follow me, scale, offset"}
+{"name": "Modification toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "alias of the edit tools bar used in older versions"}
+{"name": "Construction toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "tape, protractor, axes, dimensions, text"}
+{"name": "Camera toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "orbit, pan, zoom and view tools"}
+{"name": "Walkthrough toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "position camera, walk and look around"}
+{"name": "Shadows toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "shadow dialog and date/time sliders"}
+{"name": "Sections toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "section plane, display and fill toggles"}
+{"name": "Styles toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "face and edge style quick switches"}
+{"name": "Views toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "standard views buttons"}
+{"name": "Layers toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "tag selector (named Layers in older versions)"}
+{"name": "Tags toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "active tag drop-down and tags dialog button"}
+{"name": "Solid Tools toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "boolean tool buttons"}
+{"name": "Sandbox toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "terrain tool buttons"}
+{"name": "Dynamic Components toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "interact, options and attributes buttons"}
+{"name": "Warehouse toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "get models, share model, share component, extension store"}
+{"name": "Location toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "add location, toggle terrain"}
+{"name": "Advanced Camera Tools toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "extra camera tools such as lock and create camera (uncertain)"}
+{"name": "Measurements toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "the numeric entry box in a floating bar"}
+{"name": "Trimble Connect toolbar", "category": "SketchUp > Toolbars", "kind": "editor", "note": "cloud storage shortcut buttons (uncertain)"}
+{"name": "Large icons option", "category": "SketchUp > Toolbars", "kind": "setting", "note": "switch toolbar icons to the large size"}
+{"name": "Toolbar docking and floating", "category": "SketchUp > Toolbars", "kind": "setting", "note": "drag toolbars to dock or float"}
+{"name": "Customize toolbars", "category": "SketchUp > Toolbars", "kind": "setting", "note": "add or remove buttons from toolbars"}
+{"name": "Status bar", "category": "SketchUp > Status bar", "kind": "editor", "note": "bottom bar with prompts, hints and measurements box"}
+{"name": "Measurements box", "category": "SketchUp > Status bar", "kind": "editor", "note": "numeric entry field showing live lengths, angles and counts"}
+{"name": "Status bar prompt text", "category": "SketchUp > Status bar", "kind": "feature", "note": "names the current tool operation and its modifier keys"}
+{"name": "Select", "category": "SketchUp > Select tool", "kind": "tool", "note": "pick entities by click or drag box"}
+{"name": "Add to selection (Ctrl)", "category": "SketchUp > Select tool", "kind": "modifier", "note": "keep current selection and add the clicked item"}
+{"name": "Toggle selection (Shift)", "category": "SketchUp > Select tool", "kind": "modifier", "note": "flip selection state of the clicked item"}
+{"name": "Remove from selection (Ctrl+Shift)", "category": "SketchUp > Select tool", "kind": "modifier", "note": "deselect the clicked item"}
+{"name": "Double-click select", "category": "SketchUp > Select tool", "kind": "feature", "note": "selects a face with its bounding edges"}
+{"name": "Triple-click select", "category": "SketchUp > Select tool", "kind": "feature", "note": "selects everything connected to the clicked item"}
+{"name": "Window selection (left to right)", "category": "SketchUp > Select tool", "kind": "feature", "note": "selects only entities fully inside the box"}
+{"name": "Crossing selection (right to left)", "category": "SketchUp > Select tool", "kind": "feature", "note": "selects every entity the box touches"}
+{"name": "Select Connected Faces", "category": "SketchUp > Select tool", "kind": "command", "note": "context menu selection of attached faces"}
+{"name": "Select Bounding Edges", "category": "SketchUp > Select tool", "kind": "command", "note": "context menu selection of a face's edges"}
+{"name": "Select All Connected", "category": "SketchUp > Select tool", "kind": "command", "note": "context menu selection of whole connected mesh"}
+{"name": "Select All on Same Tag", "category": "SketchUp > Select tool", "kind": "command", "note": "context menu selection by tag"}
+{"name": "Select All with Same Material", "category": "SketchUp > Select tool", "kind": "command", "note": "context menu selection by material"}
+{"name": "Select Component Instances", "category": "SketchUp > Select tool", "kind": "command", "note": "context menu selection of all instances of a definition (uncertain)"}
+{"name": "Lasso Select", "category": "SketchUp > Select tool", "kind": "tool", "note": "select by drawing a freehand loop"}
+{"name": "Paint Bucket", "category": "SketchUp > Paint Bucket", "kind": "tool", "note": "apply a material to faces or groups"}
+{"name": "Fill adjacent faces (Ctrl)", "category": "SketchUp > Paint Bucket", "kind": "modifier", "note": "paint all connected faces sharing the material"}
+{"name": "Replace material (Shift)", "category": "SketchUp > Paint Bucket", "kind": "modifier", "note": "repaint every face carrying the clicked material"}
+{"name": "Fill matching connected (Ctrl+Shift)", "category": "SketchUp > Paint Bucket", "kind": "modifier", "note": "paint matching faces that are connected"}
+{"name": "Sample material (Alt)", "category": "SketchUp > Paint Bucket", "kind": "modifier", "note": "pick up a material from the model"}
+{"name": "Eraser", "category": "SketchUp > Eraser", "kind": "tool", "note": "delete edges and guides by dragging across them"}
+{"name": "Hide with Eraser (Shift)", "category": "SketchUp > Eraser", "kind": "modifier", "note": "hide instead of delete"}
+{"name": "Soften with Eraser (Ctrl)", "category": "SketchUp > Eraser", "kind": "modifier", "note": "soften edges instead of delete"}
+{"name": "Unsoften with Eraser (Ctrl+Shift)", "category": "SketchUp > Eraser", "kind": "modifier", "note": "reverse softening of edges"}
+{"name": "Line", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw a straight edge between two points"}
+{"name": "Freehand", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw a free curve as a polyline or curve"}
+{"name": "Rectangle", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw a rectangular face from two corners"}
+{"name": "Rotated Rectangle", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw a rectangle in any orientation"}
+{"name": "Circle", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw a circle with a set number of sides"}
+{"name": "Polygon", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw a regular polygon"}
+{"name": "Arc", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw an arc from center, start and end"}
+{"name": "2 Point Arc", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw an arc from chord endpoints and bulge"}
+{"name": "3 Point Arc", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw an arc through three points"}
+{"name": "Pie", "category": "SketchUp > Draw tools", "kind": "tool", "note": "draw a filled circular sector"}
+{"name": "Rectangle from center (Ctrl)", "category": "SketchUp > Draw tools", "kind": "modifier", "note": "draw shapes outward from the first click"}
+{"name": "Polygon circumscribed or inscribed (Ctrl)", "category": "SketchUp > Draw tools", "kind": "modifier", "note": "toggle how a polygon fits its radius"}
+{"name": "Click-drag-release drawing", "category": "SketchUp > Draw tools", "kind": "feature", "note": "alternate drawing style set in preferences"}
+{"name": "Continue line drawing", "category": "SketchUp > Draw tools", "kind": "feature", "note": "chaining lines from the last endpoint"}
+{"name": "Move", "category": "SketchUp > Edit tools", "kind": "tool", "note": "move, copy or stretch geometry"}
+{"name": "Rotate", "category": "SketchUp > Edit tools", "kind": "tool", "note": "rotate geometry around a protractor"}
+{"name": "Scale", "category": "SketchUp > Edit tools", "kind": "tool", "note": "resize with grips"}
+{"name": "Push/Pull", "category": "SketchUp > Edit tools", "kind": "tool", "note": "extrude or cut a face"}
+{"name": "Follow Me", "category": "SketchUp > Edit tools", "kind": "tool", "note": "extrude a face along a path"}
+{"name": "Offset", "category": "SketchUp > Edit tools", "kind": "tool", "note": "create a parallel copy of edges or face boundary"}
+{"name": "Outer Shell", "category": "SketchUp > Edit tools", "kind": "tool", "note": "merge solids into one outer surface"}
+{"name": "Interact", "category": "SketchUp > Edit tools", "kind": "tool", "note": "operate dynamic component click actions"}
+{"name": "Copy toggle (Ctrl)", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "toggle copy mode in Move and Rotate"}
+{"name": "Auto-fold toggle (Alt)", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "allow or prevent folding while moving"}
+{"name": "Arrow key inference lock", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "lock to red, green, blue or parallel direction"}
+{"name": "Shift inference lock", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "hold the current inference while moving"}
+{"name": "Scale from center (Ctrl)", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "scale around the opposite of the grip"}
+{"name": "Uniform scale (Shift)", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "toggle proportional scaling on a grip"}
+{"name": "Push/Pull new face (Ctrl)", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "leave the original face when pushing"}
+{"name": "Follow Me from face perimeter (Alt)", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "use the face boundary as the path"}
+{"name": "Move array multiplier (xN)", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "type a multiplier such as 5x for copies"}
+{"name": "Move divide (/N)", "category": "SketchUp > Edit tools", "kind": "modifier", "note": "type /N to divide a copy distance into equal parts"}
+{"name": "Push/Pull double-click repeat", "category": "SketchUp > Edit tools", "kind": "feature", "note": "repeat the last extrusion distance on another face"}
+{"name": "Scale grips (corner, edge, face)", "category": "SketchUp > Edit tools", "kind": "feature", "note": "three kinds of scale grips on a bounding box"}
+{"name": "Scale typed values (1.5, 2m, 3x)", "category": "SketchUp > Edit tools", "kind": "feature", "note": "measurements box accepts factor or length"}
+{"name": "Offset double-click repeat", "category": "SketchUp > Edit tools", "kind": "feature", "note": "apply last offset distance to another face"}
+{"name": "Rotate slope entry (e.g. 8:12)", "category": "SketchUp > Edit tools", "kind": "feature", "note": "enter rise:run to rotate by slope"}
+{"name": "Flip Along (Red, Green, Blue)", "category": "SketchUp > Edit tools", "kind": "feature", "note": "mirror a group or component across an axis"}
+{"name": "Flip Along Group's Red", "category": "SketchUp > Edit tools", "kind": "feature", "note": "mirror along group axis (context menu)"}
+{"name": "Flip Along Group's Green", "category": "SketchUp > Edit tools", "kind": "feature", "note": "mirror along group axis (context menu)"}
+{"name": "Flip Along Group's Blue", "category": "SketchUp > Edit tools", "kind": "feature", "note": "mirror along group axis (context menu)"}
+{"name": "Flip Along Component's Red", "category": "SketchUp > Edit tools", "kind": "feature", "note": "mirror along component axis"}
+{"name": "Flip Along Component's Green", "category": "SketchUp > Edit tools", "kind": "feature", "note": "mirror along component axis"}
+{"name": "Flip Along Component's Blue", "category": "SketchUp > Edit tools", "kind": "feature", "note": "mirror along component axis"}
+{"name": "Intersect Faces", "category": "SketchUp > Edit tools", "kind": "command", "note": "split geometry where faces cross"}
+{"name": "Explode", "category": "SketchUp > Edit tools", "kind": "command", "note": "dissolve a group or component into loose geometry"}
+{"name": "Explode Curve", "category": "SketchUp > Edit tools", "kind": "command", "note": "turn a curve into plain edges"}
+{"name": "Divide", "category": "SketchUp > Edit tools", "kind": "command", "note": "split a line into equal segments"}
+{"name": "Soften/Smooth Edges", "category": "SketchUp > Edit tools", "kind": "command", "note": "hide edge lines and smooth shading between faces"}
+{"name": "Smooth", "category": "SketchUp > Edit tools", "kind": "command", "note": "apply smoothing to selected edges"}
+{"name": "Soften", "category": "SketchUp > Edit tools", "kind": "command", "note": "soften selected edges"}
+{"name": "Unsmooth", "category": "SketchUp > Edit tools", "kind": "command", "note": "reverse smoothing on selected edges"}
+{"name": "Unsoften", "category": "SketchUp > Edit tools", "kind": "command", "note": "reverse softening on selected edges"}
+{"name": "Reverse Faces", "category": "SketchUp > Edit tools", "kind": "command", "note": "flip front and back of selected faces"}
+{"name": "Orient Faces", "category": "SketchUp > Edit tools", "kind": "command", "note": "align selected faces to match the clicked face"}
+{"name": "Align View", "category": "SketchUp > Edit tools", "kind": "command", "note": "rotate the camera to face a selected plane"}
+{"name": "Zoom Selection", "category": "SketchUp > Edit tools", "kind": "command", "note": "frame the selection in view"}
+{"name": "Edit Group", "category": "SketchUp > Edit tools", "kind": "command", "note": "enter a group for editing"}
+{"name": "Edit Component", "category": "SketchUp > Edit tools", "kind": "command", "note": "enter a component for editing"}
+{"name": "Make Unique", "category": "SketchUp > Edit tools", "kind": "command", "note": "detach an instance into its own definition"}
+{"name": "Change Axes", "category": "SketchUp > Edit tools", "kind": "command", "note": "reposition a component's local origin and axes"}
+{"name": "Reset Scale", "category": "SketchUp > Edit tools", "kind": "command", "note": "restore an instance to its original size"}
+{"name": "Reset Skew", "category": "SketchUp > Edit tools", "kind": "command", "note": "remove skew from an instance"}
+{"name": "Scale Definition", "category": "SketchUp > Edit tools", "kind": "command", "note": "rescale a component definition (uncertain)"}
+{"name": "Reload...", "category": "SketchUp > Edit tools", "kind": "command", "note": "reload a component from its saved file"}
+{"name": "Save As... (Edit tools)", "category": "SketchUp > Edit tools", "kind": "command", "note": "save a component definition to a file"}
+{"name": "Replace Selected", "category": "SketchUp > Edit tools", "kind": "command", "note": "swap the selected instance for another component"}
+{"name": "Area", "category": "SketchUp > Edit tools", "kind": "command", "note": "measure total area of selection (submenu: Selection, Layer, Material)"}
+{"name": "Add Photo Texture", "category": "SketchUp > Edit tools", "kind": "command", "note": "import a street-view photo as texture (legacy)"}
+{"name": "Edit Texture Image", "category": "SketchUp > Edit tools", "kind": "command", "note": "open the face's image in an external editor"}
+{"name": "Texture > Position", "category": "SketchUp > Edit tools", "kind": "command", "note": "enter fixed-pin texture editing"}
+{"name": "Texture > Projected", "category": "SketchUp > Edit tools", "kind": "command", "note": "toggle projected texture mapping"}
+{"name": "Texture > Reset Position", "category": "SketchUp > Edit tools", "kind": "command", "note": "undo texture position edits on a face"}
+{"name": "Make Unique Texture", "category": "SketchUp > Edit tools", "kind": "command", "note": "copy a texture so it can be edited separately"}
+{"name": "Tape Measure", "category": "SketchUp > Construction tools", "kind": "tool", "note": "measure distance, set guides, resize model"}
+{"name": "Dimensions", "category": "SketchUp > Construction tools", "kind": "tool", "note": "place dimension annotations"}
+{"name": "Protractor", "category": "SketchUp > Construction tools", "kind": "tool", "note": "measure angles and place angled guides"}
+{"name": "Axes (Construction tools)", "category": "SketchUp > Construction tools", "kind": "tool", "note": "set the drawing axes origin and orientation"}
+{"name": "Text", "category": "SketchUp > Construction tools", "kind": "tool", "note": "place leader or screen text labels"}
+{"name": "3D Text", "category": "SketchUp > Construction tools", "kind": "tool", "note": "create extruded geometry from text"}
+{"name": "Section Plane", "category": "SketchUp > Construction tools", "kind": "tool", "note": "add a cutting plane"}
+{"name": "Tape toggle guide creation (Ctrl)", "category": "SketchUp > Construction tools", "kind": "modifier", "note": "switch between measuring and guide drawing"}
+{"name": "Tape Measure resize model", "category": "SketchUp > Construction tools", "kind": "feature", "note": "rescale the whole model by a measured length"}
+{"name": "Leader Text", "category": "SketchUp > Construction tools", "kind": "feature", "note": "annotation with a leader line pointing at an entity"}
+{"name": "Screen Text", "category": "SketchUp > Construction tools", "kind": "feature", "note": "annotation fixed to a screen position"}
+{"name": "Orbit", "category": "SketchUp > Camera tools", "kind": "tool", "note": "rotate the view around the model"}
+{"name": "Pan", "category": "SketchUp > Camera tools", "kind": "tool", "note": "slide the view sideways"}
+{"name": "Zoom", "category": "SketchUp > Camera tools", "kind": "tool", "note": "dolly in and out or change field of view"}
+{"name": "Zoom Window", "category": "SketchUp > Camera tools", "kind": "tool", "note": "zoom to a dragged rectangle"}
+{"name": "Zoom Extents", "category": "SketchUp > Camera tools", "kind": "tool", "note": "fit everything into view"}
+{"name": "Position Camera", "category": "SketchUp > Camera tools", "kind": "tool", "note": "place the eye at a point with an eye height"}
+{"name": "Walk", "category": "SketchUp > Camera tools", "kind": "tool", "note": "move the camera by dragging as if walking"}
+{"name": "Look Around", "category": "SketchUp > Camera tools", "kind": "tool", "note": "pivot the camera from a fixed position"}
+{"name": "Match Photo", "category": "SketchUp > Camera tools", "kind": "tool", "note": "set camera from a photo with axes aligned to it"}
+{"name": "Orbit constrain (Ctrl)", "category": "SketchUp > Camera tools", "kind": "modifier", "note": "toggle gravity of orbit"}
+{"name": "Pan from orbit (Shift)", "category": "SketchUp > Camera tools", "kind": "modifier", "note": "temporarily pan while orbiting"}
+{"name": "Zoom field of view (Shift)", "category": "SketchUp > Camera tools", "kind": "modifier", "note": "change lens angle with the Zoom tool"}
+{"name": "Double-click middle mouse to centre", "category": "SketchUp > Camera tools", "kind": "feature", "note": "centre view on the clicked point"}
+{"name": "Guide Line", "category": "SketchUp > Construction tools", "kind": "feature", "note": "construction line from the Tape Measure or Protractor"}
+{"name": "Guide Point", "category": "SketchUp > Construction tools", "kind": "feature", "note": "construction point placed with the Tape Measure"}
+{"name": "Endpoints (dimension)", "category": "SketchUp > Construction tools", "kind": "feature", "note": "choose the arrowhead style at dimension ends"}
+{"name": "Align to Screen (dimension)", "category": "SketchUp > Construction tools", "kind": "feature", "note": "dimension text always faces the viewer"}
+{"name": "Align to Dimension Line", "category": "SketchUp > Construction tools", "kind": "feature", "note": "dimension text follows the line direction"}
+{"name": "Highlight non-associative dimensions", "category": "SketchUp > Construction tools", "kind": "feature", "note": "colour dimensions that lost their anchor points"}
+{"name": "Select All Dimensions", "category": "SketchUp > Construction tools", "kind": "feature", "note": "Model Info command selecting every dimension"}
+{"name": "Update Selected Dimensions", "category": "SketchUp > Construction tools", "kind": "feature", "note": "apply current dimension settings to selected ones"}
+{"name": "Edit Text (dimension)", "category": "SketchUp > Construction tools", "kind": "feature", "note": "override the displayed dimension value"}
+{"name": "Text Position (dimension)", "category": "SketchUp > Construction tools", "kind": "feature", "note": "where the dimension text sits relative to the line"}
+{"name": "Pushpin leader", "category": "SketchUp > Construction tools", "kind": "feature", "note": "leader anchored to a 3D point"}
+{"name": "View Based leader", "category": "SketchUp > Construction tools", "kind": "feature", "note": "leader anchored to screen position"}
+{"name": "Select All Text", "category": "SketchUp > Construction tools", "kind": "feature", "note": "Model Info command selecting every text object"}
+{"name": "Update Selected Text", "category": "SketchUp > Construction tools", "kind": "feature", "note": "apply current text settings to selected text"}
+{"name": "3D Text Height", "category": "SketchUp > Construction tools", "kind": "feature", "note": "letter height for generated text"}
+{"name": "3D Text Extruded", "category": "SketchUp > Construction tools", "kind": "feature", "note": "give generated text thickness"}
+{"name": "3D Text Filled", "category": "SketchUp > Construction tools", "kind": "feature", "note": "create faces inside the letters"}
+{"name": "3D Text Align", "category": "SketchUp > Construction tools", "kind": "feature", "note": "left, centre or right alignment of generated text"}
+{"name": "Place (axes)", "category": "SketchUp > Construction tools", "kind": "command", "note": "axes context menu: place at a point"}
+{"name": "Move (axes)", "category": "SketchUp > Construction tools", "kind": "command", "note": "axes context menu: move by typed values"}
+{"name": "Reset (axes)", "category": "SketchUp > Construction tools", "kind": "command", "note": "axes context menu: restore the default axes"}
+{"name": "Align View (axes)", "category": "SketchUp > Construction tools", "kind": "command", "note": "axes context menu: look along the axes"}
+{"name": "Hide (axes)", "category": "SketchUp > Construction tools", "kind": "command", "note": "axes context menu: hide the axes"}
+{"name": "Active Cut", "category": "SketchUp > Construction tools", "kind": "command", "note": "section plane context menu: choose the active cutting plane"}
+{"name": "Reverse (section plane)", "category": "SketchUp > Construction tools", "kind": "command", "note": "flip the cut side of a section plane"}
+{"name": "Align View (section plane)", "category": "SketchUp > Construction tools", "kind": "command", "note": "look perpendicular to a section plane"}
+{"name": "Create Group from Slice", "category": "SketchUp > Construction tools", "kind": "command", "note": "turn a section cut outline into a group of edges"}
+{"name": "Section Plane Symbol", "category": "SketchUp > Construction tools", "kind": "setting", "note": "symbol text shown for a plane and used by LayOut"}
+{"name": "Fixed Pins", "category": "SketchUp > Edit tools", "kind": "command", "note": "texture editing mode with four pins and movement constraints"}
+{"name": "Flip (texture)", "category": "SketchUp > Edit tools", "kind": "command", "note": "texture context menu: mirror left/right or up/down"}
+{"name": "Rotate (texture)", "category": "SketchUp > Edit tools", "kind": "command", "note": "texture context menu: rotate by 90, 180 or 270 degrees"}
+{"name": "Reset (texture)", "category": "SketchUp > Edit tools", "kind": "command", "note": "texture context menu: undo changes to texture position"}
+{"name": "Distort", "category": "SketchUp > Edit tools", "kind": "command", "note": "texture context menu: perspective mapping (uncertain)"}
+{"name": "Rotate by slope ratio", "category": "SketchUp > Edit tools", "kind": "feature", "note": "rotate typing a rise:run slope such as 8:12"}
+{"name": "Eye Height", "category": "SketchUp > Camera tools", "kind": "feature", "note": "typed height of the eye in Position Camera"}
+{"name": "Focal length entry", "category": "SketchUp > Camera tools", "kind": "feature", "note": "type a lens size in mm to set the view angle"}
+{"name": "Project Textures from Photo", "category": "SketchUp > Camera tools", "kind": "command", "note": "paint the matched photo onto the model faces"}
+{"name": "Match Photo Grid", "category": "SketchUp > Camera tools", "kind": "setting", "note": "grid style, planes and colour for photo alignment"}
+{"name": "Match Photo Model/Photo opacity", "category": "SketchUp > Camera tools", "kind": "setting", "note": "blend between photo and model"}
+{"name": "Match Photo axis handles", "category": "SketchUp > Camera tools", "kind": "feature", "note": "red and green axis line handles used to align the photo"}
+{"name": "Match Photo origin", "category": "SketchUp > Camera tools", "kind": "feature", "note": "handle that places the model origin in the photo"}
+{"name": "Fine Tune Photo", "category": "SketchUp > Camera tools", "kind": "command", "note": "adjust matched camera after initial alignment (uncertain)"}
+{"name": "Walk run (Ctrl)", "category": "SketchUp > Camera tools", "kind": "modifier", "note": "move faster while walking"}
+{"name": "Walk strafe (Shift)", "category": "SketchUp > Camera tools", "kind": "modifier", "note": "move sideways or vertically while walking"}
+{"name": "Walk through walls (Alt)", "category": "SketchUp > Camera tools", "kind": "modifier", "note": "ignore collision while walking"}
+{"name": "Endpoint", "category": "SketchUp > Inference engine", "kind": "feature", "note": "green dot snapping to an edge end"}
+{"name": "Midpoint", "category": "SketchUp > Inference engine", "kind": "feature", "note": "cyan dot snapping to the middle of an edge"}
+{"name": "Intersection", "category": "SketchUp > Inference engine", "kind": "feature", "note": "snap to where two edges cross"}
+{"name": "On Edge", "category": "SketchUp > Inference engine", "kind": "feature", "note": "snap to any point along an edge"}
+{"name": "On Face", "category": "SketchUp > Inference engine", "kind": "feature", "note": "snap to a point on a face"}
+{"name": "Center", "category": "SketchUp > Inference engine", "kind": "feature", "note": "snap to the centre of a circle or arc"}
+{"name": "Origin", "category": "SketchUp > Inference engine", "kind": "feature", "note": "snap to the model origin"}
+{"name": "From Point", "category": "SketchUp > Inference engine", "kind": "feature", "note": "reference point for aligning along inference lines"}
+{"name": "Off Face", "category": "SketchUp > Inference engine", "kind": "feature", "note": "cursor not on a face (tooltip state)"}
+{"name": "Off Edge", "category": "SketchUp > Inference engine", "kind": "feature", "note": "cursor not on an edge (tooltip state)"}
+{"name": "On Red Axis", "category": "SketchUp > Inference engine", "kind": "feature", "note": "constrain to the red axis direction"}
+{"name": "On Green Axis", "category": "SketchUp > Inference engine", "kind": "feature", "note": "constrain to the green axis direction"}
+{"name": "On Blue Axis", "category": "SketchUp > Inference engine", "kind": "feature", "note": "constrain to the blue axis direction"}
+{"name": "Parallel to Edge", "category": "SketchUp > Inference engine", "kind": "feature", "note": "align to be parallel with a reference edge"}
+{"name": "Perpendicular to Edge", "category": "SketchUp > Inference engine", "kind": "feature", "note": "align to be perpendicular with a reference edge"}
+{"name": "Tangent at Vertex", "category": "SketchUp > Inference engine", "kind": "feature", "note": "arc tangent to the previous edge"}
+{"name": "Perpendicular to Face", "category": "SketchUp > Inference engine", "kind": "feature", "note": "extrude or draw perpendicular to a face"}
+{"name": "Half Circle", "category": "SketchUp > Inference engine", "kind": "feature", "note": "arc snaps to a half circle"}
+{"name": "Golden Section", "category": "SketchUp > Inference engine", "kind": "feature", "note": "rectangle snaps to golden-ratio proportions"}
+{"name": "Square", "category": "SketchUp > Inference engine", "kind": "feature", "note": "rectangle snaps to equal sides"}
+{"name": "On Guide", "category": "SketchUp > Inference engine", "kind": "feature", "note": "snap along a guide line"}
+{"name": "Endpoint in Group", "category": "SketchUp > Inference engine", "kind": "feature", "note": "endpoint inference inside a nested group"}
+{"name": "Midpoint in Group", "category": "SketchUp > Inference engine", "kind": "feature", "note": "midpoint inference inside a nested group"}
+{"name": "Intersection in Group", "category": "SketchUp > Inference engine", "kind": "feature", "note": "intersection inference inside a nested group"}
+{"name": "On Edge in Group", "category": "SketchUp > Inference engine", "kind": "feature", "note": "edge inference inside a nested group"}
+{"name": "On Face in Group", "category": "SketchUp > Inference engine", "kind": "feature", "note": "face inference inside a nested group"}
+{"name": "Endpoint in Component", "category": "SketchUp > Inference engine", "kind": "feature", "note": "endpoint inference inside a component"}
+{"name": "Midpoint in Component", "category": "SketchUp > Inference engine", "kind": "feature", "note": "midpoint inference inside a component"}
+{"name": "On Edge in Component", "category": "SketchUp > Inference engine", "kind": "feature", "note": "edge inference inside a component"}
+{"name": "On Face in Component", "category": "SketchUp > Inference engine", "kind": "feature", "note": "face inference inside a component"}
+{"name": "On Section Plane", "category": "SketchUp > Inference engine", "kind": "feature", "note": "point inference on a section plane (uncertain)"}
+{"name": "Constrained on Edge", "category": "SketchUp > Inference engine", "kind": "feature", "note": "inference locked to an edge by Shift"}
+{"name": "Constrained on Face", "category": "SketchUp > Inference engine", "kind": "feature", "note": "inference locked to a face by Shift"}
+{"name": "Inference tooltips", "category": "SketchUp > Inference engine", "kind": "feature", "note": "small text labels naming the active inference"}
+{"name": "Inference lock (Shift)", "category": "SketchUp > Inference engine", "kind": "feature", "note": "hold the current inference direction"}
+{"name": "Inference lock arrow keys", "category": "SketchUp > Inference engine", "kind": "feature", "note": "up lock blue, left lock green, right lock red, down lock parallel"}
+{"name": "Entity Info", "category": "SketchUp > Entity Info", "kind": "editor", "note": "panel showing properties of the selected entity"}
+{"name": "Entity Info Tag", "category": "SketchUp > Entity Info", "kind": "setting", "note": "assign the selected entity to a tag"}
+{"name": "Entity Info Instance", "category": "SketchUp > Entity Info", "kind": "setting", "note": "name field for a group or component instance"}
+{"name": "Entity Info Definition", "category": "SketchUp > Entity Info", "kind": "setting", "note": "name field for a component definition"}
+{"name": "Entity Info Material", "category": "SketchUp > Entity Info", "kind": "setting", "note": "material swatch of selected faces or groups"}
+{"name": "Entity Info Back Material", "category": "SketchUp > Entity Info", "kind": "setting", "note": "material on the back side of a face"}
+{"name": "Entity Info Area", "category": "SketchUp > Entity Info", "kind": "setting", "note": "surface area readout of a face or selection"}
+{"name": "Entity Info Length", "category": "SketchUp > Entity Info", "kind": "setting", "note": "length readout of an edge or curve"}
+{"name": "Entity Info Radius", "category": "SketchUp > Entity Info", "kind": "setting", "note": "radius field of a circle or arc"}
+{"name": "Entity Info Segments", "category": "SketchUp > Entity Info", "kind": "setting", "note": "segment count field of a circle or arc"}
+{"name": "Entity Info Volume", "category": "SketchUp > Entity Info", "kind": "setting", "note": "volume readout of a solid"}
+{"name": "Entity Info Hidden", "category": "SketchUp > Entity Info", "kind": "setting", "note": "toggle hiding of the selected entity"}
+{"name": "Entity Info Locked", "category": "SketchUp > Entity Info", "kind": "setting", "note": "toggle locking of the selected entity"}
+{"name": "Entity Info Cast Shadows", "category": "SketchUp > Entity Info", "kind": "setting", "note": "toggle whether the entity casts shadows"}
+{"name": "Entity Info Receive Shadows", "category": "SketchUp > Entity Info", "kind": "setting", "note": "toggle whether the face receives shadows"}
+{"name": "Entity Info Soft", "category": "SketchUp > Entity Info", "kind": "setting", "note": "edge soft checkbox"}
+{"name": "Entity Info Smooth", "category": "SketchUp > Entity Info", "kind": "setting", "note": "edge smooth checkbox"}
+{"name": "Model Info (Model Info)", "category": "SketchUp > Model Info", "kind": "editor", "note": "dialog holding per-model settings"}
+{"name": "Model Info Animation", "category": "SketchUp > Model Info", "kind": "editor", "note": "scene transition settings"}
+{"name": "Enable scene transitions", "category": "SketchUp > Model Info", "kind": "setting", "note": "animate between scenes"}
+{"name": "Scene Delay", "category": "SketchUp > Model Info", "kind": "setting", "note": "seconds each scene shows during play"}
+{"name": "Model Info Classifications", "category": "SketchUp > Model Info", "kind": "editor", "note": "import and manage classification schemas"}
+{"name": "Import classification schema", "category": "SketchUp > Model Info", "kind": "setting", "note": "load an extra classification file"}
+{"name": "Remove classification schema", "category": "SketchUp > Model Info", "kind": "setting", "note": "unload a classification"}
+{"name": "Model Info Components", "category": "SketchUp > Model Info", "kind": "editor", "note": "settings for component display while editing"}
+{"name": "Fade similar components", "category": "SketchUp > Model Info", "kind": "setting", "note": "dim sibling instances while editing"}
+{"name": "Fade rest of model", "category": "SketchUp > Model Info", "kind": "setting", "note": "dim everything outside the current context"}
+{"name": "Model Info Credits", "category": "SketchUp > Model Info", "kind": "editor", "note": "author and contributor info"}
+{"name": "Claim Credit", "category": "SketchUp > Model Info", "kind": "setting", "note": "record model authorship"}
+{"name": "Cancel Credit", "category": "SketchUp > Model Info", "kind": "setting", "note": "remove authorship record"}
+{"name": "Model Info Dimensions", "category": "SketchUp > Model Info", "kind": "editor", "note": "dimension styling"}
+{"name": "Dimension Fonts", "category": "SketchUp > Model Info", "kind": "setting", "note": "choose the dimension font"}
+{"name": "Expert Dimension Settings", "category": "SketchUp > Model Info", "kind": "setting", "note": "advanced dimension behaviour group"}
+{"name": "Model Info File", "category": "SketchUp > Model Info", "kind": "editor", "note": "file path, version and description"}
+{"name": "Model Info File Description", "category": "SketchUp > Model Info", "kind": "setting", "note": "free-text description field"}
+{"name": "Model Info Geo-location", "category": "SketchUp > Model Info", "kind": "editor", "note": "geographic placement settings"}
+{"name": "Set Manual Location", "category": "SketchUp > Model Info", "kind": "setting", "note": "type latitude and longitude by hand"}
+{"name": "Latitude", "category": "SketchUp > Model Info", "kind": "setting", "note": "latitude of the model origin"}
+{"name": "Longitude", "category": "SketchUp > Model Info", "kind": "setting", "note": "longitude of the model origin"}
+{"name": "Country", "category": "SketchUp > Model Info", "kind": "setting", "note": "country field of geolocation"}
+{"name": "Location", "category": "SketchUp > Model Info", "kind": "setting", "note": "place name of geolocation"}
+{"name": "Model Info Rendering", "category": "SketchUp > Model Info", "kind": "editor", "note": "texture and rendering quality"}
+{"name": "Use sharp texture edges", "category": "SketchUp > Model Info", "kind": "setting", "note": "keep texture edges crisp on screen"}
+{"name": "Model Info Statistics", "category": "SketchUp > Model Info", "kind": "editor", "note": "counts of model entities"}
+{"name": "Fix Problems", "category": "SketchUp > Model Info", "kind": "command", "note": "repair detected model errors"}
+{"name": "Purge Unused", "category": "SketchUp > Model Info", "kind": "command", "note": "delete unused components, materials, styles, tags"}
+{"name": "Model Info Text", "category": "SketchUp > Model Info", "kind": "editor", "note": "text, leader and font settings"}
+{"name": "Screen text font", "category": "SketchUp > Model Info", "kind": "setting", "note": "font for screen text"}
+{"name": "Leader text font", "category": "SketchUp > Model Info", "kind": "setting", "note": "font for leader text"}
+{"name": "Leader line type", "category": "SketchUp > Model Info", "kind": "setting", "note": "choose Pushpin or View Based"}
+{"name": "Leader line end point", "category": "SketchUp > Model Info", "kind": "setting", "note": "choose none, dot, or arrow ends"}
+{"name": "Model Info Units", "category": "SketchUp > Model Info", "kind": "editor", "note": "length and angle units"}
+{"name": "Format (Architectural, Decimal, Engineering, Fractional)", "category": "SketchUp > Model Info", "kind": "setting", "note": "length display format"}
+{"name": "Length Units", "category": "SketchUp > Model Info", "kind": "setting", "note": "inches, feet, millimetres, centimetres, metres"}
+{"name": "Length Precision", "category": "SketchUp > Model Info", "kind": "setting", "note": "display precision for lengths"}
+{"name": "Enable length snapping", "category": "SketchUp > Model Info", "kind": "setting", "note": "round lengths to a snap value"}
+{"name": "Display units format", "category": "SketchUp > Model Info", "kind": "setting", "note": "show unit label after numbers"}
+{"name": "Angle Units precision", "category": "SketchUp > Model Info", "kind": "setting", "note": "decimal places for angles"}
+{"name": "Enable angle snapping", "category": "SketchUp > Model Info", "kind": "setting", "note": "round angles to a snap increment"}
+{"name": "Angle snap increments", "category": "SketchUp > Model Info", "kind": "setting", "note": "presets such as 15, 5, 1 degrees"}
+{"name": "Suppress zero feet and inches", "category": "SketchUp > Model Info", "kind": "setting", "note": "hide 0' and 0\" in architectural format"}
+{"name": "Preferences Applications", "category": "SketchUp > Preferences", "kind": "editor", "note": "set external image editor"}
+{"name": "Default Image Editor", "category": "SketchUp > Preferences", "kind": "setting", "note": "choose the application for Edit Texture Image"}
+{"name": "Preferences Compatibility", "category": "SketchUp > Preferences", "kind": "editor", "note": "mouse and key behaviour options"}
+{"name": "Mouse wheel style", "category": "SketchUp > Preferences", "kind": "setting", "note": "reverse scroll direction for zoom"}
+{"name": "Preferences Drawing", "category": "SketchUp > Preferences", "kind": "editor", "note": "drawing behaviour options"}
+{"name": "Click-drag-release", "category": "SketchUp > Preferences", "kind": "setting", "note": "draw with press-drag-release rather than click-move-click"}
+{"name": "Auto detect", "category": "SketchUp > Preferences", "kind": "setting", "note": "choose click mode automatically while drawing"}
+{"name": "Click-move-click", "category": "SketchUp > Preferences", "kind": "setting", "note": "draw by clicking, moving then clicking"}
+{"name": "Display crosshairs", "category": "SketchUp > Preferences", "kind": "setting", "note": "show full-window axis crosshairs at the cursor"}
+{"name": "Continue line drawing (Preferences)", "category": "SketchUp > Preferences", "kind": "setting", "note": "keep drawing after closing a loop"}
+{"name": "Preferences Files", "category": "SketchUp > Preferences", "kind": "editor", "note": "folder locations"}
+{"name": "Models file location", "category": "SketchUp > Preferences", "kind": "setting", "note": "default folder for models"}
+{"name": "Components file location", "category": "SketchUp > Preferences", "kind": "setting", "note": "default folder for components"}
+{"name": "Materials file location", "category": "SketchUp > Preferences", "kind": "setting", "note": "default folder for materials"}
+{"name": "Styles file location", "category": "SketchUp > Preferences", "kind": "setting", "note": "default folder for styles"}
+{"name": "Textures file location", "category": "SketchUp > Preferences", "kind": "setting", "note": "default folder for textures"}
+{"name": "Watermark images file location", "category": "SketchUp > Preferences", "kind": "setting", "note": "default folder for watermarks"}
+{"name": "Templates file location", "category": "SketchUp > Preferences", "kind": "setting", "note": "default folder for templates"}
+{"name": "Preferences General", "category": "SketchUp > Preferences", "kind": "editor", "note": "saving, updates and model checks"}
+{"name": "Auto-save", "category": "SketchUp > Preferences", "kind": "setting", "note": "periodic backup of the open model"}
+{"name": "Auto-save interval", "category": "SketchUp > Preferences", "kind": "setting", "note": "minutes between automatic saves"}
+{"name": "Create backup", "category": "SketchUp > Preferences", "kind": "setting", "note": "keep a previous version file when saving"}
+{"name": "Check models for problems", "category": "SketchUp > Preferences", "kind": "setting", "note": "run a model integrity check on open"}
+{"name": "Fix problems when found", "category": "SketchUp > Preferences", "kind": "setting", "note": "auto-repair issues found at open"}
+{"name": "Notify me when updates are available", "category": "SketchUp > Preferences", "kind": "setting", "note": "update reminders"}
+{"name": "Preferences Graphics", "category": "SketchUp > Preferences", "kind": "editor", "note": "display hardware settings"}
+{"name": "Multisample anti-aliasing", "category": "SketchUp > Preferences", "kind": "setting", "note": "choose 0x, 2x, 4x, 8x"}
+{"name": "Use fast feedback", "category": "SketchUp > Preferences", "kind": "setting", "note": "draw simplified view during motion"}
+{"name": "Use hardware acceleration", "category": "SketchUp > Preferences", "kind": "setting", "note": "use GPU for display"}
+{"name": "Preferences OpenGL", "category": "SketchUp > Preferences", "kind": "editor", "note": "older name for the display settings"}
+{"name": "Preferences Shortcuts", "category": "SketchUp > Preferences", "kind": "editor", "note": "keyboard shortcut mapping"}
+{"name": "Add Shortcut", "category": "SketchUp > Preferences", "kind": "setting", "note": "assign a new key combination"}
+{"name": "Remove shortcut", "category": "SketchUp > Preferences", "kind": "setting", "note": "unassign a key combination"}
+{"name": "Reset All shortcuts", "category": "SketchUp > Preferences", "kind": "setting", "note": "restore default keys"}
+{"name": "Import shortcuts", "category": "SketchUp > Preferences", "kind": "setting", "note": "load a saved shortcut file"}
+{"name": "Export shortcuts", "category": "SketchUp > Preferences", "kind": "setting", "note": "save shortcuts to a file"}
+{"name": "Preferences Template", "category": "SketchUp > Preferences", "kind": "editor", "note": "set the default template"}
+{"name": "Default template", "category": "SketchUp > Preferences", "kind": "setting", "note": "which template new models use"}
+{"name": "Preferences Workspace", "category": "SketchUp > Preferences", "kind": "editor", "note": "interface and tray options"}
+{"name": "Use large tool buttons", "category": "SketchUp > Preferences", "kind": "setting", "note": "large icons on toolbars"}
+{"name": "Reset Workspace", "category": "SketchUp > Preferences", "kind": "setting", "note": "restore toolbar and tray layout"}
+{"name": "Materials panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "browse and edit materials"}
+{"name": "Components panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "browse, insert and edit components"}
+{"name": "Styles panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "choose and edit styles"}
+{"name": "Tags panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "manage tags (layers)"}
+{"name": "Scenes panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "manage scenes"}
+{"name": "Shadows panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "set shadow date, time and mode"}
+{"name": "Fog panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "set fog distance and colour"}
+{"name": "Soften Edges panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "set smoothing angle"}
+{"name": "Outliner panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "tree view of groups and components"}
+{"name": "Instructor panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "illustrated tool hints"}
+{"name": "Match Photo panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "controls for photo matching"}
+{"name": "Layers panel", "category": "SketchUp > Tray panels", "kind": "editor", "note": "older name for the Tags panel"}
+{"name": "Materials Select tab", "category": "SketchUp > Materials panel", "kind": "feature", "note": "browse and choose materials"}
+{"name": "Materials Edit tab", "category": "SketchUp > Materials panel", "kind": "feature", "note": "edit colour, texture and opacity of a material"}
+{"name": "In Model", "category": "SketchUp > Materials panel", "kind": "feature", "note": "show materials used in the model"}
+{"name": "Colors collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in collection of plain colours"}
+{"name": "Asphalt and Concrete collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Brick, Cladding and Siding collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Carpet and Textiles collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Fencing collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Glass and Mirrors collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Groundcover collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Metal collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Roofing collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Stone collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Tile collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Vegetation collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Water collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Wood collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Translucent collection", "category": "SketchUp > Materials panel", "kind": "feature", "note": "built-in material collection"}
+{"name": "Create Material", "category": "SketchUp > Materials panel", "kind": "command", "note": "new material from colour or image"}
+{"name": "Sample Paint", "category": "SketchUp > Materials panel", "kind": "command", "note": "pick a material from the model"}
+{"name": "Details menu", "category": "SketchUp > Materials panel", "kind": "command", "note": "panel options such as open collection and save collection"}
+{"name": "Open or create a collection", "category": "SketchUp > Materials panel", "kind": "command", "note": "add a folder as a material library"}
+{"name": "Save collection as", "category": "SketchUp > Materials panel", "kind": "command", "note": "write the in-model materials to a collection folder"}
+{"name": "Add collection to favorites", "category": "SketchUp > Materials panel", "kind": "command", "note": "bookmark a library (uncertain)"}
+{"name": "Purge Unused (materials)", "category": "SketchUp > Materials panel", "kind": "command", "note": "remove materials not applied anywhere"}
+{"name": "Use texture image", "category": "SketchUp > Materials panel", "kind": "setting", "note": "toggle a material between colour and image"}
+{"name": "Browse for Material Image File", "category": "SketchUp > Materials panel", "kind": "setting", "note": "pick the texture file"}
+{"name": "Material Colorize", "category": "SketchUp > Materials panel", "kind": "setting", "note": "tint a texture with a colour"}
+{"name": "Material Reset Color", "category": "SketchUp > Materials panel", "kind": "setting", "note": "undo colorization"}
+{"name": "Match Color in Model", "category": "SketchUp > Materials panel", "kind": "setting", "note": "pick colour from a model entity"}
+{"name": "Match Color on Screen", "category": "SketchUp > Materials panel", "kind": "setting", "note": "pick colour from anywhere on screen"}
+{"name": "Material Opacity", "category": "SketchUp > Materials panel", "kind": "setting", "note": "transparency percentage of a material"}
+{"name": "Texture width and height", "category": "SketchUp > Materials panel", "kind": "setting", "note": "real-world tile size of a texture"}
+{"name": "Lock aspect ratio", "category": "SketchUp > Materials panel", "kind": "setting", "note": "link texture width and height"}
+{"name": "Edit Texture Image in external editor", "category": "SketchUp > Materials panel", "kind": "setting", "note": "open the texture in the default editor"}
+{"name": "Components Select tab", "category": "SketchUp > Components panel", "kind": "feature", "note": "browse and choose components"}
+{"name": "Components Edit tab", "category": "SketchUp > Components panel", "kind": "feature", "note": "edit gluing, cutting and axes"}
+{"name": "Components Statistics tab", "category": "SketchUp > Components panel", "kind": "feature", "note": "statistics of component usage"}
+{"name": "Components In Model", "category": "SketchUp > Components panel", "kind": "feature", "note": "list definitions used in the model"}
+{"name": "Components Search", "category": "SketchUp > Components panel", "kind": "feature", "note": "search the component library"}
+{"name": "Components Navigate to Home", "category": "SketchUp > Components panel", "kind": "feature", "note": "go to default collection (Home)"}
+{"name": "Components Details menu", "category": "SketchUp > Components panel", "kind": "feature", "note": "open or create a collection, purge, etc."}
+{"name": "Glue to (None, Any, Horizontal, Vertical, Sloped)", "category": "SketchUp > Components panel", "kind": "setting", "note": "component glue plane"}
+{"name": "Cut opening", "category": "SketchUp > Components panel", "kind": "setting", "note": "component creates an opening in the glued face"}
+{"name": "Always face camera", "category": "SketchUp > Components panel", "kind": "setting", "note": "billboard component rotates toward the view"}
+{"name": "Shadows face sun", "category": "SketchUp > Components panel", "kind": "setting", "note": "billboard shading option for face-me components"}
+{"name": "Set Component Axes", "category": "SketchUp > Components panel", "kind": "setting", "note": "set component origin and axes"}
+{"name": "Replace selected (Components panel)", "category": "SketchUp > Components panel", "kind": "setting", "note": "swap chosen instances for a library component"}
+{"name": "Alignment", "category": "SketchUp > Components panel", "kind": "setting", "note": "glue alignment buttons"}
+{"name": "Components Architecture collection", "category": "SketchUp > Components panel", "kind": "feature", "note": "built-in sample collection (uncertain)"}
+{"name": "Components Construction collection", "category": "SketchUp > Components panel", "kind": "feature", "note": "built-in sample collection (uncertain)"}
+{"name": "Components Landscape collection", "category": "SketchUp > Components panel", "kind": "feature", "note": "built-in sample collection (uncertain)"}
+{"name": "Components People collection", "category": "SketchUp > Components panel", "kind": "feature", "note": "built-in sample collection (uncertain)"}
+{"name": "Components Transportation collection", "category": "SketchUp > Components panel", "kind": "feature", "note": "built-in sample collection (uncertain)"}
+{"name": "Solid Group", "category": "SketchUp > Inference engine", "kind": "feature", "note": "Entity Info type label for a group that forms a solid"}
+{"name": "Solid Component", "category": "SketchUp > Inference engine", "kind": "feature", "note": "Entity Info type label for a component that forms a solid"}
+{"name": "Statistics Show nested components", "category": "SketchUp > Model Info", "kind": "setting", "note": "count nested entities in the statistics list"}
+{"name": "File Location", "category": "SketchUp > Model Info", "kind": "setting", "note": "path of the open model"}
+{"name": "File Version", "category": "SketchUp > Model Info", "kind": "setting", "note": "SketchUp version in which the file was last saved"}
+{"name": "File Size", "category": "SketchUp > Model Info", "kind": "setting", "note": "size of the model file"}
+{"name": "Filter (Shortcuts)", "category": "SketchUp > Preferences", "kind": "setting", "note": "search box in the shortcuts list"}
+{"name": "Assigned (Shortcuts)", "category": "SketchUp > Preferences", "kind": "setting", "note": "the list of keys assigned to the chosen function"}
+{"name": "Graphics Card Details", "category": "SketchUp > Preferences", "kind": "setting", "note": "read-out of GPU, driver and capabilities"}
+{"name": "Color Wheel", "category": "SketchUp > Materials panel", "kind": "feature", "note": "colour picker view"}
+{"name": "HLS colour picker", "category": "SketchUp > Materials panel", "kind": "feature", "note": "hue, lightness and saturation picker"}
+{"name": "HSB colour picker", "category": "SketchUp > Materials panel", "kind": "feature", "note": "hue, saturation and brightness picker"}
+{"name": "RGB colour picker", "category": "SketchUp > Materials panel", "kind": "feature", "note": "red, green and blue picker"}
+{"name": "Color Sliders (Mac)", "category": "SketchUp > Materials panel", "kind": "feature", "note": "macOS colour sliders picker"}
+{"name": "Color Palettes (Mac)", "category": "SketchUp > Materials panel", "kind": "feature", "note": "macOS colour palettes picker"}
+{"name": "Image Palettes (Mac)", "category": "SketchUp > Materials panel", "kind": "feature", "note": "macOS image palette picker"}
+{"name": "Pencils (Mac)", "category": "SketchUp > Materials panel", "kind": "feature", "note": "macOS pencil colour picker"}
+{"name": "Large Thumbnails", "category": "SketchUp > Materials panel", "kind": "command", "note": "materials panel display option"}
+{"name": "List View", "category": "SketchUp > Materials panel", "kind": "command", "note": "materials panel display option"}
+{"name": "Refresh (materials)", "category": "SketchUp > Materials panel", "kind": "command", "note": "reload the current collection"}
+{"name": "Create Component dialog", "category": "SketchUp > Components panel", "kind": "editor", "note": "dialog for naming and configuring a new component"}
+{"name": "Replace selection with component", "category": "SketchUp > Components panel", "kind": "setting", "note": "swap the selected geometry for the new component instance"}
+{"name": "Advanced Attributes", "category": "SketchUp > Components panel", "kind": "setting", "note": "price, size and other attributes under the component dialog"}
+{"name": "Simple template", "category": "SketchUp > Welcome window", "kind": "feature", "note": "plain starting template in several unit systems"}
+{"name": "Architectural Design template", "category": "SketchUp > Welcome window", "kind": "feature", "note": "starting template tuned for building design"}
+{"name": "Woodworking template", "category": "SketchUp > Welcome window", "kind": "feature", "note": "starting template for furniture and joinery"}
+{"name": "3D Printing template", "category": "SketchUp > Welcome window", "kind": "feature", "note": "starting template for printable models"}
+{"name": "Plan View template", "category": "SketchUp > Welcome window", "kind": "feature", "note": "starting template with parallel top view"}
+{"name": "Google Earth Modeling template", "category": "SketchUp > Welcome window", "kind": "feature", "note": "starting template for geolocated modelling (legacy)"}
+{"name": "Engineering template", "category": "SketchUp > Welcome window", "kind": "feature", "note": "starting template with engineering units"}
+{"name": "Product Design template", "category": "SketchUp > Welcome window", "kind": "feature", "note": "starting template for product modelling (uncertain)"}
+{"name": "Styles Select tab", "category": "SketchUp > Styles panel", "kind": "feature", "note": "browse style libraries"}
+{"name": "Styles Edit tab", "category": "SketchUp > Styles panel", "kind": "feature", "note": "edit settings of the current style"}
+{"name": "Styles Mix tab", "category": "SketchUp > Styles panel", "kind": "feature", "note": "combine settings from two styles"}
+{"name": "Styles In Model", "category": "SketchUp > Styles panel", "kind": "feature", "note": "show styles used in the model"}
+{"name": "Assorted Styles", "category": "SketchUp > Styles panel", "kind": "feature", "note": "built-in style collection"}
+{"name": "Default Styles", "category": "SketchUp > Styles panel", "kind": "feature", "note": "built-in style collection"}
+{"name": "Style Builder Competition Winners", "category": "SketchUp > Styles panel", "kind": "feature", "note": "built-in style collection"}
+{"name": "Color Sets", "category": "SketchUp > Styles panel", "kind": "feature", "note": "built-in style collection"}
+{"name": "Sketchy Edges", "category": "SketchUp > Styles panel", "kind": "feature", "note": "built-in style collection"}
+{"name": "Straight Lines", "category": "SketchUp > Styles panel", "kind": "feature", "note": "built-in style collection"}
+{"name": "Photo style collection", "category": "SketchUp > Styles panel", "kind": "feature", "note": "photo-based built-in style collection (uncertain)"}
+{"name": "Create new style", "category": "SketchUp > Styles panel", "kind": "command", "note": "save the current look as a new style"}
+{"name": "Update style with changes", "category": "SketchUp > Styles panel", "kind": "command", "note": "write edits back to the selected style"}
+{"name": "Styles Details menu", "category": "SketchUp > Styles panel", "kind": "command", "note": "open or create collection, save, purge unused"}
+{"name": "Styles Open or create a collection", "category": "SketchUp > Styles panel", "kind": "command", "note": "add a folder as a style library"}
+{"name": "Styles Save collection as", "category": "SketchUp > Styles panel", "kind": "command", "note": "write in-model styles to a folder"}
+{"name": "Styles Purge unused", "category": "SketchUp > Styles panel", "kind": "command", "note": "remove unused styles from the model"}
+{"name": "Style Name", "category": "SketchUp > Styles panel", "kind": "setting", "note": "name field of a style"}
+{"name": "Style Description", "category": "SketchUp > Styles panel", "kind": "setting", "note": "description field of a style"}
+{"name": "Edge Settings tab", "category": "SketchUp > Styles panel", "kind": "setting", "note": "edge display options in the Edit tab"}
+{"name": "Face Settings tab", "category": "SketchUp > Styles panel", "kind": "setting", "note": "face display options in the Edit tab"}
+{"name": "Background Settings tab", "category": "SketchUp > Styles panel", "kind": "setting", "note": "sky, ground and background options"}
+{"name": "Watermark Settings tab", "category": "SketchUp > Styles panel", "kind": "setting", "note": "overlay or background images"}
+{"name": "Modeling Settings tab", "category": "SketchUp > Styles panel", "kind": "setting", "note": "colours for selection, guides, sections"}
+{"name": "Edges (style)", "category": "SketchUp > Styles panel", "kind": "setting", "note": "display edge lines"}
+{"name": "Back Edges (style)", "category": "SketchUp > Styles panel", "kind": "setting", "note": "display hidden-line edges dashed"}
+{"name": "Profiles (style)", "category": "SketchUp > Styles panel", "kind": "setting", "note": "display profile line width"}
+{"name": "Depth Cue (style)", "category": "SketchUp > Styles panel", "kind": "setting", "note": "thicker lines for near edges"}
+{"name": "Extension (style)", "category": "SketchUp > Styles panel", "kind": "setting", "note": "lines overshoot end points"}
+{"name": "Endpoints (style)", "category": "SketchUp > Styles panel", "kind": "setting", "note": "line ends drawn thicker"}
+{"name": "Jitter (style)", "category": "SketchUp > Styles panel", "kind": "setting", "note": "hand-drawn wobble on edges"}
+{"name": "Color (edge) All Same", "category": "SketchUp > Styles panel", "kind": "setting", "note": "edge colour mode, single colour"}
+{"name": "Color (edge) By Material", "category": "SketchUp > Styles panel", "kind": "setting", "note": "edges coloured by the material"}
+{"name": "Color (edge) By Axis", "category": "SketchUp > Styles panel", "kind": "setting", "note": "edges coloured by their axis direction"}
+{"name": "Front Color", "category": "SketchUp > Styles panel", "kind": "setting", "note": "default front face colour"}
+{"name": "Back Color", "category": "SketchUp > Styles panel", "kind": "setting", "note": "default back face colour"}
+{"name": "Enable transparency", "category": "SketchUp > Styles panel", "kind": "setting", "note": "toggle drawing of transparent materials"}
+{"name": "Transparency quality", "category": "SketchUp > Styles panel", "kind": "setting", "note": "faster or nicer sorting"}
+{"name": "Ground Transparency slider", "category": "SketchUp > Styles panel", "kind": "setting", "note": "ground opacity"}
+{"name": "Show ground from below", "category": "SketchUp > Styles panel", "kind": "setting", "note": "draw the ground when looking up"}
+{"name": "Add Watermark", "category": "SketchUp > Styles panel", "kind": "setting", "note": "place a new watermark image"}
+{"name": "Edit Watermark", "category": "SketchUp > Styles panel", "kind": "setting", "note": "modify an existing watermark"}
+{"name": "Delete Watermark", "category": "SketchUp > Styles panel", "kind": "setting", "note": "remove a watermark"}
+{"name": "Watermark Background placement", "category": "SketchUp > Styles panel", "kind": "setting", "note": "image behind the model"}
+{"name": "Watermark Overlay placement", "category": "SketchUp > Styles panel", "kind": "setting", "note": "image over the model"}
+{"name": "Watermark Blend slider", "category": "SketchUp > Styles panel", "kind": "setting", "note": "opacity blend of the watermark"}
+{"name": "Watermark Create Mask", "category": "SketchUp > Styles panel", "kind": "setting", "note": "use image brightness as mask"}
+{"name": "Watermark Lock aspect ratio", "category": "SketchUp > Styles panel", "kind": "setting", "note": "keep proportions"}
+{"name": "Watermark Stretch to fit screen", "category": "SketchUp > Styles panel", "kind": "setting", "note": "fill the viewport"}
+{"name": "Watermark Tile across screen", "category": "SketchUp > Styles panel", "kind": "setting", "note": "repeat the image"}
+{"name": "Watermark Position in screen", "category": "SketchUp > Styles panel", "kind": "setting", "note": "place in the viewport"}
+{"name": "Selected colour", "category": "SketchUp > Styles panel", "kind": "setting", "note": "highlight colour for selected entities"}
+{"name": "Locked colour", "category": "SketchUp > Styles panel", "kind": "setting", "note": "highlight colour for locked groups"}
+{"name": "Guide colour", "category": "SketchUp > Styles panel", "kind": "setting", "note": "colour of guide lines"}
+{"name": "Inactive Section colour", "category": "SketchUp > Styles panel", "kind": "setting", "note": "colour of inactive section planes"}
+{"name": "Active Section colour", "category": "SketchUp > Styles panel", "kind": "setting", "note": "colour of active section planes"}
+{"name": "Section Fill colour", "category": "SketchUp > Styles panel", "kind": "setting", "note": "colour of section fill"}
+{"name": "Section Line width", "category": "SketchUp > Styles panel", "kind": "setting", "note": "thickness of section outlines"}
+{"name": "Hidden Geometry colour", "category": "SketchUp > Styles panel", "kind": "setting", "note": "colour of hidden edges when shown"}
+{"name": "Section Cut Width", "category": "SketchUp > Styles panel", "kind": "setting", "note": "width of the cut edge line"}
+{"name": "Remove Scene", "category": "SketchUp > Scenes panel", "kind": "command", "note": "delete a scene in the panel"}
+{"name": "Move Scene Up", "category": "SketchUp > Scenes panel", "kind": "command", "note": "reorder scene earlier"}
+{"name": "Move Scene Down", "category": "SketchUp > Scenes panel", "kind": "command", "note": "reorder scene later"}
+{"name": "Scene Name", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "scene name field"}
+{"name": "Scene Description", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "scene description field"}
+{"name": "Include in animation", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "play the scene in animation"}
+{"name": "Camera Location (scene property)", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "saves the camera"}
+{"name": "Hidden Geometry (scene property)", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "saves hidden geometry display"}
+{"name": "Visible Tags (scene property)", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "saves tag visibility"}
+{"name": "Active Section Planes (scene property)", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "saves section plane activation"}
+{"name": "Style and Fog (scene property)", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "saves the style and fog"}
+{"name": "Shadow Settings (scene property)", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "saves shadow settings"}
+{"name": "Axes Location (scene property)", "category": "SketchUp > Scenes panel", "kind": "setting", "note": "saves axes position"}
+{"name": "Scene Thumbnails", "category": "SketchUp > Scenes panel", "kind": "feature", "note": "preview images of each scene"}
+{"name": "Show/Hide Shadows", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "toggle shadow display"}
+{"name": "Time Zone", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "UTC offset for sun position"}
+{"name": "Use sun for shading", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "shade faces by sun direction"}
+{"name": "On faces", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "shadows cast on faces"}
+{"name": "On ground", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "shadows cast on the ground plane"}
+{"name": "From edges", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "edges cast shadows"}
+{"name": "Display Fog", "category": "SketchUp > Fog panel", "kind": "setting", "note": "toggle fog"}
+{"name": "Fog Distance sliders", "category": "SketchUp > Fog panel", "kind": "setting", "note": "near and far fog distances"}
+{"name": "Fog Color", "category": "SketchUp > Fog panel", "kind": "setting", "note": "colour of the fog"}
+{"name": "Use background color (fog)", "category": "SketchUp > Fog panel", "kind": "setting", "note": "fog uses the background colour"}
+{"name": "Angle between normals", "category": "SketchUp > Soften Edges panel", "kind": "setting", "note": "soften threshold slider"}
+{"name": "Smooth normals", "category": "SketchUp > Soften Edges panel", "kind": "setting", "note": "smoothing option"}
+{"name": "Soften coplanar", "category": "SketchUp > Soften Edges panel", "kind": "setting", "note": "soften edges between coplanar faces"}
+{"name": "Add Tag", "category": "SketchUp > Tags panel", "kind": "command", "note": "create a new tag"}
+{"name": "Add Tag Folder", "category": "SketchUp > Tags panel", "kind": "command", "note": "create a folder for tags"}
+{"name": "Tags Details menu", "category": "SketchUp > Tags panel", "kind": "command", "note": "options like select all tags, purge, color by tag"}
+{"name": "Tags Purge Unused", "category": "SketchUp > Tags panel", "kind": "command", "note": "delete tags not used"}
+{"name": "Tags Delete Tag", "category": "SketchUp > Tags panel", "kind": "command", "note": "delete the selected tags"}
+{"name": "Tag Visibility toggle", "category": "SketchUp > Tags panel", "kind": "setting", "note": "eye icon for each tag"}
+{"name": "Tag Color swatch", "category": "SketchUp > Tags panel", "kind": "setting", "note": "display colour for a tag"}
+{"name": "Color by Tag", "category": "SketchUp > Tags panel", "kind": "setting", "note": "display all items in tag colours"}
+{"name": "Dashes by tag", "category": "SketchUp > Tags panel", "kind": "setting", "note": "line style per tag shown in LayOut (uncertain)"}
+{"name": "Active Tag arrow", "category": "SketchUp > Tags panel", "kind": "setting", "note": "marks the tag used for new geometry"}
+{"name": "Untagged", "category": "SketchUp > Tags panel", "kind": "setting", "note": "default tag for geometry without a tag"}
+{"name": "Show New Tags", "category": "SketchUp > Tags panel", "kind": "setting", "note": "new tags visible in existing scenes"}
+{"name": "Layer0", "category": "SketchUp > Tags panel", "kind": "feature", "note": "legacy default layer name before Untagged"}
+{"name": "Outliner filter", "category": "SketchUp > Outliner", "kind": "feature", "note": "search the model tree by name"}
+{"name": "Outliner Collapse All", "category": "SketchUp > Outliner", "kind": "feature", "note": "fold all tree branches"}
+{"name": "Outliner Expand All", "category": "SketchUp > Outliner", "kind": "feature", "note": "open all tree branches"}
+{"name": "Outliner visibility icon", "category": "SketchUp > Outliner", "kind": "feature", "note": "eye icon to hide items"}
+{"name": "Outliner lock icon", "category": "SketchUp > Outliner", "kind": "feature", "note": "padlock icon to lock items"}
+{"name": "Outliner Right-click menu", "category": "SketchUp > Outliner", "kind": "feature", "note": "actions on outline entries"}
+{"name": "Time (shadows)", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "time-of-day slider for the sun"}
+{"name": "Date (shadows)", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "day-of-year slider for the sun"}
+{"name": "Light (shadows)", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "brightness of lit faces"}
+{"name": "Dark (shadows)", "category": "SketchUp > Shadows panel", "kind": "setting", "note": "brightness of faces in shadow"}
+{"name": "Erase", "category": "SketchUp > Context menu", "kind": "command", "note": "context menu delete of the selection"}
+{"name": "Weld Edges", "category": "SketchUp > Context menu", "kind": "command", "note": "join connected selected edges into one curve"}
+{"name": "Unglue", "category": "SketchUp > Context menu", "kind": "command", "note": "detach a glued component from its face"}
+{"name": "Explode Curve (Context menu)", "category": "SketchUp > Context menu", "kind": "command", "note": "break a curve back to separate edges"}
+{"name": "Component Options window", "category": "SketchUp > Dynamic Components", "kind": "editor", "note": "end-user configuration dialog for a dynamic component"}
+{"name": "Component Attributes window", "category": "SketchUp > Dynamic Components", "kind": "editor", "note": "author dialog for attributes and formulas"}
+{"name": "Interact tool", "category": "SketchUp > Dynamic Components", "kind": "tool", "note": "click on dynamic components to change them"}
+{"name": "X", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "position of the instance along x"}
+{"name": "Y", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "position along y"}
+{"name": "Z", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "position along z"}
+{"name": "LenX", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "size along x"}
+{"name": "LenY", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "size along y"}
+{"name": "LenZ", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "size along z"}
+{"name": "RotX", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "rotation about x"}
+{"name": "RotY", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "rotation about y"}
+{"name": "RotZ", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "rotation about z"}
+{"name": "Hidden (DC attribute)", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "visibility control of an instance"}
+{"name": "Copies (DC attribute)", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "number of copies in a repeat"}
+{"name": "Copy (DC attribute)", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "index of the current copy"}
+{"name": "Material (DC attribute)", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "material assigned by formula"}
+{"name": "Name (DC attribute)", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "instance name"}
+{"name": "Summary (DC attribute)", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "short summary text"}
+{"name": "Description (DC attribute)", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "long description text"}
+{"name": "ItemCode", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "catalog code"}
+{"name": "ImageURL", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "URL of a picture shown in options"}
+{"name": "OnClick (DC attribute)", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "formula run when clicked with Interact"}
+{"name": "DialogWidth", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "width of Component Options window (uncertain)"}
+{"name": "DialogHeight", "category": "SketchUp > Dynamic Components > attributes", "kind": "setting", "note": "height of Component Options window (uncertain)"}
+{"name": "ABS", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "absolute value function"}
+{"name": "ACOS", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "inverse cosine function"}
+{"name": "AND", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "logical and function"}
+{"name": "ANIMATE", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "onClick function that animates an attribute through values"}
+{"name": "ASIN", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "inverse sine function"}
+{"name": "ATAN", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "inverse tangent function"}
+{"name": "ATAN2", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "two-argument inverse tangent"}
+{"name": "CEILING", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "round up to a multiple"}
+{"name": "CHOOSE", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "pick a value by index"}
+{"name": "CONCATENATE", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "join text values"}
+{"name": "COS", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "cosine function"}
+{"name": "CURRENT", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "value of the attribute at the current setting"}
+{"name": "DEGREES", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "radians to degrees"}
+{"name": "EXP", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "exponential function"}
+{"name": "FIND", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "position of text inside text"}
+{"name": "FLOOR", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "round down to a multiple"}
+{"name": "IF", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "conditional function"}
+{"name": "INT", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "integer part"}
+{"name": "LARGE", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "nth largest in a list"}
+{"name": "LEFT (Dynamic Components)", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "leading characters of text"}
+{"name": "LEN", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "length of text"}
+{"name": "LN", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "natural logarithm"}
+{"name": "LOG", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "logarithm function"}
+{"name": "LOG10", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "base ten logarithm"}
+{"name": "LOOKUP", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "table lookup"}
+{"name": "LOWER", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "lower-case text"}
+{"name": "MAX", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "largest of values"}
+{"name": "MID", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "middle characters of text"}
+{"name": "MIN", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "smallest of values"}
+{"name": "MOD", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "remainder"}
+{"name": "NEAREST", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "closest value in a list"}
+{"name": "NOT", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "logical negation"}
+{"name": "OPTIONINDEX", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "index of the chosen option"}
+{"name": "OPTIONLABEL", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "label of the chosen option"}
+{"name": "OR", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "logical or"}
+{"name": "PI", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "the constant pi"}
+{"name": "RADIANS", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "degrees to radians"}
+{"name": "RAND", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "random number"}
+{"name": "RIGHT (Dynamic Components)", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "trailing characters of text"}
+{"name": "ROUND", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "round to digits"}
+{"name": "SIN", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "sine function"}
+{"name": "SMALL", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "nth smallest in a list"}
+{"name": "SQRT", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "square root"}
+{"name": "TAN", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "tangent function"}
+{"name": "TRUNC", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "truncate toward zero"}
+{"name": "UPPER", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "upper-case text"}
+{"name": "PROPER", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "capitalise words (uncertain)"}
+{"name": "REPLACE", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "replace text part (uncertain)"}
+{"name": "SUBSTITUTE", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "replace text (uncertain)"}
+{"name": "TRIM", "category": "SketchUp > Dynamic Components", "kind": "operator", "note": "strip spaces (uncertain)"}
+{"name": "Union", "category": "SketchUp > Solid Tools", "kind": "tool", "note": "combine solids into one"}
+{"name": "Subtract", "category": "SketchUp > Solid Tools", "kind": "tool", "note": "remove one solid from another"}
+{"name": "Intersect", "category": "SketchUp > Solid Tools", "kind": "tool", "note": "keep only the shared volume of solids"}
+{"name": "Trim (Solid Tools)", "category": "SketchUp > Solid Tools", "kind": "tool", "note": "cut the first solid by the second and keep both"}
+{"name": "Split", "category": "SketchUp > Solid Tools", "kind": "tool", "note": "divide overlapping solids into pieces"}
+{"name": "From Contours", "category": "SketchUp > Sandbox", "kind": "tool", "note": "build a terrain mesh from contour lines"}
+{"name": "From Scratch", "category": "SketchUp > Sandbox", "kind": "tool", "note": "create a flat grid terrain"}
+{"name": "Smoove", "category": "SketchUp > Sandbox", "kind": "tool", "note": "push and pull terrain with a soft brush"}
+{"name": "Stamp", "category": "SketchUp > Sandbox", "kind": "tool", "note": "imprint a footprint into terrain"}
+{"name": "Drape", "category": "SketchUp > Sandbox", "kind": "tool", "note": "project edges onto terrain"}
+{"name": "Add Detail", "category": "SketchUp > Sandbox", "kind": "tool", "note": "subdivide terrain triangles"}
+{"name": "Flip Edge", "category": "SketchUp > Sandbox", "kind": "tool", "note": "swap triangle diagonal in a terrain quad"}
+{"name": "SketchUp Pro", "category": "SketchUp > Platform", "kind": "feature", "note": "desktop edition with LayOut and extensions"}
+{"name": "SketchUp Studio", "category": "SketchUp > Platform", "kind": "feature", "note": "desktop edition with extra analysis tools"}
+{"name": "SketchUp Shop", "category": "SketchUp > Platform", "kind": "feature", "note": "web edition for subscribers"}
+{"name": "SketchUp Go", "category": "SketchUp > Platform", "kind": "feature", "note": "iPad and web edition"}
+{"name": "SketchUp Free", "category": "SketchUp > Platform", "kind": "feature", "note": "retired free web version"}
+{"name": "SketchUp Viewer", "category": "SketchUp > Platform", "kind": "feature", "note": "viewer for mobile and headsets"}
+{"name": "SketchUp Mobile Viewer", "category": "SketchUp > Platform", "kind": "feature", "note": "app for viewing models on a phone or tablet"}
+{"name": "SketchUp Diffusion", "category": "SketchUp > Platform", "kind": "feature", "note": "earlier name for AI image generation"}
+{"name": "SketchUp Community", "category": "SketchUp > Platform", "kind": "feature", "note": "online forum"}
+{"name": "SketchUp Campus", "category": "SketchUp > Platform", "kind": "feature", "note": "online learning"}
+{"name": "Dynamic Components (context submenu)", "category": "SketchUp > Context menu", "kind": "command", "note": "context submenu: Component Options and Component Attributes"}
+{"name": "3DS import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read 3D Studio meshes"}
+{"name": "3DS export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write 3D Studio meshes"}
+{"name": "DAE import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read COLLADA scenes"}
+{"name": "DAE export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write COLLADA scenes"}
+{"name": "DWG import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read AutoCAD drawings"}
+{"name": "DWG export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write AutoCAD drawings"}
+{"name": "DXF import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read DXF drawings"}
+{"name": "DXF export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write DXF drawings"}
+{"name": "IFC import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read building model files"}
+{"name": "IFC export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write building model files"}
+{"name": "IFCZIP import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read compressed building model files"}
+{"name": "KMZ import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read Google Earth placemarks and models"}
+{"name": "KMZ export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write a Google Earth file"}
+{"name": "STL import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read stereolithography meshes"}
+{"name": "STL export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write stereolithography meshes"}
+{"name": "OBJ import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read wavefront meshes"}
+{"name": "OBJ export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write wavefront meshes"}
+{"name": "FBX export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write FBX scenes"}
+{"name": "FBX import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read FBX scenes (version-dependent, uncertain)"}
+{"name": "WRL export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write VRML scenes"}
+{"name": "XSI export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write XSI scenes"}
+{"name": "glTF import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read glTF and GLB scenes"}
+{"name": "glTF export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write glTF and GLB scenes"}
+{"name": "USD import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read universal scene description files"}
+{"name": "USDZ export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write Apple AR files"}
+{"name": "DEM import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read digital elevation models as terrain"}
+{"name": "DDF import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read USGS digital elevation data"}
+{"name": "PDF export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write vector or raster pages"}
+{"name": "EPS export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write encapsulated PostScript pages"}
+{"name": "PDF import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read PDF pages as images or vectors (platform dependent)"}
+{"name": "JPG export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write jpeg images"}
+{"name": "PNG export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write png images with optional transparency"}
+{"name": "TIF export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write tiff images"}
+{"name": "BMP export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "write bitmap images"}
+{"name": "TGA import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read targa images"}
+{"name": "PSD import", "category": "SketchUp > Import and Export", "kind": "feature", "note": "read photoshop images"}
+{"name": "SKM file", "category": "SketchUp > Import and Export", "kind": "feature", "note": "material file format"}
+{"name": "SKB file", "category": "SketchUp > Import and Export", "kind": "feature", "note": "backup of a model written on save"}
+{"name": "STYLE file", "category": "SketchUp > Import and Export", "kind": "feature", "note": "file format of a style"}
+{"name": "RBZ file", "category": "SketchUp > Import and Export", "kind": "feature", "note": "installable extension package"}
+{"name": "RBS file", "category": "SketchUp > Import and Export", "kind": "feature", "note": "scrambled Ruby source"}
+{"name": "RBE file", "category": "SketchUp > Import and Export", "kind": "feature", "note": "encrypted Ruby source from the signing service (uncertain)"}
+{"name": "MP4 export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "video export from scenes"}
+{"name": "WebM export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "video export from scenes"}
+{"name": "AVI export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "Windows video export"}
+{"name": "MOV export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "Mac video export"}
+{"name": "Image Set export", "category": "SketchUp > Import and Export", "kind": "feature", "note": "numbered still frames from an animation"}
+{"name": "Use view size", "category": "SketchUp > Import and Export", "kind": "setting", "note": "export an image at the window size"}
+{"name": "Anti-alias (export)", "category": "SketchUp > Import and Export", "kind": "setting", "note": "smooth lines in an exported image"}
+{"name": "JPEG Compression", "category": "SketchUp > Import and Export", "kind": "setting", "note": "quality slider for jpeg export"}
+{"name": "Transparent Background", "category": "SketchUp > Import and Export", "kind": "setting", "note": "png export without a background fill"}
+{"name": "Two-sided faces (export)", "category": "SketchUp > Import and Export", "kind": "setting", "note": "3D export writes both face sides"}
+{"name": "Triangulate all faces (export)", "category": "SketchUp > Import and Export", "kind": "setting", "note": "3D export splits faces into triangles"}
+{"name": "Use selection only (export)", "category": "SketchUp > Import and Export", "kind": "setting", "note": "export just the selected entities"}
+{"name": "Merge coplanar faces (import)", "category": "SketchUp > Import and Export", "kind": "setting", "note": "CAD import option"}
+{"name": "Orient faces consistently (import)", "category": "SketchUp > Import and Export", "kind": "setting", "note": "CAD import option"}
+{"name": "Preserve drawing origin (import)", "category": "SketchUp > Import and Export", "kind": "setting", "note": "CAD import option"}
+{"name": "AutoCAD version (export)", "category": "SketchUp > Import and Export", "kind": "setting", "note": "choose DWG or DXF release for export"}
+{"name": "Hidden Line export options", "category": "SketchUp > Import and Export", "kind": "setting", "note": "vector export options (profile, extension and section line weights)"}
+{"name": "Geom::Point3d", "category": "Ruby API > Geom", "kind": "component", "note": "three-dimensional point class"}
+{"name": "Geom::Vector3d", "category": "Ruby API > Geom", "kind": "component", "note": "three-dimensional vector class"}
+{"name": "Geom::Point2d", "category": "Ruby API > Geom", "kind": "component", "note": "two-dimensional point class (LayOut and 2D)"}
+{"name": "Geom::Vector2d", "category": "Ruby API > Geom", "kind": "component", "note": "two-dimensional vector class (LayOut and 2D)"}
+{"name": "Geom::Bounds2d", "category": "Ruby API > Geom", "kind": "component", "note": "axis-aligned 2D rectangle used by LayOut"}
+{"name": "Geom::OrientedBounds2d", "category": "Ruby API > Geom", "kind": "component", "note": "oriented 2D rectangle used by LayOut (uncertain)"}
+{"name": "Geom::Transformation2d", "category": "Ruby API > Geom", "kind": "component", "note": "two-dimensional transform used by LayOut (uncertain)"}
+{"name": "Sketchup::StylesObserver", "category": "Ruby API > Observers", "kind": "component", "note": "observer for style changes (uncertain)"}
+{"name": "Sketchup::AppObserver", "category": "Ruby API > Observers", "kind": "component", "note": "application-level observer"}
+{"name": "Sketchup::ModelObserver", "category": "Ruby API > Observers", "kind": "component", "note": "model-level observer"}
+{"name": "Sketchup::SelectionObserver", "category": "Ruby API > Observers", "kind": "component", "note": "selection change observer"}
+{"name": "Sketchup::ToolsObserver", "category": "Ruby API > Observers", "kind": "component", "note": "tool activation observer"}
+{"name": "Sketchup::ViewObserver", "category": "Ruby API > Observers", "kind": "component", "note": "view change observer"}
+{"name": "Sketchup::EntityObserver", "category": "Ruby API > Observers", "kind": "component", "note": "entity change observer"}
+{"name": "Sketchup::EntitiesObserver", "category": "Ruby API > Observers", "kind": "component", "note": "entities collection observer"}
+{"name": "Sketchup::InstanceObserver", "category": "Ruby API > Observers", "kind": "component", "note": "component instance observer"}
+{"name": "Sketchup::DefinitionObserver", "category": "Ruby API > Observers", "kind": "component", "note": "component definition observer"}
+{"name": "Sketchup::DefinitionsObserver", "category": "Ruby API > Observers", "kind": "component", "note": "definition list observer"}
+{"name": "Sketchup::DimensionObserver", "category": "Ruby API > Observers", "kind": "component", "note": "dimension observer"}
+{"name": "Sketchup::PagesObserver", "category": "Ruby API > Observers", "kind": "component", "note": "scenes observer"}
+{"name": "Sketchup::LayersObserver", "category": "Ruby API > Observers", "kind": "component", "note": "tags observer"}
+{"name": "Sketchup::MaterialsObserver", "category": "Ruby API > Observers", "kind": "component", "note": "materials observer"}
+{"name": "Sketchup::EnvironmentsObserver", "category": "Ruby API > Observers", "kind": "component", "note": "environments observer"}
+{"name": "Sketchup::RenderingOptionsObserver", "category": "Ruby API > Observers", "kind": "component", "note": "rendering options observer"}
+{"name": "Sketchup::ShadowInfoObserver", "category": "Ruby API > Observers", "kind": "component", "note": "shadow settings observer"}
+{"name": "Sketchup::OptionsProviderObserver", "category": "Ruby API > Observers", "kind": "component", "note": "options provider observer"}
+{"name": "Sketchup::FrameChangeObserver", "category": "Ruby API > Observers", "kind": "component", "note": "animation frame change observer"}
+{"name": "Sketchup::OverlayObserver", "category": "Ruby API > Observers", "kind": "component", "note": "overlay observer (uncertain)"}
+{"name": "Sketchup::Entity", "category": "Ruby API > Core", "kind": "component", "note": "base class of all model entities"}
+{"name": "Sketchup::Drawingelement", "category": "Ruby API > Core", "kind": "component", "note": "base class of drawable entities"}
+{"name": "Sketchup::Edge", "category": "Ruby API > Core", "kind": "component", "note": "edge entity"}
+{"name": "Sketchup::Face", "category": "Ruby API > Core", "kind": "component", "note": "face entity"}
+{"name": "Sketchup::Vertex", "category": "Ruby API > Core", "kind": "component", "note": "vertex entity"}
+{"name": "Sketchup::Loop", "category": "Ruby API > Core", "kind": "component", "note": "boundary loop of a face"}
+{"name": "Sketchup::Curve", "category": "Ruby API > Core", "kind": "component", "note": "curve of connected edges"}
+{"name": "Sketchup::ArcCurve", "category": "Ruby API > Core", "kind": "component", "note": "curve built from an arc or circle"}
+{"name": "Sketchup::ComponentDefinition", "category": "Ruby API > Core", "kind": "component", "note": "definition shared by instances"}
+{"name": "Sketchup::ComponentInstance", "category": "Ruby API > Core", "kind": "component", "note": "placed instance of a definition"}
+{"name": "Sketchup::Group", "category": "Ruby API > Core", "kind": "component", "note": "group entity"}
+{"name": "Sketchup::Image", "category": "Ruby API > Core", "kind": "component", "note": "raster image entity"}
+{"name": "Sketchup::SectionPlane", "category": "Ruby API > Core", "kind": "component", "note": "section plane entity"}
+{"name": "Sketchup::Text", "category": "Ruby API > Core", "kind": "component", "note": "text annotation"}
+{"name": "Sketchup::Dimension", "category": "Ruby API > Core", "kind": "component", "note": "dimension base class"}
+{"name": "Sketchup::DimensionLinear", "category": "Ruby API > Core", "kind": "component", "note": "linear dimension"}
+{"name": "Sketchup::DimensionRadial", "category": "Ruby API > Core", "kind": "component", "note": "radial dimension"}
+{"name": "Sketchup::ConstructionLine", "category": "Ruby API > Core", "kind": "component", "note": "guide line"}
+{"name": "Sketchup::ConstructionPoint", "category": "Ruby API > Core", "kind": "component", "note": "guide point"}
+{"name": "Sketchup::Model", "category": "Ruby API > Core", "kind": "component", "note": "the document"}
+{"name": "Sketchup::Selection", "category": "Ruby API > Core", "kind": "component", "note": "selection set"}
+{"name": "Sketchup::Entities", "category": "Ruby API > Core", "kind": "component", "note": "entity collection"}
+{"name": "Sketchup::EntitiesBuilder", "category": "Ruby API > Core", "kind": "component", "note": "bulk entity creation helper"}
+{"name": "Sketchup::Camera", "category": "Ruby API > Core", "kind": "component", "note": "camera state"}
+{"name": "Sketchup::View", "category": "Ruby API > Core", "kind": "component", "note": "viewport"}
+{"name": "Sketchup::Pages", "category": "Ruby API > Core", "kind": "component", "note": "scene collection"}
+{"name": "Sketchup::Page", "category": "Ruby API > Core", "kind": "component", "note": "a scene"}
+{"name": "Sketchup::Layers", "category": "Ruby API > Core", "kind": "component", "note": "tag collection"}
+{"name": "Sketchup::Layer", "category": "Ruby API > Core", "kind": "component", "note": "a tag"}
+{"name": "Sketchup::LayerFolder", "category": "Ruby API > Core", "kind": "component", "note": "a tag folder"}
+{"name": "Sketchup::Materials", "category": "Ruby API > Core", "kind": "component", "note": "material collection"}
+{"name": "Sketchup::Material", "category": "Ruby API > Core", "kind": "component", "note": "a material"}
+{"name": "Sketchup::Texture", "category": "Ruby API > Core", "kind": "component", "note": "a texture"}
+{"name": "Sketchup::TextureWriter", "category": "Ruby API > Core", "kind": "component", "note": "writes textures to disk"}
+{"name": "Sketchup::Styles", "category": "Ruby API > Core", "kind": "component", "note": "style collection"}
+{"name": "Sketchup::Style", "category": "Ruby API > Core", "kind": "component", "note": "a style"}
+{"name": "Sketchup::ShadowInfo", "category": "Ruby API > Core", "kind": "component", "note": "shadow settings"}
+{"name": "Sketchup::RenderingOptions", "category": "Ruby API > Core", "kind": "component", "note": "display options"}
+{"name": "Sketchup::OptionsManager", "category": "Ruby API > Core", "kind": "component", "note": "model options set"}
+{"name": "Sketchup::OptionsProvider", "category": "Ruby API > Core", "kind": "component", "note": "a group of model options"}
+{"name": "Sketchup::Classifications", "category": "Ruby API > Core", "kind": "component", "note": "classification manager"}
+{"name": "Sketchup::ClassificationSchema", "category": "Ruby API > Core", "kind": "component", "note": "a schema"}
+{"name": "Sketchup::AttributeDictionaries", "category": "Ruby API > Core", "kind": "component", "note": "attribute dictionaries collection"}
+{"name": "Sketchup::AttributeDictionary", "category": "Ruby API > Core", "kind": "component", "note": "an attribute dictionary"}
+{"name": "Sketchup::InputPoint", "category": "Ruby API > Core", "kind": "component", "note": "inference point helper"}
+{"name": "Sketchup::PickHelper", "category": "Ruby API > Core", "kind": "component", "note": "picking helper"}
+{"name": "Sketchup::Tool", "category": "Ruby API > Core", "kind": "component", "note": "tool interface"}
+{"name": "Sketchup::Tools", "category": "Ruby API > Core", "kind": "component", "note": "tool manager"}
+{"name": "Sketchup::Animation", "category": "Ruby API > Core", "kind": "component", "note": "animation interface"}
+{"name": "Sketchup::Axes", "category": "Ruby API > Core", "kind": "component", "note": "axes of a model or definition"}
+{"name": "Sketchup::Behavior", "category": "Ruby API > Core", "kind": "component", "note": "component behaviour settings"}
+{"name": "Sketchup::Color", "category": "Ruby API > Core", "kind": "component", "note": "colour value"}
+{"name": "Sketchup::DefinitionList", "category": "Ruby API > Core", "kind": "component", "note": "collection of definitions"}
+{"name": "Sketchup::EdgeUse", "category": "Ruby API > Core", "kind": "component", "note": "edge use in a loop"}
+{"name": "Sketchup::Environment", "category": "Ruby API > Core", "kind": "component", "note": "environment"}
+{"name": "Sketchup::Environments", "category": "Ruby API > Core", "kind": "component", "note": "environment collection"}
+{"name": "Sketchup::ExtensionsManager", "category": "Ruby API > Core", "kind": "component", "note": "manages extensions"}
+{"name": "Sketchup::HatchPattern", "category": "Ruby API > Core", "kind": "component", "note": "section hatch pattern"}
+{"name": "Sketchup::HatchPatterns", "category": "Ruby API > Core", "kind": "component", "note": "hatch pattern collection"}
+{"name": "Sketchup::ImageRep", "category": "Ruby API > Core", "kind": "component", "note": "pixel-level image"}
+{"name": "Sketchup::InstancePath", "category": "Ruby API > Core", "kind": "component", "note": "path to an instance"}
+{"name": "Sketchup::LineStyle", "category": "Ruby API > Core", "kind": "component", "note": "line style"}
+{"name": "Sketchup::LineStyles", "category": "Ruby API > Core", "kind": "component", "note": "line style collection"}
+{"name": "Sketchup::Menu", "category": "Ruby API > Core", "kind": "component", "note": "menu object"}
+{"name": "Sketchup::Importer", "category": "Ruby API > Core", "kind": "component", "note": "importer interface"}
+{"name": "Sketchup::Console", "category": "Ruby API > Core", "kind": "component", "note": "ruby console"}
+{"name": "Sketchup::Licensing", "category": "Ruby API > Core", "kind": "component", "note": "licensing helper"}
+{"name": "Sketchup::Http::Request", "category": "Ruby API > Core", "kind": "component", "note": "http request helper"}
+{"name": "Sketchup::Http::Response", "category": "Ruby API > Core", "kind": "component", "note": "http response helper"}
+{"name": "Sketchup::Overlay", "category": "Ruby API > Core", "kind": "component", "note": "viewport overlay base class"}
+{"name": "Sketchup::OverlaysManager", "category": "Ruby API > Core", "kind": "component", "note": "overlay manager"}
+{"name": "Sketchup::RegionalSettings", "category": "Ruby API > Core", "kind": "component", "note": "locale helper"}
+{"name": "Sketchup::UVHelper", "category": "Ruby API > Core", "kind": "component", "note": "UV helper"}
+{"name": "SketchupExtension", "category": "Ruby API > Core", "kind": "component", "note": "extension descriptor"}
+{"name": "UI", "category": "Ruby API > UI", "kind": "component", "note": "user-interface module"}
+{"name": "UI::Command", "category": "Ruby API > UI", "kind": "component", "note": "menu or toolbar command"}
+{"name": "UI::Toolbar", "category": "Ruby API > UI", "kind": "component", "note": "custom toolbar"}
+{"name": "UI::HtmlDialog", "category": "Ruby API > UI", "kind": "component", "note": "HTML dialog window"}
+{"name": "UI::WebDialog", "category": "Ruby API > UI", "kind": "component", "note": "legacy web dialog"}
+{"name": "UI::Notification", "category": "Ruby API > UI", "kind": "component", "note": "system notification"}
+{"name": "UI::Messagebox", "category": "Ruby API > UI", "kind": "component", "note": "message box function group (uncertain)"}
+{"name": "UI::Inputbox", "category": "Ruby API > UI", "kind": "component", "note": "input box function group (uncertain)"}
+{"name": "Layout", "category": "Ruby API > Layout", "kind": "component", "note": "LayOut module"}
+{"name": "Layout::Document", "category": "Ruby API > Layout", "kind": "component", "note": "a LayOut file"}
+{"name": "Layout::Page", "category": "Ruby API > Layout", "kind": "component", "note": "a LayOut page"}
+{"name": "Layout::Pages", "category": "Ruby API > Layout", "kind": "component", "note": "page collection"}
+{"name": "Layout::Layer", "category": "Ruby API > Layout", "kind": "component", "note": "a LayOut layer"}
+{"name": "Layout::Layers", "category": "Ruby API > Layout", "kind": "component", "note": "layer collection"}
+{"name": "Layout::SketchUpModel", "category": "Ruby API > Layout", "kind": "component", "note": "viewport entity"}
+{"name": "Layout::Table", "category": "Ruby API > Layout", "kind": "component", "note": "table entity"}
+{"name": "Layout::Label", "category": "Ruby API > Layout", "kind": "component", "note": "label entity"}
+{"name": "Layout::FormattedText", "category": "Ruby API > Layout", "kind": "component", "note": "text entity"}
+{"name": "Layout::LinearDimension", "category": "Ruby API > Layout", "kind": "component", "note": "linear dimension entity"}
+{"name": "Layout::AngularDimension", "category": "Ruby API > Layout", "kind": "component", "note": "angular dimension entity"}
+{"name": "Layout::Path", "category": "Ruby API > Layout", "kind": "component", "note": "path entity"}
+{"name": "Layout::Rectangle", "category": "Ruby API > Layout", "kind": "component", "note": "rectangle entity"}
+{"name": "Layout::Ellipse", "category": "Ruby API > Layout", "kind": "component", "note": "ellipse entity"}
+{"name": "Layout::Group", "category": "Ruby API > Layout", "kind": "component", "note": "group entity"}
+{"name": "Layout::Image", "category": "Ruby API > Layout", "kind": "component", "note": "image entity"}
+{"name": "Layout::Style", "category": "Ruby API > Layout", "kind": "component", "note": "shape style"}
+{"name": "Layout::AutoTextDefinition", "category": "Ruby API > Layout", "kind": "component", "note": "auto-text definition"}
+{"name": "Layout::Grid", "category": "Ruby API > Layout", "kind": "component", "note": "grid settings"}
+{"name": "Layout::ConnectionPoint", "category": "Ruby API > Layout", "kind": "component", "note": "dimension connection point"}
+{"name": "New (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "create a document from the default template"}
+{"name": "New from Template...", "category": "LayOut > File menu", "kind": "command", "note": "create a document from a chosen template"}
+{"name": "Open... (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "open a LayOut file"}
+{"name": "Open Recent (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "reopen a recently used document"}
+{"name": "Close (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "close the document"}
+{"name": "Save (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "save the document"}
+{"name": "Save As... (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "save the document under a new name"}
+{"name": "Save As Template... (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "keep the document as a reusable template"}
+{"name": "Revert (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "reload the last saved copy"}
+{"name": "Insert...", "category": "LayOut > File menu", "kind": "command", "note": "place an image, model or CAD file on the page"}
+{"name": "Document Setup...", "category": "LayOut > File menu", "kind": "command", "note": "open paper, grid, units, references and auto-text settings"}
+{"name": "Export as PDF...", "category": "LayOut > File menu", "kind": "command", "note": "write pages to a PDF file"}
+{"name": "Export as Image...", "category": "LayOut > File menu", "kind": "command", "note": "write pages to PNG, JPG or TIF"}
+{"name": "Export as DWG/DXF...", "category": "LayOut > File menu", "kind": "command", "note": "write pages to CAD files"}
+{"name": "Print Setup... (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "choose printer and paper"}
+{"name": "Print... (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "print pages"}
+{"name": "Print Preview... (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "preview printed output"}
+{"name": "Exit (LayOut)", "category": "LayOut > File menu", "kind": "command", "note": "quit LayOut"}
+{"name": "Undo (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "reverse the last operation"}
+{"name": "Redo (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "reapply an undone operation"}
+{"name": "Cut (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "move the selection to the clipboard"}
+{"name": "Copy (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "copy the selection"}
+{"name": "Paste (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "paste the clipboard"}
+{"name": "Paste In Place (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "paste at the original position"}
+{"name": "Delete (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "remove the selection"}
+{"name": "Select All (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "select every unlocked entity on visible layers"}
+{"name": "Select None (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "clear the selection"}
+{"name": "Preferences... (LayOut)", "category": "LayOut > Edit menu", "kind": "command", "note": "open LayOut preferences"}
+{"name": "Group (LayOut)", "category": "LayOut > Arrange menu", "kind": "command", "note": "combine entities into a group"}
+{"name": "Ungroup (LayOut)", "category": "LayOut > Arrange menu", "kind": "command", "note": "split a group into its members"}
+{"name": "Lock (LayOut)", "category": "LayOut > Arrange menu", "kind": "command", "note": "prevent editing of selected entities"}
+{"name": "Unlock (LayOut)", "category": "LayOut > Arrange menu", "kind": "command", "note": "allow editing of locked entities"}
+{"name": "Bring to Front", "category": "LayOut > Arrange menu", "kind": "command", "note": "move entities above all others on the layer"}
+{"name": "Bring Forward", "category": "LayOut > Arrange menu", "kind": "command", "note": "move entities up one in the stack"}
+{"name": "Send Backward", "category": "LayOut > Arrange menu", "kind": "command", "note": "move entities down one in the stack"}
+{"name": "Send to Back", "category": "LayOut > Arrange menu", "kind": "command", "note": "move entities beneath all others on the layer"}
+{"name": "Flip Horizontal", "category": "LayOut > Arrange menu", "kind": "command", "note": "mirror entities left to right"}
+{"name": "Flip Vertical", "category": "LayOut > Arrange menu", "kind": "command", "note": "mirror entities top to bottom"}
+{"name": "Align Left", "category": "LayOut > Arrange menu", "kind": "command", "note": "line up left edges"}
+{"name": "Align Right", "category": "LayOut > Arrange menu", "kind": "command", "note": "line up right edges"}
+{"name": "Align Top", "category": "LayOut > Arrange menu", "kind": "command", "note": "line up top edges"}
+{"name": "Align Bottom", "category": "LayOut > Arrange menu", "kind": "command", "note": "line up bottom edges"}
+{"name": "Align Horizontal Centers", "category": "LayOut > Arrange menu", "kind": "command", "note": "centre entities on a vertical line"}
+{"name": "Align Vertical Centers", "category": "LayOut > Arrange menu", "kind": "command", "note": "centre entities on a horizontal line"}
+{"name": "Distribute Horizontally", "category": "LayOut > Arrange menu", "kind": "command", "note": "equalise gaps between entities left to right"}
+{"name": "Distribute Vertically", "category": "LayOut > Arrange menu", "kind": "command", "note": "equalise gaps between entities top to bottom"}
+{"name": "Move to Layer", "category": "LayOut > Arrange menu", "kind": "command", "note": "send entities to another layer"}
+{"name": "Zoom In (LayOut)", "category": "LayOut > View menu", "kind": "command", "note": "magnify the canvas"}
+{"name": "Zoom Out (LayOut)", "category": "LayOut > View menu", "kind": "command", "note": "reduce the canvas"}
+{"name": "Zoom to Fit", "category": "LayOut > View menu", "kind": "command", "note": "fit the page in the window"}
+{"name": "Zoom to Selection", "category": "LayOut > View menu", "kind": "command", "note": "frame the selection"}
+{"name": "Show Grid (LayOut)", "category": "LayOut > View menu", "kind": "command", "note": "toggle grid display"}
+{"name": "Snap to Grid", "category": "LayOut > View menu", "kind": "command", "note": "toggle grid snapping"}
+{"name": "Show Margins", "category": "LayOut > View menu", "kind": "command", "note": "toggle margin outline display"}
+{"name": "Presentation Mode", "category": "LayOut > View menu", "kind": "command", "note": "full-screen page viewing"}
+{"name": "Add Page", "category": "LayOut > Page menu", "kind": "command", "note": "append a new page"}
+{"name": "Delete Page", "category": "LayOut > Page menu", "kind": "command", "note": "remove the current page"}
+{"name": "Duplicate Page", "category": "LayOut > Page menu", "kind": "command", "note": "copy the current page and its contents"}
+{"name": "Next Page", "category": "LayOut > Page menu", "kind": "command", "note": "move to the next page"}
+{"name": "Previous Page", "category": "LayOut > Page menu", "kind": "command", "note": "move to the previous page"}
+{"name": "Pages panel", "category": "LayOut > Window menu", "kind": "command", "note": "panel with page thumbnails"}
+{"name": "Layers panel (Window menu)", "category": "LayOut > Window menu", "kind": "command", "note": "panel for layer management"}
+{"name": "Scrapbooks panel", "category": "LayOut > Window menu", "kind": "command", "note": "panel with reusable content"}
+{"name": "SketchUp Model panel", "category": "LayOut > Window menu", "kind": "command", "note": "panel with viewport settings"}
+{"name": "Shape Style panel", "category": "LayOut > Window menu", "kind": "command", "note": "panel with fill, stroke and pattern settings"}
+{"name": "Text Style panel", "category": "LayOut > Window menu", "kind": "command", "note": "panel with font settings"}
+{"name": "Dimension Style panel", "category": "LayOut > Window menu", "kind": "command", "note": "panel with dimension settings"}
+{"name": "Pattern Fill panel", "category": "LayOut > Window menu", "kind": "command", "note": "panel to pick or edit pattern fills"}
+{"name": "Colors panel", "category": "LayOut > Window menu", "kind": "command", "note": "panel with colour palette"}
+{"name": "Instructor (LayOut)", "category": "LayOut > Window menu", "kind": "command", "note": "toggle tool hints"}
+{"name": "Hide Dialogs (LayOut)", "category": "LayOut > Window menu", "kind": "command", "note": "hide all panels"}
+{"name": "Help Center (LayOut)", "category": "LayOut > Help menu", "kind": "command", "note": "open online documentation"}
+{"name": "Check for Update (LayOut)", "category": "LayOut > Help menu", "kind": "command", "note": "look for a newer version"}
+{"name": "About LayOut", "category": "LayOut > Help menu", "kind": "command", "note": "show version info"}
+{"name": "Document Setup dialog", "category": "LayOut > Document Setup", "kind": "editor", "note": "document-level settings tabs"}
+{"name": "Paper tab", "category": "LayOut > Document Setup", "kind": "setting", "note": "paper size, orientation, margins and colour"}
+{"name": "Paper size", "category": "LayOut > Document Setup", "kind": "setting", "note": "preset or custom sheet size"}
+{"name": "Orientation", "category": "LayOut > Document Setup", "kind": "setting", "note": "portrait or landscape sheet"}
+{"name": "Margins", "category": "LayOut > Document Setup", "kind": "setting", "note": "four page margins"}
+{"name": "Show margins (Document Setup)", "category": "LayOut > Document Setup", "kind": "setting", "note": "toggle margin outline"}
+{"name": "Paper colour", "category": "LayOut > Document Setup", "kind": "setting", "note": "colour of the page background"}
+{"name": "Grid tab", "category": "LayOut > Document Setup", "kind": "setting", "note": "major and minor grid settings"}
+{"name": "Major grid spacing", "category": "LayOut > Document Setup", "kind": "setting", "note": "distance between major lines"}
+{"name": "Minor grid divisions", "category": "LayOut > Document Setup", "kind": "setting", "note": "subdivisions between major lines"}
+{"name": "Units tab", "category": "LayOut > Document Setup", "kind": "setting", "note": "document units and snapping"}
+{"name": "Units precision", "category": "LayOut > Document Setup", "kind": "setting", "note": "display precision"}
+{"name": "References tab", "category": "LayOut > Document Setup", "kind": "setting", "note": "list of linked model and image files"}
+{"name": "Auto-Text tab", "category": "LayOut > Document Setup", "kind": "setting", "note": "define and edit auto-text tags"}
+{"name": "Date Created", "category": "LayOut > Auto-Text", "kind": "feature", "note": "auto-text for the creation date"}
+{"name": "Date Last Modified", "category": "LayOut > Auto-Text", "kind": "feature", "note": "auto-text for the last modified date"}
+{"name": "Date Current", "category": "LayOut > Auto-Text", "kind": "feature", "note": "auto-text for today's date"}
+{"name": "Page Number", "category": "LayOut > Auto-Text", "kind": "feature", "note": "auto-text for page number"}
+{"name": "Page Count", "category": "LayOut > Auto-Text", "kind": "feature", "note": "auto-text for total pages"}
+{"name": "File Name", "category": "LayOut > Auto-Text", "kind": "feature", "note": "auto-text for the document filename"}
+{"name": "File Path", "category": "LayOut > Auto-Text", "kind": "feature", "note": "auto-text for the document path"}
+{"name": "LayOut Preferences dialog", "category": "LayOut > Preferences", "kind": "editor", "note": "application settings"}
+{"name": "Preferences Applications (LayOut)", "category": "LayOut > Preferences", "kind": "setting", "note": "choose external image and PDF applications"}
+{"name": "Preferences Compatibility (LayOut)", "category": "LayOut > Preferences", "kind": "setting", "note": "compatibility options"}
+{"name": "Preferences General (LayOut)", "category": "LayOut > Preferences", "kind": "setting", "note": "general options"}
+{"name": "Preferences Shortcuts (LayOut)", "category": "LayOut > Preferences", "kind": "setting", "note": "keyboard shortcuts for LayOut commands"}
+{"name": "Preferences Startup (LayOut)", "category": "LayOut > Preferences", "kind": "setting", "note": "launch behaviour and start window"}
+{"name": "Select (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "pick and transform entities"}
+{"name": "Eraser (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "delete by clicking (uncertain)"}
+{"name": "Line (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw straight segments"}
+{"name": "Freehand (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw a freehand curve"}
+{"name": "Arc (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw an arc by center"}
+{"name": "2 Point Arc (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw an arc by chord"}
+{"name": "3 Point Arc (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw an arc through three points"}
+{"name": "Pie (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw a pie wedge"}
+{"name": "Rectangle (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw a rectangle"}
+{"name": "Rounded Rectangle (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw a rectangle with rounded corners"}
+{"name": "Polygon (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw a regular polygon"}
+{"name": "Circle (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw a circle"}
+{"name": "Ellipse (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "draw an ellipse"}
+{"name": "Offset (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "create an offset copy of a path"}
+{"name": "Split (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "cut a path at a point"}
+{"name": "Join (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "connect open paths"}
+{"name": "Text (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "place text boxes"}
+{"name": "Label (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "place text with a leader line"}
+{"name": "Linear Dimension (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "place a length dimension"}
+{"name": "Angular Dimension (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "place an angle dimension"}
+{"name": "Table (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "insert a table"}
+{"name": "Style (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "sample and apply a style"}
+{"name": "Rotate (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "rotate selected entities (uncertain)"}
+{"name": "Scale (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "resize selected entities (uncertain)"}
+{"name": "Pan (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "move the canvas"}
+{"name": "Zoom (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "zoom the canvas"}
+{"name": "Zoom Window (LayOut)", "category": "LayOut > Tools", "kind": "tool", "note": "zoom into a dragged rectangle (uncertain)"}
+{"name": "Orbit (viewport)", "category": "LayOut > Tools", "kind": "tool", "note": "rotate the SketchUp model inside a viewport"}
+{"name": "Pan (viewport)", "category": "LayOut > Tools", "kind": "tool", "note": "pan the SketchUp model inside a viewport"}
+{"name": "Zoom (viewport)", "category": "LayOut > Tools", "kind": "tool", "note": "zoom the SketchUp model inside a viewport"}
+{"name": "Walk (viewport)", "category": "LayOut > Tools", "kind": "tool", "note": "walk the camera inside a viewport"}
+{"name": "Look Around (viewport)", "category": "LayOut > Tools", "kind": "tool", "note": "pivot the camera inside a viewport"}
+{"name": "Zoom Window (viewport)", "category": "LayOut > Tools", "kind": "tool", "note": "zoom into a rectangle inside a viewport"}
+{"name": "Draw from center (Ctrl) (LayOut)", "category": "LayOut > Tools", "kind": "modifier", "note": "shapes drawn outward from first click"}
+{"name": "Constrain proportions (Shift)", "category": "LayOut > Tools", "kind": "modifier", "note": "keep square or circle proportions while drawing"}
+{"name": "Select tool Tab key", "category": "LayOut > Tools", "kind": "modifier", "note": "cycle through overlapping entities"}
+{"name": "Reset Size", "category": "LayOut > Entities", "kind": "command", "note": "restore the original size of an image or viewport"}
+{"name": "Create Clip Mask", "category": "LayOut > Entities", "kind": "command", "note": "clip a viewport or image to a shape"}
+{"name": "Edit Clip Mask", "category": "LayOut > Entities", "kind": "command", "note": "enter clip mask editing"}
+{"name": "Release Clip Mask", "category": "LayOut > Entities", "kind": "command", "note": "remove a clip mask"}
+{"name": "Explode (LayOut)", "category": "LayOut > Entities", "kind": "command", "note": "break a viewport or group into editable pieces"}
+{"name": "Open with SketchUp", "category": "LayOut > Entities", "kind": "command", "note": "edit the viewport model in SketchUp"}
+{"name": "Update Model Reference", "category": "LayOut > Entities", "kind": "command", "note": "refresh a viewport from the model file"}
+{"name": "Save to Scrapbook", "category": "LayOut > Entities", "kind": "command", "note": "store selected entities as a scrapbook item"}
+{"name": "Preserve Scale on Resize", "category": "LayOut > Entities", "kind": "setting", "note": "keep model scale when resizing a viewport"}
+{"name": "Line scale", "category": "LayOut > Entities", "kind": "setting", "note": "scale applied to line weights in a viewport"}
+{"name": "Output resolution (Draft, Low, Medium, High, Custom)", "category": "LayOut > Entities", "kind": "setting", "note": "raster output resolution of a viewport"}
+{"name": "Render mode Raster", "category": "LayOut > Entities", "kind": "setting", "note": "viewport rendered as a pixel image"}
+{"name": "Render mode Vector", "category": "LayOut > Entities", "kind": "setting", "note": "viewport rendered as vector linework"}
+{"name": "Render mode Hybrid", "category": "LayOut > Entities", "kind": "setting", "note": "viewport with vector lines over a raster fill"}
+{"name": "Auto render", "category": "LayOut > Entities", "kind": "setting", "note": "let LayOut render viewports as needed"}
+{"name": "Viewport Scene", "category": "LayOut > Entities", "kind": "setting", "note": "choose the SketchUp scene shown"}
+{"name": "Viewport Style", "category": "LayOut > Entities", "kind": "setting", "note": "choose the style used by the viewport"}
+{"name": "Viewport Tag visibility", "category": "LayOut > Entities", "kind": "setting", "note": "choose tags shown in a viewport"}
+{"name": "Viewport Shadows", "category": "LayOut > Entities", "kind": "setting", "note": "toggle and set shadow date and time in a viewport"}
+{"name": "Viewport Fog", "category": "LayOut > Entities", "kind": "setting", "note": "toggle fog in a viewport"}
+{"name": "Viewport Environment", "category": "LayOut > Entities", "kind": "setting", "note": "choose environment in a viewport"}
+{"name": "Fill (shape)", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "toggle and colour shape fill"}
+{"name": "Fill Color", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "colour of the shape fill"}
+{"name": "Stroke (shape)", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "toggle and colour shape outline"}
+{"name": "Stroke Color", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "colour of the outline"}
+{"name": "Stroke Width", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "thickness of the outline"}
+{"name": "Start Arrow", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "arrow style at path start"}
+{"name": "End Arrow", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "arrow style at path end"}
+{"name": "Pattern Fill", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "hatch fill option"}
+{"name": "Font", "category": "LayOut > Text Style panel", "kind": "setting", "note": "typeface of text"}
+{"name": "Font size", "category": "LayOut > Text Style panel", "kind": "setting", "note": "size of text"}
+{"name": "Bold", "category": "LayOut > Text Style panel", "kind": "setting", "note": "bold toggle"}
+{"name": "Italic", "category": "LayOut > Text Style panel", "kind": "setting", "note": "italic toggle"}
+{"name": "Underline", "category": "LayOut > Text Style panel", "kind": "setting", "note": "underline toggle"}
+{"name": "Alignment (Text Style panel)", "category": "LayOut > Text Style panel", "kind": "setting", "note": "left, centre, right alignment"}
+{"name": "Dimension format", "category": "LayOut > Dimension Style panel", "kind": "setting", "note": "units used in dimensions"}
+{"name": "Dimension precision", "category": "LayOut > Dimension Style panel", "kind": "setting", "note": "digits displayed"}
+{"name": "Dimension Offset", "category": "LayOut > Dimension Style panel", "kind": "setting", "note": "distance of the dimension line from the object"}
+{"name": "Extension lines", "category": "LayOut > Dimension Style panel", "kind": "setting", "note": "extension line display and length"}
+{"name": "Dimension start and end style", "category": "LayOut > Dimension Style panel", "kind": "setting", "note": "arrow style on dimension ends"}
+{"name": "Dimension text position", "category": "LayOut > Dimension Style panel", "kind": "setting", "note": "where dimension text sits"}
+{"name": "Add Layer", "category": "LayOut > Layers panel", "kind": "command", "note": "create a layer"}
+{"name": "Delete Layer", "category": "LayOut > Layers panel", "kind": "command", "note": "remove a layer"}
+{"name": "Default Layer", "category": "LayOut > Layers panel", "kind": "setting", "note": "layer called Default"}
+{"name": "Title Blocks scrapbook", "category": "LayOut > Scrapbooks panel", "kind": "feature", "note": "premade title block entities"}
+{"name": "Trim (LayOut)", "category": "LayOut > Edit tools", "kind": "feature", "note": "trim paths to others (uncertain)"}
+{"name": "Extend (LayOut)", "category": "LayOut > Edit tools", "kind": "feature", "note": "extend paths to others (uncertain)"}
+{"name": "Fillet (LayOut)", "category": "LayOut > Edit tools", "kind": "feature", "note": "round a corner (uncertain)"}
+{"name": "Chamfer (LayOut)", "category": "LayOut > Edit tools", "kind": "feature", "note": "bevel a corner (uncertain)"}
+{"name": "Object snap", "category": "LayOut > Edit tools", "kind": "feature", "note": "snap to entity geometry"}
+{"name": "Grid snap", "category": "LayOut > Edit tools", "kind": "feature", "note": "snap to grid lines"}
+{"name": "PDF Export Page range", "category": "LayOut > Export", "kind": "setting", "note": "choose pages to export"}
+{"name": "Image Export Format", "category": "LayOut > Export", "kind": "setting", "note": "PNG, JPG or TIF choice"}
+{"name": "Image Export Resolution", "category": "LayOut > Export", "kind": "setting", "note": "DPI of exported images"}
+{"name": "DWG Export Version", "category": "LayOut > Export", "kind": "setting", "note": "select AutoCAD release"}
+{"name": "DWG Export Units", "category": "LayOut > Export", "kind": "setting", "note": "set units in the CAD file"}
+{"name": "DWG Export Layers", "category": "LayOut > Export", "kind": "setting", "note": "use LayOut layers for CAD layers"}
+{"name": "Insert image", "category": "LayOut > Import", "kind": "feature", "note": "add raster or vector image to the page"}
+{"name": "Insert SketchUp model", "category": "LayOut > Import", "kind": "feature", "note": "add a viewport from a .skp file"}
+{"name": "Insert DWG or DXF", "category": "LayOut > Import", "kind": "feature", "note": "import CAD drawing as entities"}
+{"name": "Share Layer", "category": "LayOut > Layers panel", "kind": "setting", "note": "a layer's content appears on every page"}
+{"name": "Layer visibility toggle", "category": "LayOut > Layers panel", "kind": "setting", "note": "eye toggle to show or hide a layer"}
+{"name": "Layer lock toggle", "category": "LayOut > Layers panel", "kind": "setting", "note": "padlock toggle to lock a layer"}
+{"name": "Text Colour", "category": "LayOut > Text Style panel", "kind": "setting", "note": "colour of selected text"}
+{"name": "Line Spacing", "category": "LayOut > Text Style panel", "kind": "setting", "note": "distance between text lines"}
+{"name": "Bullets and numbering", "category": "LayOut > Text Style panel", "kind": "setting", "note": "list formatting in text boxes"}
+{"name": "Superscript", "category": "LayOut > Text Style panel", "kind": "setting", "note": "raise characters above the baseline"}
+{"name": "Subscript", "category": "LayOut > Text Style panel", "kind": "setting", "note": "lower characters below the baseline"}
+{"name": "Stroke Dash style", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "choose a dash pattern for the outline"}
+{"name": "Stroke Dash Scale", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "scale of dashes in the outline"}
+{"name": "Arrow type", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "start and end arrow shapes"}
+{"name": "Arrow Size", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "scale of the arrowheads"}
+{"name": "Opacity", "category": "LayOut > Shape Style panel", "kind": "setting", "note": "transparency of the shape"}
+{"name": "Style Builder", "category": "Style Builder > Interface", "kind": "editor", "note": "separate application for creating edge styles"}
+{"name": "Style Builder Strokes pane", "category": "Style Builder > Interface", "kind": "feature", "note": "area holding the stroke library (name uncertain)"}
+{"name": "Style Builder Sets pane", "category": "Style Builder > Interface", "kind": "feature", "note": "area where strokes are assigned to edge sets (name uncertain)"}
+{"name": "Style Builder Stroke Preview", "category": "Style Builder > Interface", "kind": "feature", "note": "preview of strokes on a sample model (uncertain)"}
+{"name": "Style Builder Edge Settings", "category": "Style Builder > Interface", "kind": "feature", "note": "settings applying to the edge styles (uncertain)"}
+{"name": "Style Builder New", "category": "Style Builder > Interface", "kind": "command", "note": "start a new style"}
+{"name": "Style Builder Open", "category": "Style Builder > Interface", "kind": "command", "note": "open an existing style file"}
+{"name": "Style Builder Save", "category": "Style Builder > Interface", "kind": "command", "note": "save the style file"}
+{"name": "Style Builder Save As", "category": "Style Builder > Interface", "kind": "command", "note": "save the style under a new name"}
+{"name": "Style Builder Import Strokes", "category": "Style Builder > Interface", "kind": "command", "note": "import strokes from a folder or style"}
+{"name": "Style Builder Undo", "category": "Style Builder > Interface", "kind": "command", "note": "reverse the last stroke edit"}
+{"name": "Style Builder Redo", "category": "Style Builder > Interface", "kind": "command", "note": "reapply the last undone stroke edit"}
+{"name": "Fit to page", "category": "SketchUp > Print options", "kind": "setting", "note": "scale the print to fill the sheet"}
+{"name": "Use model extents", "category": "SketchUp > Print options", "kind": "setting", "note": "print the whole model rather than the view"}
+{"name": "Print scale", "category": "SketchUp > Print options", "kind": "setting", "note": "enter a scale such as one inch equals ten feet"}
+{"name": "Tile sheet print range", "category": "SketchUp > Print options", "kind": "setting", "note": "choose which tiles to print"}
+{"name": "Use high accuracy HLR", "category": "SketchUp > Print options", "kind": "setting", "note": "exact hidden-line removal for vector prints"}
+{"name": "Print quality", "category": "SketchUp > Print options", "kind": "setting", "note": "choose output quality for prints"}
+{"name": "Print Setup Paper size", "category": "SketchUp > Print options", "kind": "setting", "note": "choose the paper size"}
+{"name": "Print Setup Orientation", "category": "SketchUp > Print options", "kind": "setting", "note": "portrait or landscape"}
+{"name": "Animation Resolution", "category": "SketchUp > Animation export", "kind": "setting", "note": "pixel size of exported video"}
+{"name": "Frame Rate", "category": "SketchUp > Animation export", "kind": "setting", "note": "frames per second of exported video"}
+{"name": "Loop to starting scene", "category": "SketchUp > Animation export", "kind": "setting", "note": "return animation to the first scene"}
+{"name": "Anti-alias rendering (animation)", "category": "SketchUp > Animation export", "kind": "setting", "note": "smooth video frames"}
+{"name": "Always prompt for animation options", "category": "SketchUp > Animation export", "kind": "setting", "note": "ask for options on every export"}
+{"name": "Place Model (Google Earth)", "category": "SketchUp > Legacy", "kind": "command", "note": "send the model to Google Earth (legacy)"}
+{"name": "Get Current View (Google Earth)", "category": "SketchUp > Legacy", "kind": "command", "note": "import the Google Earth view (legacy)"}
+{"name": "Photo Textures (legacy)", "category": "SketchUp > Legacy", "kind": "command", "note": "texture a face from a street-level photo (legacy)"}
+{"name": "Add Location imagery by Google", "category": "SketchUp > Legacy", "kind": "feature", "note": "older geolocation imagery source (legacy)"}
+{"name": "Google Earth Terrain", "category": "SketchUp > Legacy", "kind": "feature", "note": "legacy imported terrain source"}
+{"name": "Trimble Connect (SketchUp)", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "cloud storage and project access"}
+{"name": "Trimble ID sign-in", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "account sign-in in the desktop application"}
+{"name": "Share Model dialog", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "choose who can view or edit a shared model"}
+{"name": "Collaboration Bar", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "top bar for sharing and presence"}
+{"name": "Comment tool", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "place 3D comments in a model"}
+{"name": "Comments panel", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "list and reply to model comments"}
+{"name": "Get Models dialog", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "3D Warehouse search window"}
+{"name": "Extension Warehouse dialog", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "extension store window"}
+{"name": "Extension Manager dialog", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "install and manage extensions window"}
+{"name": "Sign in to Extension Warehouse", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "account sign-in for extension purchases"}
+{"name": "Install Extension (RBZ)", "category": "SketchUp > Cloud and platform", "kind": "feature", "note": "install an extension from a file in Extension Manager"}

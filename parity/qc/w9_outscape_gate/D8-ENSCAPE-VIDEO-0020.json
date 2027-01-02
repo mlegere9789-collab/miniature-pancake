@@ -1,0 +1,141 @@
+{
+ "tool": "mini_gate (mutgate operators and sampling, light executor)",
+ "tests": [
+  "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_anim.h"
+ ],
+ "executed_line_count": 10,
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 574,
+   "function": "dino8::kernel::outscape::ClipFrameTimes(double, double, double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "slot": 0,
+   "original": "return out;",
+   "mutated": "return {};",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: clip [4,9) at 24 fps has 120 frames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 329,
+   "function": "dino8::kernel::outscape::FrameCount(double, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "slot": 0,
+   "original": "return static_cast<int>(std::floor(durationSeconds * fps + 0.5));",
+   "mutated": "return static_cast<int>(std::floor(durationSeconds * fps - 0.5));",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: clip [4,9) at 24 fps has 120 frames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 331,
+   "function": "dino8::kernel::outscape::FrameTime(int, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "slot": 0,
+   "original": "inline double FrameTime(int frame, double fps) { return frame / fps; }",
+   "mutated": "inline double FrameTime(int frame, double fps) { return frame * fps; }",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: the first frame is at the clip start, the last one frame short of the end"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 572,
+   "function": "dino8::kernel::outscape::ClipFrameTimes(double, double, double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "slot": 0,
+   "original": "const int n = FrameCount(b - a, fps);",
+   "mutated": "const int n = FrameCount(b + a, fps);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: clip [4,9) at 24 fps has 120 frames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 328,
+   "function": "dino8::kernel::outscape::FrameCount(double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "slot": 0,
+   "original": "if (!(durationSeconds > 0.0) || !(fps > 0.0) || !std::isfinite(durationSeconds) || !std::isfinite(fps)) return 0;",
+   "mutated": "if (!(durationSeconds > 0.0) || !(fps > 1.0) || !std::isfinite(durationSeconds) || !std::isfinite(fps)) return 0;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: a clip at 0.5 fps has its frames 2 s apart: 2, 4, 6"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 573,
+   "function": "dino8::kernel::outscape::ClipFrameTimes(double, double, double, double, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "slot": 0,
+   "original": "for (int i = 0; i < n; ++i) out.push_back(a + FrameTime(i, fps));",
+   "mutated": "for (int i = 0; i < n; ++i) out.push_back(a - FrameTime(i, fps));",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: the first frame is at the clip start, the last one frame short of the end"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 573,
+   "function": "dino8::kernel::outscape::ClipFrameTimes(double, double, double, double, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "slot": 1,
+   "original": "for (int i = 0; i < n; ++i) out.push_back(a + FrameTime(i, fps));",
+   "mutated": "for (int i = 0; i <= n; ++i) out.push_back(a + FrameTime(i, fps));",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: clip [4,9) at 24 fps has 120 frames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 329,
+   "function": "dino8::kernel::outscape::FrameCount(double, double)",
+   "operator": "literal-float",
+   "desc": "0.5 -> 1.0",
+   "slot": 1,
+   "original": "return static_cast<int>(std::floor(durationSeconds * fps + 0.5));",
+   "mutated": "return static_cast<int>(std::floor(durationSeconds * fps + 1.0));",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: clip [4,9) at 24 fps has 120 frames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 328,
+   "function": "dino8::kernel::outscape::FrameCount(double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "slot": 1,
+   "original": "if (!(durationSeconds > 0.0) || !(fps > 0.0) || !std::isfinite(durationSeconds) || !std::isfinite(fps)) return 0;",
+   "mutated": "if (!(!(durationSeconds > 0.0) || !(fps > 0.0) || !std::isfinite(durationSeconds) || !std::isfinite(fps))) return 0;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeClipRangeLimitsTheFramesToPartOfThePath",
+   "first_failing_check": "FAILED: clip [4,9) at 24 fps has 120 frames"
+  }
+ ],
+ "seed": "1",
+ "by_operator": {},
+ "row": "D8-ENSCAPE-VIDEO-0020",
+ "gate_group": "video0020d",
+ "executor": "mini_gate: the mutgate operators and sampler (kb/mutgate.py file_candidates and sample_mutants, seed 1, max-per-line 2) driving a small binary of the stub runner, the sq9 tests and ImageIO instead of the whole kernel test binary",
+ "survivor_justifications": {}
+}

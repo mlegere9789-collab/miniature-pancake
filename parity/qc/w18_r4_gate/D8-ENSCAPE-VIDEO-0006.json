@@ -1,0 +1,314 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun",
+  "extra::Sq18R4SunDirectionFollowsTheNorthAngleAndDaylightSavingMovesTheClock"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sunpath.h"
+ ],
+ "commit": "7464f21ffbbcdbd4a157f6c87732d7636b3c09db",
+ "seed": "2",
+ "executed_line_count": 7,
+ "candidate_mutants": 18,
+ "baseline": {
+  "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun": {
+   "seconds": 0.0,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun"
+   ]
+  },
+  "extra::Sq18R4SunDirectionFollowsTheNorthAngleAndDaylightSavingMovesTheClock": {
+   "seconds": 0.0,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R4SunDirectionFollowsTheNorthAngleAndDaylightSavingMovesTheClock"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::SunPositionOf(dino8::kernel::outscape::SunSetting const&)",
+   "original": "  return ComputeSunPosition(s.year, s.month, s.day, s.clockHours, s.utcOffsetHours + (s.daylightSaving ? 1.0 : 0.0), s.latDeg, s.lonDeg);",
+   "mutated": "  return ComputeSunPosition(s.year, s.month, s.day, s.clockHours, s.utcOffsetHours + (s.daylightSaving ? 0.0 : 0.0), s.latDeg, s.lonDeg);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun position: 13:00 on daylight saving time is the moment 12:00 on standard time",
+   "killed_by": "extra::Sq18R4SunDirectionFollowsTheNorthAngleAndDaylightSavingMovesTheClock"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::SunPositionOf(dino8::kernel::outscape::SunSetting const&)",
+   "original": "  return ComputeSunPosition(s.year, s.month, s.day, s.clockHours, s.utcOffsetHours + (s.daylightSaving ? 1.0 : 0.0), s.latDeg, s.lonDeg);",
+   "mutated": "  return ComputeSunPosition(s.year, s.month, s.day, s.clockHours, s.utcOffsetHours - (s.daylightSaving ? 1.0 : 0.0), s.latDeg, s.lonDeg);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun position: 13:00 on daylight saving time is the moment 12:00 on standard time",
+   "killed_by": "extra::Sq18R4SunDirectionFollowsTheNorthAngleAndDaylightSavingMovesTheClock"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 38,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "original": "  const double az = p.azimuthDeg * kDegToRad, el = p.elevationDeg * kDegToRad, a = s.northAngleDeg * kDegToRad;",
+   "mutated": "  const double az = p.azimuthDeg / kDegToRad, el = p.elevationDeg * kDegToRad, a = s.northAngleDeg * kDegToRad;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: each frame's sun direction is (sin A cos E, cos A cos E, sin E)",
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 38,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "original": "  const double az = p.azimuthDeg * kDegToRad, el = p.elevationDeg * kDegToRad, a = s.northAngleDeg * kDegToRad;",
+   "mutated": "  const double az = p.azimuthDeg * kDegToRad, el = p.elevationDeg / kDegToRad, a = s.northAngleDeg * kDegToRad;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: each frame's sun direction is (sin A cos E, cos A cos E, sin E)",
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "original": "  const double east = std::sin(az) * std::cos(el), north = std::cos(az) * std::cos(el);",
+   "mutated": "  const double east = std::sin(az) * std::cos(el), north = std::cos(az) / std::cos(el);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the sun direction of the first and the last frame are more than 70 degrees apart",
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "original": "  const double east = std::sin(az) * std::cos(el), north = std::cos(az) * std::cos(el);",
+   "mutated": "  const double east = std::sin(az) / std::cos(el), north = std::cos(az) * std::cos(el);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the sun direction of the first and the last frame are more than 70 degrees apart",
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "original": "  return {east * std::cos(a) + north * std::sin(a), north * std::cos(a) - east * std::sin(a), std::sin(el)};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: each frame's sun direction is (sin A cos E, cos A cos E, sin E)",
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "original": "  return {east * std::cos(a) + north * std::sin(a), north * std::cos(a) - east * std::sin(a), std::sin(el)};",
+   "mutated": "  return {east * std::cos(a) + north * std::sin(a), north * std::cos(a) - east / std::sin(a), std::sin(el)};",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the sun direction of the first and the last frame are more than 70 degrees apart",
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sunpath.h :: dino8::kernel::outscape::SunPositionOf(dino8::kernel::outscape::SunSetting const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sunpath.h :: dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 19.6,
+  "per_mutant_wall": 2.4,
+  "per_mutant_worker_mean": 2.4,
+  "build_mean": 2.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::SunPositionOf(dino8::kernel::outscape::SunSetting const&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return ComputeSunPosition(s.year, s.month, s.day, s.clockHours, s.utcOffsetHours + (s.daylightSaving ? 1.0 : 0.0), s.latDeg, s.lonDeg);",
+   "mutated": "  return ComputeSunPosition(s.year, s.month, s.day, s.clockHours, s.utcOffsetHours + (s.daylightSaving ? 0.0 : 0.0), s.latDeg, s.lonDeg);",
+   "build_seconds": 2.25,
+   "killed_by": "extra::Sq18R4SunDirectionFollowsTheNorthAngleAndDaylightSavingMovesTheClock",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun position: 13:00 on daylight saving time is the moment 12:00 on standard time",
+   "test_seconds": 0.01,
+   "seconds": 2.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 30,
+   "function": "dino8::kernel::outscape::SunPositionOf(dino8::kernel::outscape::SunSetting const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return ComputeSunPosition(s.year, s.month, s.day, s.clockHours, s.utcOffsetHours + (s.daylightSaving ? 1.0 : 0.0), s.latDeg, s.lonDeg);",
+   "mutated": "  return ComputeSunPosition(s.year, s.month, s.day, s.clockHours, s.utcOffsetHours - (s.daylightSaving ? 1.0 : 0.0), s.latDeg, s.lonDeg);",
+   "build_seconds": 2.3,
+   "killed_by": "extra::Sq18R4SunDirectionFollowsTheNorthAngleAndDaylightSavingMovesTheClock",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun position: 13:00 on daylight saving time is the moment 12:00 on standard time",
+   "test_seconds": 0.01,
+   "seconds": 2.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 38,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double az = p.azimuthDeg * kDegToRad, el = p.elevationDeg * kDegToRad, a = s.northAngleDeg * kDegToRad;",
+   "mutated": "  const double az = p.azimuthDeg / kDegToRad, el = p.elevationDeg * kDegToRad, a = s.northAngleDeg * kDegToRad;",
+   "build_seconds": 2.51,
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each frame's sun direction is (sin A cos E, cos A cos E, sin E)",
+   "test_seconds": 0.01,
+   "seconds": 2.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 38,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double az = p.azimuthDeg * kDegToRad, el = p.elevationDeg * kDegToRad, a = s.northAngleDeg * kDegToRad;",
+   "mutated": "  const double az = p.azimuthDeg * kDegToRad, el = p.elevationDeg / kDegToRad, a = s.northAngleDeg * kDegToRad;",
+   "build_seconds": 2.55,
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each frame's sun direction is (sin A cos E, cos A cos E, sin E)",
+   "test_seconds": 0.01,
+   "seconds": 2.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double east = std::sin(az) * std::cos(el), north = std::cos(az) * std::cos(el);",
+   "mutated": "  const double east = std::sin(az) * std::cos(el), north = std::cos(az) / std::cos(el);",
+   "build_seconds": 2.33,
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the sun direction of the first and the last frame are more than 70 degrees apart",
+   "test_seconds": 0.0,
+   "seconds": 2.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 39,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double east = std::sin(az) * std::cos(el), north = std::cos(az) * std::cos(el);",
+   "mutated": "  const double east = std::sin(az) / std::cos(el), north = std::cos(az) * std::cos(el);",
+   "build_seconds": 2.38,
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the sun direction of the first and the last frame are more than 70 degrees apart",
+   "test_seconds": 0.01,
+   "seconds": 2.39
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {east * std::cos(a) + north * std::sin(a), north * std::cos(a) - east * std::sin(a), std::sin(el)};",
+   "mutated": "  return {};",
+   "build_seconds": 2.45,
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: each frame's sun direction is (sin A cos E, cos A cos E, sin E)",
+   "test_seconds": 0.0,
+   "seconds": 2.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sunpath.h",
+   "line": 40,
+   "function": "dino8::kernel::outscape::SunDirection(dino8::kernel::outscape::SunSetting const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {east * std::cos(a) + north * std::sin(a), north * std::cos(a) - east * std::sin(a), std::sin(el)};",
+   "mutated": "  return {east * std::cos(a) + north * std::sin(a), north * std::cos(a) - east / std::sin(a), std::sin(el)};",
+   "build_seconds": 2.69,
+   "killed_by": "extra::Sq9OutscapeTimeOfDayRunsOverTheClipAndMovesTheSun",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the sun direction of the first and the last frame are more than 70 degrees apart",
+   "test_seconds": 0.01,
+   "seconds": 2.71
+  }
+ ]
+}

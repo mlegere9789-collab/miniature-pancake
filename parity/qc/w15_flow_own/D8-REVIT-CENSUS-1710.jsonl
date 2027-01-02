@@ -1,0 +1,8 @@
+{"row": "D8-REVIT-CENSUS-1710", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "last edge dropped", "result": "killed", "killed_by": "extra::Sq26FlowTopologyEdgesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1710", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "lengths halved", "result": "killed", "killed_by": "extra::Sq26FlowTopologyEdgesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1710", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "Count one too many", "result": "killed", "killed_by": "extra::Sq26FlowTopologyEdgesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1710", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "a non-brep accepted", "result": "killed", "killed_by": "extra::Sq26FlowTopologyEdgesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1710", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "edges in reverse order", "result": "killed", "killed_by": "extra::Sq26FlowTopologyEdgesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1710", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "a brep without edges accepted", "result": "killed", "killed_by": "extra::Sq26FlowTopologyEdgesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1710", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "edges without a curve accepted", "result": "killed", "killed_by": "extra::Sq26FlowTopologyEdgesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1710", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "every length twice", "result": "killed", "killed_by": "extra::Sq26FlowTopologyEdgesOfBoxAndCylinder"}

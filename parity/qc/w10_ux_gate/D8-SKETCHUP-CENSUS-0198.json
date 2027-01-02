@@ -1,0 +1,18 @@
+{
+ "row": "D8-SKETCHUP-CENSUS-0198",
+ "group": "text",
+ "group_file": "parity/qc/w10_ux_gate/text_group.json",
+ "tests": [
+  "extra::Sq10UxLengthReadout"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_text.cpp"
+ ],
+ "mutants_tried": 17,
+ "killed": 13,
+ "survived": 2,
+ "compile_failed": 2,
+ "kill_rate": 0.8667,
+ "seed": "1",
+ "survivors_note": "equivalent: the clamps of the decimals at 0 and 12 give the same count at the mutated bounds (1 and 11 are not special)"
+}

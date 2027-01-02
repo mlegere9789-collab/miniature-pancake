@@ -1,0 +1,20 @@
+{
+ "row": "D8-AUTOCAD-LISP-0299",
+ "test": "extra::Sq16ScriptLisp0299Textpage",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2090,
+   "operator": "negation",
+   "original": "    t[\"textpage\"] = [](Interp& in, List& a) { NeedArgs(\"textpage\", a, 0, 0); if (in.host.text_screen) in.host.text_screen(true); return Nil(); };",
+   "mutated": "    t[\"textpage\"] = [](Interp& in, List& a) { NeedArgs(\"textpage\", a, 0, 0); if (!(in.host.text_screen)) in.host.text_screen(true); return Nil(); };",
+   "gate": "sq16_g6.json"
+  }
+ ],
+ "survivors": []
+}

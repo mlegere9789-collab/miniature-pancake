@@ -1,0 +1,92 @@
+{
+ "label": "r0164",
+ "tests": [
+  "Sq9ScriptLisp0164Equal"
+ ],
+ "ranges": "cov:108-126,128-148,1827-1827",
+ "seed": 1,
+ "killed": 14,
+ "survived": 1,
+ "compile_failed": 1,
+ "survivors": [
+  {
+   "line": 128,
+   "new_line": "bool Equal(const Value& a, const Value& b, double fuzz = 1) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "bool Equal(const Value& a, const Value& b, double fuzz = 0) {"
+  }
+ ],
+ "kills": [
+  {
+   "line": 1827,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 130,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 137,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 129,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 136,
+   "operator": "loop-bound",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 135,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 132,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 133,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 1827,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 130,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 136,
+   "operator": "bool-literal",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 109,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 129,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  },
+  {
+   "line": 135,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0164Equal"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "label": "r0114",
+ "tests": [
+  "Sq9ScriptLisp0114Append"
+ ],
+ "ranges": "cov:108-126,1858-1858",
+ "seed": 1,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 1,
+ "survivors": [],
+ "kills": [
+  {
+   "line": 124,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0114Append"
+  },
+  {
+   "line": 125,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0114Append"
+  }
+ ]
+}

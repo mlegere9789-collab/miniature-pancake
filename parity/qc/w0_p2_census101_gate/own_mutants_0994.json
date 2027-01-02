@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 77,
+"original": "MkSwitch(\"dyninput.prompt_near_cursor\", true),",
+"mutated": "MkSwitch(\"dyninput.prompt_near_cursor\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 77,
+"original": "MkSwitch(\"dyninput.prompt_near_cursor\", true),",
+"mutated": "MkSwitch(\"dyninput.prompt_near_cursorx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,7 @@
+{"row": "D8-GH-SPLIT-6101", "file": "dino8-app/src/flow/FlowNodesSq6.cpp", "note": "seam on open curve accepted", "result": "killed", "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"}
+{"row": "D8-GH-SPLIT-6101", "file": "dino8-app/src/flow/FlowNodesSq6.cpp", "note": "seam at the start refused", "result": "killed", "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"}
+{"row": "D8-GH-SPLIT-6101", "file": "dino8-app/src/flow/FlowNodesSq6.cpp", "note": "two curves share a branch", "result": "killed", "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"}
+{"row": "D8-GH-SPLIT-6101", "file": "dino8-app/src/flow/FlowNodesSq6.cpp", "note": "every curve in sub-branch 0", "result": "killed", "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"}
+{"row": "D8-GH-SPLIT-6101", "file": "dino8-app/src/flow/FlowNodesSq6.cpp", "note": "seam never moved", "result": "killed", "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"}
+{"row": "D8-GH-SPLIT-6101", "file": "dino8-app/src/flow/FlowNodesSq6.cpp", "note": "seam ignored", "result": "killed", "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"}
+{"row": "D8-GH-SPLIT-6101", "file": "dino8-app/src/flow/FlowNodesSq6.cpp", "note": "seam at the end refused", "result": "killed", "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"}

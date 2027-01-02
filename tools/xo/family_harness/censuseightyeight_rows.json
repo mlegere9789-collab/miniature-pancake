@@ -1,0 +1,165 @@
+[
+ {
+  "id": "D8-RHINO-CENSUS-0289",
+  "base_name": "Result",
+  "base_what": "command result enumeration",
+  "split_id": "D8-RHINO-SPLITB-9501",
+  "test": "extra::FamCensusEightyEightResultWords",
+  "program": "rhino",
+  "op": "the command prompt model of command_prompt_census88.h",
+  "statement": "Dino 8 keeps the Result item (command result enumeration) as the result word set of its command prompt model (command_prompt_census88.h): exactly four results, code 0 cancel, 1 success, 2 failure, 3 nothing, each with its lower-case word; a result is read back from its lower-case word or its single code digit and every other text (other letter case, blanks, empty, codes outside 0 to 3, longer digit strings, signs) is refused; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
+  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): table cases of the Result getter computed by the oracle",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the four codes 0 to 3 carry the words cancel, success, failure and nothing"
+   },
+   {
+    "id": "c2",
+    "text": "a text is read as a result exactly when it is one of the four lower-case words or one of the digits 0 to 3, and gives that code; every other text is refused"
+   }
+  ],
+  "rest": "the full set of results of the reference application, the way commands return them and the way a script sees them",
+  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightResultWords in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9501."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0292",
+  "base_name": "GetPoint",
+  "base_what": "class that prompts for a point",
+  "split_id": "D8-RHINO-SPLITB-9502",
+  "test": "extra::FamCensusEightyEightGetPoint",
+  "program": "rhino",
+  "op": "the command prompt model of command_prompt_census88.h",
+  "statement": "Dino 8 keeps the GetPoint item (class that prompts for a point) as the point getter of its command prompt model (command_prompt_census88.h): a typed entry x,y or x,y,z (z is 0 when missing, blanks around parts allowed) or r<a (distance r, angle a in degrees counter-clockwise from the x axis, exact at the four axis directions, z is 0), each optionally with a leading @ that adds the last point; every typed number is a plain decimal number of at most 40 characters with an absolute value of at most 1e9 for coordinates and distances, and every coordinate of the result is within 1e9 of zero; the result text is x,y,z in at most ten significant digits; an empty line gives nothing, the word cancel (any letter case) gives cancel, every other entry fails with a message that starts with point; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
+  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): table cases of the GetPoint getter computed by the oracle",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "x,y and x,y,z entries give the typed coordinates (z = 0 when missing) and relative entries add the last point"
+   },
+   {
+    "id": "c2",
+    "text": "polar entries r<a give r times cosine and sine of the angle in degrees, exactly at multiples of 90 degrees, for negative angles and for angles of 360 or more, including angles of 17 and more digits (reduced by an exact remainder, so the direction is right up to the largest typed angle, with both a representable axis angle and an angle that rounds to a neighbour pinned)"
+   },
+   {
+    "id": "c3",
+    "text": "empty line gives nothing and cancel gives cancel in any letter case; blanks around the entry and its parts are ignored"
+   },
+   {
+    "id": "c4",
+    "text": "malformed entries, wrong coordinate counts, numbers beyond 1e9 and results beyond 1e9 fail with a message that starts with point; both sides of the 1e9 limit are pinned"
+   }
+  ],
+  "rest": "clicking the point in a viewport, object snaps, the rubber-band preview, distance constraints and the exact prompt wording of the reference application",
+  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightGetPoint in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9502."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0293",
+  "base_name": "GetNumber",
+  "base_what": "class that prompts for a number",
+  "split_id": "D8-RHINO-SPLITB-9503",
+  "test": "extra::FamCensusEightyEightGetNumber",
+  "program": "rhino",
+  "op": "the command prompt model of command_prompt_census88.h",
+  "statement": "Dino 8 keeps the GetNumber item (class that prompts for a number) as the number getter of its command prompt model (command_prompt_census88.h): one typed number, either a decimal number (digits with optional sign, fraction and exponent, at most 40 characters, finite) or a whole number (optional sign and 1 to 9 digits), inside a declared range whose lower end may be excluded; an empty line takes the declared default when there is one and gives nothing otherwise, the word cancel (any letter case) gives cancel, blanks around the entry are ignored, the result text is canonical (at most ten significant digits for decimals), and every other entry fails with a message that starts with number; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
+  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): table cases of the GetNumber getter computed by the oracle",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "decimal numbers inside the range are read to their canonical text, at both range edges and with the lower edge excluded where declared"
+   },
+   {
+    "id": "c2",
+    "text": "whole numbers inside the range are read to their canonical decimal text, including signs and leading zeros up to nine digits"
+   },
+   {
+    "id": "c3",
+    "text": "an empty line gives the default or nothing, cancel gives cancel in any letter case"
+   },
+   {
+    "id": "c4",
+    "text": "entries outside the range or not numbers fail with a message that starts with number, just outside both edges"
+   },
+   {
+    "id": "c5",
+    "text": "the decimal and whole number readers accept exactly their grammar: sign, digits, fraction, exponent, the 40 character and 9 digit limits, no hexadecimal, no nan or inf"
+   }
+  ],
+  "rest": "the reference application's unit-aware number entry (values with units, expressions, distances picked in the viewport), its prompt and its limits dialogs",
+  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightGetNumber in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9503."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0294",
+  "base_name": "GetString",
+  "base_what": "class that prompts for text",
+  "split_id": "D8-RHINO-SPLITB-9504",
+  "test": "extra::FamCensusEightyEightGetString",
+  "program": "rhino",
+  "op": "the command prompt model of command_prompt_census88.h",
+  "statement": "Dino 8 keeps the GetString item (class that prompts for text) as the text getter of its command prompt model (command_prompt_census88.h): one typed text of 1 to a declared number of bytes of printable ASCII characters (blanks and tabs at both ends removed first, inner blanks kept, inner tabs refused); an empty line takes the declared default when there is one and gives nothing otherwise, the word cancel (any letter case) gives cancel, and every other entry fails with a message that starts with string; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
+  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): table cases of the GetString getter computed by the oracle",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a typed text up to the declared length is returned without the blanks at both ends, both sides of the length limit pinned"
+   },
+   {
+    "id": "c2",
+    "text": "texts with control characters, delete or bytes above 126 fail with a message that starts with string; too long texts fail with the length message"
+   },
+   {
+    "id": "c3",
+    "text": "an empty line gives the default or nothing; cancel gives cancel in any letter case"
+   }
+  ],
+  "rest": "non-ASCII text, text with an editor or history, auto-completion of the prompt and the exact wording of the reference application's prompts",
+  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightGetString in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9504."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0296",
+  "base_name": "GetBaseClass",
+  "base_what": "base class of getters",
+  "split_id": "D8-RHINO-SPLITB-9506",
+  "test": "extra::FamCensusEightyEightGetBaseClass",
+  "program": "rhino",
+  "op": "the command prompt model of command_prompt_census88.h",
+  "statement": "Dino 8 keeps the GetBaseClass item (base class of getters) as the shared entry reading of every getter of its command prompt model (command_prompt_census88.h): blanks and tabs at both ends of an entry are removed, an empty result is the empty entry, the word cancel in any letter case is the cancel entry, anything else is a value; the number, text and point getters all give cancel for the cancel entry and, for the empty entry, their default or nothing, with no message; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
+  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): table cases of the GetBaseClass getter computed by the oracle",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shared reading splits entries into empty, cancel and value and returns the trimmed text"
+   },
+   {
+    "id": "c2",
+    "text": "every getter (number with and without default, text with and without default, point) gives cancel for the cancel entry and no message"
+   },
+   {
+    "id": "c3",
+    "text": "every getter handles the empty entry the same way: its default when it has one, nothing otherwise"
+   }
+  ],
+  "rest": "the option word getter's use of the shared reading, the reference application's escape key, enter key, right-click and mouse driven completion of a prompt, and the lifetime of a getter object",
+  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightGetBaseClass in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9506."
+ }
+]
