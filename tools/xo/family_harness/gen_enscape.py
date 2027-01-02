@@ -463,6 +463,9 @@ def gen_opening():
         tt = rtab(len(H), len(V))
         run("table reads: " + nm, 3, True, 2, 0.6, 0.6, 0.0, qgrid(V, H), t=tt, V=V, H=H)
     # the first two horizontal angles equal (a hard step at the start); the range 0 to 50 is none of the symmetric layouts, so the table is read as it stands
+    lrng2 = random.Random(6062)  # an own generator: the tables of the cases above and below stay as they were
+    def ltab(nh, nv):
+        return [[round(lrng2.uniform(5, 900), 1) for _ in range(nv)] for _ in range(nh)]
     # the horizontal ranges next to the three symmetric layouts (0 to 90, 0 to 180, 90 to 270) and the tolerance at their ends: each is read as it stands, held between its
     # first and last angle; a range that starts below 0 and a type C table whose vertical angles run from -90 to 90 are read the same way
     lq = [(v, h) for v in (20.0, 50.0) for h in (0.0, 30.0, 60.0, 89.5, 100.0, 150.0, 179.5, 200.0, 250.0, 269.5, 300.0, 330.0, 359.5, -20.0)]
@@ -471,14 +474,14 @@ def gen_opening():
     for lo, hi in LAYOUT_SYM:
         for nh in (2, 3, 5):
             Hs = [lo + (hi - lo) * i / (nh - 1.0) for i in range(nh)]
-            run("a type C table with horizontal angles %g to %g, %d angles" % (lo, hi, nh), 3, True, 2, 0.6, 0.6, 0.0, sq, t=rtab(nh, 3), V=[0, 40, 80], H=Hs)
+            run("a type C table with horizontal angles %g to %g, %d angles" % (lo, hi, nh), 3, True, 2, 0.6, 0.6, 0.0, sq, t=ltab(nh, 3), V=[0, 40, 80], H=Hs)
     for lo, hi in LAYOUT_NEAR:
         mid = (lo + hi) / 2.0
-        run("a table with horizontal angles %g, %g, %g is read as it stands" % (lo, mid, hi), 3, True, 2, 0.6, 0.6, 0.0, lq, t=rtab(3, 3), V=[0, 40, 80], H=[lo, mid, hi])
-    run("a table with horizontal angles 0 and 89 only", 3, True, 2, 0.6, 0.6, 0.0, lq, t=rtab(2, 3), V=[0, 40, 80], H=[0, 89])
-    run("a table with horizontal angles 90 and 271 only", 3, True, 2, 0.6, 0.6, 0.0, lq, t=rtab(2, 3), V=[0, 40, 80], H=[90, 271])
+        run("a table with horizontal angles %g, %g, %g is read as it stands" % (lo, mid, hi), 3, True, 2, 0.6, 0.6, 0.0, lq, t=ltab(3, 3), V=[0, 40, 80], H=[lo, mid, hi])
+    run("a table with horizontal angles 0 and 89 only", 3, True, 2, 0.6, 0.6, 0.0, lq, t=ltab(2, 3), V=[0, 40, 80], H=[0, 89])
+    run("a table with horizontal angles 90 and 271 only", 3, True, 2, 0.6, 0.6, 0.0, lq, t=ltab(2, 3), V=[0, 40, 80], H=[90, 271])
     run("a table with vertical angles -90, 0, 90 and horizontal angles -90, 0, 90", 3, True, 2, 0.6, 0.6, 0.0,
-        [(v, h) for v in (-60.0, -10.0, 0.0, 45.0, 89.0) for h in (0.0, 45.0, 90.0, 120.0, 200.0, 350.0, -30.0)], t=rtab(3, 3), V=[-90, 0, 90], H=[-90, 0, 90])
+        [(v, h) for v in (-60.0, -10.0, 0.0, 45.0, 89.0) for h in (0.0, 45.0, 90.0, 120.0, 200.0, 350.0, -30.0)], t=ltab(3, 3), V=[-90, 0, 90], H=[-90, 0, 90])
     t0 = [[100.0, 200.0, 300.0, 400.0], [10.0, 20.0, 30.0, 40.0], [500.0, 600.0, 700.0, 800.0]]
     run("a table whose first two horizontal angles are equal, read at and between them", 3, True, 2, 0.6, 0.6, 0.0,
         [(v, h) for v in (0.0, 15.0, 40.0, 75.0) for h in (0.0, 10.0, 25.0, 50.0, 60.0, 360.0)], t=t0, V=[0, 20, 50, 80], H=[0, 0, 50])
