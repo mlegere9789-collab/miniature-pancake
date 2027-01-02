@@ -1,29 +1,32 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 4101 (registry), 4102 (helpers and canon)). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 13 survivors in all, 12 equivalent mutants on 11 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7401, 7402 and 7403). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 13 survivors in all, 12 equivalent mutants on 11 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
  "gate_groups": {
   "registry": {
-   "tried": 147,
+   "candidates": 147,
+   "valid": 117,
    "killed": 112,
    "survived": 5,
    "compile_failed": 30,
    "kill_rate": 0.9573,
-   "seed": "4101"
+   "seed": "7401"
   },
   "helpers": {
-   "tried": 47,
+   "candidates": 47,
+   "valid": 47,
    "killed": 43,
    "survived": 4,
    "compile_failed": 0,
    "kill_rate": 0.9149,
-   "seed": "4102"
+   "seed": "7402"
   },
   "canon": {
-   "tried": 159,
+   "candidates": 159,
+   "valid": 149,
    "killed": 145,
    "survived": 4,
    "compile_failed": 10,
    "kill_rate": 0.9732,
-   "seed": "4102"
+   "seed": "7403"
   }
  },
  "sanitizer_runs": [
@@ -115,13 +118,19 @@
    "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
   }
  ],
- "own_mutant_equivalents": [
+ "own_mutant_sanitizer_kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 216,
+   "line": 217,
+   "original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+   "mutated": "if (v > lim * 1000000000000LL) { msg = sp.key + \": outside the allowed range\"; return false; }",
+   "operator": "own mutant",
+   "status": "killed (sanitizer abort: signed integer overflow)",
+   "sanitizer": "-fsanitize=address,undefined -fsanitize=signed-integer-overflow -fno-sanitize-recover=all",
+   "abort": "ok: D8-SKETCHUP-SPLITB-4610 [/tmp/claude-0/s/459424957204/scratchpad/g162b/ubscratch/ub_ovl/dino8/kernel/model_settings_table.h:216:15: runtime error: signed integer overflow: 999999999999999999 * 10 cannot be represented in type 'long long int'",
    "mutant": "overflow guard of the whole-number branch compared against lim * 1e12 instead of lim",
-   "label": "observably equivalent (alive in the reviewer's run, and alive in ours)",
-   "reason": "the largest whole-number bound of the family is 1000000, so the mutated guard refuses at 1e18. A prefix below 1e18 times ten plus a digit stays below 1e19 + 10; only a prefix above 9.22e17 can overflow the signed 64-bit sum, and that wraps to a negative number (1e19 + 10 minus 2^64 is below -8.4e18), which the final range check refuses, as does the sign flip for a leading minus. A digit string that would wrap to an in-range value needs a total of at least 2^64, whose 19 digit prefix is above 1.8e18 and is refused by the mutated guard before the wrap. So under two's complement wrap no input changes outcome; the mutant is not pinned by any test and no row claims the form of the guard beyond the neutralised-guard mutant, which is killed (own mutants)."
+   "label": "killed under the undefined-behaviour sanitizer (not equivalent)",
+   "reason": "the mutated guard lets the digit accumulation 'v = v * 10 + digit' (line 216) run past 2^63, which is signed overflow, undefined behaviour in C++; with -fsanitize=signed-integer-overflow and no recovery the run aborts at line 216 ('signed integer overflow: 999999999999999999 * 10'). A wrapped two's complement result is not the language's behaviour, so the mutant is not observably equivalent; the neutralised-guard own mutant is killed by the plain test run as well"
   }
  ]
 }

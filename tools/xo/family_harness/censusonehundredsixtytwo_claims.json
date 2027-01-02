@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
- "note": "Claimed code: (1) the whole settings header settings_reset_censusonehundredsixtytwo.h, lines 1-261 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/ResetOne/ResetAll/Undo/Redo/UndoDepth/RedoDepth/Describe/ListLine/Listing/ChangedListing/Save/Load/Push/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole and MkReal builders, lines 36-91; (3) AllDigits and the whole of Canonical for the switch, word list, whole number and real number kinds, lines 184-245 and 265-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, keys) are additionally covered by hand-made mutants (own_mutants_*.json). Not claimed: the colour and text kinds (MkColour, lines 92-98, MkText, lines 100-109, and the Kind::Colour and Kind::Text branches of Canonical, lines 246-264): no setting of these rows is a colour or text setting, the lines are not executed by the family tests and the gate generated no mutants for them. The overflow guard of the whole-number branch ('if (v > lim)', line 217 of model_settings_table.h) is not mutated by the generated gate (no delete-if-guard mutants); it is covered by the own mutant round 'overflow guard neutralised' (one mutant per whole-number row, all killed by the digit strings that wrap 64 bits).",
+ "note": "Claimed code: (1) the whole settings header settings_reset_censusonehundredsixtytwo.h, lines 1-261 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/ResetOne/ResetAll/Undo/Redo/UndoDepth/RedoDepth/Describe/ListLine/Listing/ChangedListing/Save/Load/Push/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole and MkReal builders, lines 36-91; (3) AllDigits and the whole of Canonical for the switch, word list, whole number and real number kinds, lines 184-245 and 265-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, keys) are additionally covered by hand-made mutants (own_mutants_*.json). Not claimed: the colour and text kinds (MkColour, lines 92-98, MkText, lines 100-109, and the Kind::Colour and Kind::Text branches of Canonical, lines 246-264): no setting of these rows is a colour or text setting, the lines are not executed by the family tests and the gate generated no mutants for them. The overflow guard of the whole-number branch ('if (v > lim)', line 217 of model_settings_table.h) is not mutated by the generated gate (no delete-if-guard mutants); it is covered by the own mutant round 'overflow guard neutralised' (one mutant per whole-number row, all killed by the digit strings that wrap 64 bits). Gate counts (seeds 7401, 7402, 7403 at the tip): registry gate 147 candidates, 30 failed to compile, 117 valid, 112 killed, 5 survived (95.7 percent of the 117 valid); helpers gate 47 candidates, 0 compile failures, 47 valid, 43 killed, 4 survived (91.5 percent); canon gate 159 candidates, 10 compile failures, 149 valid, 145 killed, 4 survived (97.3 percent). The mutgate2 operator set generates no mutants that truncate loops or caps in ResetAll and ChangedListing (a loop or cap cut to two or sixteen entries, a capped count); that is why the generated gate could not show that reset of all with three or more changed settings was unpinned. The family tests now pin it (CheckResetMany: every run of three neighbouring settings and a sweep over all 60, through Set and through Load, count, changed listing, one undo step, one redo, all-default saved text) and six hand-made own mutants cover it (ResetAll collecting, reporting and restoring at most two settings, collecting and reporting at most sixteen, ChangedListing stopping after two lines), all killed for all 60 rows. The own mutant that compares the whole-number overflow guard (model_settings_table.h line 217) against lim * 1e12 is not equivalent: it makes the signed 64-bit accumulation at line 216 overflow, which is undefined behaviour; it is killed under -fsanitize=signed-integer-overflow (abort 'signed integer overflow: 999999999999999999 * 10'), recorded in survivors.json (own_mutant_sanitizer_kills).",
  "tests_run": "all 60 tests of the family",
  "groups": [
   {
@@ -210,5 +210,31 @@
     "D8-BLENDER-SPLITB-1402"
    ]
   }
- ]
+ ],
+ "gate_counts": {
+  "registry": {
+   "candidates": 147,
+   "compile_failed": 30,
+   "valid": 117,
+   "killed": 112,
+   "survived": 5,
+   "seed": "7401"
+  },
+  "helpers": {
+   "candidates": 47,
+   "compile_failed": 0,
+   "valid": 47,
+   "killed": 43,
+   "survived": 4,
+   "seed": "7402"
+  },
+  "canon": {
+   "candidates": 159,
+   "compile_failed": 10,
+   "valid": 149,
+   "killed": 145,
+   "survived": 4,
+   "seed": "7403"
+  }
+ }
 }
