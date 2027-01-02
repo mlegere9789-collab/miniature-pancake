@@ -6,6 +6,12 @@
 "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
 },
 {
+"file": "model_settings_table.h",
+"line": 51,
+"kind": "equivalent",
+"reason": "MkSwitch: deleting the statement 's.kind = Kind::Switch;' changes nothing because the member Spec::kind is declared with the default initialiser 'Kind kind = Kind::Switch' (line 28 of the same header), so the freshly made Spec already holds the same value"
+},
+{
 "file": "honeybee_geometry_settings_censusonehundredfiftyseven.h",
 "line": 101,
 "kind": "equivalent",

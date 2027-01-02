@@ -242,6 +242,10 @@ def offers(spec):
             for sgn in ("", "-"):
                 for m10 in ("1.2345678907", "1.2345678901234", "1.234567890149", "9.876543210987654", "1.00000000004"):
                     cands.append("%s%se%d" % (sgn, m10, e))
+        # values inside the range that carry eleven or more significant digits (the range itself may sit far from 1): a wider rounding than ten digits is caught
+        for f in (0.3712345678901234, 0.8123456789012345, 0.5000000000123, 0.0123456789012345, 0.9876543210987654):
+            v = lo + (hi - lo) * f
+            cands += [repr(v), "%.12g" % v, "%.11g" % v]
         cands += ["12.345678901234", "0.12345678901", "0.123456789012345", "-12.345678901234", "-0.12345678901", "0.99999999994", "0.99999999996"]
         cands += ["%.3e" % mid,"+" + repr(mid), " " + repr(mid) + " ", "." + "5", "5.", "0", "-0", "-0.0", str(int(hi)), str(int(hi) + 1), "1e999", "-1e999", "nan", "inf", "-inf", "", "abc", "1.2.3",
                   "0x1p3", "1,5", "1 2", "e5", ".", "+", "1e", "1e+", "--1", "1d2", "1f", "٣", g12(mid) + "e0", g12(mid) + "E+0", g12(mid) + "e-0", g12(mid) + "e00", g12(mid / 10.0) + "e1", g12(mid * 10.0) + "e-1", "\t" + g12(mid), g12(mid) + "\t"]
