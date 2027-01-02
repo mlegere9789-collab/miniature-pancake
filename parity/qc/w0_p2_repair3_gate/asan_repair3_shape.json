@@ -1,0 +1,6 @@
+{
+ "purpose": "the one survivor that rests on an out-of-range read: cad2d_sq23_shape.h line 74, e > b changed to e >= b in Trim",
+ "method": "a copy of the header with line 74 mutated, compiled with g++ -std=c++17 -g -fsanitize=address,undefined -fno-sanitize-recover=all and run on the texts \"*5,1,X\\n\\n0\\n \\n\" and \"\\n\" (empty and all-blank lines)",
+ "result": "exit status 0, no sanitizer report, output 'bad=0 lib=1' (the same as the unmutated header)",
+ "reading": "the read s[e - 1] with e == b == 0 lands on a byte inside the std::string object itself, not in a redzone; the defined behaviour of Trim is unchanged, so the mutant is labelled equivalent in the survivor file"
+}

@@ -1,0 +1,198 @@
+{
+ "batch_id": "repair3-lane4",
+ "branch": "w0-p2-repair3",
+ "legacy": false,
+ "allow_test_edits": [
+  "dino8-kernel/tests/extra/sudraw_transform_tests.cpp:clause tag comments only",
+  "dino8-kernel/tests/extra/sq23_drafting_shape_codes_tests.cpp:clause tag comments only",
+  "dino8-kernel/tests/extra/sq23_drafting_shape_font_tests.cpp:clause tag comments only"
+ ],
+ "rows": [
+  {
+   "id": "D8-SKETCHUP-EDIT-0009",
+   "tests": [
+    "extra::SuRotateTransformsABoxByTheClosedFormRotationAboutAVerticalAxis",
+    "extra::SuTransformRefusesNanAndCollapsedMapsAndKeepsTinyScales"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the rotation matrix and the eight corners equal the closed form, volume and outward shell are kept"
+    },
+    {
+     "id": "2",
+     "text": "Brep::Transform refuses a NaN coefficient and a collapsed or nearly collapsed map by the relative determinant test and accepts genuine small scales"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair3_gate/repair3_brep_transform.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-SKETCHUP-EDIT-0013",
+   "tests": [
+    "extra::SuScaleTransformsABoxUniformlyThenAlongOneAxisByTheClosedForm",
+    "extra::SuTransformRefusesNanAndCollapsedMapsAndKeepsTinyScales"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the scale matrix, the corners and the volumes equal the closed form"
+    },
+    {
+     "id": "2",
+     "text": "Brep::Transform refuses a NaN coefficient and a collapsed or nearly collapsed map by the relative determinant test and accepts genuine small scales"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair3_gate/repair3_brep_transform.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-SKETCHUP-EDIT-0017",
+   "tests": [
+    "extra::SuFlipMirrorsABoxAboutAPlaneWithADeterminantOfMinusOneAndAnOutwardShell",
+    "extra::SuTransformRefusesNanAndCollapsedMapsAndKeepsTinyScales"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the mirror matrix, the corners, the positive volume and the outward shell equal the closed form"
+    },
+    {
+     "id": "2",
+     "text": "Brep::Transform refuses a NaN coefficient and a collapsed or nearly collapsed map by the relative determinant test and accepts genuine small scales"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair3_gate/repair3_brep_transform.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-SKETCHUP-EDIT-0018",
+   "tests": [
+    "extra::SuFlipAlongEachAxisNegatesExactlyThatAxis",
+    "extra::SuTransformRefusesNanAndCollapsedMapsAndKeepsTinyScales"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the flip matrices and corners negate exactly the named axis"
+    },
+    {
+     "id": "2",
+     "text": "Brep::Transform refuses a NaN coefficient and a collapsed or nearly collapsed map by the relative determinant test and accepts genuine small scales"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair3_gate/repair3_brep_transform.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-TEXT-0049",
+   "tests": [
+    "extra::Sq23ShpCodesMovesPenScaleEnd",
+    "extra::Sq23ShpCodesStackSubshapeFlag",
+    "extra::Sq23ShpCodesArcs",
+    "extra::Sq23Repair3ShpEveryCodeAtTheEndOfItsBytes",
+    "extra::Sq23Repair3ShpFlagScaleAndNesting"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the special codes 0 to 10 and 12 to 14 move the pen as stated and give the stack messages"
+    },
+    {
+     "id": "2",
+     "text": "each code at the end of its bytes and one byte short, the flag before each command, the scale on every component, bulge arc centres and the nesting limit"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair3_gate/repair3_shape_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-TEXT-0050",
+   "tests": [
+    "extra::Sq23ShpFontReadsShapeZeroAndCharacterShapes",
+    "extra::Sq23ShpFontLineFeedSetsLineSpacing",
+    "extra::Sq23Repair3ShpNumbersHeadersAndErrors",
+    "extra::Sq23Repair3ShpFontLayoutGuards"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "a font reads shape 0 and the character shapes; the line feed shape sets the line spacing"
+    },
+    {
+     "id": "2",
+     "text": "the number syntax, header faults and error messages of the shape text"
+    },
+    {
+     "id": "3",
+     "text": "the layout scales to the text height, lists missing characters and reports shape errors"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair3_gate/repair3_shape_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-TEXT-0057",
+   "tests": [
+    "extra::Sq23ShpPenShiftAndScaleMakeSuperscripts",
+    "extra::Sq23Repair3ShpFontLayoutGuards"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "pen shift and scale shapes make superscripts and subscripts"
+    },
+    {
+     "id": "2",
+     "text": "the layout scales shapes by the text height and reports shape errors"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair3_gate/repair3_shape_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-EXPRESS-0038",
+   "tests": [
+    "extra::Sq23ShpMakeShapeBytesAndIgnoredGeometry",
+    "extra::Sq23ShpMakeShapeSplitsAtTheSizeLimit",
+    "extra::Sq23Repair3ShpMakeShapePackingAndLimits"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "a shape is made from lines and polylines, ignoring points and zero-length segments, split at the size limit"
+    },
+    {
+     "id": "2",
+     "text": "packing tables at small limits and the default limit, step clamping, units and sub-shape numbers"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair3_gate/repair3_shape_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  }
+ ]
+}
