@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 0, 200),",
+"mutated": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 36, 0, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 0, 200),",
+"mutated": "ms::MkWhole(\"gpencil.stabilizer_radius_pxx\", 35, 0, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 0, 200),",
+"mutated": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 1, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 0, 200),",
+"mutated": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, -1, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 0, 200),",
+"mutated": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 0, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 0, 200),",
+"mutated": "ms::MkWhole(\"gpencil.stabilizer_radius_px\", 35, 0, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

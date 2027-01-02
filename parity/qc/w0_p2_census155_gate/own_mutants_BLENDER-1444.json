@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 55,
+"original": "ms::MkChoice(\"sequencer.mix_kind\", {\"mix\", \"add\", \"subtract\", \"multiply\"}, \"mix\"),",
+"mutated": "ms::MkChoice(\"sequencer.mix_kind\", {\"mix\", \"add\", \"subtract\", \"multiply\"}, \"add\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 55,
+"original": "ms::MkChoice(\"sequencer.mix_kind\", {\"mix\", \"add\", \"subtract\", \"multiply\"}, \"mix\"),",
+"mutated": "ms::MkChoice(\"sequencer.mix_kindx\", {\"mix\", \"add\", \"subtract\", \"multiply\"}, \"mix\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 55,
+"original": "ms::MkChoice(\"sequencer.mix_kind\", {\"mix\", \"add\", \"subtract\", \"multiply\"}, \"mix\"),",
+"mutated": "ms::MkChoice(\"sequencer.mix_kind\", {\"mixz\", \"add\", \"subtract\", \"multiply\"}, \"mix\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 55,
+"original": "ms::MkChoice(\"sequencer.mix_kind\", {\"mix\", \"add\", \"subtract\", \"multiply\"}, \"mix\"),",
+"mutated": "ms::MkChoice(\"sequencer.mix_kind\", {\"mix\", \"add\", \"subtract\"}, \"mix\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 55,
+"original": "ms::MkChoice(\"sequencer.mix_kind\", {\"mix\", \"add\", \"subtract\", \"multiply\"}, \"mix\"),",
+"mutated": "ms::MkChoice(\"sequencer.mix_kind\", {\"mix\", \"add\", \"subtract\", \"multiply\", \"zz\"}, \"mix\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"pixel\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"uv.snap_kindx\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"uv.snap_kind\", {\"offz\", \"pixel\", \"vertex\"}, \"off\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\"}, \"off\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\", \"zz\"}, \"off\"),",
+"status": "killed",
+"round": "word added"
+}
+]

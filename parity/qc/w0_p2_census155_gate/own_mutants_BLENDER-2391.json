@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 37,
+"original": "ms::MkChoice(\"browser.sort_mode\", {\"name\", \"size\", \"date\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"browser.sort_mode\", {\"name\", \"size\", \"date\"}, \"size\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 37,
+"original": "ms::MkChoice(\"browser.sort_mode\", {\"name\", \"size\", \"date\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"browser.sort_modex\", {\"name\", \"size\", \"date\"}, \"name\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 37,
+"original": "ms::MkChoice(\"browser.sort_mode\", {\"name\", \"size\", \"date\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"browser.sort_mode\", {\"namez\", \"size\", \"date\"}, \"name\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 37,
+"original": "ms::MkChoice(\"browser.sort_mode\", {\"name\", \"size\", \"date\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"browser.sort_mode\", {\"name\", \"size\"}, \"name\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 37,
+"original": "ms::MkChoice(\"browser.sort_mode\", {\"name\", \"size\", \"date\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"browser.sort_mode\", {\"name\", \"size\", \"date\", \"zz\"}, \"name\"),",
+"status": "killed",
+"round": "word added"
+}
+]

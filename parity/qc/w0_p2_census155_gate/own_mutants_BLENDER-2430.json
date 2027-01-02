@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
+"mutated": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"original\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
+"mutated": "ms::MkChoice(\"spreadsheet.eval_statex\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
+"mutated": "ms::MkChoice(\"spreadsheet.eval_state\", {\"originalz\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
+"mutated": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\"}, \"evaluated\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 47,
+"original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
+"mutated": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\", \"zz\"}, \"evaluated\"),",
+"status": "killed",
+"round": "word added"
+}
+]

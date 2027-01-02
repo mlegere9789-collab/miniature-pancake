@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 30,
+"original": "ms::MkChoice(\"sculpt.falloff_shape\", {\"sphere\", \"projected\"}, \"sphere\"),",
+"mutated": "ms::MkChoice(\"sculpt.falloff_shape\", {\"sphere\", \"projected\"}, \"projected\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 30,
+"original": "ms::MkChoice(\"sculpt.falloff_shape\", {\"sphere\", \"projected\"}, \"sphere\"),",
+"mutated": "ms::MkChoice(\"sculpt.falloff_shapex\", {\"sphere\", \"projected\"}, \"sphere\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 30,
+"original": "ms::MkChoice(\"sculpt.falloff_shape\", {\"sphere\", \"projected\"}, \"sphere\"),",
+"mutated": "ms::MkChoice(\"sculpt.falloff_shape\", {\"spherez\", \"projected\"}, \"sphere\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 30,
+"original": "ms::MkChoice(\"sculpt.falloff_shape\", {\"sphere\", \"projected\"}, \"sphere\"),",
+"mutated": "ms::MkChoice(\"sculpt.falloff_shape\", {\"sphere\"}, \"sphere\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 30,
+"original": "ms::MkChoice(\"sculpt.falloff_shape\", {\"sphere\", \"projected\"}, \"sphere\"),",
+"mutated": "ms::MkChoice(\"sculpt.falloff_shape\", {\"sphere\", \"projected\", \"zz\"}, \"sphere\"),",
+"status": "killed",
+"round": "word added"
+}
+]

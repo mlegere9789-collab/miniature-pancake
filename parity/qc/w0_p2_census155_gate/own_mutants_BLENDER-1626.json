@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
+"mutated": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"interlace\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
+"mutated": "ms::MkChoice(\"stereo.display_modex\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
+"mutated": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyphz\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
+"mutated": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\"}, \"anaglyph\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
+"mutated": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\", \"zz\"}, \"anaglyph\"),",
+"status": "killed",
+"round": "word added"
+}
+]
