@@ -324,8 +324,25 @@ def make_table(seed, scale=1000.0):
     return t
 
 
+def layout_fold(h, H):
+    """Type C layouts by the first and last horizontal angle (range ends within 1e-9 degrees): 0 to 90 mirrors about the 0-180 and the 90-270 planes, 0 to 180 about the 0-180 plane,
+    90 to 270 about the 90-270 plane; a single angle or any other range is read as it stands. h is in [0, 360). Written with remainders, not with the branches of the code."""
+    if len(H) < 2:
+        return h
+    def at(a, b):
+        return abs(H[0] - a) <= 1e-9 and abs(H[-1] - b) <= 1e-9
+    dist0 = abs(((h + 180.0) % 360.0) - 180.0)  # angular distance from the 0 degree direction, 0 to 180
+    if at(0, 90):
+        return min(dist0, 180.0 - dist0)
+    if at(0, 180):
+        return dist0
+    if at(90, 270):
+        return h if 90.0 <= h <= 270.0 else (180.0 - h) % 360.0
+    return h
+
+
 def candela_at(table, v, h, V=None, H=None):
-    """A table over horizontal angles H (rows) and vertical angles V (columns) that the file does not declare symmetric: bilinear, h folded into [0, 360) and then limited
+    """A type C table over horizontal angles H (rows) and vertical angles V (columns): bilinear, h folded into [0, 360), then by the layout the first and last horizontal angle declare (layout_fold) and then limited
     to the first and last horizontal angle, nothing outside the vertical range (a tolerance of 1e-9 degrees at both ends)."""
     V = IES_V if V is None else V
     H = IES_H if H is None else H
@@ -336,6 +353,7 @@ def candela_at(table, v, h, V=None, H=None):
     hh = math.fmod(h, 360.0)
     if hh < 0:
         hh += 360.0
+    hh = layout_fold(hh, H)
     hh = min(max(hh, H[0]), H[-1])
     h1 = 0
     while h1 + 1 < len(H) - 1 and H[h1 + 1] < hh:
@@ -373,6 +391,12 @@ def opening_area(ok, units, w, l, hgt):
         return NAN
     mx = lambda a: a if (a != a or a > 0.0) else 0.0
     return mx(o[0]) * mx(o[1])
+
+
+LAYOUT_SYM = [(0, 90), (1e-9, 90), (1e-9, 180), (0, 180), (90, 270), (0, 90 + 5e-10), (5e-10, 90), (0, 180 + 5e-10), (90 - 5e-10, 270), (90, 270 + 5e-10), (0, 90 - 5e-10)]
+LAYOUT_NEAR = [(0, 89),
+               (0, 90 + 2e-9), (2e-9, 90), (0, 180 + 2e-9), (2e-9, 180), (90 - 2e-9, 270), (90, 270 + 2e-9), (0, 91), (1, 90), (0, 90 + 5e-7), (5e-7, 90), (0, 179), (0, 181), (1, 180), (0, 180 + 5e-7), (5e-7, 180), (90, 269), (90, 271), (89, 270), (91, 270),
+               (90, 270 + 5e-7), (90 - 5e-7, 270), (-90, 270), (0, 359), (1, 360)]
 
 
 def gen_opening():
@@ -439,6 +463,22 @@ def gen_opening():
         tt = rtab(len(H), len(V))
         run("table reads: " + nm, 3, True, 2, 0.6, 0.6, 0.0, qgrid(V, H), t=tt, V=V, H=H)
     # the first two horizontal angles equal (a hard step at the start); the range 0 to 50 is none of the symmetric layouts, so the table is read as it stands
+    # the horizontal ranges next to the three symmetric layouts (0 to 90, 0 to 180, 90 to 270) and the tolerance at their ends: each is read as it stands, held between its
+    # first and last angle; a range that starts below 0 and a type C table whose vertical angles run from -90 to 90 are read the same way
+    lq = [(v, h) for v in (20.0, 50.0) for h in (0.0, 30.0, 60.0, 89.5, 100.0, 150.0, 179.5, 200.0, 250.0, 269.5, 300.0, 330.0, 359.5, -20.0)]
+    # the symmetric layouts of a type C table: the horizontal angle is mirrored into the stored range; read over the whole circle and beyond, at the mirror planes and next to them
+    sq = [(v, h) for v in (0.0, 20.0, 50.0, 80.0) for h in (0.0, 15.0, 45.0, 89.0, 90.0, 91.0, 135.0, 165.0, 179.0, 180.0, 181.0, 225.0, 269.0, 270.0, 271.0, 300.0, 345.0, 359.0, 360.0, 450.0, -15.0, -100.0, -200.0)]
+    for lo, hi in LAYOUT_SYM:
+        for nh in (2, 3, 5):
+            Hs = [lo + (hi - lo) * i / (nh - 1.0) for i in range(nh)]
+            run("a type C table with horizontal angles %g to %g, %d angles" % (lo, hi, nh), 3, True, 2, 0.6, 0.6, 0.0, sq, t=rtab(nh, 3), V=[0, 40, 80], H=Hs)
+    for lo, hi in LAYOUT_NEAR:
+        mid = (lo + hi) / 2.0
+        run("a table with horizontal angles %g, %g, %g is read as it stands" % (lo, mid, hi), 3, True, 2, 0.6, 0.6, 0.0, lq, t=rtab(3, 3), V=[0, 40, 80], H=[lo, mid, hi])
+    run("a table with horizontal angles 0 and 89 only", 3, True, 2, 0.6, 0.6, 0.0, lq, t=rtab(2, 3), V=[0, 40, 80], H=[0, 89])
+    run("a table with horizontal angles 90 and 271 only", 3, True, 2, 0.6, 0.6, 0.0, lq, t=rtab(2, 3), V=[0, 40, 80], H=[90, 271])
+    run("a table with vertical angles -90, 0, 90 and horizontal angles -90, 0, 90", 3, True, 2, 0.6, 0.6, 0.0,
+        [(v, h) for v in (-60.0, -10.0, 0.0, 45.0, 89.0) for h in (0.0, 45.0, 90.0, 120.0, 200.0, 350.0, -30.0)], t=rtab(3, 3), V=[-90, 0, 90], H=[-90, 0, 90])
     t0 = [[100.0, 200.0, 300.0, 400.0], [10.0, 20.0, 30.0, 40.0], [500.0, 600.0, 700.0, 800.0]]
     run("a table whose first two horizontal angles are equal, read at and between them", 3, True, 2, 0.6, 0.6, 0.0,
         [(v, h) for v in (0.0, 15.0, 40.0, 75.0) for h in (0.0, 10.0, 25.0, 50.0, 60.0, 360.0)], t=t0, V=[0, 20, 50, 80], H=[0, 0, 50])
@@ -513,6 +553,19 @@ def gen_pose():
         ds = [(1, 0, -1), (1, 0, 0), (2, 0, -1), (0, 1, -1), (-1, 0, -1), (1, 0.2, -3), (0.5, 0, -0.1)]
         want = [lamp_candela(t3r, ang, d, V3r, H3r) for d in ds]
         case(row, "a table whose first horizontal angle is repeated, pose %s" % (ang,), 1, want, p=[1.0, 2, 0.5, 0.5, 0.0] + list(ang), a=V3r, b=H3r, c=ies_cd(t3r), d=[x for d in ds for x in d])
+    # tables whose horizontal range is next to a symmetric layout are read as they stand (columns at the lamp axis equal, so its horizontal angle does not matter)
+    lv = [0, 60, 120, 180]
+    ldirs = [(1, 0, -1), (0, 1, -1), (-1, 0, -1), (0, -1, -1), (1, 1, -0.3), (-0.4, 0.8, -0.2), (1, 0, 0), (0, 0, -1), (0, 0, 1), (0.2, -0.9, 0.5), (-1, -1, 1), (1.3, 0.4, 0.2)]
+    lrng = random.Random(6070)
+    for lo, hi in LAYOUT_NEAR + LAYOUT_SYM:
+        mid = (lo + hi) / 2.0
+        lt = [[round(lrng.uniform(5, 900), 1) for _ in lv] for _ in range(3)]
+        for r in range(3):
+            lt[r][0] = lt[0][0]
+            lt[r][-1] = lt[0][-1]
+        for ang in ((0.0, 0.0, 0.0), (75.0, 0.0, 0.0), (-130.0, 0.0, 0.0)):
+            want = [lamp_candela(lt, ang, d, lv, [lo, mid, hi]) for d in ldirs]
+            case(row, "a table with horizontal angles %g, %g, %g, yaw %g" % (lo, mid, hi, ang[0]), 1, want, p=[1.0, 2, 0.5, 0.5, 0.0] + list(ang), a=lv, b=[lo, mid, hi], c=ies_cd(lt), d=[x for d in ldirs for x in d])
     run("a lamp pitched 180 degrees sees the table backwards", 2, (0.0, 180.0, 0.0), [(0, 0, 1), (0.3, 0, 1), (0, 0, -1)])
 
 
