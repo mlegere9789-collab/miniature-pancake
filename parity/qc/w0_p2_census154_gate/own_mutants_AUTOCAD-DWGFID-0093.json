@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 54,
+"original": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\", \"fractional\"}, \"scientific\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 54,
+"original": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"dwgfid.unit_display_typex\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\", \"fractional\"}, \"decimal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 54,
+"original": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientificz\", \"decimal\", \"engineering\", \"architectural\", \"fractional\"}, \"decimal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 54,
+"original": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\"}, \"decimal\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 54,
+"original": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"dwgfid.unit_display_type\", {\"scientific\", \"decimal\", \"engineering\", \"architectural\", \"fractional\", \"zz\"}, \"decimal\"),",
+"status": "killed",
+"round": "word added"
+}
+]

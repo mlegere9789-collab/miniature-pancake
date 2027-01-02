@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 61,
+"original": "ms::MkSwitch(\"solid3d.auto_validate\", true),",
+"mutated": "ms::MkSwitch(\"solid3d.auto_validate\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 61,
+"original": "ms::MkSwitch(\"solid3d.auto_validate\", true),",
+"mutated": "ms::MkSwitch(\"solid3d.auto_validatex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

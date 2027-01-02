@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 51,
+"original": "ms::MkSwitch(\"cmdline.block_edit_lock\", false),",
+"mutated": "ms::MkSwitch(\"cmdline.block_edit_lock\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 51,
+"original": "ms::MkSwitch(\"cmdline.block_edit_lock\", false),",
+"mutated": "ms::MkSwitch(\"cmdline.block_edit_lockx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

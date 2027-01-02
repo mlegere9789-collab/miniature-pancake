@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 71,
+"original": "ms::MkChoice(\"solid3d.wall_justification\", {\"left\", \"centre\", \"right\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"solid3d.wall_justification\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 71,
+"original": "ms::MkChoice(\"solid3d.wall_justification\", {\"left\", \"centre\", \"right\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"solid3d.wall_justificationx\", {\"left\", \"centre\", \"right\"}, \"centre\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 71,
+"original": "ms::MkChoice(\"solid3d.wall_justification\", {\"left\", \"centre\", \"right\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"solid3d.wall_justification\", {\"leftz\", \"centre\", \"right\"}, \"centre\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 71,
+"original": "ms::MkChoice(\"solid3d.wall_justification\", {\"left\", \"centre\", \"right\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"solid3d.wall_justification\", {\"left\", \"centre\"}, \"centre\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 71,
+"original": "ms::MkChoice(\"solid3d.wall_justification\", {\"left\", \"centre\", \"right\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"solid3d.wall_justification\", {\"left\", \"centre\", \"right\", \"zz\"}, \"centre\"),",
+"status": "killed",
+"round": "word added"
+}
+]

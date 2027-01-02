@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 48,
+"original": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascade\", \"horizontal\", \"vertical\", \"icons\"}, \"cascade\"),",
+"mutated": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascade\", \"horizontal\", \"vertical\", \"icons\"}, \"horizontal\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 48,
+"original": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascade\", \"horizontal\", \"vertical\", \"icons\"}, \"cascade\"),",
+"mutated": "ms::MkChoice(\"cmdline.window_arrangementx\", {\"cascade\", \"horizontal\", \"vertical\", \"icons\"}, \"cascade\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 48,
+"original": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascade\", \"horizontal\", \"vertical\", \"icons\"}, \"cascade\"),",
+"mutated": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascadez\", \"horizontal\", \"vertical\", \"icons\"}, \"cascade\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 48,
+"original": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascade\", \"horizontal\", \"vertical\", \"icons\"}, \"cascade\"),",
+"mutated": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascade\", \"horizontal\", \"vertical\"}, \"cascade\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 48,
+"original": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascade\", \"horizontal\", \"vertical\", \"icons\"}, \"cascade\"),",
+"mutated": "ms::MkChoice(\"cmdline.window_arrangement\", {\"cascade\", \"horizontal\", \"vertical\", \"icons\", \"zz\"}, \"cascade\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 66,
+"original": "ms::MkChoice(\"solid3d.subobject_filter\", {\"none\", \"vertex\", \"edge\", \"face\", \"history\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"solid3d.subobject_filter\", {\"none\", \"vertex\", \"edge\", \"face\", \"history\"}, \"vertex\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 66,
+"original": "ms::MkChoice(\"solid3d.subobject_filter\", {\"none\", \"vertex\", \"edge\", \"face\", \"history\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"solid3d.subobject_filterx\", {\"none\", \"vertex\", \"edge\", \"face\", \"history\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 66,
+"original": "ms::MkChoice(\"solid3d.subobject_filter\", {\"none\", \"vertex\", \"edge\", \"face\", \"history\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"solid3d.subobject_filter\", {\"nonez\", \"vertex\", \"edge\", \"face\", \"history\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 66,
+"original": "ms::MkChoice(\"solid3d.subobject_filter\", {\"none\", \"vertex\", \"edge\", \"face\", \"history\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"solid3d.subobject_filter\", {\"none\", \"vertex\", \"edge\", \"face\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 66,
+"original": "ms::MkChoice(\"solid3d.subobject_filter\", {\"none\", \"vertex\", \"edge\", \"face\", \"history\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"solid3d.subobject_filter\", {\"none\", \"vertex\", \"edge\", \"face\", \"history\", \"zz\"}, \"none\"),",
+"status": "killed",
+"round": "word added"
+}
+]

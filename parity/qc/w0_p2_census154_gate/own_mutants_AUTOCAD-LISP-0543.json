@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 57,
+"original": "ms::MkChoice(\"lisp.beep_sound\", {\"-1\", \"0\", \"16\", \"32\", \"48\", \"64\"}, \"0\"),",
+"mutated": "ms::MkChoice(\"lisp.beep_sound\", {\"-1\", \"0\", \"16\", \"32\", \"48\", \"64\"}, \"-1\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 57,
+"original": "ms::MkChoice(\"lisp.beep_sound\", {\"-1\", \"0\", \"16\", \"32\", \"48\", \"64\"}, \"0\"),",
+"mutated": "ms::MkChoice(\"lisp.beep_soundx\", {\"-1\", \"0\", \"16\", \"32\", \"48\", \"64\"}, \"0\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 57,
+"original": "ms::MkChoice(\"lisp.beep_sound\", {\"-1\", \"0\", \"16\", \"32\", \"48\", \"64\"}, \"0\"),",
+"mutated": "ms::MkChoice(\"lisp.beep_sound\", {\"-1z\", \"0\", \"16\", \"32\", \"48\", \"64\"}, \"0\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 57,
+"original": "ms::MkChoice(\"lisp.beep_sound\", {\"-1\", \"0\", \"16\", \"32\", \"48\", \"64\"}, \"0\"),",
+"mutated": "ms::MkChoice(\"lisp.beep_sound\", {\"-1\", \"0\", \"16\", \"32\", \"48\"}, \"0\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 57,
+"original": "ms::MkChoice(\"lisp.beep_sound\", {\"-1\", \"0\", \"16\", \"32\", \"48\", \"64\"}, \"0\"),",
+"mutated": "ms::MkChoice(\"lisp.beep_sound\", {\"-1\", \"0\", \"16\", \"32\", \"48\", \"64\", \"zz\"}, \"0\"),",
+"status": "killed",
+"round": "word added"
+}
+]
