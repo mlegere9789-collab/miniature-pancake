@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 50,
+"original": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"software\", \"hardware\"}, \"hardware\"),",
+"mutated": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"software\", \"hardware\"}, \"software\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 50,
+"original": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"software\", \"hardware\"}, \"hardware\"),",
+"mutated": "ms::MkChoice(\"cmdline.graphics_accelerationx\", {\"software\", \"hardware\"}, \"hardware\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 50,
+"original": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"software\", \"hardware\"}, \"hardware\"),",
+"mutated": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"softwarez\", \"hardware\"}, \"hardware\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 50,
+"original": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"software\", \"hardware\"}, \"hardware\"),",
+"mutated": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"hardware\"}, \"hardware\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 50,
+"original": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"software\", \"hardware\"}, \"hardware\"),",
+"mutated": "ms::MkChoice(\"cmdline.graphics_acceleration\", {\"software\", \"hardware\", \"zz\"}, \"hardware\"),",
+"status": "killed",
+"round": "word added"
+}
+]

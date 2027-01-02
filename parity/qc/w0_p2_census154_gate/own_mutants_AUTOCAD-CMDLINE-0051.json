@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 46,
+"original": "ms::MkSwitch(\"cmdline.highlight_new\", true),",
+"mutated": "ms::MkSwitch(\"cmdline.highlight_new\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 46,
+"original": "ms::MkSwitch(\"cmdline.highlight_new\", true),",
+"mutated": "ms::MkSwitch(\"cmdline.highlight_newx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

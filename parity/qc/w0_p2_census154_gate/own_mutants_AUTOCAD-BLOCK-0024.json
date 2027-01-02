@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 33,
+"original": "ms::MkSwitch(\"block.definition_annotative\", false),",
+"mutated": "ms::MkSwitch(\"block.definition_annotative\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 33,
+"original": "ms::MkSwitch(\"block.definition_annotative\", false),",
+"mutated": "ms::MkSwitch(\"block.definition_annotativex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

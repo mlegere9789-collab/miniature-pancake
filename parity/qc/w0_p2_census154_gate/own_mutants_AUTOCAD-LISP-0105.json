@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 56,
+"original": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 0, 15),",
+"mutated": "ms::MkWhole(\"lisp.layer_translate_flags\", 16, 0, 15),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 56,
+"original": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 0, 15),",
+"mutated": "ms::MkWhole(\"lisp.layer_translate_flagsx\", 15, 0, 15),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 56,
+"original": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 0, 15),",
+"mutated": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 1, 15),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 56,
+"original": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 0, 15),",
+"mutated": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, -1, 15),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 56,
+"original": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 0, 15),",
+"mutated": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 0, 16),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 56,
+"original": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 0, 15),",
+"mutated": "ms::MkWhole(\"lisp.layer_translate_flags\", 15, 0, 14),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

@@ -62,7 +62,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 Blender PAIN, REQ and UX rows whose text or acceptance threshold names one measurable limit, default, count, time budget, tolerance, frame rate, score or mode (times in seconds and milliseconds, frame rates, tolerances in millimetres, model units and percent, counts, scores and a few word-list modes); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that the behaviour meets the threshold in the application or equality with any vendor program, and the part of each row that is left is an open remainder row",
+            "scope_note": "These credits cover 43 AutoCAD block, command line, drawing fidelity, AutoLISP and 3D solid rows whose text names one typed parameter (a switch, a word list, a whole number with limits or a real number with limits); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that the behaviour meets the threshold in the application or equality with any vendor program, and the part of each row that is left is an open remainder row",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 34,
+"original": "ms::MkSwitch(\"block.scale_uniformly\", false),",
+"mutated": "ms::MkSwitch(\"block.scale_uniformly\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 34,
+"original": "ms::MkSwitch(\"block.scale_uniformly\", false),",
+"mutated": "ms::MkSwitch(\"block.scale_uniformlyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

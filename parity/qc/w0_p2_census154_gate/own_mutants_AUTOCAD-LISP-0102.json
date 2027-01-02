@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 55,
+"original": "ms::MkSwitch(\"lisp.dimension_auto_update\", true),",
+"mutated": "ms::MkSwitch(\"lisp.dimension_auto_update\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 55,
+"original": "ms::MkSwitch(\"lisp.dimension_auto_update\", true),",
+"mutated": "ms::MkSwitch(\"lisp.dimension_auto_updatex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

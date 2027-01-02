@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 38,
+"original": "ms::MkChoice(\"block.write_source_action\", {\"retain\", \"convert\", \"delete\"}, \"retain\"),",
+"mutated": "ms::MkChoice(\"block.write_source_action\", {\"retain\", \"convert\", \"delete\"}, \"convert\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 38,
+"original": "ms::MkChoice(\"block.write_source_action\", {\"retain\", \"convert\", \"delete\"}, \"retain\"),",
+"mutated": "ms::MkChoice(\"block.write_source_actionx\", {\"retain\", \"convert\", \"delete\"}, \"retain\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 38,
+"original": "ms::MkChoice(\"block.write_source_action\", {\"retain\", \"convert\", \"delete\"}, \"retain\"),",
+"mutated": "ms::MkChoice(\"block.write_source_action\", {\"retainz\", \"convert\", \"delete\"}, \"retain\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 38,
+"original": "ms::MkChoice(\"block.write_source_action\", {\"retain\", \"convert\", \"delete\"}, \"retain\"),",
+"mutated": "ms::MkChoice(\"block.write_source_action\", {\"retain\", \"convert\"}, \"retain\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 38,
+"original": "ms::MkChoice(\"block.write_source_action\", {\"retain\", \"convert\", \"delete\"}, \"retain\"),",
+"mutated": "ms::MkChoice(\"block.write_source_action\", {\"retain\", \"convert\", \"delete\", \"zz\"}, \"retain\"),",
+"status": "killed",
+"round": "word added"
+}
+]

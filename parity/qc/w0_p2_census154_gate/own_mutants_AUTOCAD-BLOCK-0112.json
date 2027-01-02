@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 32,
+"original": "ms::MkChoice(\"block.constraint_status_mode\", {\"off\", \"colour\", \"shade\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"block.constraint_status_mode\", {\"off\", \"colour\", \"shade\"}, \"colour\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 32,
+"original": "ms::MkChoice(\"block.constraint_status_mode\", {\"off\", \"colour\", \"shade\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"block.constraint_status_modex\", {\"off\", \"colour\", \"shade\"}, \"off\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 32,
+"original": "ms::MkChoice(\"block.constraint_status_mode\", {\"off\", \"colour\", \"shade\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"block.constraint_status_mode\", {\"offz\", \"colour\", \"shade\"}, \"off\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 32,
+"original": "ms::MkChoice(\"block.constraint_status_mode\", {\"off\", \"colour\", \"shade\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"block.constraint_status_mode\", {\"off\", \"colour\"}, \"off\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_limit_settings_censusonehundredfiftyfour.h",
+"line": 32,
+"original": "ms::MkChoice(\"block.constraint_status_mode\", {\"off\", \"colour\", \"shade\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"block.constraint_status_mode\", {\"off\", \"colour\", \"shade\", \"zz\"}, \"off\"),",
+"status": "killed",
+"round": "word added"
+}
+]
