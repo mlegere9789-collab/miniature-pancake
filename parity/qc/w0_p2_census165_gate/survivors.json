@@ -1,0 +1,136 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7501-7503). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 13 survivors in all, 12 equivalent mutants on 11 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
+ "gate_groups": {
+  "registry": {
+   "candidates": 147,
+   "valid": 117,
+   "killed": 112,
+   "survived": 5,
+   "compile_failed": 30,
+   "kill_rate": 0.9573,
+   "seed": "7501"
+  },
+  "helpers": {
+   "candidates": 47,
+   "valid": 47,
+   "killed": 43,
+   "survived": 4,
+   "compile_failed": 0,
+   "kill_rate": 0.9149,
+   "seed": "7502"
+  },
+  "canon": {
+   "candidates": 159,
+   "valid": 149,
+   "killed": 145,
+   "survived": 4,
+   "compile_failed": 10,
+   "kill_rate": 0.9732,
+   "seed": "7503"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-AUTOCAD-SPLITB-6602 [xref.retain_laye/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Allo",
+   "group": "helpers",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "model_settings_table.h",
+   "line": 38,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 51,
+   "mutants": 1,
+   "reason": "MkSwitch: the deleted assignment 's.kind = Kind::Switch' sets the value that the member initialiser of Spec::kind already holds (Kind::Switch is the first enumerator and the declared default of the member), so the built Spec is identical"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 226,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 228,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 233,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 235,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "settings_reset_censusonehundredsixtyfive.h",
+   "line": 192,
+   "mutants": 1,
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "settings_reset_censusonehundredsixtyfive.h",
+   "line": 238,
+   "mutants": 1,
+   "reason": "ResetAll: 'return {}' of an int is the value 0, the same value as 'return 0'"
+  },
+  {
+   "file": "settings_reset_censusonehundredsixtyfive.h",
+   "line": 263,
+   "mutants": 1,
+   "reason": "Describe: 'return {}' of a std::string is the empty string, the same value as 'return std::string()'"
+  },
+  {
+   "file": "settings_reset_censusonehundredsixtyfive.h",
+   "line": 281,
+   "mutants": 1,
+   "reason": "ListLine: 'return {}' of a std::string is the empty string, the same value as 'return std::string()'"
+  },
+  {
+   "file": "settings_reset_censusonehundredsixtyfive.h",
+   "line": 313,
+   "mutants": 1,
+   "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
+  }
+ ],
+ "outside_claim": [],
+ "not_pinned": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 241,
+   "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
+  }
+ ],
+ "own_mutant_sanitizer_kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 217,
+   "original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+   "mutated": "if (v > lim * 1000000000000LL) { msg = sp.key + \": outside the allowed range\"; return false; }",
+   "operator": "own mutant",
+   "status": "killed (sanitizer abort: signed integer overflow)",
+   "sanitizer": "-fsanitize=address,undefined -fsanitize=signed-integer-overflow -fno-sanitize-recover=all",
+   "abort": "ok/tmp/claude-0/s/459424957204/scratchpad/g165/ub_s/ub_ovl/dino8/kernel/model_settings_table.h:217:21: runtime error: signed integer overflow: 99999999 * 1000000000000 cannot be represented in type 'long long int'",
+   "mutant": "overflow guard of the whole-number branch compared against lim * 1e12 instead of lim",
+   "label": "killed under the undefined-behaviour sanitizer (not equivalent)",
+   "reason": "the mutated guard lets the digit accumulation 'v = v * 10 + digit' (line 216) run past 2^63, which is signed overflow, undefined behaviour in C++; with -fsanitize=signed-integer-overflow and no recovery the run aborts at line 216 ('signed integer overflow: 999999999999999999 * 10'). A wrapped two's complement result is not the language's behaviour, so the mutant is not observably equivalent; the neutralised-guard own mutant is killed by the plain test run as well"
+  }
+ ]
+}

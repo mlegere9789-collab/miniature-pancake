@@ -1,0 +1,186 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.5, 0.0, 10.0, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensityx\", 1.0, 0.0, 10.0, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, 0.001, 10.0, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, -0.001, 10.0, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.01, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 9.99, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 + 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare loosened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 - 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare tightened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, 5e-324, 10.0, false),",
+"status": "killed",
+"round": "registry lower bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, -5e-324, 10.0, false),",
+"status": "killed",
+"round": "registry lower bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.000000000000002, false),",
+"status": "killed",
+"round": "registry upper bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 9.999999999999998, false),",
+"status": "killed",
+"round": "registry upper bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 43,
+"original": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.0, false),",
+"mutated": "ms::MkReal(\"sun.intensity\", 1.0, 0.0, 10.000000000010001, false),",
+"status": "killed",
+"round": "registry upper bound raised by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 236,
+"original": "if (cur != s.def) ch.push_back({s.key, cur, s.def});",
+"mutated": "if (cur != s.def && ch.size() < 2) ch.push_back({s.key, cur, s.def});",
+"status": "killed",
+"round": "reset of all collects at most two changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 239,
+"original": "const int n = static_cast<int>(ch.size());",
+"mutated": "const int n = static_cast<int>(ch.size()) > 2 ? 2 : static_cast<int>(ch.size());",
+"status": "killed",
+"round": "reset of all reports at most two changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 240,
+"original": "for (const Item& it : ch) values_[it.key] = it.after;",
+"mutated": "for (size_t q = 0; q < ch.size() && q < 2; ++q) values_[ch[q].key] = ch[q].after;",
+"status": "killed",
+"round": "reset of all restores at most two settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 239,
+"original": "const int n = static_cast<int>(ch.size());",
+"mutated": "const int n = static_cast<int>(ch.size()) > 16 ? 16 : static_cast<int>(ch.size());",
+"status": "killed",
+"round": "reset of all reports at most sixteen changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 236,
+"original": "if (cur != s.def) ch.push_back({s.key, cur, s.def});",
+"mutated": "if (cur != s.def && ch.size() < 16) ch.push_back({s.key, cur, s.def});",
+"status": "killed",
+"round": "reset of all collects at most sixteen changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtyfive.h",
+"line": 297,
+"original": "if (kv.second != FindSpec(kv.first)->def) out += ListLine(kv.first);",
+"mutated": "if (kv.second != FindSpec(kv.first)->def && (out.find('\\n') == std::string::npos || out.find('\\n', out.find('\\n') + 1) == std::string::npos)) out += ListLine(kv.first);",
+"status": "killed",
+"round": "changed listing stops after two lines"
+}
+]
