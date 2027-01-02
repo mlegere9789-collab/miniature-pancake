@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
- "note": "Claimed code: (1) the whole settings registry header cad_limit_settings_censusonehundredsixtythree.h, lines 1-138 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on for the word-list and whole-number kinds used by these rows: TrimBlanks and Lower (lines 36-46) and the MkChoice and MkWhole builders (lines 56-73); (3) AllDigits, the head of Canonical, the word list and whole number branches and the closing lines of Canonical, lines 184-194, 202-223 and 265-267. Not claimed and not gated: the switch branch of Canonical (lines 195-201), MkSwitch (48-54), the real number kind (RealText 75-79, MkReal 81-90, Canonical lines 224-245), the colour and text kinds (MkColour 92-98, MkText 100-109, Canonical lines 246-264): none of the 60 settings of these rows is a switch, a real number, a colour or a text setting, so those lines are not executed by the family tests and the gate generates no mutants for them. BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352) belong to another lane's settings table and no row here uses them. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json). The overflow guard of the whole-number branch ('if (v > lim)', line 217 of model_settings_table.h) is not mutated by the generated gate (no delete-if-guard mutants); it is covered by the own mutant round 'overflow guard neutralised' (one mutant per whole-number row, killed by the digit strings that wrap 64 bits).",
+ "note": "Claimed code: (1) the whole settings registry header cad_limit_settings_censusonehundredsixtythree.h, lines 1-147 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on for the switch, word-list, whole-number and real-number kinds used by these rows: TrimBlanks and Lower (lines 36-46), MkSwitch (48-54), the MkChoice and MkWhole builders (56-73), RealText and MkReal (75-90); (3) AllDigits, the head of Canonical, the switch, word list, whole number and real number branches and the closing lines of Canonical, lines 184-194, 195-245 and 265-267. Not claimed and not gated: the colour and text kinds (MkColour 92-98, MkText 100-109, Canonical lines 246-264): none of the 60 settings of these rows is a colour or text setting, so those lines are not executed by the family tests and the gate generates no mutants for them. BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352) belong to another lane's settings table and no row here uses them. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, keys, exclusive flag) and the string literal of RealText are additionally covered by hand-made mutants (own_mutants_*.json), with neighbouring-double and relative 1e-12 bound mutants for the real rows. The overflow guard of the whole-number branch ('if (v > lim)') is not mutated by the generated gate (no delete-if-guard mutants); it is covered by the own mutant round 'overflow guard neutralised' (one mutant for the whole-number row, killed by the digit strings that wrap 64 bits).",
  "tests_run": "all 60 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census163_gate/registry.json",
    "file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
-   "lines": "1-138",
+   "lines": "1-147",
    "what": "the settings registry header with its Model",
    "excluded": "nothing",
    "rows": [
@@ -75,9 +75,9 @@
   {
    "gate": "parity/qc/w0_p2_census163_gate/helpers.json",
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "lines": "36-46, 56-73",
-   "what": "TrimBlanks, Lower and the MkChoice and MkWhole builders of the settings table",
-   "excluded": "MkSwitch (48-54), RealText (75-79), MkReal (81-90), MkColour (92-98) and MkText (100-109): no switch, real, colour or text setting among these rows; not executed, no mutants generated",
+   "lines": "36-90",
+   "what": "TrimBlanks, Lower, MkSwitch, MkChoice, MkWhole, RealText and MkReal of the settings table",
+   "excluded": "MkColour (92-98) and MkText (100-109): no colour or text setting among these rows; not executed, no mutants generated",
    "rows": [
     "D8-REVIT-CENSUS-1222",
     "D8-REVIT-CENSUS-1223",
@@ -144,9 +144,9 @@
   {
    "gate": "parity/qc/w0_p2_census163_gate/canon.json",
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "lines": "184-194, 202-223, 265-267",
-   "what": "AllDigits and the word list and whole number branches of Canonical",
-   "excluded": "the switch branch (195-201), the real number branch (224-245), the colour and text branches (246-264): no such setting among these rows; not executed, no mutants generated",
+   "lines": "184-194, 195-245, 265-267",
+   "what": "AllDigits and the switch, word list, whole number and real number branches of Canonical",
+   "excluded": "the colour and text branches (246-264): no such setting among these rows; not executed, no mutants generated",
    "rows": [
     "D8-REVIT-CENSUS-1222",
     "D8-REVIT-CENSUS-1223",

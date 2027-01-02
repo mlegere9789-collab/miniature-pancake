@@ -89,7 +89,7 @@ SPEC += [
     ("D8-REVIT-CENSUS-1162", "macros.document_ask_first", "b", True, None, "Ask Before Enabling Document Macros", "whether a prompt comes before document macros run"),
     ("D8-REVIT-CENSUS-1120", "options.sync_reminder.minutes", "i", 30, (5, 1440), "Synchronize With Central Reminder", "the number of minutes between synchronisation reminders"),
     ("D8-REVIT-CENSUS-0285", "electrical.demand_factor", "r", 1.0, (0.0, 1.0, True), "Demand Factors", "the factor, above 0 and at most 1, applied to a load of one classification"),
-    ("D8-REVIT-CENSUS-0882", "wall.split_gap_mm", "r", 10.0, (0.0, 1000.0, True), "Split With Gap", "the width in millimetres of the gap left when a wall is cut"),
+    ("D8-REVIT-CENSUS-0882", "wall.split_gap_mm", "r", 10.0, (0.25, 1000.0, False), "Split With Gap", "the width in millimetres, at least 0.25 and at most 1000, of the gap left when a wall is cut"),
 ]
 
 

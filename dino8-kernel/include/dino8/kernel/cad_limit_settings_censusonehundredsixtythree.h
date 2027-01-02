@@ -44,7 +44,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkSwitch("macros.document_ask_first", true),
       ms::MkWhole("options.sync_reminder.minutes", 30, 5, 1440),
       ms::MkReal("electrical.demand_factor", 1.0, 0.0, 1.0, true),
-      ms::MkReal("wall.split_gap_mm", 10.0, 0.0, 1000.0, true),
+      ms::MkReal("wall.split_gap_mm", 10.0, 0.25, 1000.0, false),
   };
 }
 
