@@ -43,6 +43,10 @@ ON_Xform FromRows(const double m[4][4]) {
 }  // namespace
 
 D8_EXTRA_TEST(SuTransformRefusesNanAndCollapsedMapsAndKeepsTinyScales) {
+  // clause: D8-SKETCHUP-EDIT-0009 2
+  // clause: D8-SKETCHUP-EDIT-0013 2
+  // clause: D8-SKETCHUP-EDIT-0017 2
+  // clause: D8-SKETCHUP-EDIT-0018 2
   ON_Xform nan = ON_Xform::IdentityTransformation;
   nan.m_xform[0][3] = std::numeric_limits<double>::quiet_NaN();
   d8test::Check(Throws(nan), "a transform with a NaN coefficient is refused");

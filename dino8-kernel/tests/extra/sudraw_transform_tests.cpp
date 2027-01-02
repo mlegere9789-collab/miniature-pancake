@@ -111,6 +111,7 @@ std::vector<Point3d> BoxCorners(double x0, double y0, double z0, double x1, doub
 // cells are those of that map (rotation block c, -s, s, c; translation (1 - c, -s, 0)) and the eight corners go to the images of the eight corners.
 // Volume (a rotation keeps it) is 4.
 D8_EXTRA_TEST(SuRotateTransformsABoxByTheClosedFormRotationAboutAVerticalAxis) {
+  // clause: D8-SKETCHUP-EDIT-0009 1
   const double th = 37.5 * kPi / 180.0, c = std::cos(th), s = std::sin(th);
   const ON_Xform rot = RotationAbout(th, ON_3dVector(0, 0, 1), ON_3dPoint(1, 0, 0));
   const double expect[4][4] = {{c, -s, 0, 1 - c}, {s, c, 0, -s}, {0, 0, 1, 0}, {0, 0, 0, 1}};
@@ -130,6 +131,7 @@ D8_EXTRA_TEST(SuRotateTransformsABoxByTheClosedFormRotationAboutAVerticalAxis) {
 // same corner: x'' = 2 + 0.5 * 1.5 (x - 2), y'' = 1 + 1.5 (y - 1), z'' = 1.5 z. The volume is multiplied by 1.5 * 1.5 * 1.5 * 0.5 = 1.6875 (12 -> 20.25), and
 // the matrix of the pair is diag(0.75, 1.5, 1.5) with translation (2 - 1.5, 1 - 1.5, 0) = (0.5, -0.5, 0).
 D8_EXTRA_TEST(SuScaleTransformsABoxUniformlyThenAlongOneAxisByTheClosedForm) {
+  // clause: D8-SKETCHUP-EDIT-0013 1
   const ON_Xform s1 = ON_Xform::ScaleTransformation(ON_3dPoint(2, 1, 0), 1.5, 1.5, 1.5);
   const ON_Xform s2 = ON_Xform::ScaleTransformation(ON_3dPoint(2, 1, 0), 0.5, 1.0, 1.0);
   const ON_Xform both = s2 * s1;
@@ -153,6 +155,7 @@ D8_EXTRA_TEST(SuScaleTransformsABoxUniformlyThenAlongOneAxisByTheClosedForm) {
 // [0,2] x [0,3]; the volume is still +12 (the faces were turned over with the reflection, so the shell is still outward), and the shell is still a
 // valid closed solid. A second plane, tilted 45 degrees (normal (1,1,0)/sqrt 2 through the origin) swaps x and y: the corners go to (y, x, z).
 D8_EXTRA_TEST(SuFlipMirrorsABoxAboutAPlaneWithADeterminantOfMinusOneAndAnOutwardShell) {
+  // clause: D8-SKETCHUP-EDIT-0017 1
   const ON_Xform m = MirrorAbout(ON_3dPoint(1, 0, 0), ON_3dVector(1, 0, 0));
   const double expect[4][4] = {{-1, 0, 0, 2}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
   d8test::Check(MatrixDeviation(m, expect) < 1e-12 && std::fabs(m.Determinant() + 1.0) < 1e-12, "the mirror matrix is diag(-1,1,1) with translation (2,0,0) and determinant -1");
@@ -176,6 +179,7 @@ D8_EXTRA_TEST(SuFlipMirrorsABoxAboutAPlaneWithADeterminantOfMinusOneAndAnOutward
 // green diag(1,-1,1), along blue diag(1,1,-1), every other cell exactly 0 and the translation exactly 0 (no rounding: the entries are compared
 // with ==). The box [1,3] x [2,5] x [-1,4] goes to the corners with that one coordinate negated; the volume is +30 and the shell still outward each time.
 D8_EXTRA_TEST(SuFlipAlongEachAxisNegatesExactlyThatAxis) {
+  // clause: D8-SKETCHUP-EDIT-0018 1
   const Brep box = Brep::BoxWelded(1, 2, -1, 3, 5, 4);
   for (int axis = 0; axis < 3; ++axis) {
     ON_3dVector n(0, 0, 0);

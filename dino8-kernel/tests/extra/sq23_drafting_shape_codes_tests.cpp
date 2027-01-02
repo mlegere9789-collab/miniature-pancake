@@ -34,6 +34,7 @@ ShpRun GoLib(ShpLib& lib, int number, ShpState& st) { return InterpretShape(lib,
 
 // Vectors, pen, scale, end, the two displacement codes.
 D8_EXTRA_TEST(Sq23ShpCodesMovesPenScaleEnd) {
+  // clause: D8-AUTOCAD-TEXT-0049 1
   // The sixteen directions, length 3 each: the worked table of unit steps times 3.
   const double ex[16] = {1, 1, 1, 0.5, 0, -0.5, -1, -1, -1, -1, -1, -0.5, 0, 0.5, 1, 1};
   const double ey[16] = {0, 0.5, 1, 1, 1, 1, 1, 0.5, 0, -0.5, -1, -1, -1, -1, -1, -0.5};

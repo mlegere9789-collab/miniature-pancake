@@ -49,6 +49,7 @@ bool OneError(const ParsedR3& p, const std::string& msg) { return p.bad == 1 && 
 }  // namespace
 
 D8_EXTRA_TEST(Sq23Repair3ShpNumbersHeadersAndErrors) {
+  // clause: D8-AUTOCAD-TEXT-0050 2
   // Decimal with a plus sign, hexadecimal with a leading 0 (upper and lower case, values to 0FF), the two's complement of a minus sign.
   ParsedR3 p = ParseR3("*5,2,X\n+5,0");
   d8test::Check(p.bad == 0 && BytesAre(p, 5, {5, 0}), "a plus sign is accepted: +5 is the byte 5");
@@ -148,6 +149,7 @@ D8_EXTRA_TEST(Sq23Repair3ShpNumbersHeadersAndErrors) {
 }
 
 D8_EXTRA_TEST(Sq23Repair3ShpEveryCodeAtTheEndOfItsBytes) {
+  // clause: D8-AUTOCAD-TEXT-0049 2
   // A code with exactly its parameter bytes at the end of the shape runs; one byte fewer is the named error.
   ShpRun r = GoR3({3, 2});
   d8test::Check(r.ok && NearR3(r.scale, 0.5), "a divide code with its byte at the very end runs");
@@ -251,6 +253,7 @@ D8_EXTRA_TEST(Sq23Repair3ShpEveryCodeAtTheEndOfItsBytes) {
 }
 
 D8_EXTRA_TEST(Sq23Repair3ShpFlagScaleAndNesting) {
+  // clause: D8-AUTOCAD-TEXT-0049 2
   // The flag code 14 skips the next command only (the code with all its parameter bytes) when the text is horizontal.
   ShpRun r = GoR3({14, 15, 2});
   d8test::Check(r.ok && !r.pen_down, "horizontal: a skipped byte of 15 does not carry the skip over: the pen up after it runs");
@@ -323,6 +326,8 @@ D8_EXTRA_TEST(Sq23Repair3ShpFlagScaleAndNesting) {
 }
 
 D8_EXTRA_TEST(Sq23Repair3ShpFontLayoutGuards) {
+  // clause: D8-AUTOCAD-TEXT-0050 3
+  // clause: D8-AUTOCAD-TEXT-0057 2
   const std::string text =
       "*0,4,TESTFONT\n8,2,0,0\n*65,5,A\n10,4,2,16,0\n*1,2,S\n2,0\n*67,2,C\n6,0\n*10,4,L\n8,0,246,0\n";
   const ShpFont f = LoadShpFont(text);
@@ -386,6 +391,7 @@ void CheckMadeR3(const std::vector<std::vector<P2>>& strokes, size_t limit, cons
 }  // namespace
 
 D8_EXTRA_TEST(Sq23Repair3ShpMakeShapePackingAndLimits) {
+  // clause: D8-AUTOCAD-EXPRESS-0038 2
   CheckMadeR3({{{6, -2}, {10, -6}, {12, -6}}, {{-4, 6}, {-8, 12}}, {{5, -4}, {11, -10}, {9, -9}, {12, -4}}, {{2, 2}, {7, 8}, {10, 9}, {6, 8}, {1, 2}}, {{-2, 3}, {-4, 7}, {-4, 13}}}, 24, {23, 23, 24, 20});
   CheckMadeR3({{{4, 0}, {-2, 6}, {-2, 9}, {-3, 3}}, {{2, 5}, {-4, 9}, {0, 8}}, {{3, 1}, {6, 6}, {4, 11}, {5, 5}}, {{5, -4}, {4, -6}}}, 24, {19, 23, 19, 7});
   CheckMadeR3({{{0, 5}, {-4, 4}, {-8, 3}, {-2, 2}}, {{5, 0}, {11, 0}, {6, 6}, {0, 9}}, {{6, -2}, {8, -5}, {12, 1}, {10, -2}}, {{1, -2}, {5, 3}, {0, -2}, {3, -3}, {2, 1}}, {{-1, 3}, {-6, 2}, {-1, 6}}}, 14, {9, 13, 9, 13, 9, 13, 9, 13, 14, 9});

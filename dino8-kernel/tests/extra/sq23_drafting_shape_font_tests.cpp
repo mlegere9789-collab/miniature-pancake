@@ -35,6 +35,7 @@ std::string FontText(int drop = 10, int modes = 2) {
 
 // TEXT-0050: reading the text, shape 0, shape numbers are character codes, modes.
 D8_EXTRA_TEST(Sq23ShpFontReadsShapeZeroAndCharacterShapes) {
+  // clause: D8-AUTOCAD-TEXT-0050 1
   const ShpFont f = LoadShpFont(FontText());
   d8test::Check(f.ok && f.name == "TESTFONT" && f.above == 21 && f.below == 7 && f.modes == 2, "shape 0 gives the name TESTFONT, above 21, below 7 and modes 2");
   d8test::Check(f.lib.count(65) == 1 && f.lib.count(66) == 1 && f.lib.count(10) == 1 && f.lib.count(0) == 1 && f.lib.size() == 5, "the shapes read are 0, 10, 65, 66 and 67");
@@ -127,6 +128,7 @@ D8_EXTRA_TEST(Sq23ShpFontLineFeedSetsLineSpacing) {
 
 // TEXT-0057: pen shifts and scale changes in shapes give superscripts and subscripts.
 D8_EXTRA_TEST(Sq23ShpPenShiftAndScaleMakeSuperscripts) {
+  // clause: D8-AUTOCAD-TEXT-0057 1
   // '[' (91): pen up, 12 up, then half scale. ']' (93): double the scale, pen up, 12 down. '(' (40): pen up, 6 down, half scale. ')' (41): double, pen up, 6 up.
   const std::string text = FontText() +
                            "*91,7,sup\n2,8,(0,12),3,2,0\n"
@@ -174,6 +176,7 @@ D8_EXTRA_TEST(Sq23ShpPenShiftAndScaleMakeSuperscripts) {
 
 // EXPRESS-0038 (a): the bytes made from geometry.
 D8_EXTRA_TEST(Sq23ShpMakeShapeBytesAndIgnoredGeometry) {
+  // clause: D8-AUTOCAD-EXPRESS-0038 1
   // A polyline (0,0) (10,0) (10,5) starts at the origin, so there is no pen-up move: 9, (10,0), (0,5), (0,0), end.
   MadeShape m = MakeShapeFromStrokes({{{0, 0}, {10, 0}, {10, 5}}}, 200, "SQ");
   d8test::Check(m.ok && m.first == 200 && m.numbers == std::vector<int>({200}) && m.lib.at(200).bytes == ShpBytes({9, 10, 0, 0, 5, 0, 0, 0}) && m.lib.at(200).name == "SQ", "polyline from the origin: 9 (10,0) (0,5) (0,0) 0");
