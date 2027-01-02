@@ -6,15 +6,57 @@
   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
  },
  {
+  "file": "model_settings_table.h",
+  "line": 51,
+  "kind": "equivalent",
+  "reason": "MkSwitch: the deleted statement 's.kind = Kind::Switch;' assigns the value that the member initialiser of Spec::kind (Kind kind = Kind::Switch) already gave to the freshly built Spec, so the built setting is the same"
+ },
+ {
   "file": "cad_limit_settings_censusonehundredsixtythree.h",
-  "line": 50,
+  "line": 60,
   "kind": "equivalent",
   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
  },
  {
   "file": "cad_limit_settings_censusonehundredsixtythree.h",
-  "line": 106,
+  "line": 116,
   "kind": "equivalent",
   "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 210,
+  "kind": "outside_claim",
+  "reason": "the sign test of the whole-number branch: the mutated index reads the second character for a minus sign, so a text such as -5 is no longer read as a signed number and is refused as not a whole number instead of being read as -5; the only whole-number setting of these rows (options.sync_reminder.minutes, 5 to 1440) has no negative value in range, so every negative text is refused either way (by a different message, which the tests do not pin beyond naming the setting); the acceptance of a negative whole number is not claimed by any row of this batch"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 219,
+  "kind": "outside_claim",
+  "reason": "negating the value after a leading minus sign (two mutants: the test moved to the second character, and the negation removed): only a negative value is affected, and the only whole-number setting of these rows has no negative value in range (a negated and a non-negated text are both refused, as below the lower bound 5 or by the digit rule); the acceptance and canonical spelling of negative whole numbers is not claimed by any row of this batch"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 226,
+  "kind": "equivalent",
+  "reason": "real branch, sign skip: with 'i <= size' the extra case is i == size, where t[i] is the terminating NUL of the std::string (valid to read, neither '+' nor '-'), so the branch is not taken and the result is the same"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 228,
+  "kind": "equivalent",
+  "reason": "real branch, digit loop: with 'i <= size' the extra pass is at i == size, where t[i] is the terminating NUL, neither a digit nor a dot, so the loop ends there as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 233,
+  "kind": "equivalent",
+  "reason": "real branch, exponent test: with 'i <= size' the extra case is i == size, where t[i] is the terminating NUL and not an e or E, so the exponent branch is not taken, as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 235,
+  "kind": "equivalent",
+  "reason": "real branch, exponent sign skip: with 'i <= size' the extra case is i == size, where t[i] is the terminating NUL, neither '+' nor '-', so nothing is skipped, as before"
  }
 ]
