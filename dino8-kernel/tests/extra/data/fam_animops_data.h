@@ -920,7 +920,7 @@ static const std::vector<Case> k0011_FlipNames = {
     {"a number group joined by an underscore is not a number group", 2, 31, {}, {}, {}, {"arm.L_001"}, {}, {"arm.L_001"}, 9.9999999999999998e-13},
     {"a number group joined by a dash is not a number group", 2, 31, {}, {}, {}, {"arm.L-5"}, {}, {"arm.L-5"}, 9.9999999999999998e-13},
     {"a right-hand word before a dash number", 2, 31, {}, {}, {}, {"arm.R-12"}, {}, {"arm.R-12"}, 9.9999999999999998e-13},
-    {"a left word before an underscore number", 2, 31, {}, {}, {}, {"arm.Left_007"}, {}, {"arm.Left_007"}, 9.9999999999999998e-13}
+    {"a left word before an underscore number", 2, 31, {}, {}, {}, {"arm.Left_007"}, {}, {"arm.Left_007"}, 9.9999999999999998e-13},
     {"a suffix side word after a prefix side word", 2, 31, {}, {}, {}, {"Left.Arm.Right"}, {}, {"Left.Arm.Left"}, 9.9999999999999998e-13}
 };
 
