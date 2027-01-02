@@ -61,6 +61,20 @@ struct ResetLoad {
   const char* changed_undone;
 };
 
+// A reset of all with three or more changed settings: the settings to change (key, text to offer, canonical value wanted), then the changed listing
+// and the saved text of that state. The name is the first key of a run of three neighbouring settings, or "*" for the sweep over every setting.
+struct ManyItem {
+  const char* key;
+  const char* text;
+  const char* canon;
+};
+struct ManyCase {
+  const char* name;
+  std::vector<ManyItem> items;
+  const char* changed;
+  const char* saved;
+};
+
 struct RowCase {
   const char* row;
   const char* key;

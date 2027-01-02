@@ -317,4 +317,48 @@ inline void CheckResetAfterLoad(const char* row) {
   }
 }
 
+
+// Reset of all with three or more changed settings (the run of three neighbouring settings that starts at the row's key, and the sweep over every
+// setting): the count, the changed listing, ONE undo step that restores every value, one redo that resets them all again. With after_load the
+// changed state is first written by Load of the saved text instead of the public Set.
+inline void CheckResetMany(const char* row, bool after_load) {
+  const RowCase& c = RowFor(row);
+  int seen = 0;
+  for (const ManyCase& mc : k_many) {
+    if (std::string(mc.name) != "*" && std::string(mc.name) != c.key) continue;
+    ++seen;
+    const std::string label = std::string(after_load ? "loaded " : "set ") + mc.name;
+    const int n = static_cast<int>(mc.items.size());
+    ms::Model m;
+    std::string msg;
+    if (after_load) {
+      Ck(m.Load(mc.saved) == 0, row, label.c_str(), "the saved text of the changed state loads without a bad line");
+      Ck(m.UndoDepth() == 0, row, label.c_str(), "the load leaves no undo step");
+    } else {
+      for (const ManyItem& it : mc.items) {
+        Ck(m.Set(it.key, it.text, msg), row, label.c_str(), std::string("accepted: ") + it.key);
+        Ck(m.Get(it.key) == it.canon, row, label.c_str(), std::string("stored as ") + it.canon + ", got " + m.Get(it.key));
+      }
+      Ck(m.UndoDepth() == static_cast<size_t>(n), row, label.c_str(), "one undo step per set");
+    }
+    const size_t before_depth = m.UndoDepth();
+    Ck(m.ChangedListing() == mc.changed, row, label.c_str(), "the changed listing holds exactly the " + std::to_string(n) + " changed settings");
+    Ck(m.Save() == mc.saved, row, label.c_str(), "the saved text of the changed state");
+    const int count = m.ResetAll();
+    Ck(count == n, row, label.c_str(), "reset of all reports " + std::to_string(n) + " changed settings, got " + std::to_string(count));
+    Ck(m.ChangedListing().empty(), row, label.c_str(), "nothing is changed after the reset of all");
+    Ck(m.Save() == DefaultSave(), row, label.c_str(), "after the reset of all the saved text is the all-default text");
+    Ck(m.UndoDepth() == before_depth + 1 && m.RedoDepth() == 0, row, label.c_str(), "the reset of all is one single step");
+    Ck(m.ResetAll() == 0 && m.UndoDepth() == before_depth + 1, row, label.c_str(), "a second reset of all changes nothing and adds no step");
+    Ck(m.Undo(), row, label.c_str(), "one undo is possible");
+    Ck(m.Save() == mc.saved && m.ChangedListing() == mc.changed, row, label.c_str(), "one undo puts every one of the " + std::to_string(n) + " values back");
+    Ck(m.UndoDepth() == before_depth && m.RedoDepth() == 1, row, label.c_str(), "after the undo one step is pending for redo");
+    for (const ManyItem& it : mc.items) Ck(m.Get(it.key) == it.canon, row, label.c_str(), std::string("restored value of ") + it.key);
+    Ck(m.Redo(), row, label.c_str(), "one redo is possible");
+    Ck(m.Save() == DefaultSave() && m.ChangedListing().empty(), row, label.c_str(), "one redo resets every value again");
+    Ck(m.UndoDepth() == before_depth + 1 && m.RedoDepth() == 0, row, label.c_str(), "after the redo the lists are as after the reset");
+  }
+  Ck(seen == 2, row, "many", "the run of three and the sweep both exist for the row");
+}
+
 }  // namespace fam_censusonehundredsixtytwo

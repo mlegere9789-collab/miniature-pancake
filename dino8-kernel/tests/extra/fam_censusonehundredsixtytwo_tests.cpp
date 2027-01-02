@@ -19,8 +19,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoLayoutIdMode) {
   // clause: D8-ARCHICAD-SPLITB-9826 d3
   // clause: D8-ARCHICAD-SPLITB-9826 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ARCHICAD-SPLITB-9826");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-9826", false);
   // clause: D8-ARCHICAD-SPLITB-9826 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ARCHICAD-SPLITB-9826");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-9826", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoOutputStereoViewsFormat) {
@@ -38,8 +40,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoOutputStereoViewsFormat) {
   // clause: D8-BLENDER-SPLITB-2325 d3
   // clause: D8-BLENDER-SPLITB-2325 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-2325");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-2325", false);
   // clause: D8-BLENDER-SPLITB-2325 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-2325");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-2325", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoMacrosSecurity) {
@@ -57,8 +61,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoMacrosSecurity) {
   // clause: D8-REVIT-SPLITB-1843 d3
   // clause: D8-REVIT-SPLITB-1843 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-1843");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-1843", false);
   // clause: D8-REVIT-SPLITB-1843 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-1843");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-1843", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoDoorOpeningDirection) {
@@ -76,8 +82,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoDoorOpeningDirection) {
   // clause: D8-ARCHICAD-SPLITB-1014 d3
   // clause: D8-ARCHICAD-SPLITB-1014 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ARCHICAD-SPLITB-1014");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-1014", false);
   // clause: D8-ARCHICAD-SPLITB-1014 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ARCHICAD-SPLITB-1014");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-1014", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoBoundaryPointSupport) {
@@ -95,8 +103,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoBoundaryPointSupport) {
   // clause: D8-REVIT-SPLITB-4040 d3
   // clause: D8-REVIT-SPLITB-4040 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-4040");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-4040", false);
   // clause: D8-REVIT-SPLITB-4040 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-4040");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-4040", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExportNwcCoordinates) {
@@ -114,8 +124,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExportNwcCoordinates) {
   // clause: D8-REVIT-SPLITB-7292 d3
   // clause: D8-REVIT-SPLITB-7292 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-7292");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-7292", false);
   // clause: D8-REVIT-SPLITB-7292 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-7292");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-7292", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExportPlyEncoding) {
@@ -133,8 +145,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExportPlyEncoding) {
   // clause: D8-BLENDER-SPLITB-6541 d3
   // clause: D8-BLENDER-SPLITB-6541 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-6541");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-6541", false);
   // clause: D8-BLENDER-SPLITB-6541 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-6541");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-6541", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoDrawingUpdateMode) {
@@ -152,8 +166,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoDrawingUpdateMode) {
   // clause: D8-ARCHICAD-SPLITB-9824 d3
   // clause: D8-ARCHICAD-SPLITB-9824 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ARCHICAD-SPLITB-9824");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-9824", false);
   // clause: D8-ARCHICAD-SPLITB-9824 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ARCHICAD-SPLITB-9824");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-9824", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoLayoutListFormat) {
@@ -171,8 +187,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoLayoutListFormat) {
   // clause: D8-SKETCHUP-SPLITB-9841 d3
   // clause: D8-SKETCHUP-SPLITB-9841 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-SKETCHUP-SPLITB-9841");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-9841", false);
   // clause: D8-SKETCHUP-SPLITB-9841 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-SKETCHUP-SPLITB-9841");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-9841", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoObjectParentBoneFollow) {
@@ -190,8 +208,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoObjectParentBoneFollow) {
   // clause: D8-BLENDER-SPLITB-1644 d3
   // clause: D8-BLENDER-SPLITB-1644 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-1644");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-1644", false);
   // clause: D8-BLENDER-SPLITB-1644 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-1644");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-1644", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoFileKmlAltitudeMode) {
@@ -209,8 +229,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoFileKmlAltitudeMode) {
   // clause: D8-RHINO-SPLITB-1370 d3
   // clause: D8-RHINO-SPLITB-1370 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-1370");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-1370", false);
   // clause: D8-RHINO-SPLITB-1370 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-1370");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-1370", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoLinkDisplayMode) {
@@ -228,8 +250,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoLinkDisplayMode) {
   // clause: D8-REVIT-SPLITB-4765 d3
   // clause: D8-REVIT-SPLITB-4765 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-4765");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-4765", false);
   // clause: D8-REVIT-SPLITB-4765 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-4765");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-4765", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoPlotArea) {
@@ -247,8 +271,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoPlotArea) {
   // clause: D8-AUTOCAD-SPLITB-1624 d3
   // clause: D8-AUTOCAD-SPLITB-1624 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-AUTOCAD-SPLITB-1624");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-1624", false);
   // clause: D8-AUTOCAD-SPLITB-1624 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-AUTOCAD-SPLITB-1624");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-1624", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoCameraLensType) {
@@ -266,8 +292,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoCameraLensType) {
   // clause: D8-BLENDER-SPLITB-0317 d3
   // clause: D8-BLENDER-SPLITB-0317 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-0317");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-0317", false);
   // clause: D8-BLENDER-SPLITB-0317 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-0317");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-0317", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSysvarVisualStyleTransparencyQuality) {
@@ -285,8 +313,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSysvarVisualStyleTransparencyQuality) {
   // clause: D8-AUTOCAD-SPLITB-3952 d3
   // clause: D8-AUTOCAD-SPLITB-3952 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-AUTOCAD-SPLITB-3952");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-3952", false);
   // clause: D8-AUTOCAD-SPLITB-3952 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-AUTOCAD-SPLITB-3952");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-3952", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSafExportScope) {
@@ -304,8 +334,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSafExportScope) {
   // clause: D8-ARCHICAD-SPLITB-0426 d3
   // clause: D8-ARCHICAD-SPLITB-0426 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ARCHICAD-SPLITB-0426");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-0426", false);
   // clause: D8-ARCHICAD-SPLITB-0426 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ARCHICAD-SPLITB-0426");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-0426", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoFileBmpBitDepth) {
@@ -323,8 +355,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoFileBmpBitDepth) {
   // clause: D8-RHINO-SPLITB-1362 d3
   // clause: D8-RHINO-SPLITB-1362 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-1362");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-1362", false);
   // clause: D8-RHINO-SPLITB-1362 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-1362");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-1362", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoTextureMappingTableDefaultKind) {
@@ -342,8 +376,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoTextureMappingTableDefaultKind) {
   // clause: D8-RHINO-SPLITB-4844 d3
   // clause: D8-RHINO-SPLITB-4844 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-4844");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-4844", false);
   // clause: D8-RHINO-SPLITB-4844 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-4844");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-4844", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoRenderLightLinking) {
@@ -361,8 +397,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoRenderLightLinking) {
   // clause: D8-BLENDER-SPLITB-4496 d3
   // clause: D8-BLENDER-SPLITB-4496 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-4496");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-4496", false);
   // clause: D8-BLENDER-SPLITB-4496 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-4496");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-4496", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoDatabaseConnectManagerLoaded) {
@@ -380,8 +418,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoDatabaseConnectManagerLoaded) {
   // clause: D8-AUTOCAD-SPLITB-3334 d3
   // clause: D8-AUTOCAD-SPLITB-3334 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-AUTOCAD-SPLITB-3334");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-3334", false);
   // clause: D8-AUTOCAD-SPLITB-3334 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-AUTOCAD-SPLITB-3334");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-3334", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoCameraMotionBlur) {
@@ -399,8 +439,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoCameraMotionBlur) {
   // clause: D8-ENSCAPE-SPLITB-5059 d3
   // clause: D8-ENSCAPE-SPLITB-5059 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ENSCAPE-SPLITB-5059");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ENSCAPE-SPLITB-5059", false);
   // clause: D8-ENSCAPE-SPLITB-5059 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ENSCAPE-SPLITB-5059");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ENSCAPE-SPLITB-5059", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoMeasureChain) {
@@ -418,8 +460,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoMeasureChain) {
   // clause: D8-REVIT-SPLITB-3151 d3
   // clause: D8-REVIT-SPLITB-3151 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-3151");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-3151", false);
   // clause: D8-REVIT-SPLITB-3151 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-3151");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-3151", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoDimstylePlaceTextManually) {
@@ -437,8 +481,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoDimstylePlaceTextManually) {
   // clause: D8-AUTOCAD-SPLITB-1984 d3
   // clause: D8-AUTOCAD-SPLITB-1984 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-AUTOCAD-SPLITB-1984");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-1984", false);
   // clause: D8-AUTOCAD-SPLITB-1984 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-AUTOCAD-SPLITB-1984");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-1984", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoModifierTapeGuideCreation) {
@@ -456,8 +502,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoModifierTapeGuideCreation) {
   // clause: D8-SKETCHUP-SPLITB-6480 d3
   // clause: D8-SKETCHUP-SPLITB-6480 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-SKETCHUP-SPLITB-6480");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-6480", false);
   // clause: D8-SKETCHUP-SPLITB-6480 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-SKETCHUP-SPLITB-6480");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-6480", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoMeshFaceListSplitQuads) {
@@ -475,8 +523,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoMeshFaceListSplitQuads) {
   // clause: D8-RHINO-SPLITB-5450 d3
   // clause: D8-RHINO-SPLITB-5450 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-5450");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-5450", false);
   // clause: D8-RHINO-SPLITB-5450 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-5450");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-5450", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoViewlayerPassGlossyIndirect) {
@@ -494,8 +544,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoViewlayerPassGlossyIndirect) {
   // clause: D8-BLENDER-SPLITB-7824 d3
   // clause: D8-BLENDER-SPLITB-7824 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-7824");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-7824", false);
   // clause: D8-BLENDER-SPLITB-7824 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-7824");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-7824", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoViewLayerPassMaterialIndex) {
@@ -513,8 +565,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoViewLayerPassMaterialIndex) {
   // clause: D8-BLENDER-SPLITB-3704 d3
   // clause: D8-BLENDER-SPLITB-3704 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-3704");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-3704", false);
   // clause: D8-BLENDER-SPLITB-3704 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-3704");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-3704", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoGizmoCameraShowFocus) {
@@ -532,8 +586,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoGizmoCameraShowFocus) {
   // clause: D8-BLENDER-SPLITB-3733 d3
   // clause: D8-BLENDER-SPLITB-3733 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-3733");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-3733", false);
   // clause: D8-BLENDER-SPLITB-3733 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-3733");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-3733", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSelectLinks) {
@@ -551,8 +607,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSelectLinks) {
   // clause: D8-REVIT-SPLITB-3049 d3
   // clause: D8-REVIT-SPLITB-3049 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-3049");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-3049", false);
   // clause: D8-REVIT-SPLITB-3049 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-3049");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-3049", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSysvarDrawingWritable) {
@@ -570,8 +628,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSysvarDrawingWritable) {
   // clause: D8-AUTOCAD-SPLITB-3957 d3
   // clause: D8-AUTOCAD-SPLITB-3957 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-AUTOCAD-SPLITB-3957");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-3957", false);
   // clause: D8-AUTOCAD-SPLITB-3957 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-AUTOCAD-SPLITB-3957");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-3957", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSnapTangents) {
@@ -589,8 +649,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSnapTangents) {
   // clause: D8-REVIT-SPLITB-2230 d3
   // clause: D8-REVIT-SPLITB-2230 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-2230");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-2230", false);
   // clause: D8-REVIT-SPLITB-2230 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-2230");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-2230", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSaveLinksIndex) {
@@ -608,8 +670,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSaveLinksIndex) {
   // clause: D8-AUTOCAD-SPLITB-3965 d3
   // clause: D8-AUTOCAD-SPLITB-3965 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-AUTOCAD-SPLITB-3965");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-3965", false);
   // clause: D8-AUTOCAD-SPLITB-3965 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-AUTOCAD-SPLITB-3965");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-3965", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSculptPoseSmoothIterations) {
@@ -627,8 +691,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSculptPoseSmoothIterations) {
   // clause: D8-BLENDER-SPLITB-1650 d3
   // clause: D8-BLENDER-SPLITB-1650 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-1650");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-1650", false);
   // clause: D8-BLENDER-SPLITB-1650 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-1650");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-1650", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoUvSyncFrames) {
@@ -646,8 +712,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoUvSyncFrames) {
   // clause: D8-BLENDER-SPLITB-9908 d3
   // clause: D8-BLENDER-SPLITB-9908 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-9908");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-9908", false);
   // clause: D8-BLENDER-SPLITB-9908 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-9908");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-9908", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoFlexductMaxLengthMm) {
@@ -665,8 +733,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoFlexductMaxLengthMm) {
   // clause: D8-REVIT-SPLITB-4097 d3
   // clause: D8-REVIT-SPLITB-4097 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-4097");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-4097", false);
   // clause: D8-REVIT-SPLITB-4097 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-4097");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-4097", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSnapDwellMs) {
@@ -684,8 +754,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSnapDwellMs) {
   // clause: D8-RHINO-SPLITB-3459 d3
   // clause: D8-RHINO-SPLITB-3459 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-3459");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-3459", false);
   // clause: D8-RHINO-SPLITB-3459 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-3459");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-3459", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoQuadSubdivisionLevels) {
@@ -703,8 +775,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoQuadSubdivisionLevels) {
   // clause: D8-GH-SPLITB-6973 d3
   // clause: D8-GH-SPLITB-6973 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-GH-SPLITB-6973");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-GH-SPLITB-6973", false);
   // clause: D8-GH-SPLITB-6973 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-GH-SPLITB-6973");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-GH-SPLITB-6973", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoCabletrayFittingRadiusMm) {
@@ -722,8 +796,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoCabletrayFittingRadiusMm) {
   // clause: D8-REVIT-SPLITB-4077 d3
   // clause: D8-REVIT-SPLITB-4077 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-4077");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-4077", false);
   // clause: D8-REVIT-SPLITB-4077 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-4077");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-4077", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoInstancingGpuThresholdCount) {
@@ -741,8 +817,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoInstancingGpuThresholdCount) {
   // clause: D8-SKETCHUP-SPLITB-4610 d3
   // clause: D8-SKETCHUP-SPLITB-4610 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-SKETCHUP-SPLITB-4610");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-4610", false);
   // clause: D8-SKETCHUP-SPLITB-4610 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-SKETCHUP-SPLITB-4610");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-4610", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoObjectBuildMinutes) {
@@ -760,8 +838,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoObjectBuildMinutes) {
   // clause: D8-ARCHICAD-SPLITB-7170 d3
   // clause: D8-ARCHICAD-SPLITB-7170 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ARCHICAD-SPLITB-7170");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-7170", false);
   // clause: D8-ARCHICAD-SPLITB-7170 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ARCHICAD-SPLITB-7170");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-7170", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoHatchGradientInvertedSphericalCentreYPercent) {
@@ -779,8 +859,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoHatchGradientInvertedSphericalCentreYPe
   // clause: D8-AUTOCAD-SPLITB-9049 d3
   // clause: D8-AUTOCAD-SPLITB-9049 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-AUTOCAD-SPLITB-9049");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-9049", false);
   // clause: D8-AUTOCAD-SPLITB-9049 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-AUTOCAD-SPLITB-9049");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-9049", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExportWebmBitrateKbps) {
@@ -798,8 +880,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExportWebmBitrateKbps) {
   // clause: D8-SKETCHUP-SPLITB-1342 d3
   // clause: D8-SKETCHUP-SPLITB-1342 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-SKETCHUP-SPLITB-1342");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-1342", false);
   // clause: D8-SKETCHUP-SPLITB-1342 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-SKETCHUP-SPLITB-1342");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-1342", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoRemeshKeepDetailPercent) {
@@ -817,8 +901,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoRemeshKeepDetailPercent) {
   // clause: D8-RHINO-SPLITB-7839 d3
   // clause: D8-RHINO-SPLITB-7839 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-7839");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-7839", false);
   // clause: D8-RHINO-SPLITB-7839 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-7839");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-7839", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoShadowIntensity) {
@@ -836,8 +922,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoShadowIntensity) {
   // clause: D8-REVIT-SPLITB-6343 d3
   // clause: D8-REVIT-SPLITB-6343 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-6343");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-6343", false);
   // clause: D8-REVIT-SPLITB-6343 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-6343");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-6343", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoErrorDeadEndsMax) {
@@ -855,8 +943,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoErrorDeadEndsMax) {
   // clause: D8-AUTOCAD-SPLITB-9728 d3
   // clause: D8-AUTOCAD-SPLITB-9728 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-AUTOCAD-SPLITB-9728");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-9728", false);
   // clause: D8-AUTOCAD-SPLITB-9728 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-AUTOCAD-SPLITB-9728");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-AUTOCAD-SPLITB-9728", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExchangeIncrementalMinutes) {
@@ -874,8 +964,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExchangeIncrementalMinutes) {
   // clause: D8-ARCHICAD-SPLITB-7160 d3
   // clause: D8-ARCHICAD-SPLITB-7160 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ARCHICAD-SPLITB-7160");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-7160", false);
   // clause: D8-ARCHICAD-SPLITB-7160 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ARCHICAD-SPLITB-7160");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-7160", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoPlayerStartMs) {
@@ -893,8 +985,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoPlayerStartMs) {
   // clause: D8-GH-SPLITB-7475 d3
   // clause: D8-GH-SPLITB-7475 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-GH-SPLITB-7475");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-GH-SPLITB-7475", false);
   // clause: D8-GH-SPLITB-7475 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-GH-SPLITB-7475");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-GH-SPLITB-7475", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoPhaseViewPhase) {
@@ -912,8 +1006,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoPhaseViewPhase) {
   // clause: D8-REVIT-SPLITB-2239 d3
   // clause: D8-REVIT-SPLITB-2239 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-REVIT-SPLITB-2239");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-2239", false);
   // clause: D8-REVIT-SPLITB-2239 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-REVIT-SPLITB-2239");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-REVIT-SPLITB-2239", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSelectionOpacity) {
@@ -931,8 +1027,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoSelectionOpacity) {
   // clause: D8-ARCHICAD-SPLITB-8137 d3
   // clause: D8-ARCHICAD-SPLITB-8137 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ARCHICAD-SPLITB-8137");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-8137", false);
   // clause: D8-ARCHICAD-SPLITB-8137 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ARCHICAD-SPLITB-8137");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-8137", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoPencilLayerOpacity) {
@@ -950,8 +1048,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoPencilLayerOpacity) {
   // clause: D8-BLENDER-SPLITB-6437 d3
   // clause: D8-BLENDER-SPLITB-6437 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-6437");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-6437", false);
   // clause: D8-BLENDER-SPLITB-6437 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-6437");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-6437", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoUnwrapSeconds) {
@@ -969,8 +1069,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoUnwrapSeconds) {
   // clause: D8-BLENDER-SPLITB-9909 d3
   // clause: D8-BLENDER-SPLITB-9909 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-9909");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-9909", false);
   // clause: D8-BLENDER-SPLITB-9909 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-9909");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-9909", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoImportLwoSmoothingAngleDeg) {
@@ -988,8 +1090,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoImportLwoSmoothingAngleDeg) {
   // clause: D8-RHINO-SPLITB-6560 d3
   // clause: D8-RHINO-SPLITB-6560 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-6560");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-6560", false);
   // clause: D8-RHINO-SPLITB-6560 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-6560");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-6560", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoMeasureErrorUnits) {
@@ -1007,8 +1111,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoMeasureErrorUnits) {
   // clause: D8-BLENDER-SPLITB-9879 d3
   // clause: D8-BLENDER-SPLITB-9879 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-9879");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-9879", false);
   // clause: D8-BLENDER-SPLITB-9879 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-9879");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-9879", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoAssetLodFadeWidth) {
@@ -1026,8 +1132,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoAssetLodFadeWidth) {
   // clause: D8-ENSCAPE-SPLITB-5082 d3
   // clause: D8-ENSCAPE-SPLITB-5082 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ENSCAPE-SPLITB-5082");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ENSCAPE-SPLITB-5082", false);
   // clause: D8-ENSCAPE-SPLITB-5082 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ENSCAPE-SPLITB-5082");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ENSCAPE-SPLITB-5082", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoInstanceReferenceGeometryScaleFactor) {
@@ -1045,8 +1153,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoInstanceReferenceGeometryScaleFactor) {
   // clause: D8-RHINO-SPLITB-5460 d3
   // clause: D8-RHINO-SPLITB-5460 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-5460");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-5460", false);
   // clause: D8-RHINO-SPLITB-5460 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-5460");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-5460", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExtensionIsolateSeconds) {
@@ -1064,8 +1174,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoExtensionIsolateSeconds) {
   // clause: D8-SKETCHUP-SPLITB-7350 d3
   // clause: D8-SKETCHUP-SPLITB-7350 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-SKETCHUP-SPLITB-7350");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-7350", false);
   // clause: D8-SKETCHUP-SPLITB-7350 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-SKETCHUP-SPLITB-7350");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-SKETCHUP-SPLITB-7350", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoGdlParamDefaultAngle) {
@@ -1083,8 +1195,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoGdlParamDefaultAngle) {
   // clause: D8-ARCHICAD-SPLITB-8302 d3
   // clause: D8-ARCHICAD-SPLITB-8302 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-ARCHICAD-SPLITB-8302");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-8302", false);
   // clause: D8-ARCHICAD-SPLITB-8302 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-ARCHICAD-SPLITB-8302");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-ARCHICAD-SPLITB-8302", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoImageDiffMaxPercent) {
@@ -1102,8 +1216,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoImageDiffMaxPercent) {
   // clause: D8-RHINO-SPLITB-7454 d3
   // clause: D8-RHINO-SPLITB-7454 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-RHINO-SPLITB-7454");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-7454", false);
   // clause: D8-RHINO-SPLITB-7454 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-RHINO-SPLITB-7454");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-RHINO-SPLITB-7454", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoAggregationConnectionAngle) {
@@ -1121,8 +1237,10 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoAggregationConnectionAngle) {
   // clause: D8-GH-SPLITB-6959 d3
   // clause: D8-GH-SPLITB-6959 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-GH-SPLITB-6959");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-GH-SPLITB-6959", false);
   // clause: D8-GH-SPLITB-6959 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-GH-SPLITB-6959");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-GH-SPLITB-6959", true);
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoCyclesRenderNoiseThreshold) {
@@ -1140,7 +1258,9 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyTwoCyclesRenderNoiseThreshold) {
   // clause: D8-BLENDER-SPLITB-1402 d3
   // clause: D8-BLENDER-SPLITB-1402 d4
   fam_censusonehundredsixtytwo::CheckResetScript("D8-BLENDER-SPLITB-1402");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-1402", false);
   // clause: D8-BLENDER-SPLITB-1402 d5
   fam_censusonehundredsixtytwo::CheckResetAfterLoad("D8-BLENDER-SPLITB-1402");
+  fam_censusonehundredsixtytwo::CheckResetMany("D8-BLENDER-SPLITB-1402", true);
 }
 

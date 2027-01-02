@@ -510,6 +510,24 @@ def alt_values(spec):
     return vals  # [(canonical, offered text)] of distinct non-default values
 
 
+def many_cases():
+    """reset of all with three or more changed settings: every run of three neighbouring keys (key order) and the sweep over all settings,
+    each setting set to its first non-default accepted text; expected counts, changed listing and saved text come from the Model above"""
+    keys = sort_keys()
+    out = []
+    groups = [(keys[i], [keys[i], keys[(i + 1) % len(keys)], keys[(i + 2) % len(keys)]]) for i in range(len(keys))] + [("*", keys)]
+    for name, ks in groups:
+        m = Model()
+        items = []
+        for k in ks:
+            cv, tx = alt_values(OTHER_KEYS[k])[0]
+            m.set(k, tx)
+            assert m.v[k] == cv
+            items.append((k, tx, cv))
+        out.append((name, items, m.changed(), m.save()))
+    return out
+
+
 def other_of(idx):
     return SPEC[(idx + 1) % len(SPEC)]
 
@@ -689,6 +707,11 @@ def emit(reg):
         D.append("    {%s, '%s', %s, %s}," % (q(s[1]), s[2], q(default_text(s)), q(describe(s))))
     D.append("};")
     D.append("")
+    D.append("inline const std::vector<ManyCase> k_many = {")
+    for name, items, ch, sv in many_cases():
+        D.append("    {%s, {%s}, %s, %s}," % (q(name), ", ".join("{%s, %s, %s}" % (q(k), q(t), q(c)) for k, t, c in items), q(ch), q(sv)))
+    D.append("};")
+    D.append("")
     D.append("inline const std::vector<RowCase> k_rows = {")
     for idx, r in enumerate(rows):
         spec = r["spec"]
@@ -732,8 +755,10 @@ def emit(reg):
         T.append("  // clause: %s d3" % rid)
         T.append("  // clause: %s d4" % rid)
         T.append('  %sCheckResetScript("%s");' % (ns, rid))
+        T.append('  %sCheckResetMany("%s", false);' % (ns, rid))
         T.append("  // clause: %s d5" % rid)
         T.append('  %sCheckResetAfterLoad("%s");' % (ns, rid))
+        T.append('  %sCheckResetMany("%s", true);' % (ns, rid))
         T.append("}")
         T.append("")
     return "\n".join(D), "\n".join(T), rows

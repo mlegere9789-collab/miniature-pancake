@@ -21,6 +21,7 @@ ap.add_argument("--asan", action="append", default=[])
 ap.add_argument("--labels", default=os.path.join(ROOT, "tools", "xo", "family_harness", "censusonehundredsixtytwo_survivor_labels.json"))
 ap.add_argument("--out", default=os.path.join(ROOT, "parity", "qc", "w0_p2_census162_gate", "survivors.json"))
 ap.add_argument("--seed", default="")
+ap.add_argument("--ubsan", action="append", default=[])
 a = ap.parse_args()
 
 labels = json.load(open(a.labels, encoding="utf-8"))
@@ -40,7 +41,7 @@ groups = {}
 for spec in a.gate:
     name, path = spec.split("=", 1)
     g = json.load(open(path, encoding="utf-8"))
-    groups[name] = {"tried": g["mutants_tried"], "killed": g["killed"], "survived": g["survived"], "compile_failed": g["compile_failed"], "kill_rate": g["kill_rate"], "seed": g.get("seed")}
+    groups[name] = {"candidates": g["mutants_tried"], "valid": g["mutants_tried"] - g["compile_failed"], "killed": g["killed"], "survived": g["survived"], "compile_failed": g["compile_failed"], "kill_rate": g["kill_rate"], "seed": g.get("seed")}
     for s in g["survivors"]:
         base = os.path.basename(s["file"])
         key = (base, s["line"])
@@ -82,10 +83,18 @@ for grp, s in asan_used:
     run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
                      if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
     out["sanitizer_runs"].append(run)
-out["own_mutant_equivalents"] = [{"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h", "line": 216,
-    "mutant": "overflow guard of the whole-number branch compared against lim * 1e12 instead of lim",
-    "label": "observably equivalent (alive in the reviewer's run, and alive in ours)",
-    "reason": "the largest whole-number bound of the family is 1000000, so the mutated guard refuses at 1e18. A prefix below 1e18 times ten plus a digit stays below 1e19 + 10; only a prefix above 9.22e17 can overflow the signed 64-bit sum, and that wraps to a negative number (1e19 + 10 minus 2^64 is below -8.4e18), which the final range check refuses, as does the sign flip for a leading minus. A digit string that would wrap to an in-range value needs a total of at least 2^64, whose 19 digit prefix is above 1.8e18 and is refused by the mutated guard before the wrap. So under two's complement wrap no input changes outcome; the mutant is not pinned by any test and no row claims the form of the guard beyond the neutralised-guard mutant, which is killed (own mutants)."}]
+out["own_mutant_sanitizer_kills"] = []
+for p_ in a.ubsan:
+    for r in json.load(open(p_, encoding="utf-8")):
+        assert r["status"].startswith("killed"), r
+        r = dict(r)
+        r["mutant"] = "overflow guard of the whole-number branch compared against lim * 1e12 instead of lim"
+        r["label"] = "killed under the undefined-behaviour sanitizer (not equivalent)"
+        r["reason"] = ("the mutated guard lets the digit accumulation 'v = v * 10 + digit' (line 216) run past 2^63, which is signed overflow, undefined behaviour in C++; "
+                       "with -fsanitize=signed-integer-overflow and no recovery the run aborts at line 216 ('signed integer overflow: 999999999999999999 * 10'). A wrapped two's complement result is not the language's behaviour, "
+                       "so the mutant is not observably equivalent; the neutralised-guard own mutant is killed by the plain test run as well")
+        out["own_mutant_sanitizer_kills"].append(r)
+assert out["own_mutant_sanitizer_kills"], "the undefined-behaviour run of the guard mutant is missing (--ubsan)"
 eq_mut = sum(e["mutants"] for e in out["equivalent"])
 out["note"] += " Totals: %d survivors in all, %d equivalent mutants on %d labelled lines (the survivor count of each line is its 'mutants' field) and %d killed under the sanitizer." % (
     eq_mut + sum(e["mutants"] for e in out["outside_claim"]) + len(asan_used), eq_mut, len(out["equivalent"]), len(asan_used))

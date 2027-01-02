@@ -236,6 +236,21 @@ def main():
         new_lines = list(mlines)
         new_lines[gn[0]] = mlines[gn[0]].replace(mlines[gn[0]].strip(), repl)
         rounds.append((name, new_lines, {rid: (gn[0] + 1, mlines[gn[0]].strip(), new_lines[gn[0]].strip()) for rid in whole_rows}, MH))
+    # truncation of loops and caps in ResetAll and ChangedListing (the mutgate2 operator set makes no mutants of this kind): every row is claimed on them
+    all_rows = [r["id"] for r in rows]
+    for name, orig_frag, new_frag in (
+            ("reset of all collects at most two changed settings", "if (cur != s.def) ch.push_back({s.key, cur, s.def});", "if (cur != s.def && ch.size() < 2) ch.push_back({s.key, cur, s.def});"),
+            ("reset of all reports at most two changed settings", "const int n = static_cast<int>(ch.size());", "const int n = static_cast<int>(ch.size()) > 2 ? 2 : static_cast<int>(ch.size());"),
+            ("reset of all restores at most two settings", "for (const Item& it : ch) values_[it.key] = it.after;", "for (size_t q = 0; q < ch.size() && q < 2; ++q) values_[ch[q].key] = ch[q].after;"),
+            ("reset of all reports at most sixteen changed settings", "const int n = static_cast<int>(ch.size());", "const int n = static_cast<int>(ch.size()) > 16 ? 16 : static_cast<int>(ch.size());"),
+            ("reset of all collects at most sixteen changed settings", "if (cur != s.def) ch.push_back({s.key, cur, s.def});", "if (cur != s.def && ch.size() < 16) ch.push_back({s.key, cur, s.def});"),
+            ("changed listing stops after two lines", "if (kv.second != FindSpec(kv.first)->def) out += ListLine(kv.first);",
+             "if (kv.second != FindSpec(kv.first)->def && (out.find('\\n') == std::string::npos || out.find('\\n', out.find('\\n') + 1) == std::string::npos)) out += ListLine(kv.first);")):
+        hit = [n for n, l in enumerate(lines) if orig_frag in l]
+        assert len(hit) == 1, (name, hit)
+        new_lines = list(lines)
+        new_lines[hit[0]] = lines[hit[0]].replace(orig_frag, new_frag)
+        rounds.append((name, new_lines, {rid: (hit[0] + 1, lines[hit[0]].strip(), new_lines[hit[0]].strip()) for rid in all_rows}, H))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hdr in rounds:
