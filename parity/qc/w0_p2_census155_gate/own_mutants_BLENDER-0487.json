@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 74,
+"line": 63,
 "original": "ms::MkWhole(\"clouds.depth\", 2, 0, 10),",
 "mutated": "ms::MkWhole(\"clouds.depth\", 3, 0, 10),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 74,
+"line": 63,
 "original": "ms::MkWhole(\"clouds.depth\", 2, 0, 10),",
 "mutated": "ms::MkWhole(\"clouds.depthx\", 2, 0, 10),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 74,
+"line": 63,
 "original": "ms::MkWhole(\"clouds.depth\", 2, 0, 10),",
 "mutated": "ms::MkWhole(\"clouds.depth\", 2, 1, 10),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 74,
+"line": 63,
 "original": "ms::MkWhole(\"clouds.depth\", 2, 0, 10),",
 "mutated": "ms::MkWhole(\"clouds.depth\", 2, -1, 10),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 74,
+"line": 63,
 "original": "ms::MkWhole(\"clouds.depth\", 2, 0, 10),",
 "mutated": "ms::MkWhole(\"clouds.depth\", 2, 0, 11),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 74,
+"line": 63,
 "original": "ms::MkWhole(\"clouds.depth\", 2, 0, 10),",
 "mutated": "ms::MkWhole(\"clouds.depth\", 2, 0, 9),",
 "status": "killed",

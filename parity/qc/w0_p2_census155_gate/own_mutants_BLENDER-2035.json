@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.5, 0.0, 1.0, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strengthx\", 0.0, 0.0, 1.0, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.001, 1.0, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, -0.001, 1.0, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.001, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 0.999, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, true),",
 "status": "killed",
@@ -97,7 +97,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, 5e-324, 1.0, false),",
 "status": "killed",
@@ -105,7 +105,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, -5e-324, 1.0, false),",
 "status": "killed",
@@ -113,7 +113,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0000000000000002, false),",
 "status": "killed",
@@ -121,7 +121,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 0.9999999999999999, false),",
 "status": "killed",
@@ -129,7 +129,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 84,
+"line": 73,
 "original": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.0, false),",
 "mutated": "ms::MkReal(\"paint.dither_strength\", 0.0, 0.0, 1.000000000001, false),",
 "status": "killed",

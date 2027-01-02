@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 101). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 9 survivors in all, 8 equivalent mutants on 7 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 303). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 9 survivors in all, 8 equivalent mutants on 7 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
  "gate_groups": {
   "registry": {
    "tried": 81,
@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "101"
+   "seed": "303"
   },
   "helpers": {
    "tried": 43,
@@ -15,7 +15,7 @@
    "survived": 3,
    "compile_failed": 0,
    "kill_rate": 0.9302,
-   "seed": "101"
+   "seed": "303"
   },
   "canon": {
    "tried": 142,
@@ -23,7 +23,7 @@
    "survived": 4,
    "compile_failed": 9,
    "kill_rate": 0.9699,
-   "seed": "101"
+   "seed": "303"
   }
  },
  "sanitizer_runs": [
@@ -34,21 +34,21 @@
    "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "operator": "relational",
    "status": "killed (sanitizer or library assertion abort)",
-   "abort": "ok: D8-BLENDER-CENSUS-0400 [refused text #xz] the saved text is unchan/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std",
+   "abort": "ok: D8-BLENDER-CENSUS-0400 [refused text #zx] the message names the setting, got 'align.axis: not/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _",
    "group": "helpers",
-   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so plain AddressSanitizer plus UndefinedBehaviorSanitizer do NOT flag it (a reproduced pass); it is killed only by the -D_GLIBCXX_ASSERTIONS abort of basic_string::operator[], which the run adds"
   }
  ],
  "equivalent": [
   {
    "file": "blender_feature_settings_censusonehundredfiftyfive.h",
-   "line": 101,
+   "line": 89,
    "mutants": 1,
    "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
   },
   {
    "file": "blender_feature_settings_censusonehundredfiftyfive.h",
-   "line": 157,
+   "line": 145,
    "mutants": 1,
    "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
   },

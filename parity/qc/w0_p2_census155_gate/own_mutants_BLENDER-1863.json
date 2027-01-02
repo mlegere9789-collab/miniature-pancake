@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 58,
+"line": 55,
 "original": "ms::MkWhole(\"multires.sculpt_level\", 0, 0, 8),",
 "mutated": "ms::MkWhole(\"multires.sculpt_level\", 1, 0, 8),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 58,
+"line": 55,
 "original": "ms::MkWhole(\"multires.sculpt_level\", 0, 0, 8),",
 "mutated": "ms::MkWhole(\"multires.sculpt_levelx\", 0, 0, 8),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 58,
+"line": 55,
 "original": "ms::MkWhole(\"multires.sculpt_level\", 0, 0, 8),",
 "mutated": "ms::MkWhole(\"multires.sculpt_level\", 0, 1, 8),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 58,
+"line": 55,
 "original": "ms::MkWhole(\"multires.sculpt_level\", 0, 0, 8),",
 "mutated": "ms::MkWhole(\"multires.sculpt_level\", 0, -1, 8),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 58,
+"line": 55,
 "original": "ms::MkWhole(\"multires.sculpt_level\", 0, 0, 8),",
 "mutated": "ms::MkWhole(\"multires.sculpt_level\", 0, 0, 9),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 58,
+"line": 55,
 "original": "ms::MkWhole(\"multires.sculpt_level\", 0, 0, 8),",
 "mutated": "ms::MkWhole(\"multires.sculpt_level\", 0, 0, 7),",
 "status": "killed",

@@ -79,7 +79,7 @@ for grp, s in asan_used:
     run = [r for r in asan_runs if (os.path.basename(r["file"]), r["line"], r["mutated"].strip()) == key and r.get("status", "").startswith("killed")][0]
     run = dict(run)
     run["group"] = grp
-    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so plain AddressSanitizer plus UndefinedBehaviorSanitizer do NOT flag it (a reproduced pass); it is killed only by the -D_GLIBCXX_ASSERTIONS abort of basic_string::operator[], which the run adds"
                      if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
     out["sanitizer_runs"].append(run)
 eq_mut = sum(e["mutants"] for e in out["equivalent"])

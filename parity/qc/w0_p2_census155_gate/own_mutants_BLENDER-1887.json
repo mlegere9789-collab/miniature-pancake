@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 39,
+"line": 38,
 "original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
 "mutated": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"dotted\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 39,
+"line": 38,
 "original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
 "mutated": "ms::MkChoice(\"sculpt.stroke_methodx\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 39,
+"line": 38,
 "original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
 "mutated": "ms::MkChoice(\"sculpt.stroke_method\", {\"spacedz\", \"dotted\", \"continuous\"}, \"spaced\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 39,
+"line": 38,
 "original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
 "mutated": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\"}, \"spaced\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 39,
+"line": 38,
 "original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
 "mutated": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\", \"zz\"}, \"spaced\"),",
 "status": "killed",

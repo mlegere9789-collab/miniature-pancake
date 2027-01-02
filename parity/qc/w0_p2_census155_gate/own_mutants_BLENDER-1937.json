@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 45,
+"line": 43,
 "original": "ms::MkChoice(\"sculpt.paint_blend\", {\"mix\", \"add\", \"multiply\", \"lighten\", \"darken\"}, \"mix\"),",
 "mutated": "ms::MkChoice(\"sculpt.paint_blend\", {\"mix\", \"add\", \"multiply\", \"lighten\", \"darken\"}, \"add\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 45,
+"line": 43,
 "original": "ms::MkChoice(\"sculpt.paint_blend\", {\"mix\", \"add\", \"multiply\", \"lighten\", \"darken\"}, \"mix\"),",
 "mutated": "ms::MkChoice(\"sculpt.paint_blendx\", {\"mix\", \"add\", \"multiply\", \"lighten\", \"darken\"}, \"mix\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 45,
+"line": 43,
 "original": "ms::MkChoice(\"sculpt.paint_blend\", {\"mix\", \"add\", \"multiply\", \"lighten\", \"darken\"}, \"mix\"),",
 "mutated": "ms::MkChoice(\"sculpt.paint_blend\", {\"mixz\", \"add\", \"multiply\", \"lighten\", \"darken\"}, \"mix\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 45,
+"line": 43,
 "original": "ms::MkChoice(\"sculpt.paint_blend\", {\"mix\", \"add\", \"multiply\", \"lighten\", \"darken\"}, \"mix\"),",
 "mutated": "ms::MkChoice(\"sculpt.paint_blend\", {\"mix\", \"add\", \"multiply\", \"lighten\"}, \"mix\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 45,
+"line": 43,
 "original": "ms::MkChoice(\"sculpt.paint_blend\", {\"mix\", \"add\", \"multiply\", \"lighten\", \"darken\"}, \"mix\"),",
 "mutated": "ms::MkChoice(\"sculpt.paint_blend\", {\"mix\", \"add\", \"multiply\", \"lighten\", \"darken\", \"zz\"}, \"mix\"),",
 "status": "killed",

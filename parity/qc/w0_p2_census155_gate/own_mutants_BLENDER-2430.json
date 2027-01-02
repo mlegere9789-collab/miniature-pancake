@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 47,
+"line": 45,
 "original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
 "mutated": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"original\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 47,
+"line": 45,
 "original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
 "mutated": "ms::MkChoice(\"spreadsheet.eval_statex\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 47,
+"line": 45,
 "original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
 "mutated": "ms::MkChoice(\"spreadsheet.eval_state\", {\"originalz\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 47,
+"line": 45,
 "original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
 "mutated": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\"}, \"evaluated\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 47,
+"line": 45,
 "original": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\"}, \"evaluated\"),",
 "mutated": "ms::MkChoice(\"spreadsheet.eval_state\", {\"original\", \"evaluated\", \"viewer\", \"zz\"}, \"evaluated\"),",
 "status": "killed",

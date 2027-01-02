@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.5, -1000.0, 1000.0, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offsetx\", 0.0, -1000.0, 1000.0, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -999.5, 1000.0, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.5, 1000.0, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1001.0, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 999.0, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, true),",
 "status": "killed",
@@ -113,7 +113,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -999.9999999999999, 1000.0, false),",
 "status": "killed",
@@ -121,7 +121,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0000000000001, 1000.0, false),",
 "status": "killed",
@@ -129,7 +129,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0000000000001, false),",
 "status": "killed",
@@ -137,7 +137,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 999.9999999999999, false),",
 "status": "killed",
@@ -145,7 +145,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 83,
+"line": 72,
 "original": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0, false),",
 "mutated": "ms::MkReal(\"gpencil.layer_offset\", 0.0, -1000.0, 1000.0000000010001, false),",
 "status": "killed",

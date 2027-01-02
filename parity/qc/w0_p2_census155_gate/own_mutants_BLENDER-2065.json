@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 41,
+"line": 40,
 "original": "ms::MkChoice(\"uv.sticky_mode\", {\"none\", \"location\", \"vertex\"}, \"location\"),",
 "mutated": "ms::MkChoice(\"uv.sticky_mode\", {\"none\", \"location\", \"vertex\"}, \"none\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 41,
+"line": 40,
 "original": "ms::MkChoice(\"uv.sticky_mode\", {\"none\", \"location\", \"vertex\"}, \"location\"),",
 "mutated": "ms::MkChoice(\"uv.sticky_modex\", {\"none\", \"location\", \"vertex\"}, \"location\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 41,
+"line": 40,
 "original": "ms::MkChoice(\"uv.sticky_mode\", {\"none\", \"location\", \"vertex\"}, \"location\"),",
 "mutated": "ms::MkChoice(\"uv.sticky_mode\", {\"nonez\", \"location\", \"vertex\"}, \"location\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 41,
+"line": 40,
 "original": "ms::MkChoice(\"uv.sticky_mode\", {\"none\", \"location\", \"vertex\"}, \"location\"),",
 "mutated": "ms::MkChoice(\"uv.sticky_mode\", {\"none\", \"location\"}, \"location\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 41,
+"line": 40,
 "original": "ms::MkChoice(\"uv.sticky_mode\", {\"none\", \"location\", \"vertex\"}, \"location\"),",
 "mutated": "ms::MkChoice(\"uv.sticky_mode\", {\"none\", \"location\", \"vertex\", \"zz\"}, \"location\"),",
 "status": "killed",

@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 43,
+"line": 42,
 "original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
 "mutated": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"pixel\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 43,
+"line": 42,
 "original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
 "mutated": "ms::MkChoice(\"uv.snap_kindx\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 43,
+"line": 42,
 "original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
 "mutated": "ms::MkChoice(\"uv.snap_kind\", {\"offz\", \"pixel\", \"vertex\"}, \"off\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 43,
+"line": 42,
 "original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
 "mutated": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\"}, \"off\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 43,
+"line": 42,
 "original": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\"}, \"off\"),",
 "mutated": "ms::MkChoice(\"uv.snap_kind\", {\"off\", \"pixel\", \"vertex\", \"zz\"}, \"off\"),",
 "status": "killed",

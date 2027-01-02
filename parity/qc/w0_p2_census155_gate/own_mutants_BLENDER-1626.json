@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 54,
+"line": 51,
 "original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
 "mutated": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"interlace\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 54,
+"line": 51,
 "original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
 "mutated": "ms::MkChoice(\"stereo.display_modex\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 54,
+"line": 51,
 "original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
 "mutated": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyphz\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 54,
+"line": 51,
 "original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
 "mutated": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\"}, \"anaglyph\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 54,
+"line": 51,
 "original": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\"}, \"anaglyph\"),",
 "mutated": "ms::MkChoice(\"stereo.display_mode\", {\"anaglyph\", \"interlace\", \"sidebyside\", \"topbottom\", \"zz\"}, \"anaglyph\"),",
 "status": "killed",

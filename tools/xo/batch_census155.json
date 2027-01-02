@@ -1,16 +1,16 @@
 {
  "batch_id": "p2-census155",
  "branch": "w0-p2-census155",
- "scope_note": "These credits cover 60 Blender census rows (features, operators, nodes, tools and data-API types) whose text names one typed parameter (a mode chosen from a word list, a count, a size, a fraction or a factor); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; the parameter, its words, range and default are Dino 8 definitions taken from the meaning of the row text; none claims that the behaviour equals the reference program's, and the part of each row that is left is an open remainder row",
+ "scope_note": "These credits cover 48 Blender census rows (features, operators, nodes, tools and data-API types) whose text names one typed parameter (a mode chosen from a word list, a count, a size, a fraction or a factor); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; the parameter, its words, range and default are Dino 8 definitions taken from the meaning of the row text; none claims that the behaviour equals the reference program's, and the part of each row that is left is an open remainder row",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
-  "note": "Claimed code: (1) the whole settings registry header blender_feature_settings_censusonehundredfiftyfive.h, lines 1-189 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkChoice, MkWhole and MkReal builders, lines 36-47 and 56-91; (3) AllDigits and Canonical for the word list, whole number and real number kinds, lines 184-194, 202-245 and 265-267. Not claimed and not gated: MkSwitch (lines 48-55) and the Kind::Switch branch of Canonical (lines 195-201), MkColour (92-98) and MkText (100-109) with the Kind::Colour and Kind::Text branches (246-264): no setting of these rows is a switch, colour or text setting, the lines are not executed by the family tests and the gate generated no mutants for them; BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352) belong to another lane's settings table and no row here uses them. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, keys) are additionally covered by hand-made mutants (own_mutants_*.json), including a word added to a declared word list. The overflow guard of the whole-number branch ('if (v > lim)', line 217 of model_settings_table.h) is not mutated by the generated gate (no delete-if-guard mutants); it is covered by the own mutant round 'overflow guard neutralised' (one mutant per whole-number row, all killed by the digit strings that wrap 64 bits).",
-  "tests_run": "all 60 tests of the family",
+  "note": "Claimed code: (1) the whole settings registry header blender_feature_settings_censusonehundredfiftyfive.h, lines 1-177 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkChoice, MkWhole and MkReal builders, lines 36-47 and 56-91; (3) AllDigits and Canonical for the word list, whole number and real number kinds, lines 184-194, 202-245 and 265-267. Not claimed and not gated: MkSwitch (lines 48-55) and the Kind::Switch branch of Canonical (lines 195-201), MkColour (92-98) and MkText (100-109) with the Kind::Colour and Kind::Text branches (246-264): no setting of these rows is a switch, colour or text setting, the lines are not executed by the family tests and the gate generated no mutants for them; BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352) belong to another lane's settings table and no row here uses them. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, keys) are additionally covered by hand-made mutants (own_mutants_*.json), including a word added to a declared word list. The overflow guard of the whole-number branch ('if (v > lim)', line 217 of model_settings_table.h) is not mutated by the generated gate (no delete-if-guard mutants); it is covered by the own mutant round 'overflow guard neutralised' (one mutant per whole-number row, all killed by the digit strings that wrap 64 bits).",
+  "tests_run": "all 48 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census155_gate/registry.json",
     "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-    "lines": "1-189",
+    "lines": "1-177",
     "what": "the settings registry header with its Model",
     "excluded": "nothing",
     "rows": [
@@ -20,7 +20,6 @@
      "D8-BLENDER-CENSUS-1934",
      "D8-BLENDER-CENSUS-2045",
      "D8-BLENDER-CENSUS-2066",
-     "D8-BLENDER-CENSUS-2287",
      "D8-BLENDER-CENSUS-2391",
      "D8-BLENDER-CENSUS-2240",
      "D8-BLENDER-CENSUS-1887",
@@ -28,11 +27,9 @@
      "D8-BLENDER-CENSUS-2065",
      "D8-BLENDER-CENSUS-2070",
      "D8-BLENDER-CENSUS-2071",
-     "D8-BLENDER-CENSUS-2206",
      "D8-BLENDER-CENSUS-1937",
      "D8-BLENDER-CENSUS-1949",
      "D8-BLENDER-CENSUS-2430",
-     "D8-BLENDER-CENSUS-2271",
      "D8-BLENDER-CENSUS-0016",
      "D8-BLENDER-CENSUS-0101",
      "D8-BLENDER-CENSUS-0279",
@@ -46,14 +43,6 @@
      "D8-BLENDER-CENSUS-1883",
      "D8-BLENDER-CENSUS-0047",
      "D8-BLENDER-CENSUS-2123",
-     "D8-BLENDER-CENSUS-2250",
-     "D8-BLENDER-CENSUS-2245",
-     "D8-BLENDER-CENSUS-2208",
-     "D8-BLENDER-CENSUS-2219",
-     "D8-BLENDER-CENSUS-2228",
-     "D8-BLENDER-CENSUS-2110",
-     "D8-BLENDER-CENSUS-1834",
-     "D8-BLENDER-CENSUS-2264",
      "D8-BLENDER-CENSUS-2209",
      "D8-BLENDER-CENSUS-0616",
      "D8-BLENDER-CENSUS-0621",
@@ -70,7 +59,6 @@
      "D8-BLENDER-CENSUS-2194",
      "D8-BLENDER-CENSUS-2035",
      "D8-BLENDER-CENSUS-1764",
-     "D8-BLENDER-CENSUS-1678",
      "D8-BLENDER-CENSUS-0592",
      "D8-BLENDER-CENSUS-0626",
      "D8-BLENDER-CENSUS-0441"
@@ -89,7 +77,6 @@
      "D8-BLENDER-CENSUS-1934",
      "D8-BLENDER-CENSUS-2045",
      "D8-BLENDER-CENSUS-2066",
-     "D8-BLENDER-CENSUS-2287",
      "D8-BLENDER-CENSUS-2391",
      "D8-BLENDER-CENSUS-2240",
      "D8-BLENDER-CENSUS-1887",
@@ -97,11 +84,9 @@
      "D8-BLENDER-CENSUS-2065",
      "D8-BLENDER-CENSUS-2070",
      "D8-BLENDER-CENSUS-2071",
-     "D8-BLENDER-CENSUS-2206",
      "D8-BLENDER-CENSUS-1937",
      "D8-BLENDER-CENSUS-1949",
      "D8-BLENDER-CENSUS-2430",
-     "D8-BLENDER-CENSUS-2271",
      "D8-BLENDER-CENSUS-0016",
      "D8-BLENDER-CENSUS-0101",
      "D8-BLENDER-CENSUS-0279",
@@ -115,14 +100,6 @@
      "D8-BLENDER-CENSUS-1883",
      "D8-BLENDER-CENSUS-0047",
      "D8-BLENDER-CENSUS-2123",
-     "D8-BLENDER-CENSUS-2250",
-     "D8-BLENDER-CENSUS-2245",
-     "D8-BLENDER-CENSUS-2208",
-     "D8-BLENDER-CENSUS-2219",
-     "D8-BLENDER-CENSUS-2228",
-     "D8-BLENDER-CENSUS-2110",
-     "D8-BLENDER-CENSUS-1834",
-     "D8-BLENDER-CENSUS-2264",
      "D8-BLENDER-CENSUS-2209",
      "D8-BLENDER-CENSUS-0616",
      "D8-BLENDER-CENSUS-0621",
@@ -139,7 +116,6 @@
      "D8-BLENDER-CENSUS-2194",
      "D8-BLENDER-CENSUS-2035",
      "D8-BLENDER-CENSUS-1764",
-     "D8-BLENDER-CENSUS-1678",
      "D8-BLENDER-CENSUS-0592",
      "D8-BLENDER-CENSUS-0626",
      "D8-BLENDER-CENSUS-0441"
@@ -158,7 +134,6 @@
      "D8-BLENDER-CENSUS-1934",
      "D8-BLENDER-CENSUS-2045",
      "D8-BLENDER-CENSUS-2066",
-     "D8-BLENDER-CENSUS-2287",
      "D8-BLENDER-CENSUS-2391",
      "D8-BLENDER-CENSUS-2240",
      "D8-BLENDER-CENSUS-1887",
@@ -166,11 +141,9 @@
      "D8-BLENDER-CENSUS-2065",
      "D8-BLENDER-CENSUS-2070",
      "D8-BLENDER-CENSUS-2071",
-     "D8-BLENDER-CENSUS-2206",
      "D8-BLENDER-CENSUS-1937",
      "D8-BLENDER-CENSUS-1949",
      "D8-BLENDER-CENSUS-2430",
-     "D8-BLENDER-CENSUS-2271",
      "D8-BLENDER-CENSUS-0016",
      "D8-BLENDER-CENSUS-0101",
      "D8-BLENDER-CENSUS-0279",
@@ -184,14 +157,6 @@
      "D8-BLENDER-CENSUS-1883",
      "D8-BLENDER-CENSUS-0047",
      "D8-BLENDER-CENSUS-2123",
-     "D8-BLENDER-CENSUS-2250",
-     "D8-BLENDER-CENSUS-2245",
-     "D8-BLENDER-CENSUS-2208",
-     "D8-BLENDER-CENSUS-2219",
-     "D8-BLENDER-CENSUS-2228",
-     "D8-BLENDER-CENSUS-2110",
-     "D8-BLENDER-CENSUS-1834",
-     "D8-BLENDER-CENSUS-2264",
      "D8-BLENDER-CENSUS-2209",
      "D8-BLENDER-CENSUS-0616",
      "D8-BLENDER-CENSUS-0621",
@@ -208,7 +173,6 @@
      "D8-BLENDER-CENSUS-2194",
      "D8-BLENDER-CENSUS-2035",
      "D8-BLENDER-CENSUS-1764",
-     "D8-BLENDER-CENSUS-1678",
      "D8-BLENDER-CENSUS-0592",
      "D8-BLENDER-CENSUS-0626",
      "D8-BLENDER-CENSUS-0441"
@@ -490,52 +454,6 @@
    ]
   },
   {
-   "id": "D8-BLENDER-CENSUS-2287",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveClipDistortionModelNuke"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    },
-    {
-     "id": "c7",
-     "text": "the word nuke is one of the declared words: it is accepted, stored and written to the saved text under this key"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 5,
-   "own_killed": 5,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9306"
-   ]
-  },
-  {
    "id": "D8-BLENDER-CENSUS-2391",
    "tests": [
     "extra::FamCensusOneHundredFiftyFiveBrowserSortModeDate"
@@ -578,7 +496,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9307"
+    "D8-BLENDER-SPLITB-9306"
    ]
   },
   {
@@ -620,7 +538,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9308"
+    "D8-BLENDER-SPLITB-9307"
    ]
   },
   {
@@ -662,7 +580,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9309"
+    "D8-BLENDER-SPLITB-9308"
    ]
   },
   {
@@ -704,7 +622,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9310"
+    "D8-BLENDER-SPLITB-9309"
    ]
   },
   {
@@ -746,7 +664,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9311"
+    "D8-BLENDER-SPLITB-9310"
    ]
   },
   {
@@ -788,7 +706,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9312"
+    "D8-BLENDER-SPLITB-9311"
    ]
   },
   {
@@ -830,49 +748,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9313"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2206",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveGpencilDrawingPlane"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 5,
-   "own_killed": 5,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9314"
+    "D8-BLENDER-SPLITB-9312"
    ]
   },
   {
@@ -914,7 +790,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9315"
+    "D8-BLENDER-SPLITB-9313"
    ]
   },
   {
@@ -960,7 +836,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9316"
+    "D8-BLENDER-SPLITB-9314"
    ]
   },
   {
@@ -1002,49 +878,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9317"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2271",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveSequencerCachePlace"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 5,
-   "own_killed": 5,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9318"
+    "D8-BLENDER-SPLITB-9315"
    ]
   },
   {
@@ -1086,7 +920,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9319"
+    "D8-BLENDER-SPLITB-9316"
    ]
   },
   {
@@ -1128,7 +962,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9320"
+    "D8-BLENDER-SPLITB-9317"
    ]
   },
   {
@@ -1170,7 +1004,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9321"
+    "D8-BLENDER-SPLITB-9318"
    ]
   },
   {
@@ -1212,7 +1046,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9322"
+    "D8-BLENDER-SPLITB-9319"
    ]
   },
   {
@@ -1254,7 +1088,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9323"
+    "D8-BLENDER-SPLITB-9320"
    ]
   },
   {
@@ -1296,7 +1130,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9324"
+    "D8-BLENDER-SPLITB-9321"
    ]
   },
   {
@@ -1338,7 +1172,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9325"
+    "D8-BLENDER-SPLITB-9322"
    ]
   },
   {
@@ -1380,7 +1214,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9326"
+    "D8-BLENDER-SPLITB-9323"
    ]
   },
   {
@@ -1422,7 +1256,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9327"
+    "D8-BLENDER-SPLITB-9324"
    ]
   },
   {
@@ -1464,7 +1298,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9328"
+    "D8-BLENDER-SPLITB-9325"
    ]
   },
   {
@@ -1506,7 +1340,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9329"
+    "D8-BLENDER-SPLITB-9326"
    ]
   },
   {
@@ -1548,7 +1382,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9330"
+    "D8-BLENDER-SPLITB-9327"
    ]
   },
   {
@@ -1590,343 +1424,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9331"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2250",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveSequencerSpeedPercent"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9332"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2245",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveSequencerFadeFrames"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9333"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2208",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveGpencilStabilizerRadiusPx"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9334"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2219",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveGpencilSmoothIterations"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9335"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2228",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveGpencilGridDivisions"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9336"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2110",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveNodeSnapGridPx"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9337"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-1834",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveProportionalRandomSeed"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9338"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-2264",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveSequencerSnapDistancePx"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9339"
+    "D8-BLENDER-SPLITB-9328"
    ]
   },
   {
@@ -1968,7 +1466,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9340"
+    "D8-BLENDER-SPLITB-9329"
    ]
   },
   {
@@ -2010,7 +1508,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9341"
+    "D8-BLENDER-SPLITB-9330"
    ]
   },
   {
@@ -2052,7 +1550,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9342"
+    "D8-BLENDER-SPLITB-9331"
    ]
   },
   {
@@ -2094,7 +1592,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9343"
+    "D8-BLENDER-SPLITB-9332"
    ]
   },
   {
@@ -2136,7 +1634,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9344"
+    "D8-BLENDER-SPLITB-9333"
    ]
   },
   {
@@ -2178,7 +1676,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9345"
+    "D8-BLENDER-SPLITB-9334"
    ]
   },
   {
@@ -2220,7 +1718,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9346"
+    "D8-BLENDER-SPLITB-9335"
    ]
   },
   {
@@ -2262,7 +1760,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9347"
+    "D8-BLENDER-SPLITB-9336"
    ]
   },
   {
@@ -2304,7 +1802,7 @@
    "own_mutants": 17,
    "own_killed": 17,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9348"
+    "D8-BLENDER-SPLITB-9337"
    ]
   },
   {
@@ -2346,7 +1844,7 @@
    "own_mutants": 17,
    "own_killed": 17,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9349"
+    "D8-BLENDER-SPLITB-9338"
    ]
   },
   {
@@ -2388,7 +1886,7 @@
    "own_mutants": 17,
    "own_killed": 17,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9350"
+    "D8-BLENDER-SPLITB-9339"
    ]
   },
   {
@@ -2430,7 +1928,7 @@
    "own_mutants": 19,
    "own_killed": 19,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9351"
+    "D8-BLENDER-SPLITB-9340"
    ]
   },
   {
@@ -2472,7 +1970,7 @@
    "own_mutants": 17,
    "own_killed": 17,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9352"
+    "D8-BLENDER-SPLITB-9341"
    ]
   },
   {
@@ -2514,7 +2012,7 @@
    "own_mutants": 19,
    "own_killed": 19,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9353"
+    "D8-BLENDER-SPLITB-9342"
    ]
   },
   {
@@ -2556,7 +2054,7 @@
    "own_mutants": 17,
    "own_killed": 17,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9354"
+    "D8-BLENDER-SPLITB-9343"
    ]
   },
   {
@@ -2598,49 +2096,7 @@
    "own_mutants": 17,
    "own_killed": 17,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9355"
-   ]
-  },
-  {
-   "id": "D8-BLENDER-CENSUS-1678",
-   "tests": [
-    "extra::FamCensusOneHundredFiftyFiveCameraPassepartoutAlpha"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census155_gate/registry.json",
-    "parity/qc/w0_p2_census155_gate/helpers.json",
-    "parity/qc/w0_p2_census155_gate/canon.json"
-   ],
-   "own_mutants": 17,
-   "own_killed": 17,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-9356"
+    "D8-BLENDER-SPLITB-9344"
    ]
   },
   {
@@ -2682,7 +2138,7 @@
    "own_mutants": 19,
    "own_killed": 19,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9357"
+    "D8-BLENDER-SPLITB-9345"
    ]
   },
   {
@@ -2724,7 +2180,7 @@
    "own_mutants": 17,
    "own_killed": 17,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9358"
+    "D8-BLENDER-SPLITB-9346"
    ]
   },
   {
@@ -2766,7 +2222,7 @@
    "own_mutants": 19,
    "own_killed": 19,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9359"
+    "D8-BLENDER-SPLITB-9347"
    ]
   }
  ]

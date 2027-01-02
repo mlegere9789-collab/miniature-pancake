@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 40,
+"line": 39,
 "original": "ms::MkChoice(\"sculpt.pivot_position\", {\"origin\", \"cursor\", \"surface\"}, \"origin\"),",
 "mutated": "ms::MkChoice(\"sculpt.pivot_position\", {\"origin\", \"cursor\", \"surface\"}, \"cursor\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 40,
+"line": 39,
 "original": "ms::MkChoice(\"sculpt.pivot_position\", {\"origin\", \"cursor\", \"surface\"}, \"origin\"),",
 "mutated": "ms::MkChoice(\"sculpt.pivot_positionx\", {\"origin\", \"cursor\", \"surface\"}, \"origin\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 40,
+"line": 39,
 "original": "ms::MkChoice(\"sculpt.pivot_position\", {\"origin\", \"cursor\", \"surface\"}, \"origin\"),",
 "mutated": "ms::MkChoice(\"sculpt.pivot_position\", {\"originz\", \"cursor\", \"surface\"}, \"origin\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 40,
+"line": 39,
 "original": "ms::MkChoice(\"sculpt.pivot_position\", {\"origin\", \"cursor\", \"surface\"}, \"origin\"),",
 "mutated": "ms::MkChoice(\"sculpt.pivot_position\", {\"origin\", \"cursor\"}, \"origin\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 40,
+"line": 39,
 "original": "ms::MkChoice(\"sculpt.pivot_position\", {\"origin\", \"cursor\", \"surface\"}, \"origin\"),",
 "mutated": "ms::MkChoice(\"sculpt.pivot_position\", {\"origin\", \"cursor\", \"surface\", \"zz\"}, \"origin\"),",
 "status": "killed",

@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.5, 0.0, 100.0, true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_heightx\", 1.0, 0.0, 100.0, true),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.001, 100.0, true),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, -0.001, 100.0, true),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.1, true),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 99.9, true),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, false),",
 "status": "killed",
@@ -113,7 +113,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, 5e-324, 100.0, true),",
 "status": "killed",
@@ -121,7 +121,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, -5e-324, 100.0, true),",
 "status": "killed",
@@ -129,7 +129,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.00000000000001, true),",
 "status": "killed",
@@ -137,7 +137,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 99.99999999999999, true),",
 "status": "killed",
@@ -145,7 +145,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
-"line": 87,
+"line": 75,
 "original": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.0, true),",
 "mutated": "ms::MkReal(\"sculpt.layer_height\", 1.0, 0.0, 100.00000000010002, true),",
 "status": "killed",
