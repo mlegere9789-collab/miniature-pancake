@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 89,
+  "original": "  if (i + static_cast<size_t>(extra) >= s.size()) {",
+  "mutated": "  if (i + static_cast<size_t>(extra) > s.size()) {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 440,
+  "original": "      if (utf8[i] == '\\\\' && i + 2 < utf8.size() && utf8[i + 1] == 'U' && utf8[i + 2] == '+') {",
+  "mutated": "      if (utf8[i] == '\\\\' && i + 2 <= utf8.size() && utf8[i + 1] == 'U' && utf8[i + 2] == '+') {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 440,
+  "original": "      if (utf8[i] == '\\\\' && i + 2 < utf8.size() && utf8[i + 1] == 'U' && utf8[i + 2] == '+') {",
+  "mutated": "      if (utf8[i] == '\\\\' && i + 1 < utf8.size() && utf8[i + 1] == 'U' && utf8[i + 2] == '+') {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 451,
+  "original": "    if (cp == '\\\\' && i + 1 < utf8.size() && utf8[i] == 'U' && utf8[i + 1] == '+') {",
+  "mutated": "    if (cp == '\\\\' && i + 1 <= utf8.size() && utf8[i] == 'U' && utf8[i + 1] == '+') {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 768,
+  "original": "  for (size_t i = 0; i < a.size(); ++i) {",
+  "mutated": "  for (size_t i = 0; i <= a.size(); ++i) {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ }
+]

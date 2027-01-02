@@ -25,7 +25,7 @@ for g in a.gate:
     stats[key] = json.load(open(path, encoding="utf-8"))
     files[key] = stats[key].get("files", [])
 rows = json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "bimarch3_rows.json"), encoding="utf-8"))
-man = {"batch_id": "p2-bimarch3", "branch": "w0-p2-bimarch3", "scope_note": a.scope, "legacy": False, "rows": []}
+man = {"batch_id": "p2-bimarch3", "branch": "w0-p2-bimarch3", "scope_note": a.scope, "legacy": False, "allow_test_edits": ["dino8-kernel/tests/extra/data/fam_bimarch3_data.h:generated table regenerated with added cases; every pre-existing line is kept apart from the numbering of the arrays and the counts of the block row (checked by comparing the lines with the numbering removed)"], "rows": []}
 lines = []
 for r in rows:
     key = "units" if r["test"].endswith("InsertionUnitScale") else "dxf"

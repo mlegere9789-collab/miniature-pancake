@@ -628,5 +628,158 @@
   "mutation": "return <expr> -> return {}",
   "label": "equivalent",
   "reason": "Fail returns false and return {} of a bool function is false: the same value"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 73,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "NextCodePoint: the initial value of this local is overwritten in every branch that goes on to use it (each of the three multi-byte branches assigns extra, cp and minimum; the one-byte branch and the malformed branch return before any use)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 74,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "NextCodePoint: the initial value of this local is overwritten in every branch that goes on to use it (each of the three multi-byte branches assigns extra, cp and minimum; the one-byte branch and the malformed branch return before any use)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 75,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "NextCodePoint: the initial value of this local is overwritten in every branch that goes on to use it (each of the three multi-byte branches assigns extra, cp and minimum; the one-byte branch and the malformed branch return before any use)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 76,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "NextCodePoint, byte 0x80 alone (a continuation byte without a lead): ill-formed UTF-8; the claim covers well-formed text only (remainder row D8-AUTOCAD-SPLITB-6310)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 83,
+  "operator": "logical",
+  "mutation": "&& -> ||",
+  "label": "outside the claim",
+  "reason": "NextCodePoint, lead bytes 0x80 to 0xC1 and 0xF5 to 0xFF: ill-formed UTF-8, replaced by U+FFFD; the claim covers well-formed text only (remainder row D8-AUTOCAD-SPLITB-6310)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 89,
+  "operator": "relational",
+  "mutation": ">= -> >",
+  "label": "equivalent",
+  "reason": "NextCodePoint: with i + extra == size() the loop reads s[size()], the terminating NUL, which is not a continuation byte, so the result is the same U+FFFD with one byte consumed as in the branch. Re-run under address and undefined-behaviour sanitizers with the family tests: clean (tools/xo/family_harness/asan_mut_bimarch3.py); reading s[size()] is defined for std::string (the terminating NUL)."
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 101,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "outside the claim",
+  "reason": "NextCodePoint, rejection of overlong forms, surrogate code points and values above U+10FFFF: ill-formed UTF-8; the claim covers well-formed text only (remainder row D8-AUTOCAD-SPLITB-6310)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 101,
+  "operator": "relational",
+  "mutation": ">= -> >",
+  "label": "outside the claim",
+  "reason": "NextCodePoint, rejection of overlong forms, surrogate code points and values above U+10FFFF: ill-formed UTF-8; the claim covers well-formed text only (remainder row D8-AUTOCAD-SPLITB-6310)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 101,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "outside the claim",
+  "reason": "NextCodePoint, rejection of overlong forms, surrogate code points and values above U+10FFFF: ill-formed UTF-8; the claim covers well-formed text only (remainder row D8-AUTOCAD-SPLITB-6310)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 101,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "outside the claim",
+  "reason": "NextCodePoint, rejection of overlong forms, surrogate code points and values above U+10FFFF: ill-formed UTF-8; the claim covers well-formed text only (remainder row D8-AUTOCAD-SPLITB-6310)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 440,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "EncodeText (UTF-8 releases): the bound on i + 2 is redundant with the test utf8[i + 2] == '+', because utf8[size()] is the terminating NUL and never '+'. Re-run under address and undefined-behaviour sanitizers with the family tests: clean (tools/xo/family_harness/asan_mut_bimarch3.py); reading s[size()] is defined for std::string (the terminating NUL)."
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 440,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "EncodeText (UTF-8 releases): the bound on i + 2 is redundant with the test utf8[i + 2] == '+', because utf8[size()] is the terminating NUL and never '+'. Re-run under address and undefined-behaviour sanitizers with the family tests: clean (tools/xo/family_harness/asan_mut_bimarch3.py); reading s[size()] is defined for std::string (the terminating NUL)."
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 451,
+  "operator": "arith",
+  "mutation": "+ -> -",
+  "label": "equivalent",
+  "reason": "EncodeText (escaping releases): the bound on i is redundant, because i < size() is implied once utf8[i] == 'U' holds and utf8[size()] is the NUL; the changed bound (i + 0, i - 1, i + -1, <=) still admits every i where both tests can hold. Re-run under address and undefined-behaviour sanitizers with the family tests: clean (tools/xo/family_harness/asan_mut_bimarch3.py); reading s[size()] is defined for std::string (the terminating NUL)."
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 451,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "EncodeText (escaping releases): the bound on i is redundant, because i < size() is implied once utf8[i] == 'U' holds and utf8[size()] is the NUL; the changed bound (i + 0, i - 1, i + -1, <=) still admits every i where both tests can hold. Re-run under address and undefined-behaviour sanitizers with the family tests: clean (tools/xo/family_harness/asan_mut_bimarch3.py); reading s[size()] is defined for std::string (the terminating NUL)."
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 451,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "equivalent",
+  "reason": "EncodeText (escaping releases): the bound on i is redundant, because i < size() is implied once utf8[i] == 'U' holds and utf8[size()] is the NUL; the changed bound (i + 0, i - 1, i + -1, <=) still admits every i where both tests can hold. Re-run under address and undefined-behaviour sanitizers with the family tests: clean (tools/xo/family_harness/asan_mut_bimarch3.py); reading s[size()] is defined for std::string (the terminating NUL)."
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 451,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "EncodeText (escaping releases): the bound on i is redundant, because i < size() is implied once utf8[i] == 'U' holds and utf8[size()] is the NUL; the changed bound (i + 0, i - 1, i + -1, <=) still admits every i where both tests can hold. Re-run under address and undefined-behaviour sanitizers with the family tests: clean (tools/xo/family_harness/asan_mut_bimarch3.py); reading s[size()] is defined for std::string (the terminating NUL)."
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 768,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "SameNameNoCase: the extra iteration compares a[size()] with b[size()], both the terminating NUL (the sizes are equal, checked on line 767), so it never returns false. Re-run under address and undefined-behaviour sanitizers with the family tests: clean (tools/xo/family_harness/asan_mut_bimarch3.py); reading s[size()] is defined for std::string (the terminating NUL)."
  }
 ]

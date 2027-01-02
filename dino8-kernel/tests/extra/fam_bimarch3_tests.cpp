@@ -156,6 +156,8 @@ D8_EXTRA_TEST(BimArch3DxfBlockDefinitions) {
   fam_bimarch3::CheckBlkBadParse(row);
   // clause: D8-AUTOCAD-DWGFID-0121 c7
   fam_bimarch3::CheckBlkProbes(row);
+  // clause: D8-AUTOCAD-DWGFID-0121 c8
+  fam_bimarch3::CheckBlkNul(row);
 }
 
 D8_EXTRA_TEST(BimArch3DxfEndBlock) {

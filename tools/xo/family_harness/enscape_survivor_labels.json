@@ -355,5 +355,187 @@
   "mutated": "return n >= 0.0 ? a * (1.0 / n) : Pt3{};",
   "label": "equivalent",
   "reason": "a zero vector gives a * (1 / 0) = NaN components; every consumer in the claim (Norm(d) > 0, max(0, n . l)) treats NaN exactly as the zero vector"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 318,
+  "mutated": "if (hAngles.empty() && vAngles.empty()) return HorizontalLayout::Unsupported;",
+  "label": "outside the claim",
+  "reason": "Layout() with an empty angle list: CandelaAt returns on line 339 before it calls Layout(), so the claimed entry points never reach this test; only a direct call of Layout() could (the symmetric-layout tests of the older test file call it with non-empty lists)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 318,
+  "mutated": "if (hAngles.empty() || vAngles.empty()) return {};",
+  "label": "equivalent",
+  "reason": "the original returns a value-initialised value (0.0, the first enumerator Unsupported) that is exactly what 'return {}' returns"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 320,
+  "mutated": "auto is = [&](double a, double b) { return std::fabs(f - a) <= eps && std::fabs(l - b) < eps; };",
+  "label": "equivalent",
+  "reason": "the second conjunct compares |last - b| with eps for b = 90, 180, 270 or 360; the difference of two doubles of that size is a multiple of 2^-46 or coarser and 1e-9 is not, so it never equals eps and '<' and '<=' agree (the first conjunct, f - a with a = 0, is killed by the table with first angle 1e-9)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 327,
+  "mutated": "return {};",
+  "label": "equivalent",
+  "reason": "the original returns a value-initialised value (0.0, the first enumerator Unsupported) that is exactly what 'return {}' returns"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 329,
+  "mutated": "if (std::fabs(vAngles.front() + 90.0) > eps || std::fabs(vAngles.back() - 90.0) >= eps) return HorizontalLayout::Unsupported;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 329,
+  "mutated": "if (std::fabs(vAngles.front() + 90.0) > eps || std::fabs(vAngles.back() - 90.0) > eps) return {};",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 329,
+  "mutated": "if (std::fabs(vAngles.front() + 90.0) >= eps || std::fabs(vAngles.back() - 90.0) > eps) return HorizontalLayout::Unsupported;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 332,
+  "mutated": "return {};",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 344,
+  "mutated": "h = std::fmod(hDeg - 180.0, 360.0);",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 344,
+  "mutated": "h = std::fmod(hDeg + -180.0, 360.0);",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 344,
+  "mutated": "h = std::fmod(hDeg + 180.0, -360.0);",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 345,
+  "mutated": "if (h < 1) h += 360.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 345,
+  "mutated": "if (h <= 0) h += 360.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 345,
+  "mutated": "if (h < 0) h += -360.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 345,
+  "mutated": "if (h < 0) h -= 360.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 345,
+  "mutated": "if (h < 0) h += 720.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 348,
+  "mutated": "if (h > 90.0 + 1e-6 || h < -90.0 - 1e-9) return 0.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 348,
+  "mutated": "if (h >= 90.0 + 1e-9 || h < -90.0 - 1e-9) return 0.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 348,
+  "mutated": "if (h > 90.0 + 1e-9 || h < -90.0 - 1e-9) return {};",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 348,
+  "mutated": "if (h > 90.0 + 1e-9 || h < -90.0 - 1e-6) return 0.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 348,
+  "mutated": "if (h > 90.0 + 1e-9 || h <= -90.0 - 1e-9) return 0.0;",
+  "label": "outside the claim",
+  "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 353,
+  "mutated": "if (h >= 180.0) h = 360.0 - h;",
+  "label": "equivalent",
+  "reason": "the comparison differs only at the fixed point of the fold (180 -> 360 - 180 = 180, 90 -> 180 - 90 = 90, 270 -> 540 - 270 = 270), where the folded angle is the same number"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 354,
+  "mutated": "if (h >= 90.0) h = 180.0 - h;",
+  "label": "equivalent",
+  "reason": "the comparison differs only at the fixed point of the fold (180 -> 360 - 180 = 180, 90 -> 180 - 90 = 90, 270 -> 540 - 270 = 270), where the folded angle is the same number"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 356,
+  "mutated": "if (h >= 180.0) h = 360.0 - h;",
+  "label": "equivalent",
+  "reason": "the comparison differs only at the fixed point of the fold (180 -> 360 - 180 = 180, 90 -> 180 - 90 = 90, 270 -> 540 - 270 = 270), where the folded angle is the same number"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 358,
+  "mutated": "if (h <= 90.0) h = 180.0 - h;",
+  "label": "equivalent",
+  "reason": "the comparison differs only at the fixed point of the fold (180 -> 360 - 180 = 180, 90 -> 180 - 90 = 90, 270 -> 540 - 270 = 270), where the folded angle is the same number"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 359,
+  "mutated": "else if (h >= 270.0) h = 540.0 - h;",
+  "label": "equivalent",
+  "reason": "the comparison differs only at the fixed point of the fold (180 -> 360 - 180 = 180, 90 -> 180 - 90 = 90, 270 -> 540 - 270 = 270), where the folded angle is the same number"
  }
 ]

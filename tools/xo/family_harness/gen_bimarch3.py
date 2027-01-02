@@ -45,8 +45,30 @@ def fmt(x):
 
 
 # ------------------------------------------------------------------------------------------------ encoders (the oracle)
-def ascii_groups(groups):
-    return "".join("%3d\r\n%s\r\n" % (c, v) for c, v in groups).encode("ascii")
+def text_bytes(v, version):
+    """How a text value is written: from release 2007 (AC1021) as UTF-8, a backslash that would read back as the start of a \\U+XXXX escape written as the escape \\U+005C; before that
+    every character above 127 as \\U+XXXX (four capital hex digits, characters above U+FFFF as the two UTF-16 units) and the same for such a backslash. Well-formed text only."""
+    if version >= "AC1021":
+        return v.replace("\\U+", "\\U+005CU+").encode("utf-8")
+    out = []
+    i = 0
+    while i < len(v):
+        ch = v[i]
+        if ch == "\\" and v[i + 1:i + 3] == "U+":
+            out.append("\\U+005C")
+        elif ord(ch) < 0x80:
+            out.append(ch)
+        elif ord(ch) < 0x10000:
+            out.append("\\U+%04X" % ord(ch))
+        else:
+            u = ord(ch) - 0x10000
+            out.append("\\U+%04X\\U+%04X" % (0xD800 + (u >> 10), 0xDC00 + (u & 0x3FF)))
+        i += 1
+    return "".join(out).encode("ascii")
+
+
+def ascii_groups(groups, version):
+    return b"".join(b"%3d\r\n" % c + text_bytes(v, version) + b"\r\n" for c, v in groups)
 
 
 def bin_groups(groups, version):
@@ -58,7 +80,7 @@ def bin_groups(groups, version):
             b += struct.pack("<H", code)
         k = kind(code)
         if k == 's':
-            b += v.encode("ascii") + b"\x00"
+            b += text_bytes(v, version) + b"\x00"
         elif k == 'd':
             b += struct.pack("<d", float(v))
         elif k == 'h':
@@ -89,7 +111,7 @@ def file_groups(version, sections, header_extra=()):
 
 def both(version, sections, header_extra=()):
     g = file_groups(version, sections, header_extra)
-    return ascii_groups(g), SENTINEL + bin_groups(g, version)
+    return ascii_groups(g, version), SENTINEL + bin_groups(g, version)
 
 
 def avail(section, version):
@@ -119,6 +141,8 @@ def cs(s):
             out.append("\\r")
         elif ch == "\t":
             out.append("\\t")
+        elif ord(ch) >= 0x80:
+            out.extend("\\%03o" % b for b in ch.encode("utf-8"))
         else:
             assert 0x20 <= ord(ch) < 0x7F, repr(s)
             out.append(ch)
@@ -447,6 +471,31 @@ def gen_blk_rows(o):
     cases.append(blk_case(o, "release 12 blocks", "AC1009", [blk("DOOR", "0", 0, (0, 0, 0), ents=[[(0, "LINE"), (8, "0"), (10, "0"), (20, "0"), (30, "0"), (11, "1"), (21, "0"), (31, "0")], [(0, "INSERT"), (8, "0"), (2, "KNOB"), (10, "1"), (20, "1"), (30, "0")]]),
                                                             blk("KNOB", "FIX", 0, (0.5, 0.5, 0), ents=[[(0, "CIRCLE"), (8, "FIX"), (10, "0"), (20, "0"), (30, "0"), (40, "0.05")]])]))
     cases.append(blk_case(o, "an empty block section", "AC1015", []))
+    # block names: every printable ASCII character but the forbidden ones (and a star only as the first character), the longest name, names that differ only by a letter's case,
+    # by a character next to a letter in the table, or by length
+    forbidden = '<>/\\":;?*|,=`'
+    allowed = "".join(chr(c) for c in range(0x20, 0x7F) if chr(c) not in forbidden)
+    h = Hand(0x400)
+    def nb(name, layer="0", flags=0, **kw):
+        return blk(name, layer, flags, (0, 0, 0), handle=h(), owner="9F", end=h(), **kw)
+    names = [allowed, "*" + allowed, "*", "*U1", "N" * 255, "N" * 254, "A", "AB", "a1", "Z[", "a{", "A@", "a_", "DOOR", "DOORS", "Door2"]
+    cases.append(blk_case(o, "names of every allowed character, a leading star, 255 characters and names differing by length or by a character beside a letter", "AC1015", [nb(n) for n in names], probes=False))
+    cases.append(blk_case(o, "the same names in release 12", "AC1009", [blk(n, "0", 0, (0, 0, 0)) for n in names[:4] + names[6:]], probes=False))
+    # text values outside ASCII: names, layers and paths, in the releases before and from 2007 (boundary AC1018 / AC1021), with backslash sequences that would read back as an escape
+    tx = ["T\u00fcr", "\u7a93", "\U0001f600", "\u0080\u07ff\u0800\uffff", "\ud7ff\ue000\ufffd", "\U00010000\U0010ffff", "*\u00e9"]
+    lay = ["\u00c9b\u00e8ne", "L\\U+0041", "a\\b", "\\U", "\\U+", "\\u+0041", "U+0041", "\\\\U+0041", "\\U-0041\u00e9", "\u6570\\U+"]
+    xp = ["C:\\projets\\\u00e9t\u00e9.dwg", "D:\\U+plans\\\U0001f3e0.dwg", "e\\U+", "..\\\u7a93\\U+5C"]
+    for ver in ("AC1015", "AC1018", "AC1021", "AC1032"):
+        hh = Hand(0x500)
+        defs = []
+        for i, t in enumerate(tx):
+            defs.append(blk(t, lay[i], 0, (0, 0, 0), handle=hh(), owner="AF", end=hh()))
+        for i, l in enumerate(lay[len(tx):]):
+            defs.append(blk("L%d" % i, l, 0, (0, 0, 0), handle=hh(), owner="AF", end=hh()))
+        for i, x in enumerate(xp):
+            defs.append(blk("X%d" % i, lay[i], 4, (0, 0, 0), xref=x, handle=hh(), owner="AF", end=hh()))
+        cases.append(blk_case(o, "text outside ASCII and backslash sequences in names, layers and paths, release %s" % ver, ver, defs, probes=False))
+    cases.append(blk_case(o, "text outside ASCII in a release 12 file", "AC1009", [blk(t, lay[i], 0, (0, 0, 0)) for i, t in enumerate(tx)], probes=False))
     ok = blk("B", "0", 0, (0, 0, 0), handle="B1", owner="B0", end="B2")
     ent_line = [(0, "LINE"), (8, "0")]
 
@@ -472,7 +521,23 @@ def gen_blk_rows(o):
           bad("no owner (release 2000)", "AC1015", owner=""),
           bad("no end handle (release 2000)", "AC1015", end=""),
           bad("an empty layer", "AC1009", layer=""),
-          bad("an unknown release", "AC1033")]
+          bad("an unknown release", "AC1033"),
+          bad("an empty name", "AC1015", name=""),
+          bad("a name of 256 characters", "AC1015", name="N" * 256),
+          bad("a star that is not the first character", "AC1015", name="A*"),
+          bad("two stars", "AC1015", name="**"),
+          bad("a star in the middle", "AC1015", name="A*B")]
+    for ch in forbidden:
+        bb.append(bad("the character %s in a name" % ch, "AC1015", name="A" + ch + "B"))
+        if ch != "*":  # a name that is one star is an anonymous name
+            bb.append(bad("a name that is the character %s" % ch, "AC1009", name=ch))
+    bb.append(bad("a name beginning with the character /", "AC1015", name="/A"))
+    bb.append(bad("a name ending with the character `", "AC1015", name="A`"))
+    two = lambda label, v, n1, n2: (label, v, [dict(ok, name=n1, handle="B1", end="B2"), dict(ok, name=n2, handle="C1", end="C2")])
+    bb += [two("the same name twice", "AC1015", "DOOR", "DOOR"), two("names that differ only by case", "AC1015", "Door", "DOOR"), two("names that differ only by case, release 12", "AC1009", "abc", "ABC"),
+           two("the same anonymous name twice", "AC1015", "*X1", "*x1"), two("mixed case inside a longer name", "AC1015", "Aa Zz_09", "aA zZ_09"),
+           ("the first name again after another", "AC1015", [dict(ok, name="A", handle="B1", end="B2"), dict(ok, name="B", handle="C1", end="C2"), dict(ok, name="a", handle="D1", end="D2")]),
+           two("the same name with a non-ASCII letter", "AC1015", "T\u00fcr", "T\u00fcr")]
     bb = [(l, v, ds) for l, v, ds in bb]
     rows["defs"] = (cases, bb, None)
     # endblk row
