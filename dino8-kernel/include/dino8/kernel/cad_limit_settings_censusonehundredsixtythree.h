@@ -1,0 +1,147 @@
+#pragma once
+
+// Typed settings of the measurable limit, default and mode rows of one program's grease pencil, sequencer, viewport and transform features (counts, sizes,
+// factors, modes chosen from word lists and switches)
+// (header only, namespace dino8::kernel::cadlimitsettingsonehundredsixtythree). The setting kinds, their text rules (Spec, Canonical) come from
+// model_settings_table.h; this file declares the settings registry and a Model over it that behaves the same way: Set takes the text a person
+// types, checks it against the setting's declared rules, stores the canonical spelling and refuses anything else with a message that
+// names the setting, leaving the stored value as it was; every change that alters a value is journaled for Undo and Redo; Save writes one
+// "key=value" line per setting in key order and Load reads such text back, counting the lines it could not apply.
+
+#include <cstddef>
+#include <cstdlib>
+#include <map>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "dino8/kernel/model_settings_table.h"
+
+namespace dino8::kernel::cadlimitsettingsonehundredsixtythree {
+
+namespace ms = dino8::kernel::modelsettings;
+
+using ms::Kind;
+using ms::Spec;
+
+// The declared settings (Dino 8's own names, words, ranges and defaults).
+inline std::vector<Spec> BuildRegistry() {
+  return {
+      ms::MkChoice("hatch.pattern_name", {"ansi32", "ansi33", "ansi34", "ansi35", "ansi36", "ansi37", "ansi38", "ar_b816c", "ar_b88", "ar_brelm", "ar_brstd", "ar_conc"}, "ansi32"),
+      ms::MkChoice("family.category", {"generic_model", "specialty_equipment", "casework", "furniture", "furniture_system", "planting", "entourage", "parking", "site", "topography", "curtain_panels", "curtain_wall_mullions", "railings", "roofs"}, "generic_model"),
+      ms::MkChoice("curtain.mullion_profile", {"rectangular", "circular", "l_corner", "v_corner", "quad_corner", "trapezoid_corner"}, "rectangular"),
+      ms::MkChoice("stair.system_family", {"assembled", "cast_in_place", "precast", "monolithic"}, "assembled"),
+      ms::MkChoice("piping.system_class", {"domestic_hot_water", "domestic_cold_water", "sanitary", "fire_protection_wet", "fire_protection_dry"}, "sanitary"),
+      ms::MkChoice("duct.system_class", {"supply_air", "return_air", "exhaust_air"}, "supply_air"),
+      ms::MkChoice("link.positioning", {"origin_to_origin", "center_to_center", "shared_coordinates"}, "origin_to_origin"),
+      ms::MkChoice("script.python_engine", {"ironpython2", "cpython3"}, "cpython3"),
+      ms::MkChoice("detail.repeat_layout", {"fixed_distance", "fixed_number", "maximum_spacing", "fill_available_space", "inside"}, "fixed_distance"),
+      ms::MkChoice("annotation.arrow_style", {"filled_arrow", "open_arrow", "dot", "tick", "elevation_target"}, "filled_arrow"),
+      ms::MkSwitch("wall.room_bounding", true),
+      ms::MkSwitch("site.base_point_clipped", false),
+      ms::MkSwitch("macros.application_disabled", false),
+      ms::MkSwitch("macros.document_disabled", false),
+      ms::MkSwitch("macros.document_ask_first", true),
+      ms::MkWhole("options.sync_reminder.minutes", 30, 5, 1440),
+      ms::MkReal("electrical.demand_factor", 1.0, 0.0, 1.0, true),
+      ms::MkReal("wall.split_gap_mm", 10.0, 0.0, 1000.0, true),
+  };
+}
+
+inline const std::vector<Spec>& Registry() {
+  static const std::vector<Spec> r = BuildRegistry();
+  return r;
+}
+
+inline const Spec* FindSpec(const std::string& key) {
+  for (const Spec& s : Registry())
+    if (s.key == key) return &s;
+  return nullptr;
+}
+
+class Model {
+ public:
+  Model() { Reset(); }
+
+  bool Has(const std::string& key) const { return values_.count(key) != 0; }
+  std::string Get(const std::string& key) const {
+    auto it = values_.find(key);
+    return it == values_.end() ? std::string() : it->second;
+  }
+  double Number(const std::string& key) const { return std::strtod(Get(key).c_str(), nullptr); }
+
+  // Sets one setting from typed text. Returns false and fills msg when the text is refused (nothing changes).
+  bool Set(const std::string& key, const std::string& text, std::string& msg) {
+    const Spec* sp = FindSpec(key);
+    if (!sp) { msg = key + ": no such setting"; return false; }
+    std::string canon;
+    if (!ms::Canonical(*sp, text, canon, msg)) return false;
+    std::string& cur = values_[key];
+    if (canon == cur) return true;  // unchanged: accepted, nothing to undo
+    journal_.resize(cursor_);
+    journal_.push_back({key, cur, canon});
+    cursor_ = journal_.size();
+    cur = canon;
+    return true;
+  }
+
+  bool Undo() {
+    if (cursor_ == 0) return false;
+    --cursor_;
+    values_[journal_[cursor_].key] = journal_[cursor_].before;
+    return true;
+  }
+  bool Redo() {
+    if (cursor_ >= journal_.size()) return false;
+    values_[journal_[cursor_].key] = journal_[cursor_].after;
+    ++cursor_;
+    return true;
+  }
+  size_t UndoDepth() const { return cursor_; }
+  size_t RedoDepth() const { return journal_.size() - cursor_; }
+
+  // One "key=value" line per setting, in key order.
+  std::string Save() const {
+    std::string out;
+    for (const auto& kv : values_) out += kv.first + "=" + kv.second + "\n";
+    return out;
+  }
+
+  // Resets every setting to its default, clears the journal, then applies the lines of text; returns how many lines were not applied.
+  int Load(const std::string& text) {
+    Reset();
+    int bad = 0;
+    size_t pos = 0;
+    while (pos < text.size()) {
+      size_t nl = text.find('\n', pos);
+      if (nl == std::string::npos) nl = text.size();
+      std::string line = text.substr(pos, nl - pos);
+      pos = nl + 1;
+      if (!line.empty() && line.back() == '\r') line.pop_back();
+      const std::string t = ms::TrimBlanks(line);
+      if (t.empty() || t[0] == '#') continue;
+      const size_t eq = t.find('=');
+      if (eq == std::string::npos) { ++bad; continue; }
+      const Spec* sp = FindSpec(ms::TrimBlanks(t.substr(0, eq)));
+      std::string canon, msg;
+      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }
+      values_[sp->key] = canon;
+    }
+    return bad;
+  }
+
+ private:
+  struct Change {
+    std::string key, before, after;
+  };
+  void Reset() {
+    for (const Spec& s : Registry()) values_[s.key] = s.def;
+    journal_.clear();
+    cursor_ = 0;
+  }
+  std::map<std::string, std::string> values_;
+  std::vector<Change> journal_;
+  size_t cursor_ = 0;
+};
+
+}  // namespace dino8::kernel::cadlimitsettingsonehundredsixtythree
